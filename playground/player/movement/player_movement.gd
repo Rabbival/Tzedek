@@ -4,12 +4,11 @@ class_name PlayerMovement
 var _scene_tree: SceneTree = null
 var _player: Player = null
 var _camera: Camera3D = null
-var _config: PlayerMovementConfig
+var _config: PlayerMovementConfig = null
+var _dash_manager: PlayerDashManager = null
 
 var _ongoing_rotation: Tween = null
 
-var _charging_dash: bool = false
-var _dash_charge_time: float = 0.0
 
 func _init(scene_tree: SceneTree, player: Player, camera: Camera3D, config: PlayerMovementConfig):
 	_scene_tree = scene_tree
@@ -17,31 +16,19 @@ func _init(scene_tree: SceneTree, player: Player, camera: Camera3D, config: Play
 	_player = player
 	_config = config
 	
-	_charging_dash = false
+	_dash_manager = PlayerDashManager.new(_config.time_to_full_dash_charge)
 	
 func handle_process(delta: float) -> void:
-	if _charging_dash:
-		_handle_dash_charging(delta)
-
-func _handle_dash_charging(delta: float) -> void:
-	_dash_charge_time = clampf(
-		_dash_charge_time + delta, 
-		0.0, 
-		_config.time_to_full_dash_charge
-	)
+	_dash_manager.handle_process(delta)
 
 func handle_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		_rotate_to_look_at_mouse(event)
 	elif event.is_action_pressed("DASH"):
-		_toggle_dash_charge(true)
+		_dash_manager.toggle_dash_charge(true)
 	elif event.is_action_released("DASH"):
-		_toggle_dash_charge(false)
-	
-func _toggle_dash_charge(is_charging: bool) -> void:
-	_charging_dash = is_charging
-	if not is_charging:
-		_dash_charge_time = 0.0
+		_dash_manager.toggle_dash_charge(false)
+
 
 func _rotate_to_look_at_mouse(event: InputEvent):
 	var mouse_screen_origin = _camera.project_ray_origin(event.position)

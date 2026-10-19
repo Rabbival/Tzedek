@@ -7,7 +7,6 @@ class_name Player
 @export var _rotation_duration: float = 0.06
 @export var _time_to_full_dash_charge: float = 1.0
 
-
 var _movement: PlayerMovement = null
 
 func _ready() -> void:
