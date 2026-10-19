@@ -32,13 +32,14 @@ func _handle_dash_charging(delta: float) -> void:
 	
 func handle_physics_process(_delta: float) -> void:
 	if _pulse_next_physics_process: 
+		_dash_forward()
 		_pulse_next_physics_process = false
 		_dash_charge_time = 0.0
-		_dash_forward()
 		
 func _dash_forward() -> void:
-	pass
-	#_player.velocity += 
+	var charge_fraction = _dash_charge_time / _time_to_full_dash_charge
+	var dash_velocity = charge_fraction * _full_dash_velocity * _player.transform.basis.z
+	_player.velocity += dash_velocity
 	
 func toggle_dash_charge(is_charging: bool) -> void:
 	_charging_dash = is_charging

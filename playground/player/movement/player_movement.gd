@@ -22,6 +22,7 @@ func handle_process(delta: float) -> void:
 	
 func handle_physics_process(delta: float) -> void:
 	_dash_manager.handle_physics_process(delta)
+	_player.move_and_slide()
 
 func handle_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -48,14 +49,14 @@ func _fire_rotation_tween(normalized_target: Vector3) -> void:
 
 	var rotation_y = _player.rotation.y
 	var target_angle = atan2(normalized_target.x, normalized_target.z)
-	var wrapped_target_angle = rotation_y + wrapf(target_angle - rotation_y, -PI, PI)
+	var wrapped_tween_angle = rotation_y + wrapf(target_angle - rotation_y, -PI, PI)
 
 	_ongoing_rotation = _scene_tree.create_tween()
 	_ongoing_rotation.set_ease(Tween.EASE_OUT)
 	_ongoing_rotation.tween_property(
 		_player, 
 		"rotation:y", 
-		wrapped_target_angle, 
+		wrapped_tween_angle, 
 		_config.rotation_duration
 	)
 	_ongoing_rotation.tween_callback(_on_rotation_tween_done)

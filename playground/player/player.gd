@@ -1,4 +1,4 @@
-extends Node3D
+extends CharacterBody3D
 class_name Player
 
 @export var _camera: Camera3D = null
@@ -9,10 +9,6 @@ var _movement: PlayerMovement = null
 
 func _ready() -> void:
 	var scene_tree = get_tree()
-	
-#	DEBUG
-	print(_movement_config)
-	
 	_movement = PlayerMovement.new(scene_tree, self, _camera, _movement_config)
 
 func _input(event: InputEvent) -> void:

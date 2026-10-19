@@ -3,8 +3,15 @@
 [ext_resource type="PackedScene" uid="uid://41qk31oqeo4a" path="res://assets/Player.glb" id="1_jy6gx"]
 [ext_resource type="Script" uid="uid://pu1ho0kwh4ro" path="res://playground/player/player.gd" id="1_wobib"]
 
-[node name="Player" type="Node3D" unique_id=703442998]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
+points = PackedVector3Array(0, 0, 2, 1.2, 0, -2.5, 0, 0, -3, -1.2, 0, -2.5)
+
+[node name="Player" type="CharacterBody3D" unique_id=1696386641]
+motion_mode = 1
 script = ExtResource("1_wobib")
 
-[node name="Player" parent="." unique_id=16851206 instance=ExtResource("1_jy6gx")]
+[node name="mesh" parent="." unique_id=16851206 instance=ExtResource("1_jy6gx")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1965576617]
+shape = SubResource("ConvexPolygonShape3D_4u27x")
