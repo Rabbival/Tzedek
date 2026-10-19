@@ -18,15 +18,7 @@ func _init(scene_tree: SceneTree, player: Player, camera: Camera3D, config: Play
 	_config = config
 	
 	_charging_dash = false
-
-func handle_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
-		_rotate_to_look_at_mouse(event)
-	elif event.is_action_pressed("DASH"):
-		_toggle_dash_charge(true)
-	elif event.is_action_released("DASH"):
-		_toggle_dash_charge(false)
-		
+	
 func handle_process(delta: float) -> void:
 	if _charging_dash:
 		_handle_dash_charging(delta)
@@ -37,6 +29,14 @@ func _handle_dash_charging(delta: float) -> void:
 		0.0, 
 		_config.time_to_full_dash_charge
 	)
+
+func handle_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		_rotate_to_look_at_mouse(event)
+	elif event.is_action_pressed("DASH"):
+		_toggle_dash_charge(true)
+	elif event.is_action_released("DASH"):
+		_toggle_dash_charge(false)
 	
 func _toggle_dash_charge(is_charging: bool) -> void:
 	_charging_dash = is_charging
