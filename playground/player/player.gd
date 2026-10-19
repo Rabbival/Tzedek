@@ -4,8 +4,8 @@ class_name Player
 @export var _camera: Camera3D = null
 
 @export_category("movement")
-@export var _rotation_duration: float = 0.1
-@export var _time_to_full_dash_charge: float = 3.0
+@export var _rotation_duration: float = 0.06
+@export var _time_to_full_dash_charge: float = 1.0
 
 
 var _movement: PlayerMovement = null
@@ -20,3 +20,6 @@ func _input(event: InputEvent) -> void:
 		return
 		
 	_movement.handle_input(event)
+	
+func _process(delta: float) -> void:
+	_movement.handle_process(delta)
