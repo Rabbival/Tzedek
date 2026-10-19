@@ -1,4 +1,3 @@
-extends Node
 class_name PlayerMovement
 
 var _scene_tree: SceneTree = null

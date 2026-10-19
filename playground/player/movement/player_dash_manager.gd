@@ -1,4 +1,3 @@
-extends Node
 class_name PlayerDashManager
 
 var _charging_dash: bool = false
