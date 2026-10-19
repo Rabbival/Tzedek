@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="PlayerMovementConfig" format=3 uid="uid://cclp7ttfkp0wi"]
+
+[ext_resource type="Script" uid="uid://362ddb5u5md5" path="res://playground/player/movement/player_movement_config.gd" id="1_puvhq"]
+
+[resource]
+script = ExtResource("1_puvhq")

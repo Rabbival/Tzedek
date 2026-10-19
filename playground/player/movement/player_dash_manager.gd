@@ -1,15 +1,23 @@
 class_name PlayerDashManager
 
-var _charging_dash: bool = false
+var _player: Player = null
+
 var _dash_charge_time: float = 0.0
 var _time_to_full_dash_charge: float = 0.0
+var _full_dash_velocity: float = 0.0
+
+var _charging_dash: bool = false
+var _pulse_next_physics_process: bool = false
 
 
-func _init(time_to_full_dash_charge: float) -> void:
-	_charging_dash = false
-	_dash_charge_time = 0.0
-	_time_to_full_dash_charge = time_to_full_dash_charge
+func _init(player: Player, movement_config: PlayerMovementConfig) -> void:
+	_player = player
 	
+	_charging_dash = false
+	_pulse_next_physics_process = false
+	_dash_charge_time = 0.0
+	_time_to_full_dash_charge = movement_config.time_to_full_dash_charge
+	_full_dash_velocity = movement_config.full_dash_velocity	
 
 func handle_process(delta: float) -> void:
 	if _charging_dash:
@@ -22,9 +30,18 @@ func _handle_dash_charging(delta: float) -> void:
 		_time_to_full_dash_charge
 	)
 	
-	print(_dash_charge_time)
+func handle_physics_process(_delta: float) -> void:
+	if _pulse_next_physics_process: 
+		_pulse_next_physics_process = false
+		_dash_charge_time = 0.0
+		_dash_forward()
+		
+func _dash_forward() -> void:
+	pass
+	#_player.velocity += 
 	
 func toggle_dash_charge(is_charging: bool) -> void:
 	_charging_dash = is_charging
 	if not is_charging:
-		_dash_charge_time = 0.0
+		_pulse_next_physics_process = true
+		

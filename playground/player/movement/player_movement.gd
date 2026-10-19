@@ -15,10 +15,13 @@ func _init(scene_tree: SceneTree, player: Player, camera: Camera3D, config: Play
 	_player = player
 	_config = config
 	
-	_dash_manager = PlayerDashManager.new(_config.time_to_full_dash_charge)
+	_dash_manager = PlayerDashManager.new(player, config)
 	
 func handle_process(delta: float) -> void:
 	_dash_manager.handle_process(delta)
+	
+func handle_physics_process(delta: float) -> void:
+	_dash_manager.handle_physics_process(delta)
 
 func handle_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
