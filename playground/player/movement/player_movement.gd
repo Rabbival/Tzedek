@@ -1,5 +1,7 @@
 class_name PlayerMovement
 
+const MINIMAL_VELOCITY: float = 0.01;
+
 var _scene_tree: SceneTree = null
 var _player: Player = null
 var _camera: Camera3D = null
@@ -15,13 +17,16 @@ func _init(scene_tree: SceneTree, player: Player, camera: Camera3D, config: Play
 	_player = player
 	_config = config
 	
-	_dash_manager = PlayerDashManager.new(player, config)
+	_dash_manager = PlayerDashManager.new(scene_tree, player, config)
 	
 func handle_process(delta: float) -> void:
 	_dash_manager.handle_process(delta)
 	
 func handle_physics_process(delta: float) -> void:
 	_dash_manager.handle_physics_process(delta)
+	_player.velocity *= _config.velocity_damp_factor
+	if _player.velocity.length() <= MINIMAL_VELOCITY:
+		_player.velocity = Vector3.ZERO
 	_player.move_and_slide()
 
 func handle_input(event: InputEvent) -> void:

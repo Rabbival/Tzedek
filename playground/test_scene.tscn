@@ -7,7 +7,9 @@
 script = ExtResource("2_fvmkt")
 rotation_duration = 0.06
 time_to_full_dash_charge = 1.0
-full_dash_velocity = 100.0
+full_dash_velocity = 80.0
+velocity_damp_factor = 0.7
+dash_duration = 0.6
 metadata/_custom_type_script = "uid://362ddb5u5md5"
 
 [node name="TestScene" type="Node3D" unique_id=776406801]

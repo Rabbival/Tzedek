@@ -1,0 +1,31 @@
+extends Node
+class_name VelocityApplier
+
+var _target: PhysicsBody3D = null
+var _initial_velocity: Vector3 = Vector3.ZERO
+var _existence_duration: float = 0.0
+
+var _passed_time: float = 0.0
+
+func _init(
+	target: PhysicsBody3D,
+	initial_velocity: Vector3,
+	existence_duration: float
+) -> void:
+	_target = target
+	_initial_velocity = initial_velocity
+	_existence_duration = existence_duration
+	
+	_passed_time = 0.0
+	
+func _physics_process(delta: float) -> void:
+	if _existence_duration <= 0.0:
+		return
+		
+	_passed_time += clampf(delta, 0.0, _existence_duration)
+	var time_percentage_left = (_existence_duration - _passed_time) / _existence_duration
+	_target.velocity += time_percentage_left * _initial_velocity
+	
+	if _passed_time >= _existence_duration:
+		queue_free()
+	
