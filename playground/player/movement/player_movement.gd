@@ -27,20 +27,22 @@ func handle_physics_process(delta: float) -> void:
 	_player.velocity *= _config.velocity_damp_factor
 	if _player.velocity.length() <= MINIMAL_VELOCITY:
 		_player.velocity = Vector3.ZERO
+	if _player.velocity != Vector3.ZERO:
+		_rotate_to_look_at_mouse(_player.get_viewport().get_mouse_position())
 	_player.move_and_slide()
 
 func handle_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		_rotate_to_look_at_mouse(event)
+		_rotate_to_look_at_mouse(event.position)
 	elif event.is_action_pressed("DASH"):
 		_dash_manager.toggle_dash_charge(true)
 	elif event.is_action_released("DASH"):
 		_dash_manager.toggle_dash_charge(false)
 
 
-func _rotate_to_look_at_mouse(event: InputEvent):
-	var mouse_screen_origin = _camera.project_ray_origin(event.position)
-	var mouse_ray_direction = _camera.project_ray_normal(event.position)
+func _rotate_to_look_at_mouse(mouse_position: Vector2):
+	var mouse_screen_origin = _camera.project_ray_origin(mouse_position)
+	var mouse_ray_direction = _camera.project_ray_normal(mouse_position)
 	var world_mouse_position = mouse_screen_origin + mouse_ray_direction
 	var target_direction = world_mouse_position - _player.global_position
 	var normalized_target = Vec3.with_y(target_direction.normalized(), 0.0)
