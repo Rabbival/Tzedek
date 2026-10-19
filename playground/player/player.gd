@@ -1,14 +1,22 @@
 extends Node3D
 class_name Player
 
-@export var _rotation_duration: float = 0.1
 @export var _camera: Camera3D = null
+
+@export_category("movement")
+@export var _rotation_duration: float = 0.1
+@export var _time_to_full_dash_charge: float = 3.0
+
 
 var _movement: PlayerMovement = null
 
 func _ready() -> void:
 	var scene_tree = get_tree()
-	_movement = PlayerMovement.new(scene_tree, self, _camera, _rotation_duration)
+	var movement_config = PlayerMovementConfig.new(_rotation_duration, _time_to_full_dash_charge)
+	_movement = PlayerMovement.new(scene_tree, self, _camera, movement_config)
 
 func _input(event: InputEvent) -> void:
+	if get_viewport().is_input_handled():
+		return
+		
 	_movement.handle_input(event)
