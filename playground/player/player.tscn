@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cfs5f6dexr1xl"]
+
+[ext_resource type="PackedScene" uid="uid://41qk31oqeo4a" path="res://assets/Player.glb" id="1_jy6gx"]
+[ext_resource type="Script" uid="uid://pu1ho0kwh4ro" path="res://playground/player/player.gd" id="1_wobib"]
+
+[node name="Player" type="Node3D" unique_id=703442998]
+script = ExtResource("1_wobib")
+
+[node name="Player" parent="." unique_id=16851206 instance=ExtResource("1_jy6gx")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
