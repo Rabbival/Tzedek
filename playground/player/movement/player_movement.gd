@@ -49,9 +49,9 @@ func handle_input(event: InputEvent) -> void:
 		_dash_manager.toggle_dash_charge(false)
 
 func _rotate_to_look_at_mouse(mouse_position: Vector2):
-	var mouse_screen_origin = _camera.project_ray_origin(mouse_position)
-	var mouse_ray_direction = _camera.project_ray_normal(mouse_position)
-	var world_mouse_position = mouse_screen_origin + mouse_ray_direction
+	var mouse_screen_origin = _camera.project_ray_normal(mouse_position)
+	var camera_zoom = _camera.position.y
+	var world_mouse_position = _camera.position + mouse_screen_origin * camera_zoom
 	var target_direction = world_mouse_position - _player.global_position
 	var normalized_direction = Vec3.with_y(target_direction.normalized(), 0.0)
 	
@@ -67,15 +67,16 @@ func _fire_rotation_tween(normalized_direction: Vector3) -> void:
 
 	var rotation_y = _player.rotation.y
 	var target_angle = atan2(normalized_direction.x, normalized_direction.z)
-	var wrapped_tween_angle = rotation_y + wrapf(target_angle - rotation_y, -PI, PI)
+	var clamped_angle_delta = wrapf(target_angle - rotation_y, -PI, PI)
+	var rotation_pi_ratio = absf(clamped_angle_delta) / PI
 
 	_ongoing_rotation = _scene_tree.create_tween()
 	_ongoing_rotation.set_ease(Tween.EASE_OUT)
 	_ongoing_rotation.tween_property(
 		_player, 
 		"rotation:y", 
-		wrapped_tween_angle, 
-		_config.rotation_duration
+		rotation_y + clamped_angle_delta, 
+		_config.rotation_duration * rotation_pi_ratio
 	)
 	_ongoing_rotation.tween_callback(_on_rotation_tween_done)
 
