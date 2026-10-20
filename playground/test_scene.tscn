@@ -12,13 +12,19 @@ velocity_damp_factor = 0.7
 dash_duration = 0.6
 metadata/_custom_type_script = "uid://362ddb5u5md5"
 
+[sub_resource type="BoxMesh" id="BoxMesh_4u27x"]
+
 [node name="TestScene" type="Node3D" unique_id=776406801]
 
-[node name="Player" parent="." unique_id=703442998 node_paths=PackedStringArray("_camera") instance=ExtResource("2_76615")]
+[node name="Player" parent="." unique_id=703442998 node_paths=PackedStringArray("_camera", "_debug_cube") instance=ExtResource("2_76615")]
 _camera = NodePath("../Camera3D")
 _movement_config = SubResource("Resource_76615")
+_debug_cube = NodePath("../debug_cube")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=619712955]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 20, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=400395336]
+
+[node name="debug_cube" type="MeshInstance3D" parent="." unique_id=452943321]
+mesh = SubResource("BoxMesh_4u27x")

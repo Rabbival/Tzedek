@@ -10,14 +10,23 @@ var _dash_manager: PlayerDashManager = null
 
 var _ongoing_rotation: Tween = null
 
+var _debug_cube: MeshInstance3D = null
 
-func _init(scene_tree: SceneTree, player: Player, camera: Camera3D, config: PlayerMovementConfig):
+
+func _init(
+	scene_tree: SceneTree, 
+	player: Player, 
+	camera: Camera3D, 
+	config: PlayerMovementConfig,
+	debug_cube: MeshInstance3D
+):
 	_scene_tree = scene_tree
 	_camera = camera
 	_player = player
 	_config = config
 	
 	_dash_manager = PlayerDashManager.new(scene_tree, player, config)
+	_debug_cube = debug_cube
 	
 func handle_process(delta: float) -> void:
 	_dash_manager.handle_process(delta)
@@ -39,23 +48,25 @@ func handle_input(event: InputEvent) -> void:
 	elif event.is_action_released("DASH"):
 		_dash_manager.toggle_dash_charge(false)
 
-
 func _rotate_to_look_at_mouse(mouse_position: Vector2):
 	var mouse_screen_origin = _camera.project_ray_origin(mouse_position)
 	var mouse_ray_direction = _camera.project_ray_normal(mouse_position)
 	var world_mouse_position = mouse_screen_origin + mouse_ray_direction
 	var target_direction = world_mouse_position - _player.global_position
-	var normalized_target = Vec3.with_y(target_direction.normalized(), 0.0)
+	var normalized_direction = Vec3.with_y(target_direction.normalized(), 0.0)
+	
+#	DEBUG
+	_debug_cube.position = Vec3.with_y(world_mouse_position, _player.position.y)
 	
 	if not target_direction.is_zero_approx():
-		_fire_rotation_tween(normalized_target)
+		_fire_rotation_tween(normalized_direction)
 
-func _fire_rotation_tween(normalized_target: Vector3) -> void:
+func _fire_rotation_tween(normalized_direction: Vector3) -> void:
 	if _ongoing_rotation:
 		_ongoing_rotation.kill()
 
 	var rotation_y = _player.rotation.y
-	var target_angle = atan2(normalized_target.x, normalized_target.z)
+	var target_angle = atan2(normalized_direction.x, normalized_direction.z)
 	var wrapped_tween_angle = rotation_y + wrapf(target_angle - rotation_y, -PI, PI)
 
 	_ongoing_rotation = _scene_tree.create_tween()

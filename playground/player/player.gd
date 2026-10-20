@@ -5,11 +5,19 @@ class_name Player
 
 @export var _movement_config: PlayerMovementConfig = null
 
+@export var _debug_cube: MeshInstance3D = null
+
 var _movement: PlayerMovement = null
 
 func _ready() -> void:
 	var scene_tree = get_tree()
-	_movement = PlayerMovement.new(scene_tree, self, _camera, _movement_config)
+	_movement = PlayerMovement.new(
+		scene_tree, 
+		self, 
+		_camera, 
+		_movement_config,
+		_debug_cube
+	)
 
 func _input(event: InputEvent) -> void:
 	if get_viewport().is_input_handled():
