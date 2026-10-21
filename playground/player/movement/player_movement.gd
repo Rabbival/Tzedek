@@ -4,29 +4,21 @@ const MINIMAL_VELOCITY: float = 0.01;
 
 var _scene_tree: SceneTree = null
 var _player: Player = null
-var _camera: Camera3D = null
 var _config: PlayerMovementConfig = null
 var _dash_manager: PlayerDashManager = null
 
 var _ongoing_rotation: Tween = null
 
-var _debug_cube: MeshInstance3D = null
-
-
 func _init(
 	scene_tree: SceneTree, 
 	player: Player, 
-	camera: Camera3D, 
 	config: PlayerMovementConfig,
-	debug_cube: MeshInstance3D
 ):
 	_scene_tree = scene_tree
-	_camera = camera
 	_player = player
 	_config = config
 	
 	_dash_manager = PlayerDashManager.new(scene_tree, player, config)
-	_debug_cube = debug_cube
 	
 func handle_process(delta: float) -> void:
 	_dash_manager.handle_process(delta)
@@ -49,14 +41,12 @@ func handle_input(event: InputEvent) -> void:
 		_dash_manager.toggle_dash_charge(false)
 
 func _rotate_to_look_at_mouse(mouse_position: Vector2):
-	var mouse_screen_origin = _camera.project_ray_normal(mouse_position)
-	var camera_zoom = _camera.position.y
-	var world_mouse_position = _camera.position + mouse_screen_origin * camera_zoom
+	var camera = Game.camera
+	var mouse_screen_origin = camera.project_ray_normal(mouse_position)
+	var camera_zoom = camera.position.y
+	var world_mouse_position = camera.position + mouse_screen_origin * camera_zoom
 	var target_direction = world_mouse_position - _player.global_position
 	var normalized_direction = Vec3.with_y(target_direction.normalized(), 0.0)
-	
-#	DEBUG
-	_debug_cube.position = Vec3.with_y(world_mouse_position, _player.position.y)
 	
 	if not target_direction.is_zero_approx():
 		_fire_rotation_tween(normalized_direction)

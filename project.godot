@@ -18,6 +18,8 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 
 Vec3="*uid://bt0qm2vkcji4x"
 Vec2="*uid://dxpfjj5iyy86a"
+CustomCursor="*uid://cuwpdyn0e05jw"
+Game="*uid://6j82rnnjovdp"
 
 [debug]
 

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cuwpdyn0e05jw"]
+
+[ext_resource type="Script" uid="uid://bb24vpypgpady" path="res://globals/cursor/custom_cursor.gd" id="1_re41y"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_argx5"]
+
+[node name="CustomCursor" type="Node3D" unique_id=1520486643]
+script = ExtResource("1_re41y")
+
+[node name="MeshInstance2D" type="MeshInstance3D" parent="." unique_id=847117479]
+mesh = SubResource("BoxMesh_argx5")

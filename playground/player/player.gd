@@ -1,11 +1,7 @@
 extends CharacterBody3D
 class_name Player
 
-@export var _camera: Camera3D = null
-
 @export var _movement_config: PlayerMovementConfig = null
-
-@export var _debug_cube: MeshInstance3D = null
 
 var _movement: PlayerMovement = null
 
@@ -14,9 +10,7 @@ func _ready() -> void:
 	_movement = PlayerMovement.new(
 		scene_tree, 
 		self, 
-		_camera, 
 		_movement_config,
-		_debug_cube
 	)
 
 func _input(event: InputEvent) -> void:
