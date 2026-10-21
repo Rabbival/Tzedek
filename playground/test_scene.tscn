@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c4ttj32w31uhf"]
 
+[ext_resource type="Script" uid="uid://f1ythki50b7o" path="res://playground/test_scene.gd" id="1_ucmam"]
 [ext_resource type="PackedScene" uid="uid://cfs5f6dexr1xl" path="res://playground/player/player.tscn" id="2_76615"]
 [ext_resource type="Script" uid="uid://362ddb5u5md5" path="res://playground/player/movement/player_movement_config.gd" id="2_fvmkt"]
 [ext_resource type="Script" uid="uid://bssorx11pqp81" path="res://playground/main_camera.gd" id="3_fvmkt"]
@@ -16,11 +17,10 @@ metadata/_custom_type_script = "uid://362ddb5u5md5"
 [sub_resource type="BoxMesh" id="BoxMesh_4u27x"]
 
 [node name="TestScene" type="Node3D" unique_id=776406801]
+script = ExtResource("1_ucmam")
 
-[node name="Player" parent="." unique_id=703442998 node_paths=PackedStringArray("_camera", "_debug_cube") instance=ExtResource("2_76615")]
-_camera = NodePath("../Camera3D")
+[node name="Player" parent="." unique_id=703442998 instance=ExtResource("2_76615")]
 _movement_config = SubResource("Resource_76615")
-_debug_cube = NodePath("../debug_cube")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=619712955]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 30, 0)

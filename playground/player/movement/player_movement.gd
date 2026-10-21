@@ -2,7 +2,6 @@ class_name PlayerMovement
 
 const MINIMAL_VELOCITY: float = 0.01;
 
-var _scene_tree: SceneTree = null
 var _player: Player = null
 var _config: PlayerMovementConfig = null
 var _dash_manager: PlayerDashManager = null
@@ -10,15 +9,13 @@ var _dash_manager: PlayerDashManager = null
 var _ongoing_rotation: Tween = null
 
 func _init(
-	scene_tree: SceneTree, 
 	player: Player, 
 	config: PlayerMovementConfig,
 ):
-	_scene_tree = scene_tree
 	_player = player
 	_config = config
 	
-	_dash_manager = PlayerDashManager.new(scene_tree, player, config)
+	_dash_manager = PlayerDashManager.new(player, config)
 	
 func handle_process(delta: float) -> void:
 	_dash_manager.handle_process(delta)
@@ -60,7 +57,7 @@ func _fire_rotation_tween(normalized_direction: Vector3) -> void:
 	var clamped_angle_delta = wrapf(target_angle - rotation_y, -PI, PI)
 	var rotation_pi_ratio = absf(clamped_angle_delta) / PI
 
-	_ongoing_rotation = _scene_tree.create_tween()
+	_ongoing_rotation = Game.active_scene_tree.create_tween()
 	_ongoing_rotation.set_ease(Tween.EASE_OUT)
 	_ongoing_rotation.tween_property(
 		_player, 

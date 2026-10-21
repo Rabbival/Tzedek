@@ -6,9 +6,7 @@ class_name Player
 var _movement: PlayerMovement = null
 
 func _ready() -> void:
-	var scene_tree = get_tree()
 	_movement = PlayerMovement.new(
-		scene_tree, 
 		self, 
 		_movement_config,
 	)

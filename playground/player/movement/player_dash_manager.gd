@@ -1,7 +1,6 @@
 class_name PlayerDashManager
 
 var _player: Player = null
-var _scene_tree: SceneTree = null
 
 var _dash_charge_time: float = 0.0
 var _time_to_full_dash_charge: float = 0.0
@@ -11,9 +10,8 @@ var _dash_duration: float = 0.0
 var _charging_dash: bool = false
 var _pulse_next_physics_process: bool = false
 
-func _init(scene_tree: SceneTree, player: Player, movement_config: PlayerMovementConfig) -> void:
+func _init(player: Player, movement_config: PlayerMovementConfig) -> void:
 	_player = player
-	_scene_tree = scene_tree
 	
 	_charging_dash = false
 	_pulse_next_physics_process = false
@@ -43,7 +41,7 @@ func _dash_forward() -> void:
 	var charge_fraction = _dash_charge_time / _time_to_full_dash_charge
 	var dash_velocity = charge_fraction * _full_dash_velocity * _player.transform.basis.z
 	var velocity_applier = VelocityApplier.new(_player, dash_velocity, _dash_duration)
-	_scene_tree.current_scene.add_child(velocity_applier)
+	Game.active_scene_tree.current_scene.add_child(velocity_applier)
 	
 func toggle_dash_charge(is_charging: bool) -> void:
 	_charging_dash = is_charging
