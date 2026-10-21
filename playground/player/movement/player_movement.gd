@@ -1,7 +1,7 @@
 class_name PlayerMovement
 
 const MINIMAL_VELOCITY: float = 0.01
-const MINIMAL_ROTATION_DURATION_FACTOR: float = 0.05
+const MINIMAL_ROTATION_DURATION_FACTOR: float = 0.01
 
 var _player: Player = null
 var _config: PlayerMovementConfig = null
