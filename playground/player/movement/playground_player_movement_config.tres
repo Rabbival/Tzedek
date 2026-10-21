@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PlayerMovementConfig" format=3 uid="uid://i2viugaxjpwb"]
+
+[ext_resource type="Script" uid="uid://362ddb5u5md5" path="res://playground/player/movement/player_movement_config.gd" id="1_qpmx5"]
+
+[resource]
+script = ExtResource("1_qpmx5")
+rotation_duration = 0.24
+time_to_full_dash_charge = 1.2
+full_dash_velocity = 100.0
+velocity_damp_factor = 0.74
+dash_duration = 0.8
+metadata/_custom_type_script = "uid://362ddb5u5md5"
