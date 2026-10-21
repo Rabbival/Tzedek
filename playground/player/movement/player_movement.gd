@@ -48,7 +48,7 @@ func _fire_rotation_tween(normalized_direction: Vector2) -> void:
 	if _ongoing_rotation:
 		_ongoing_rotation.kill()
 
-	var current_rotation := _player.rotation.z
+	var current_rotation := wrapf(_player.rotation.z, -PI, PI)
 	var target_angle := atan2(-normalized_direction.x, normalized_direction.y)
 	var angle_delta := wrapf(target_angle - current_rotation, -PI, PI)
 	var rotation_pi_ratio := maxf(absf(angle_delta) / PI, MINIMAL_ROTATION_DURATION_FACTOR)
