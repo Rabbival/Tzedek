@@ -38,7 +38,7 @@ func handle_input(event: InputEvent) -> void:
 		_dash_manager.toggle_dash_charge(false)
 
 func _rotate_to_look_at_mouse(mouse_position: Vector2):
-	var camera = Game.camera
+	var camera = Game.get_camera()
 	var mouse_screen_origin = camera.project_ray_normal(mouse_position)
 	var camera_zoom = camera.position.y
 	var world_mouse_position = camera.position + mouse_screen_origin * camera_zoom
@@ -57,7 +57,7 @@ func _fire_rotation_tween(normalized_direction: Vector3) -> void:
 	var clamped_angle_delta = wrapf(target_angle - rotation_y, -PI, PI)
 	var rotation_pi_ratio = absf(clamped_angle_delta) / PI
 
-	_ongoing_rotation = Game.active_scene_tree.create_tween()
+	_ongoing_rotation = Game.get_scene_tree().create_tween()
 	_ongoing_rotation.set_ease(Tween.EASE_OUT)
 	_ongoing_rotation.tween_property(
 		_player, 

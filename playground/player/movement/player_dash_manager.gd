@@ -41,7 +41,7 @@ func _dash_forward() -> void:
 	var charge_fraction = _dash_charge_time / _time_to_full_dash_charge
 	var dash_velocity = charge_fraction * _full_dash_velocity * _player.transform.basis.z
 	var velocity_applier = VelocityApplier.new(_player, dash_velocity, _dash_duration)
-	Game.active_scene_tree.current_scene.add_child(velocity_applier)
+	Game.get_scene_tree().current_scene.add_child(velocity_applier)
 	
 func toggle_dash_charge(is_charging: bool) -> void:
 	_charging_dash = is_charging
