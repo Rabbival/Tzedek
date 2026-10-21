@@ -1,6 +1,7 @@
 class_name PlayerMovement
 
-const MINIMAL_VELOCITY: float = 0.01;
+const MINIMAL_VELOCITY: float = 0.01
+const MINIMAL_ROTATION_DURATION_FACTOR: float = 0.05
 
 var _player: Player = null
 var _config: PlayerMovementConfig = null
@@ -49,18 +50,15 @@ func _fire_rotation_tween(normalized_direction: Vector2) -> void:
 
 	var current_rotation := _player.rotation.z
 	var target_angle := atan2(-normalized_direction.x, normalized_direction.y)
-	var clamped_angle_delta := wrapf(target_angle - current_rotation, -PI, PI)
-	var rotation_pi_ratio := absf(clamped_angle_delta) / PI
-
-#DEBUG
-	#print("target_angle: ", target_angle, " clamped_angle_delta: ", clamped_angle_delta)
+	var angle_delta := wrapf(target_angle - current_rotation, -PI, PI)
+	var rotation_pi_ratio := maxf(absf(angle_delta) / PI, MINIMAL_ROTATION_DURATION_FACTOR)
 
 	_ongoing_rotation = Game.get_scene_tree().create_tween()
 	_ongoing_rotation.set_ease(Tween.EASE_OUT)
 	_ongoing_rotation.tween_property(
 		_player, 
 		"rotation:z", 
-		current_rotation + clamped_angle_delta, 
+		current_rotation + angle_delta, 
 		_config.rotation_duration * rotation_pi_ratio
 	)
 	_ongoing_rotation.tween_callback(_on_rotation_tween_done)
