@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cfs5f6dexr1xl"]
 
-[ext_resource type="PackedScene" uid="uid://41qk31oqeo4a" path="res://assets/Player.glb" id="1_jy6gx"]
+[ext_resource type="PackedScene" uid="uid://41qk31oqeo4a" path="res://assets/models/Player.glb" id="1_jy6gx"]
 [ext_resource type="Script" uid="uid://pu1ho0kwh4ro" path="res://playground/player/player.gd" id="1_wobib"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
