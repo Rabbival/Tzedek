@@ -1,4 +1,5 @@
 extends Camera3D
+class_name MainCamera
 
 func _ready() -> void:
-	Game.camera = self
+	Game.set_camera(self)

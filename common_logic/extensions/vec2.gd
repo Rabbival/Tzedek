@@ -1,4 +1,4 @@
 extends Node
 
-static func extend(vec: Vector2, z: float) -> Vector3:
-	return Vector3(vec.x, vec.y, z)
+static func extend(vec: Vector2, depth: float) -> Vector3:
+	return Vector3(vec.x, depth, vec.y)

@@ -23,7 +23,7 @@ func _physics_process(delta: float) -> void:
 		return
 		
 	_passed_time += clampf(delta, 0.0, _existence_duration)
-	var time_percentage_left = (_existence_duration - _passed_time) / _existence_duration
+	var time_percentage_left := (_existence_duration - _passed_time) / _existence_duration
 	_target.velocity += time_percentage_left * _initial_velocity
 	
 	if _passed_time >= _existence_duration:

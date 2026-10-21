@@ -38,12 +38,12 @@ func handle_input(event: InputEvent) -> void:
 		_dash_manager.toggle_dash_charge(false)
 
 func _rotate_to_look_at_mouse(mouse_position: Vector2):
-	var camera = Game.get_camera()
-	var mouse_screen_origin = camera.project_ray_normal(mouse_position)
-	var camera_zoom = camera.position.y
-	var world_mouse_position = camera.position + mouse_screen_origin * camera_zoom
-	var target_direction = world_mouse_position - _player.global_position
-	var normalized_direction = Vec3.with_y(target_direction.normalized(), 0.0)
+	var camera := Game.get_camera()
+	var mouse_screen_origin := camera.project_ray_normal(mouse_position)
+	var camera_zoom := camera.position.y
+	var world_mouse_position := camera.position + mouse_screen_origin * camera_zoom
+	var target_direction := world_mouse_position - _player.global_position
+	var normalized_direction := Vec3.with_depth(target_direction.normalized(), 0.0)
 	
 	if not target_direction.is_zero_approx():
 		_fire_rotation_tween(normalized_direction)
@@ -52,10 +52,10 @@ func _fire_rotation_tween(normalized_direction: Vector3) -> void:
 	if _ongoing_rotation:
 		_ongoing_rotation.kill()
 
-	var rotation_y = _player.rotation.y
-	var target_angle = atan2(normalized_direction.x, normalized_direction.z)
-	var clamped_angle_delta = wrapf(target_angle - rotation_y, -PI, PI)
-	var rotation_pi_ratio = absf(clamped_angle_delta) / PI
+	var rotation_y := _player.rotation.y
+	var target_angle := atan2(normalized_direction.x, normalized_direction.z)
+	var clamped_angle_delta := wrapf(target_angle - rotation_y, -PI, PI)
+	var rotation_pi_ratio := absf(clamped_angle_delta) / PI
 
 	_ongoing_rotation = Game.get_scene_tree().create_tween()
 	_ongoing_rotation.set_ease(Tween.EASE_OUT)

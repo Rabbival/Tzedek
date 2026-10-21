@@ -1,14 +1,25 @@
 extends Node
 
-var camera: Camera3D = null
-var active_scene_tree: SceneTree = null
+var _camera: Camera3D = null
+var _active_scene_tree: SceneTree = null
+
+signal game_camera_set(camera: Camera3D)
+signal game_scene_tree_set(scene_tree: SceneTree)
+
+func set_camera(camera: Camera3D) -> void:
+	_camera = camera
+	game_camera_set.emit(camera)
+
+func set_scene_tree(scene_tree: SceneTree) -> void:
+	_active_scene_tree = scene_tree
+	game_scene_tree_set.emit(scene_tree)
 
 func get_camera() -> Camera3D:
-	if !camera:
+	if !_camera:
 		push_error("Game camera is uninitialized")
-	return camera
+	return _camera
 
 func get_scene_tree() -> SceneTree:
-	if !active_scene_tree:
+	if !_active_scene_tree:
 		push_error("Game active_scene_tree is uninitialized")
-	return active_scene_tree
+	return _active_scene_tree

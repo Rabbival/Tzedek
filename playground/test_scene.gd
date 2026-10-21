@@ -1,4 +1,5 @@
 extends Node3D
+class_name TestScene
 
 func _ready() -> void:
-	Game.active_scene_tree = get_tree()
+	Game.set_scene_tree(get_tree())
