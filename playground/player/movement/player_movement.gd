@@ -28,7 +28,7 @@ func handle_physics_process(delta: float) -> void:
 	if _player.velocity.length() <= MINIMAL_VELOCITY:
 		_player.velocity = Vector3.ZERO
 	if _player.velocity != Vector3.ZERO:
-		_rotate_to_look_at_mouse(Vec3.truncate(CustomCursor.position))
+		_rotate_to_look_at_mouse(Vec3.truncate(CustomCursor.global_position))
 	_player.move_and_slide()
 
 func handle_input(event: InputEvent) -> void:
@@ -51,6 +51,9 @@ func _fire_rotation_tween(normalized_direction: Vector2) -> void:
 	var target_angle := atan2(-normalized_direction.x, normalized_direction.y)
 	var clamped_angle_delta := wrapf(target_angle - current_rotation, -PI, PI)
 	var rotation_pi_ratio := absf(clamped_angle_delta) / PI
+
+#DEBUG
+	#print("target_angle: ", target_angle, " clamped_angle_delta: ", clamped_angle_delta)
 
 	_ongoing_rotation = Game.get_scene_tree().create_tween()
 	_ongoing_rotation.set_ease(Tween.EASE_OUT)

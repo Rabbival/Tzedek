@@ -39,6 +39,7 @@ func _input(event: InputEvent) -> void:
 		var clamped_position = _constraints.clamp(unclamped_position)
 		var full_position = Vec2.extend(clamped_position, DEPTH_OFFSET_FROM_CAMERA)
 		if full_position != position:
-			mouse_position_updated.emit(clamped_position)
 			position = full_position
+			mouse_position_updated.emit(Vec3.truncate(global_position))
+			
 			
