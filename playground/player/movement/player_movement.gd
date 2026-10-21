@@ -29,7 +29,7 @@ func handle_physics_process(delta: float) -> void:
 	if _player.velocity.length() <= MINIMAL_VELOCITY:
 		_player.velocity = Vector3.ZERO
 	if _player.velocity != Vector3.ZERO:
-		_rotate_to_look_at_mouse(CustomCursor.position_on_player_plane())
+		_rotate_to_look_at_mouse(Vec3.truncate(CustomCursor.global_position))
 	_player.move_and_slide()
 
 func handle_input(event: InputEvent) -> void:
