@@ -7,6 +7,7 @@
 points = PackedVector3Array(0, 0, 2, 1.2, 0, -2.5, 0, 0, -3, -1.2, 0, -2.5)
 
 [node name="Player" type="CharacterBody3D" unique_id=1696386641]
+transform = Transform3D(-1, 8.742278e-08, -1.0425061e-15, 0, 1.1924881e-08, 1, 8.742278e-08, 1, -1.1924881e-08, 0, 0, 0)
 motion_mode = 1
 script = ExtResource("1_wobib")
 

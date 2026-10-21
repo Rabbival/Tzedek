@@ -1,7 +1,8 @@
 extends Node3D
 
 const DEPTH_OFFSET_FROM_CAMERA: float = -10.0
-const CONSTRAINTS_MAGIC_NUMBER: float = 0.7
+
+signal mouse_position_updated(new_position: Vector2)
 
 @export var _mouse_sensitivity: float = 0.1
 
@@ -20,7 +21,7 @@ func _on_game_camera_set(camera: Camera3D) -> void:
 	
 func _on_viewport_size_change() -> void:
 	var rect_size = get_viewport().get_visible_rect().size
-	_constraints = Constraints2D.from_rectangle_size(CONSTRAINTS_MAGIC_NUMBER * rect_size / Game.get_camera().position.y)
+	_constraints = Constraints2D.from_rectangle_size(rect_size / Game.get_camera().position.z)
 	
 func _disable_system_cursor():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -33,5 +34,8 @@ func _input(event: InputEvent) -> void:
 		delta.y *= -1.0
 		var unclamped_position := Vec3.truncate(self.position) + delta
 		var clamped_position = _constraints.clamp(unclamped_position)
-		position = Vec2.extend(clamped_position, DEPTH_OFFSET_FROM_CAMERA)
-		
+		var full_position = Vec2.extend(clamped_position, DEPTH_OFFSET_FROM_CAMERA)
+		if full_position != position:
+			mouse_position_updated.emit(clamped_position)
+			position = full_position
+			

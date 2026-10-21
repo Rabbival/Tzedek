@@ -17,6 +17,8 @@ func _init(
 	
 	_dash_manager = PlayerDashManager.new(player, config)
 	
+	CustomCursor.mouse_position_updated.connect(_rotate_to_look_at_mouse)
+	
 func handle_process(delta: float) -> void:
 	_dash_manager.handle_process(delta)
 	
@@ -26,34 +28,27 @@ func handle_physics_process(delta: float) -> void:
 	if _player.velocity.length() <= MINIMAL_VELOCITY:
 		_player.velocity = Vector3.ZERO
 	if _player.velocity != Vector3.ZERO:
-		_rotate_to_look_at_mouse(_player.get_viewport().get_mouse_position())
+		_rotate_to_look_at_mouse(Vec3.truncate(CustomCursor.position))
 	_player.move_and_slide()
 
 func handle_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
-		_rotate_to_look_at_mouse(event.position)
-	elif event.is_action_pressed("DASH"):
+	if event.is_action_pressed("DASH"):
 		_dash_manager.toggle_dash_charge(true)
 	elif event.is_action_released("DASH"):
 		_dash_manager.toggle_dash_charge(false)
 
 func _rotate_to_look_at_mouse(mouse_position: Vector2):
-	var camera := Game.get_camera()
-	var mouse_screen_origin := camera.project_ray_normal(mouse_position)
-	var camera_zoom := camera.position.y
-	var world_mouse_position := camera.position + mouse_screen_origin * camera_zoom
-	var target_direction := world_mouse_position - _player.global_position
-	var normalized_direction := Vec3.with_depth(target_direction.normalized(), 0.0)
+	var target_direction := mouse_position - Vec3.truncate(_player.global_position)
 	
 	if not target_direction.is_zero_approx():
-		_fire_rotation_tween(normalized_direction)
+		_fire_rotation_tween(target_direction.normalized())
 
-func _fire_rotation_tween(normalized_direction: Vector3) -> void:
+func _fire_rotation_tween(normalized_direction: Vector2) -> void:
 	if _ongoing_rotation:
 		_ongoing_rotation.kill()
 
 	var rotation_y := _player.rotation.y
-	var target_angle := atan2(normalized_direction.x, normalized_direction.z)
+	var target_angle := atan2(normalized_direction.x, normalized_direction.y)
 	var clamped_angle_delta := wrapf(target_angle - rotation_y, -PI, PI)
 	var rotation_pi_ratio := absf(clamped_angle_delta) / PI
 
