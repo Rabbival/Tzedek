@@ -28,7 +28,7 @@ func handle_physics_process(delta: float) -> void:
 	if _player.velocity.length() <= MINIMAL_VELOCITY:
 		_player.velocity = Vector3.ZERO
 	if _player.velocity != Vector3.ZERO:
-		_rotate_to_look_at_mouse(Vec3.truncate(CustomCursor.global_position))
+		_rotate_to_look_at_mouse(CustomCursor.position_on_player_plane())
 	_player.move_and_slide()
 
 func handle_input(event: InputEvent) -> void:
@@ -38,7 +38,10 @@ func handle_input(event: InputEvent) -> void:
 		_dash_manager.toggle_dash_charge(false)
 
 func _rotate_to_look_at_mouse(mouse_position: Vector2):
-	var target_direction := mouse_position - Vec3.truncate(_player.position)
+	var target_direction := mouse_position - Vec3.truncate(_player.global_position)
+	
+#	DEBUG
+	print("cusro: ", mouse_position,  " p: ", Vec3.truncate(_player.global_position))
 	
 	if not target_direction.is_zero_approx():
 		_fire_rotation_tween(target_direction.normalized())
