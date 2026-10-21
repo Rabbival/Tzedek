@@ -27,8 +27,11 @@ func _disable_system_cursor():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("RELEASE_MOUSE"):
-		Input.mouse_mode =  Input.MOUSE_MODE_VISIBLE
+	if event.is_action_pressed("TOGGLE_OS_CURSOR"):
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode =  Input.MOUSE_MODE_VISIBLE
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseMotion:
 		var delta: Vector2 = _mouse_sensitivity * event.screen_relative
 		delta.y *= -1.0

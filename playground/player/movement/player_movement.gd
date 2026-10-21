@@ -38,7 +38,7 @@ func handle_input(event: InputEvent) -> void:
 		_dash_manager.toggle_dash_charge(false)
 
 func _rotate_to_look_at_mouse(mouse_position: Vector2):
-	var target_direction := mouse_position - Vec3.truncate(_player.global_position)
+	var target_direction := mouse_position - Vec3.truncate(_player.position)
 	
 	if not target_direction.is_zero_approx():
 		_fire_rotation_tween(target_direction.normalized())
@@ -47,17 +47,17 @@ func _fire_rotation_tween(normalized_direction: Vector2) -> void:
 	if _ongoing_rotation:
 		_ongoing_rotation.kill()
 
-	var rotation_y := _player.rotation.y
-	var target_angle := atan2(normalized_direction.x, normalized_direction.y)
-	var clamped_angle_delta := wrapf(target_angle - rotation_y, -PI, PI)
+	var current_rotation := _player.rotation.z
+	var target_angle := atan2(-normalized_direction.x, normalized_direction.y)
+	var clamped_angle_delta := wrapf(target_angle - current_rotation, -PI, PI)
 	var rotation_pi_ratio := absf(clamped_angle_delta) / PI
 
 	_ongoing_rotation = Game.get_scene_tree().create_tween()
 	_ongoing_rotation.set_ease(Tween.EASE_OUT)
 	_ongoing_rotation.tween_property(
 		_player, 
-		"rotation:y", 
-		rotation_y + clamped_angle_delta, 
+		"rotation:z", 
+		current_rotation + clamped_angle_delta, 
 		_config.rotation_duration * rotation_pi_ratio
 	)
 	_ongoing_rotation.tween_callback(_on_rotation_tween_done)
