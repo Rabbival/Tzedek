@@ -40,9 +40,6 @@ func handle_input(event: InputEvent) -> void:
 func _rotate_to_look_at_mouse(mouse_position: Vector2):
 	var target_direction := mouse_position - Vec3.truncate(_player.global_position)
 	
-#	DEBUG
-	print("cusro: ", mouse_position,  " p: ", Vec3.truncate(_player.global_position))
-	
 	if not target_direction.is_zero_approx():
 		_fire_rotation_tween(target_direction.normalized())
 
