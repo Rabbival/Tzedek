@@ -20,6 +20,7 @@ Vec3="*uid://bt0qm2vkcji4x"
 Vec2="*uid://dxpfjj5iyy86a"
 CustomCursor="*uid://cuwpdyn0e05jw"
 Game="*uid://6j82rnnjovdp"
+PhantomCameraManager="*uid://duq6jhf6unyis"
 
 [debug]
 
@@ -33,6 +34,10 @@ window/stretch/aspect="expand"
 [dotnet]
 
 project/assembly_name="Tzedek"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/phantom_camera/plugin.cfg")
 
 [input]
 

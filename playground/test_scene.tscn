@@ -4,6 +4,16 @@
 [ext_resource type="PackedScene" uid="uid://cfs5f6dexr1xl" path="res://playground/player/player.tscn" id="2_76615"]
 [ext_resource type="Script" uid="uid://bssorx11pqp81" path="res://playground/main_camera.gd" id="3_fvmkt"]
 [ext_resource type="Resource" uid="uid://i2viugaxjpwb" path="res://playground/player/movement/playground_player_movement_config.tres" id="3_ucmam"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="5_b2fs4"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_c4gqq"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="6_wc4sl"]
+
+[sub_resource type="Resource" id="Resource_wc4sl"]
+script = ExtResource("6_wc4sl")
+duration = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_g55rb"]
+size = Vector3(15, 15, 1)
 
 [node name="TestScene" type="Node3D" unique_id=776406801]
 script = ExtResource("1_ucmam")
@@ -12,8 +22,37 @@ script = ExtResource("1_ucmam")
 _movement_config = ExtResource("3_ucmam")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=619712955]
+physics_interpolation_mode = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+top_level = true
 projection = 1
 size = 100.0
 script = ExtResource("3_fvmkt")
 
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1275408247]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("5_c4gqq")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=400395336]
+
+[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1690187592 node_paths=PackedStringArray("follow_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+top_level = true
+script = ExtResource("5_b2fs4")
+follow_mode = 5
+follow_target = NodePath("../Player")
+tween_resource = SubResource("Resource_wc4sl")
+follow_damping = true
+follow_damping_value = Vector3(0.12, 0.12, 0.12)
+follow_axis_lock = 3
+dead_zone_width = 0.12
+dead_zone_height = 0.12
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="reference_point" type="MeshInstance3D" parent="." unique_id=889348206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.8359766)
+mesh = SubResource("BoxMesh_g55rb")
