@@ -11,6 +11,7 @@ var _constraints: Constraints2D = Constraints2D.new()
 
 func _ready() -> void:
 	Game.game_camera_set.connect(_on_game_camera_set)
+	Game.game_about_to_restart.connect(_on_game_about_to_restart)
 	get_viewport().size_changed.connect(_on_viewport_size_change)
 	
 	_disable_system_cursor()
@@ -18,7 +19,10 @@ func _ready() -> void:
 
 func _on_game_camera_set(camera: Camera3D) -> void:
 	self.reparent.call_deferred(camera)
-	position =Vec2.extend(Vector2.ZERO, DEPTH_OFFSET_FROM_CAMERA)
+	position = Vec2.extend(Vector2.ZERO, DEPTH_OFFSET_FROM_CAMERA)
+	
+func _on_game_about_to_restart() -> void:
+	self.reparent(get_tree().root)
 	
 func _on_viewport_size_change() -> void:
 	var rect_size = get_viewport().get_visible_rect().size

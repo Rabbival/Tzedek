@@ -6,6 +6,13 @@ var _active_scene_tree: SceneTree = null
 signal game_camera_set(camera: Camera3D)
 signal game_scene_tree_set(scene_tree: SceneTree)
 
+signal game_about_to_restart
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("RESTART"):
+		game_about_to_restart.emit()
+		get_tree().reload_current_scene()
+
 func set_camera(camera: Camera3D) -> void:
 	_camera = camera
 	game_camera_set.emit(camera)
