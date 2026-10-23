@@ -47,7 +47,7 @@ func _dash_forward() -> void:
 	_push_back_intersecting_areas(dash_velocity)
 	
 func _push_back_intersecting_areas(dash_velocity: Vector3) -> void:
-	for intersecting_area in _player.area.get_overlapping_areas():
+	for intersecting_area in _player.force_field.get_overlapping_areas():
 		if intersecting_area is TriggerCollider:
 			intersecting_area.request_velocity_application(-dash_velocity)
 	

@@ -11,7 +11,7 @@ var _damage_taker: DamageTaker = null
 var _status_visualizer: EnemyStatusVisualizer = null
 
 func _ready() -> void:
-	trigger_collider.body_entered.connect(_on_trigger_area_entered)
+	trigger_collider.area_entered.connect(_on_trigger_area_entered)
 	trigger_collider.velocity_application_request.connect(_on_velocity_application_request)
 
 	_damage_taker = DamageTaker.from_config(damage_taker_config)
@@ -26,16 +26,11 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
-func _on_trigger_area_entered(body: Node3D) -> void:
-	if body == self:
-		return 
-	
-	if body is Player:
-		_on_player_intersection(body)
-	
-func _on_player_intersection(player: Player) -> void:
-	velocity += player.velocity
-	_damage_taker.take_damage(player.damage_causer())
+func _on_trigger_area_entered(area: Area3D) -> void:
+	if area is PlayerForceField:
+		var player = area.player
+		velocity += player.velocity
+		_damage_taker.take_damage(player.damage_causer())
 	
 func _on_velocity_application_request(velocity_to_apply: Vector3) -> void:
 	velocity += velocity_to_apply

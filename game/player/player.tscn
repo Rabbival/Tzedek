@@ -4,12 +4,17 @@
 [ext_resource type="Script" uid="uid://pu1ho0kwh4ro" path="res://game/player/player.gd" id="1_wobib"]
 [ext_resource type="Resource" uid="uid://i2viugaxjpwb" path="res://game/player/movement/movement_config/player_movement_config.tres" id="2_8soms"]
 [ext_resource type="Resource" uid="uid://d3042ecjiqmsd" path="res://game/player/damage/damage_configs/player_damage_config.tres" id="3_a4w0n"]
+[ext_resource type="Script" uid="uid://bcqkxqia6hjv2" path="res://game/player/player_force_field.gd" id="5_5fytw"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
 margin = 0.1
 points = PackedVector3Array(0, 0, 2, 1.2, 0, -2.5, 0, 0, -3, -1.2, 0, -2.5)
 
-[node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("area")]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5fytw"]
+radius = 1.8242188
+height = 7.8519287
+
+[node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field")]
 collision_mask = 2
 axis_lock_angular_x = true
 axis_lock_angular_y = true
@@ -18,7 +23,7 @@ motion_mode = 1
 script = ExtResource("1_wobib")
 movement_config = ExtResource("2_8soms")
 damage_config = ExtResource("3_a4w0n")
-area = NodePath("Area3D")
+force_field = NodePath("forceField")
 
 [node name="mesh" parent="." unique_id=16851206 instance=ExtResource("1_jy6gx")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
@@ -26,10 +31,13 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1965576617]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_4u27x")
+debug_color = Color(0.838798, 0.38539237, 1.92523e-07, 0.41960785)
 
-[node name="Area3D" type="Area3D" parent="." unique_id=1334948346]
+[node name="forceField" type="Area3D" parent="." unique_id=1334948346]
 collision_mask = 2
+script = ExtResource("5_5fytw")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=1863769149]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
-shape = SubResource("ConvexPolygonShape3D_4u27x")
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="forceField" unique_id=1863769149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.70306396, 0)
+shape = SubResource("CapsuleShape3D_5fytw")
+debug_color = Color(0.838798, 0.38539237, 1.92523e-07, 0.41960785)
