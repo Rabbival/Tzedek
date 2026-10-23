@@ -4,24 +4,27 @@
 [ext_resource type="Resource" uid="uid://qltlljlrqw74" path="res://game/enemies/test_enemy/test_enemy_damage_taker.tres" id="2_j3wix"]
 [ext_resource type="PackedScene" uid="uid://4r2acj586223" path="res://assets/models/TestEnemy.glb" id="2_sn51l"]
 [ext_resource type="Script" uid="uid://b0esdypwetc1n" path="res://physics/trigger_collider.gd" id="3_oqc07"]
+[ext_resource type="Script" uid="uid://dw8sygadb832m" path="res://assets/models/mesh_parent.gd" id="4_v0kwb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fhvbv"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g55rb"]
 
-[node name="TestEnemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider")]
+[node name="TestEnemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "mesh_parent")]
 collision_layer = 4
 collision_mask = 4
 motion_mode = 1
 script = ExtResource("1_d0a55")
 trigger_collider = NodePath("TriggerCollider")
+mesh_parent = NodePath("MeshParent")
 damage_taker_config = ExtResource("2_j3wix")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556272548]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 shape = SubResource("BoxShape3D_fhvbv")
 
-[node name="Mesh" parent="." unique_id=1674641582 instance=ExtResource("2_sn51l")]
+[node name="MeshParent" parent="." unique_id=1674641582 instance=ExtResource("2_sn51l")]
+script = ExtResource("4_v0kwb")
 
 [node name="TriggerCollider" type="Area3D" parent="." unique_id=233833589]
 collision_layer = 2

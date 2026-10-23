@@ -1,6 +1,10 @@
 class_name DamageTaker
 
-signal took_damage(damage_taken: int, from: DamageCauser)
+signal took_damage(
+	damage_taken: int, 
+	from: DamageCauser, 
+	to: DamageTaker
+)
 signal killed(killed_by: DamageCauser)
 
 var _max_health: int = 0
@@ -27,7 +31,7 @@ func take_damage(from: DamageCauser) -> bool:
 		var new_health: int = max(0, _current_health - from._damage)
 		var damage_taken := _current_health - new_health
 		_current_health = new_health
-		took_damage.emit(damage_taken, from)
+		took_damage.emit(damage_taken, from, self)
 		if _current_health <= 0:
 			killed.emit(from)
 	return damagable
