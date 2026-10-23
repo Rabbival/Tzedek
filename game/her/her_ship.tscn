@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d2pwrkkt6c5l"]
+
+[ext_resource type="PackedScene" uid="uid://b3t28gi4wkxn4" path="res://assets/models/HerShip.glb" id="1_l5m4i"]
+
+[node name="HerShip" type="Node3D" unique_id=779324656]
+
+[node name="HerShip" parent="." unique_id=287250233 instance=ExtResource("1_l5m4i")]
