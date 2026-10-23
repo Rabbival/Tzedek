@@ -3,12 +3,11 @@
 [ext_resource type="Script" uid="uid://f1ythki50b7o" path="res://game/test_scene.gd" id="1_ucmam"]
 [ext_resource type="PackedScene" uid="uid://cfs5f6dexr1xl" path="res://game/player/player.tscn" id="2_76615"]
 [ext_resource type="Script" uid="uid://bssorx11pqp81" path="res://game/main_camera.gd" id="3_fvmkt"]
-[ext_resource type="Resource" uid="uid://i2viugaxjpwb" path="res://game/player/movement/movement_config/player_movement_config.tres" id="3_ucmam"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="5_b2fs4"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_c4gqq"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="6_wc4sl"]
 [ext_resource type="PackedScene" uid="uid://d2pwrkkt6c5l" path="res://game/her/her_ship.tscn" id="8_0wieo"]
-[ext_resource type="PackedScene" uid="uid://dg8pk8ly3n2q3" path="res://game/enemies/test_enemy.tscn" id="9_mr3xa"]
+[ext_resource type="PackedScene" uid="uid://dg8pk8ly3n2q3" path="res://game/enemies/test_enemy/test_enemy.tscn" id="9_mr3xa"]
 
 [sub_resource type="Resource" id="Resource_wc4sl"]
 script = ExtResource("6_wc4sl")
@@ -19,12 +18,10 @@ script = ExtResource("1_ucmam")
 
 [node name="Player" parent="." unique_id=703442998 instance=ExtResource("2_76615")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 0)
-_movement_config = ExtResource("3_ucmam")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=619712955]
 physics_interpolation_mode = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 1)
-top_level = true
 projection = 1
 size = 100.0
 script = ExtResource("3_fvmkt")
@@ -49,8 +46,6 @@ follow_damping_value = Vector3(0.12, 0.12, 0.12)
 follow_axis_lock = 3
 dead_zone_width = 0.12
 dead_zone_height = 0.12
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="HerShip" parent="." unique_id=779324656 instance=ExtResource("8_0wieo")]

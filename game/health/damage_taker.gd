@@ -1,0 +1,36 @@
+class_name DamageTaker
+
+signal took_damage(damage_taken: int, from: DamageCauser)
+signal killed(killed_by: DamageCauser)
+
+var _max_health: int = 0
+var _current_health: int = 0
+
+var _damage_layers: int = 0
+
+
+func _init(max_health: int, damage_layers: int) -> void:
+	_max_health = max(0, max_health)
+	_current_health = _max_health
+	
+	_damage_layers = damage_layers
+	
+func from_config(config: DamageTakerConfig) -> DamageTaker:
+	var summed_layers = 0
+	for layer in config.damage_layers:
+		summed_layers += layer
+	return _init(config.max_health, summed_layers)
+
+func take_damage(damage: int, from: DamageCauser) -> bool:
+	var damagable := _damagable_by(from)
+	if damagable:
+		var new_health: int = max(0, _current_health - damage)
+		var damage_taken := _current_health - new_health
+		_current_health = new_health
+		took_damage.emit(damage_taken, from)
+		if _current_health <= 0:
+			killed.emit(from)
+	return damagable
+
+func _damagable_by(from: DamageCauser) -> bool:
+	return _damage_layers && from._causes_damage_to != 0
