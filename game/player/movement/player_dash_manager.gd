@@ -2,6 +2,8 @@ class_name PlayerDashManager
 
 var _player: Player = null
 
+const FEAR: bool = false
+
 var _dash_charge_time: float = 0.0
 var _time_to_full_dash_charge: float = 0.0
 var _full_dash_velocity: float = 0.0
@@ -47,7 +49,7 @@ func _dash_forward() -> void:
 func _push_back_intersecting_areas(dash_velocity: Vector3) -> void:
 	for intersecting_area in _player.area.get_overlapping_areas():
 		if intersecting_area is TriggerCollider:
-			intersecting_area.velocity_application_request.emit(-dash_velocity)
+			intersecting_area.request_velocity_application(-dash_velocity)
 	
 func toggle_dash_charge(is_charging: bool) -> void:
 	_charging_dash = is_charging
