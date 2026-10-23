@@ -52,9 +52,16 @@ TOGGLE_OS_CURSOR={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_1="player_friendly"
+3d_physics/layer_2="hostiler"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
+3d/default_gravity=0.0
+3d/default_gravity_vector=Vector3(0, 0, 0)
 
 [rendering]
 
