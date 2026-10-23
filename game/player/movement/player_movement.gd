@@ -6,6 +6,7 @@ const MINIMAL_ROTATION_DURATION_FACTOR: float = 0.01
 var _player: Player = null
 var _config: PlayerMovementConfig = null
 var _dash_manager: PlayerDashManager = null
+var _center_pull_manager: PlayerPullToCenterManager = null
 
 var _ongoing_rotation: Tween = null
 
@@ -17,6 +18,7 @@ func _init(
 	_config = config
 	
 	_dash_manager = PlayerDashManager.new(player, config)
+	_center_pull_manager = PlayerPullToCenterManager.new(player, config.pull_to_center_config)
 	
 	CustomCursor.mouse_position_updated.connect(_rotate_to_look_at_mouse)
 	
@@ -25,6 +27,8 @@ func handle_process(delta: float) -> void:
 	
 func handle_physics_process(delta: float) -> void:
 	_dash_manager.handle_physics_process(delta)
+	_center_pull_manager.handle_physics_process(delta)
+	
 	_player.velocity *= _config.velocity_damp_factor
 	if _player.velocity.length() <= MINIMAL_VELOCITY:
 		_player.velocity = Vector3.ZERO

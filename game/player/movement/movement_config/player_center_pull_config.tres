@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PlayerCenterPullConfig" format=3 uid="uid://ditsxa6036ncf"]
+
+[ext_resource type="Script" uid="uid://b67nkcj75pkrh" path="res://game/player/movement/movement_config/player_center_pull_config.gd" id="1_1uu64"]
+
+[resource]
+script = ExtResource("1_1uu64")
+pull_exponent = 0.8

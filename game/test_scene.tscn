@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c4ttj32w31uhf"]
 
-[ext_resource type="Script" uid="uid://f1ythki50b7o" path="res://playground/test_scene.gd" id="1_ucmam"]
-[ext_resource type="PackedScene" uid="uid://cfs5f6dexr1xl" path="res://playground/player/player.tscn" id="2_76615"]
-[ext_resource type="Script" uid="uid://bssorx11pqp81" path="res://playground/main_camera.gd" id="3_fvmkt"]
-[ext_resource type="Resource" uid="uid://i2viugaxjpwb" path="res://playground/player/movement/playground_player_movement_config.tres" id="3_ucmam"]
+[ext_resource type="Script" uid="uid://f1ythki50b7o" path="res://game/test_scene.gd" id="1_ucmam"]
+[ext_resource type="PackedScene" uid="uid://cfs5f6dexr1xl" path="res://game/player/player.tscn" id="2_76615"]
+[ext_resource type="Script" uid="uid://bssorx11pqp81" path="res://game/main_camera.gd" id="3_fvmkt"]
+[ext_resource type="Resource" uid="uid://i2viugaxjpwb" path="res://game/player/movement/movement_config/player_movement_config.tres" id="3_ucmam"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="5_b2fs4"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_c4gqq"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="6_wc4sl"]
