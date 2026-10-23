@@ -11,4 +11,9 @@ func _physics_process(_delta: float) -> void:
 func _on_trigger_area_entered(body: Node3D):
 	if body == self:
 		return 
-	print("area entrance detected")
+	
+	if body is Player:
+		_on_player_intersection(body)
+		
+func _on_player_intersection(player: Player) -> void:
+	velocity += player.velocity

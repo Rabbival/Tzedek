@@ -29,9 +29,11 @@ func handle_physics_process(delta: float) -> void:
 	_dash_manager.handle_physics_process(delta)
 	_center_pull_manager.handle_physics_process(delta)
 	
+#	TODO: move to external component
 	_player.velocity *= _config.velocity_damp_factor
 	if _player.velocity.length() <= MINIMAL_VELOCITY:
 		_player.velocity = Vector3.ZERO
+
 	if _player.velocity != Vector3.ZERO:
 		_rotate_to_look_at_mouse(Vec3.truncate(CustomCursor.global_position))
 	_player.move_and_slide()
