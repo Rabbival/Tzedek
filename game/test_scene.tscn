@@ -56,5 +56,11 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 [node name="HerShip" parent="." unique_id=779324656 instance=ExtResource("8_0wieo")]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
 
+[node name="TestEnemy2" parent="." unique_id=1573389109 instance=ExtResource("9_mr3xa")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 53.046745, 12.6465225, 0)
+
 [node name="TestEnemy" parent="." unique_id=1467249503 instance=ExtResource("9_mr3xa")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 28.756775, 3.1616306, 0)
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -62.725582, 3.1616306, 0)
+
+[node name="TestEnemy3" parent="." unique_id=714046875 instance=ExtResource("9_mr3xa")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 13.187222, 53.901665, 0)
