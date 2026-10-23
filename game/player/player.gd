@@ -2,6 +2,7 @@ extends CharacterBody3D
 class_name Player
 
 @export var _movement_config: PlayerMovementConfig = null
+@export var area: Area3D = null
 
 var _movement: PlayerMovement = null
 

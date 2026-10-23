@@ -42,6 +42,12 @@ func _dash_forward() -> void:
 	var dash_velocity := charge_fraction * _full_dash_velocity * _player.transform.basis.y
 	var velocity_applier := VelocityApplier.new(_player, dash_velocity, _dash_duration)
 	Game.get_scene_tree().current_scene.add_child(velocity_applier)
+	_push_back_intersecting_areas(dash_velocity)
+	
+func _push_back_intersecting_areas(dash_velocity: Vector3) -> void:
+	for intersecting_area in _player.area.get_overlapping_areas():
+		if intersecting_area is TriggerCollider:
+			intersecting_area.velocity_application_request.emit(-dash_velocity)
 	
 func toggle_dash_charge(is_charging: bool) -> void:
 	_charging_dash = is_charging
