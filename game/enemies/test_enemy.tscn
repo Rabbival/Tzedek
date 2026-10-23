@@ -7,25 +7,23 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g55rb"]
 
-[node name="TestEnemy" type="Node3D" unique_id=1148572306]
-
-[node name="PhysicsCollider" type="CharacterBody3D" parent="." unique_id=1573389109 node_paths=PackedStringArray("trigger_collider")]
+[node name="TestEnemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider")]
 collision_layer = 4
 collision_mask = 4
 motion_mode = 1
 script = ExtResource("1_d0a55")
 trigger_collider = NodePath("TriggerCollider")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PhysicsCollider" unique_id=1556272548]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556272548]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 shape = SubResource("BoxShape3D_fhvbv")
 
-[node name="Mesh" parent="PhysicsCollider" unique_id=1674641582 instance=ExtResource("2_sn51l")]
+[node name="Mesh" parent="." unique_id=1674641582 instance=ExtResource("2_sn51l")]
 
-[node name="TriggerCollider" type="Area3D" parent="PhysicsCollider" unique_id=233833589]
+[node name="TriggerCollider" type="Area3D" parent="." unique_id=233833589]
 collision_layer = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PhysicsCollider/TriggerCollider" unique_id=1346159001]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerCollider" unique_id=1346159001]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 shape = SubResource("BoxShape3D_g55rb")
 debug_color = Color(0.8682193, 0.35353187, 0, 0.41960785)

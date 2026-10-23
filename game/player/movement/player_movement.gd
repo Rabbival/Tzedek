@@ -1,6 +1,5 @@
 class_name PlayerMovement
 
-const MINIMAL_VELOCITY: float = 0.01
 const MINIMAL_ROTATION_DURATION_FACTOR: float = 0.01
 
 var _player: Player = null
@@ -22,6 +21,9 @@ func _init(
 	
 	CustomCursor.mouse_position_updated.connect(_rotate_to_look_at_mouse)
 	
+	var velocity_damper = VelocityDamper.new(_player, config.velocity_damp_factor)
+	_player.add_child(velocity_damper)
+	
 func handle_process(delta: float) -> void:
 	_dash_manager.handle_process(delta)
 	
@@ -29,11 +31,6 @@ func handle_physics_process(delta: float) -> void:
 	_dash_manager.handle_physics_process(delta)
 	_center_pull_manager.handle_physics_process(delta)
 	
-#	TODO: move to external component
-	_player.velocity *= _config.velocity_damp_factor
-	if _player.velocity.length() <= MINIMAL_VELOCITY:
-		_player.velocity = Vector3.ZERO
-
 	if _player.velocity != Vector3.ZERO:
 		_rotate_to_look_at_mouse(Vec3.truncate(CustomCursor.global_position))
 	_player.move_and_slide()
