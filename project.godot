@@ -55,7 +55,8 @@ TOGGLE_OS_CURSOR={
 [layer_names]
 
 3d_physics/layer_1="player_friendly"
-3d_physics/layer_2="hostiler"
+3d_physics/layer_2="hostile_trigger"
+3d_physics/layer_3="hostile_physical"
 
 [physics]
 
