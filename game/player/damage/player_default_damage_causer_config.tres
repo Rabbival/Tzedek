@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="DamageCauserConfig" format=3 uid="uid://tfy8q1x7tpy1"]
-
-[ext_resource type="Script" uid="uid://virpbi5obo17" path="res://game/health/damage_causer_config.gd" id="1_rrh10"]
-
-[resource]
-script = ExtResource("1_rrh10")
-damage = 10
-causes_damage_to = Array[int]([2])
-metadata/_custom_type_script = "uid://virpbi5obo17"

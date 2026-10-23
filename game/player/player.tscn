@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://41qk31oqeo4a" path="res://assets/models/Player.glb" id="1_jy6gx"]
 [ext_resource type="Script" uid="uid://pu1ho0kwh4ro" path="res://game/player/player.gd" id="1_wobib"]
 [ext_resource type="Resource" uid="uid://i2viugaxjpwb" path="res://game/player/movement/movement_config/player_movement_config.tres" id="2_8soms"]
+[ext_resource type="Resource" uid="uid://d3042ecjiqmsd" path="res://game/player/damage/damage_configs/player_damage_config.tres" id="3_a4w0n"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
 margin = 0.1
@@ -15,7 +16,8 @@ axis_lock_angular_y = true
 axis_lock_angular_z = true
 motion_mode = 1
 script = ExtResource("1_wobib")
-_movement_config = ExtResource("2_8soms")
+movement_config = ExtResource("2_8soms")
+damage_config = ExtResource("3_a4w0n")
 area = NodePath("Area3D")
 
 [node name="mesh" parent="." unique_id=16851206 instance=ExtResource("1_jy6gx")]

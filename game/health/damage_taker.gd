@@ -15,16 +15,16 @@ func _init(max_health: int, damage_layers: int) -> void:
 	
 	_damage_layers = damage_layers
 	
-func from_config(config: DamageTakerConfig) -> DamageTaker:
+static func from_config(config: DamageTakerConfig) -> DamageTaker:
 	var summed_layers = 0
 	for layer in config.damage_layers:
 		summed_layers += layer
-	return _init(config.max_health, summed_layers)
+	return DamageTaker.new(config.max_health, summed_layers)
 
-func take_damage(damage: int, from: DamageCauser) -> bool:
+func take_damage(from: DamageCauser) -> bool:
 	var damagable := _damagable_by(from)
 	if damagable:
-		var new_health: int = max(0, _current_health - damage)
+		var new_health: int = max(0, _current_health - from._damage)
 		var damage_taken := _current_health - new_health
 		_current_health = new_health
 		took_damage.emit(damage_taken, from)
@@ -34,3 +34,6 @@ func take_damage(damage: int, from: DamageCauser) -> bool:
 
 func _damagable_by(from: DamageCauser) -> bool:
 	return _damage_layers && from._causes_damage_to != 0
+
+func dead() -> bool:
+	return _current_health <= 0

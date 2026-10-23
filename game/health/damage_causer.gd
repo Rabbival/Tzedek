@@ -7,11 +7,11 @@ func _init(damage: int, damage_layers: int) -> void:
 	_damage = damage
 	_causes_damage_to = damage_layers
 	
-func from_config(config: DamageCauserConfig) -> DamageCauser:
+static func from_config(config: DamageCauserConfig) -> DamageCauser:
 	var summed_layers = 0
 	for layer in config.causes_damage_to:
 		summed_layers += layer
-	return _init(config.damage, summed_layers)
+	return DamageCauser.new(config.damage, summed_layers)
 	
 func get_damage() -> int:
 	return _damage

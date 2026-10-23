@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dg8pk8ly3n2q3"]
 
 [ext_resource type="Script" uid="uid://btlibjrjkd2fd" path="res://game/enemies/test_enemy/test_enemy.gd" id="1_d0a55"]
+[ext_resource type="Resource" uid="uid://qltlljlrqw74" path="res://game/enemies/test_enemy/test_enemy_damage_taker.tres" id="2_j3wix"]
 [ext_resource type="PackedScene" uid="uid://4r2acj586223" path="res://assets/models/TestEnemy.glb" id="2_sn51l"]
 [ext_resource type="Script" uid="uid://b0esdypwetc1n" path="res://physics/trigger_collider.gd" id="3_oqc07"]
 
@@ -14,6 +15,7 @@ collision_mask = 4
 motion_mode = 1
 script = ExtResource("1_d0a55")
 trigger_collider = NodePath("TriggerCollider")
+damage_taker_config = ExtResource("2_j3wix")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556272548]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
