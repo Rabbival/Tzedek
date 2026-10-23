@@ -2,7 +2,7 @@ extends CharacterBody3D
 class_name TestEnemy
 
 @export var trigger_collider: TriggerCollider = null
-@export var mesh_parent: MeshParent = null
+@export var mesh: MeshInstance3D = null
 
 @export var velocity_damp_factor: float = 0.84
 @export var damage_taker_config: DamageTakerConfig = null
@@ -17,7 +17,7 @@ func _ready() -> void:
 	_damage_taker = DamageTaker.from_config(damage_taker_config)
 	_damage_taker.killed.connect(_on_death)
 	
-	_status_visualizer = EnemyStatusVisualizer.new(mesh_parent.mesh, _damage_taker)
+	_status_visualizer = EnemyStatusVisualizer.new(mesh, _damage_taker)
 	
 	var velocity_damper = VelocityDamper.new(self, velocity_damp_factor)
 	add_child(velocity_damper)

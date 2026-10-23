@@ -30,3 +30,6 @@ func get_scene_tree() -> SceneTree:
 	if !_active_scene_tree:
 		push_error("Game active_scene_tree is uninitialized")
 	return _active_scene_tree
+
+func make_child_of_root(node: Node) -> void:
+	_active_scene_tree.root.add_child(node) 

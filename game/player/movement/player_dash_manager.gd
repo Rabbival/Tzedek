@@ -43,7 +43,7 @@ func _dash_forward() -> void:
 	var charge_fraction := _dash_charge_time / _time_to_full_dash_charge
 	var dash_velocity := charge_fraction * _full_dash_velocity * _player.transform.basis.y
 	var velocity_applier := VelocityApplier.new(_player, dash_velocity, _dash_duration)
-	Game.get_scene_tree().current_scene.add_child(velocity_applier)
+	Game.make_child_of_root(velocity_applier)
 	_push_back_intersecting_areas(dash_velocity)
 	
 func _push_back_intersecting_areas(dash_velocity: Vector3) -> void:
