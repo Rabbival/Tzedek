@@ -1,6 +1,8 @@
 extends Node
 class_name VelocityApplier
 
+signal velocity_applier_finished(applier: VelocityApplier)
+
 var _target: PhysicsBody3D = null
 var _initial_velocity: Vector3 = Vector3.ZERO
 var _existence_duration: float = 0.0
@@ -27,5 +29,6 @@ func _physics_process(delta: float) -> void:
 	_target.velocity += time_percentage_left * _initial_velocity
 	
 	if _passed_time >= _existence_duration:
+		velocity_applier_finished.emit(self)
 		queue_free()
 	

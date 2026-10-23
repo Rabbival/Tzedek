@@ -11,12 +11,14 @@ var _dash_duration: float = 0.0
 
 var _charging_dash: bool = false
 var _pulse_next_physics_process: bool = false
+var _active_velocity_applier_count: int = 0
 
 func _init(player: Player, movement_config: PlayerMovementConfig) -> void:
 	_player = player
 	
 	_charging_dash = false
 	_pulse_next_physics_process = false
+	_active_velocity_applier_count = 0
 	_dash_charge_time = 0.0
 	_time_to_full_dash_charge = movement_config.time_to_full_dash_charge
 	_full_dash_velocity = movement_config.full_dash_velocity	
@@ -41,8 +43,14 @@ func handle_physics_process(_delta: float) -> void:
 		
 func _dash_forward() -> void:
 	var charge_fraction := _dash_charge_time / _time_to_full_dash_charge
+	_apply_velocities(charge_fraction)
+	_player._damage.set_damage_causer_by_fraction(charge_fraction)
+	
+func _apply_velocities(charge_fraction: float) -> void:
 	var dash_velocity := charge_fraction * _full_dash_velocity * _player.transform.basis.y
 	var velocity_applier := VelocityApplier.new(_player, dash_velocity, _dash_duration)
+	_active_velocity_applier_count += 1
+	velocity_applier.velocity_applier_finished.connect(_on_velocity_applier_finished)
 	Game.make_child_of_root(velocity_applier)
 	_push_back_intersecting_areas(dash_velocity)
 	
@@ -50,6 +58,11 @@ func _push_back_intersecting_areas(dash_velocity: Vector3) -> void:
 	for intersecting_area in _player.force_field.get_overlapping_areas():
 		if intersecting_area is TriggerCollider:
 			intersecting_area.request_velocity_application(-dash_velocity)
+	
+func _on_velocity_applier_finished(_applier: VelocityApplier) -> void:
+	_active_velocity_applier_count -= 1
+	if _active_velocity_applier_count == 0:
+		_player._damage.reset_damage_causer()
 	
 func toggle_dash_charge(is_charging: bool) -> void:
 	_charging_dash = is_charging

@@ -31,10 +31,14 @@ func take_damage(from: DamageCauser) -> bool:
 		var new_health: int = max(0, _current_health - from._damage)
 		var damage_taken := _current_health - new_health
 		_current_health = new_health
-		took_damage.emit(damage_taken, from, self)
+		
 		if _current_health <= 0:
 			killed.emit(from)
-	return damagable
+		if damage_taken > 0:
+			took_damage.emit(damage_taken, from, self)
+			return true
+			
+	return false
 
 func _damagable_by(from: DamageCauser) -> bool:
 	return _damage_layers && from._causes_damage_to != 0
