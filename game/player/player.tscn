@@ -1,32 +1,19 @@
 [gd_scene format=3 uid="uid://cfs5f6dexr1xl"]
 
-[ext_resource type="PackedScene" uid="uid://41qk31oqeo4a" path="res://assets/models/Player.glb" id="1_jy6gx"]
 [ext_resource type="Script" uid="uid://pu1ho0kwh4ro" path="res://game/player/player.gd" id="1_wobib"]
 [ext_resource type="Resource" uid="uid://i2viugaxjpwb" path="res://game/player/movement/movement_config/player_movement_config.tres" id="2_8soms"]
 [ext_resource type="Resource" uid="uid://d3042ecjiqmsd" path="res://game/player/damage/damage_configs/player_damage_config.tres" id="3_a4w0n"]
 [ext_resource type="Resource" uid="uid://cyt4sjmyf7e78" path="res://game/player/force_field/player_force_field_config.tres" id="4_anr75"]
+[ext_resource type="ArrayMesh" uid="uid://dbdqqvtmrcaku" path="res://assets/meshes/player_mesh.res" id="5_4ste8"]
 [ext_resource type="Script" uid="uid://bcqkxqia6hjv2" path="res://game/player/force_field/player_force_field.gd" id="5_5fytw"]
-[ext_resource type="Shader" uid="uid://dtgx0ukgfphv6" path="res://assets/shaders/player_froce_field.gdshader" id="6_4ste8"]
+[ext_resource type="ArrayMesh" uid="uid://vk2lwilk0h3h" path="res://assets/meshes/player_force_field.res" id="7_anr75"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
 margin = 0.1
-points = PackedVector3Array(0, 0, 2, 1.2, 0, -2.5, 0, 0, -3, -1.2, 0, -2.5)
+points = PackedVector3Array(0, 0, 2, 1.2, 0, -2.5, 0, 0, -3.5, -1.2, 0, -2.5)
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5fytw"]
-radius = 1.8242188
-height = 7.8519287
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5fytw"]
-render_priority = 0
-shader = ExtResource("6_4ste8")
-shader_parameter/lit_color = Color(1, 1, 1, 1)
-shader_parameter/energy_factor = 0.0
-shader_parameter/max_alpha = 1.0
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_g55rb"]
-material = SubResource("ShaderMaterial_5fytw")
-radius = 1.824
-height = 7.852
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_anr75"]
+points = PackedVector3Array(0, 5, 0, -2.3, -1.2, 0, 0, -3.7, 0, 2.3, -1.2, 0)
 
 [node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field")]
 collision_mask = 2
@@ -40,13 +27,14 @@ damage_config = ExtResource("3_a4w0n")
 force_field_config = ExtResource("4_anr75")
 force_field = NodePath("forceField")
 
-[node name="mesh" parent="." unique_id=16851206 instance=ExtResource("1_jy6gx")]
+[node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=822946573]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("5_4ste8")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1965576617]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_4u27x")
-debug_color = Color(0.838798, 0.38539237, 1.92523e-07, 0.41960785)
+debug_color = Color(1.4439225e-06, 0.6175501, 0.5845289, 0.41960785)
 
 [node name="forceField" type="Area3D" parent="." unique_id=1334948346 node_paths=PackedStringArray("mesh")]
 collision_mask = 2
@@ -55,8 +43,9 @@ mesh = NodePath("fieldMesh")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="forceField" unique_id=1863769149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.70306396, 0)
-shape = SubResource("CapsuleShape3D_5fytw")
+shape = SubResource("ConvexPolygonShape3D_anr75")
 debug_color = Color(0.838798, 0.38539237, 1.92523e-07, 0.41960785)
 
 [node name="fieldMesh" type="MeshInstance3D" parent="forceField" unique_id=815238606]
-mesh = SubResource("CapsuleMesh_g55rb")
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("7_anr75")

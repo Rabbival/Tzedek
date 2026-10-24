@@ -49,6 +49,15 @@ _subresources={
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/meshes/player_mesh.res",
 "save_to_file/path": "uid://dbdqqvtmrcaku"
+},
+"Player_Cube_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/player_force_field.res",
+"save_to_file/path": "uid://c6pqwxcrglom7"
 }
 }
 }

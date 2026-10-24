@@ -14,8 +14,8 @@ var _mesh_material: ShaderMaterial = null
 var _ongoing_alpha_tween: Tween = null
 
 func _ready() -> void:
-	if mesh.mesh is CapsuleMesh:
-		var material = mesh.get_active_material(0)
+	if mesh.mesh is ArrayMesh:
+		var material = mesh.mesh.surface_get_material(0)
 		if material is ShaderMaterial:
 			_mesh_material = material
 
