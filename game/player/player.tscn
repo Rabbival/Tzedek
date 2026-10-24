@@ -21,6 +21,7 @@ render_priority = 0
 shader = ExtResource("6_4ste8")
 shader_parameter/lit_color = Color(1, 1, 1, 1)
 shader_parameter/energy_factor = 0.0
+shader_parameter/max_alpha = 1.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_g55rb"]
 material = SubResource("ShaderMaterial_5fytw")

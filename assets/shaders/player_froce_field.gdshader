@@ -6,6 +6,8 @@ const float COLOR_INTENSIFIER = 5.0;
 
 uniform vec4 lit_color : source_color = vec4(1.0);
 uniform float energy_factor : hint_range(0.0, 1.0) = 0.0;
+uniform float max_alpha : hint_range(0.0, 1.0) = 0.0;
+
 
 void fragment() {
     float energy_amount = smoothstep(
@@ -19,5 +21,5 @@ void fragment() {
 		energy_amount
 	);
 	ALBEDO = final_color.rgb;
-    ALPHA = final_color.a;
+    ALPHA = final_color.a * max_alpha;
 }
