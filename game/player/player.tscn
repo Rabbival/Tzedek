@@ -18,6 +18,7 @@ height = 7.8519287
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5fytw"]
 render_priority = 0
 shader = ExtResource("6_4ste8")
+shader_parameter/lit_color = Color(1, 1, 1, 1)
 shader_parameter/energy_factor = 0.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_g55rb"]
@@ -48,6 +49,7 @@ debug_color = Color(0.838798, 0.38539237, 1.92523e-07, 0.41960785)
 collision_mask = 2
 script = ExtResource("5_5fytw")
 mesh = NodePath("fieldMesh")
+lit_color = Color(0, 1, 1, 1)
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="forceField" unique_id=1863769149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.70306396, 0)
