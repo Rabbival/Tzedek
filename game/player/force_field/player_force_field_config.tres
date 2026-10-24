@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="PlayerForceFieldConfig" format=3 uid="uid://cyt4sjmyf7e78"]
+
+[ext_resource type="Script" uid="uid://kxwgjaq622ka" path="res://game/player/force_field/player_force_field_config.gd" id="1_u8mnt"]
+
+[resource]
+script = ExtResource("1_u8mnt")
+lit_color = Color(0, 0.74509805, 0.74509805, 1)
+metadata/_custom_type_script = "uid://kxwgjaq622ka"

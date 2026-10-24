@@ -22,6 +22,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 0)
 [node name="Camera3D" type="Camera3D" parent="." unique_id=619712955]
 physics_interpolation_mode = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 1)
+top_level = true
 projection = 1
 size = 100.0
 script = ExtResource("3_fvmkt")
@@ -46,6 +47,8 @@ follow_damping_value = Vector3(0.12, 0.12, 0.12)
 follow_axis_lock = 3
 dead_zone_width = 0.12
 dead_zone_height = 0.12
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="HerShip" parent="." unique_id=779324656 instance=ExtResource("8_0wieo")]

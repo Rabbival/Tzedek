@@ -2,6 +2,7 @@ shader_type spatial;
 
 const vec4 INVISIBLE = vec4(0.0);
 const float TRANSITION_BAND_WIDTH = 0.2;
+const float COLOR_INTENSIFIER = 5.0;
 
 uniform vec4 lit_color : source_color = vec4(1.0);
 uniform float energy_factor : hint_range(0.0, 1.0) = 0.0;
@@ -12,7 +13,11 @@ void fragment() {
 		energy_factor + TRANSITION_BAND_WIDTH,
 		UV.y
 	);
-    vec4 final_color = mix(lit_color, INVISIBLE, energy_amount);
+    vec4 final_color = mix(
+		lit_color * COLOR_INTENSIFIER, 
+		INVISIBLE, 
+		energy_amount
+	);
 	ALBEDO = final_color.rgb;
     ALPHA = final_color.a;
 }
