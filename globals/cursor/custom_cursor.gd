@@ -15,6 +15,8 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_on_viewport_size_change)
 	
 	_disable_system_cursor()
+#	In case you missed the first one
+	_on_viewport_size_change()
 	
 
 func _on_game_camera_set(camera: Camera3D) -> void:
