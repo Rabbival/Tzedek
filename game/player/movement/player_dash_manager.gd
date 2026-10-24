@@ -51,17 +51,22 @@ func _dash_forward() -> void:
 	_player._damage.set_damage_causer_by_fraction(charge_fraction)
 	
 func _apply_velocities(charge_fraction: float) -> void:
-	var dash_velocity := charge_fraction * _full_dash_velocity * _player.transform.basis.y
-	var velocity_applier := VelocityApplier.new(_player, dash_velocity, _dash_duration)
+	var dash_velocity_size := charge_fraction * _full_dash_velocity
+	var velocity_applier := VelocityApplier.new(
+		_player, 
+		dash_velocity_size * Vector3.UP, 
+		_dash_duration, 
+		true
+	)
 	_active_velocity_applier_count += 1
 	velocity_applier.velocity_applier_finished.connect(_on_velocity_applier_finished)
 	Game.make_child_of_root(velocity_applier)
-	_push_back_intersecting_areas(dash_velocity)
+	_push_back_intersecting_areas(dash_velocity_size * _player.transform.basis.y)
 	
-func _push_back_intersecting_areas(dash_velocity: Vector3) -> void:
+func _push_back_intersecting_areas(push_velocity: Vector3) -> void:
 	for intersecting_area in _player.force_field.get_overlapping_areas():
 		if intersecting_area is TriggerCollider:
-			intersecting_area.request_velocity_application(-dash_velocity)
+			intersecting_area.request_velocity_application(push_velocity)
 	
 func _on_velocity_applier_finished(_applier: VelocityApplier) -> void:
 	_active_velocity_applier_count -= 1

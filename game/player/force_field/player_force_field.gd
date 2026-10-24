@@ -15,7 +15,7 @@ var _ongoing_alpha_tween: Tween = null
 
 func _ready() -> void:
 	if mesh.mesh is ArrayMesh:
-		var material = mesh.mesh.surface_get_material(0)
+		var material := mesh.mesh.surface_get_material(0)
 		if material is ShaderMaterial:
 			_mesh_material = material
 
@@ -31,14 +31,14 @@ func configure(
 	_mesh_material.set_shader_parameter(MAX_ALPHA_NAME, 0.0)
 
 func _on_charge_fraction_update(factor: float) -> void:
-	var turning_off = factor <= 0.0
+	var turning_off := factor <= 0.0
 	_set_max_alpha(turning_off)
 	if turning_off:
 		return
 	_mesh_material.set_shader_parameter(ENERGY_FACTOR_NAME, factor)
 
 func _set_max_alpha(turning_off: bool) -> void:
-	var target_alpha = 1.0
+	var target_alpha := 1.0
 	if turning_off:
 		target_alpha = 0.0
 	var current_alpha = _mesh_material.get_shader_parameter(MAX_ALPHA_NAME)

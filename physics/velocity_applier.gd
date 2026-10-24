@@ -6,17 +6,20 @@ signal velocity_applier_finished(applier: VelocityApplier)
 var _target: PhysicsBody3D = null
 var _initial_velocity: Vector3 = Vector3.ZERO
 var _existence_duration: float = 0.0
+var _local: bool = false
 
 var _passed_time: float = 0.0
 
 func _init(
 	target: PhysicsBody3D,
 	initial_velocity: Vector3,
-	existence_duration: float
+	existence_duration: float,
+	local: bool
 ) -> void:
 	_target = target
 	_initial_velocity = initial_velocity
 	_existence_duration = existence_duration
+	_local = local
 	
 	_passed_time = 0.0
 	
@@ -26,9 +29,17 @@ func _physics_process(delta: float) -> void:
 		
 	_passed_time += clampf(delta, 0.0, _existence_duration)
 	var time_percentage_left := (_existence_duration - _passed_time) / _existence_duration
-	_target.velocity += time_percentage_left * _initial_velocity
+	var tick_velocity = time_percentage_left * _initial_velocity
+	if _local:
+		tick_velocity = _rotate_by_target_direction(tick_velocity)
+	_target.velocity += tick_velocity
 	
 	if _passed_time >= _existence_duration:
 		velocity_applier_finished.emit(self)
 		queue_free()
+	
+func _rotate_by_target_direction(velocity: Vector3) -> Vector3:
+	var target_forward := _target.transform.basis.y
+	var angle_from_y := target_forward.signed_angle_to(Vector3.UP, Vector3.FORWARD)
+	return velocity.rotated(Vector3.BACK, angle_from_y)
 	
