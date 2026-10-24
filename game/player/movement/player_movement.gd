@@ -42,6 +42,9 @@ func handle_input(event: InputEvent) -> void:
 		_dash_manager.toggle_dash_charge(false)
 
 func _rotate_to_look_at_mouse(mouse_position: Vector2):
+	if !_player:
+		return
+	
 	var target_direction := mouse_position - Vec3.truncate(_player.global_position)
 	
 	if not target_direction.is_zero_approx():

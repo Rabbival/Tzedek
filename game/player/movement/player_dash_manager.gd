@@ -44,7 +44,6 @@ func handle_physics_process(_delta: float) -> void:
 		_dash_forward()
 		_pulse_next_physics_process = false
 		_dash_charge_time = 0.0
-		charge_fraction_updated.emit(0.0)
 		
 func _dash_forward() -> void:
 	var charge_fraction := _dash_charge_time / _time_to_full_dash_charge
@@ -68,6 +67,7 @@ func _on_velocity_applier_finished(_applier: VelocityApplier) -> void:
 	_active_velocity_applier_count -= 1
 	if _active_velocity_applier_count == 0:
 		_player._damage.reset_damage_causer()
+		charge_fraction_updated.emit(0.0)
 	
 func toggle_dash_charge(is_charging: bool) -> void:
 	_charging_dash = is_charging
