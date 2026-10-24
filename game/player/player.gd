@@ -14,7 +14,7 @@ func _ready() -> void:
 		movement_config,
 	)
 	_damage = PlayerDamage.new(damage_config)
-	force_field.player = self
+	force_field.set_player(self)
 
 func _input(event: InputEvent) -> void:
 	if get_viewport().is_input_handled():
@@ -30,3 +30,6 @@ func _physics_process(delta: float) -> void:
 
 func damage_causer() -> DamageCauser:
 	return _damage._damage_causer
+
+func charge_fraction_updated_signal() -> Signal:
+	return _movement._dash_manager.charge_fraction_updated

@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://i2viugaxjpwb" path="res://game/player/movement/movement_config/player_movement_config.tres" id="2_8soms"]
 [ext_resource type="Resource" uid="uid://d3042ecjiqmsd" path="res://game/player/damage/damage_configs/player_damage_config.tres" id="3_a4w0n"]
 [ext_resource type="Script" uid="uid://bcqkxqia6hjv2" path="res://game/player/player_force_field.gd" id="5_5fytw"]
+[ext_resource type="Shader" uid="uid://dtgx0ukgfphv6" path="res://assets/shaders/player_froce_field.gdshader" id="6_4ste8"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
 margin = 0.1
@@ -13,6 +14,16 @@ points = PackedVector3Array(0, 0, 2, 1.2, 0, -2.5, 0, 0, -3, -1.2, 0, -2.5)
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5fytw"]
 radius = 1.8242188
 height = 7.8519287
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5fytw"]
+render_priority = 0
+shader = ExtResource("6_4ste8")
+shader_parameter/energy_factor = 0.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g55rb"]
+material = SubResource("ShaderMaterial_5fytw")
+radius = 1.824
+height = 7.852
 
 [node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field")]
 collision_mask = 2
@@ -33,11 +44,15 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0
 shape = SubResource("ConvexPolygonShape3D_4u27x")
 debug_color = Color(0.838798, 0.38539237, 1.92523e-07, 0.41960785)
 
-[node name="forceField" type="Area3D" parent="." unique_id=1334948346]
+[node name="forceField" type="Area3D" parent="." unique_id=1334948346 node_paths=PackedStringArray("mesh")]
 collision_mask = 2
 script = ExtResource("5_5fytw")
+mesh = NodePath("fieldMesh")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="forceField" unique_id=1863769149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.70306396, 0)
 shape = SubResource("CapsuleShape3D_5fytw")
 debug_color = Color(0.838798, 0.38539237, 1.92523e-07, 0.41960785)
+
+[node name="fieldMesh" type="MeshInstance3D" parent="forceField" unique_id=815238606]
+mesh = SubResource("CapsuleMesh_g55rb")

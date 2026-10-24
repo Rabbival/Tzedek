@@ -4,6 +4,8 @@ var _player: Player = null
 
 const FEAR: bool = false
 
+signal charge_fraction_updated(fraction: float)
+
 var _dash_charge_time: float = 0.0
 var _time_to_full_dash_charge: float = 0.0
 var _full_dash_velocity: float = 0.0
@@ -34,12 +36,15 @@ func _handle_dash_charging(delta: float) -> void:
 		0.0, 
 		_time_to_full_dash_charge
 	)
+	var new_fraction = _dash_charge_time / _time_to_full_dash_charge
+	charge_fraction_updated.emit(new_fraction)
 	
 func handle_physics_process(_delta: float) -> void:
 	if _pulse_next_physics_process: 
 		_dash_forward()
 		_pulse_next_physics_process = false
 		_dash_charge_time = 0.0
+		charge_fraction_updated.emit(0.0)
 		
 func _dash_forward() -> void:
 	var charge_fraction := _dash_charge_time / _time_to_full_dash_charge
