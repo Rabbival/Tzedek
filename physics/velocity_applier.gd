@@ -1,7 +1,7 @@
 extends Node
-class_name VelocityApplier
+class_name PulseVelocityApplier
 
-signal velocity_applier_finished(applier: VelocityApplier)
+signal velocity_applier_finished(applier: PulseVelocityApplier)
 
 var _target: PhysicsBody3D = null
 var _initial_velocity: Vector3 = Vector3.ZERO
@@ -23,9 +23,11 @@ func _init(
 	
 	_passed_time = 0.0
 	
+	_target.tree_exiting.connect(func(): queue_free())
+	
 func _physics_process(delta: float) -> void:
 	if _existence_duration <= 0.0:
-		return
+		queue_free()
 		
 	_passed_time += clampf(delta, 0.0, _existence_duration)
 	var time_percentage_left := (_existence_duration - _passed_time) / _existence_duration
