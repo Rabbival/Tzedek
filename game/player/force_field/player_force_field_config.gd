@@ -6,4 +6,4 @@ class_name PlayerForceFieldConfig
 func _init(
 	provided_lit_color: Color = Color.WHITE
 ) -> void:
-	lit_color = provided_lit_color * 5.0
+	lit_color = provided_lit_color
