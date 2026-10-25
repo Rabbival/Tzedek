@@ -60,6 +60,9 @@ func _on_main_rotation_tween_done():
 	_fire_roll_revert_tween()
 	
 func _fire_roll_revert_tween() -> void:
+	if !_player:
+		return 
+		
 	_ongoing_rotation = Game.get_scene_tree().create_tween()
 	_ongoing_rotation.set_ease(Tween.EASE_OUT)
 	_ongoing_rotation.tween_property(
