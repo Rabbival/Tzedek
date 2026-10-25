@@ -12,6 +12,7 @@ var _constraints: Constraints2D = Constraints2D.new()
 func _ready() -> void:
 	Game.game_camera_set.connect(_on_game_camera_set)
 	Game.game_about_to_restart.connect(_on_game_about_to_restart)
+	Game.game_pause_toggled.connect(_on_game_pause_toggle)
 	get_viewport().size_changed.connect(_on_viewport_size_change)
 	
 	_disable_system_cursor()
@@ -33,12 +34,13 @@ func _on_viewport_size_change() -> void:
 func _disable_system_cursor():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+func _on_game_pause_toggle(paused: bool) -> void:
+	if paused:
+		Input.mouse_mode =  Input.MOUSE_MODE_VISIBLE
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("TOGGLE_OS_CURSOR"):
-		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-			Input.mouse_mode =  Input.MOUSE_MODE_VISIBLE
-		else:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseMotion:
 		var delta: Vector2 = _mouse_sensitivity * event.screen_relative
 		delta.y *= -1.0
