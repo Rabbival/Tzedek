@@ -1,12 +1,15 @@
 extends CharacterBody3D
 class_name Player
 
+@export_category("configs")
 @export var movement_config: PlayerMovementConfig = null
 @export var damage_config: PlayerDamageConfig = null
 @export var force_field_config: PlayerForceFieldConfig = null
-@export var particle_emitter: PlayerParticleEmitter = null
+@export var particle_emitter_config: PlayerParticleEmitterConfig = null
 
+@export_category("nodes")
 @export var force_field: PlayerForceField = null
+@export var particle_emitter: PlayerParticleEmitter = null
 @export var mesh: MeshInstance3D = null
 
 var _movement: PlayerMovement = null
@@ -38,3 +41,6 @@ func damage_causer() -> DamageCauser:
 
 func charge_fraction_updated_signal() -> Signal:
 	return _movement._dash_manager.charge_fraction_updated
+
+func player_dashing_signal() -> Signal:
+	return _movement._dash_manager.player_dashing

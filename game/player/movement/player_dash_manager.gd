@@ -5,6 +5,7 @@ var _player: Player = null
 const FEAR: bool = false
 
 signal charge_fraction_updated(fraction: float)
+signal player_dashing
 
 var _config: PlayerDashConfig = PlayerDashConfig.new()
 
@@ -45,6 +46,7 @@ func _dash_forward() -> void:
 	var charge_fraction := _dash_charge_time / _config.time_to_full_charge
 	_apply_velocities(charge_fraction)
 	_player._damage.set_damage_causer_by_fraction(charge_fraction)
+	player_dashing.emit()
 	TimeScaleManager.time_scale_request.emit(
 		TimeScaleManager.DEFAULT_TIME_SCALE, 
 		_config.time_scaling_on_dash_duration
