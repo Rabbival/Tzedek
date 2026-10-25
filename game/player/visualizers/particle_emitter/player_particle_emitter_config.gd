@@ -4,13 +4,13 @@ class_name PlayerParticleEmitterConfig
 @export var min_dash_charge_amount_ratio: float = 0.2
 @export var max_dash_charge_fraction: float = 0.94
 @export var min_dash_fraction_for_speed_particles: float = 0.4
-@export var min_speed_particles_amount_ratio: float = 0.2
+@export var min_speed_particles_amount_ratio: float = 0.12
 
 func _init(
 	provided_min_dash_charge_amount_ratio: float = 0.2,
 	provided_max_dash_charge_fraction: float = 0.94,
 	provided_min_dash_fraction_for_speed_particles: float = 0.4,
-	provided_min_speed_particles_amount_ratio: float = 0.2
+	provided_min_speed_particles_amount_ratio: float = 0.12
 ) -> void:
 	min_dash_charge_amount_ratio = provided_min_dash_charge_amount_ratio
 	max_dash_charge_fraction = provided_max_dash_charge_fraction
