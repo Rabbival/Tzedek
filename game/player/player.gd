@@ -6,6 +6,7 @@ class_name Player
 @export var force_field_config: PlayerForceFieldConfig = null
 
 @export var force_field: PlayerForceField = null
+@export var mesh: MeshInstance3D = null
 
 var _movement: PlayerMovement = null
 var _damage: PlayerDamage = null

@@ -37,6 +37,7 @@ func _fire_rotation_tween(normalized_direction: Vector2) -> void:
 	var target_angle := atan2(-normalized_direction.x, normalized_direction.y)
 	var angle_delta := wrapf(target_angle - current_rotation, -PI, PI)
 	var rotation_pi_ratio := maxf(absf(angle_delta) / PI, MINIMAL_ROTATION_DURATION_FACTOR)
+	var tween_duration = _config.rotation_duration * rotation_pi_ratio
 
 	_ongoing_rotation = Game.get_scene_tree().create_tween()
 	_ongoing_rotation.set_ease(Tween.EASE_OUT)
@@ -44,9 +45,27 @@ func _fire_rotation_tween(normalized_direction: Vector2) -> void:
 		_player, 
 		"rotation:z", 
 		current_rotation + angle_delta, 
-		_config.rotation_duration * rotation_pi_ratio
+		tween_duration
 	)
-	_ongoing_rotation.tween_callback(_on_rotation_tween_done)
+	_ongoing_rotation.parallel().tween_property(
+		_player.mesh, 
+		"rotation:y", 
+		-angle_delta * _config.max_roll_in_pis, 
+		_config.roll_duration()
+	)
+	_ongoing_rotation.tween_callback(_on_main_rotation_tween_done)
 
-func _on_rotation_tween_done():
+func _on_main_rotation_tween_done():
 	_ongoing_rotation = null
+	_fire_roll_revert_tween()
+	
+func _fire_roll_revert_tween() -> void:
+	_ongoing_rotation = Game.get_scene_tree().create_tween()
+	_ongoing_rotation.set_ease(Tween.EASE_OUT)
+	_ongoing_rotation.tween_property(
+		_player.mesh, 
+		"rotation:y", 
+		0.0, 
+		_config.roll_duration()
+	)
+	_ongoing_rotation.tween_callback(func(): _ongoing_rotation = null)
