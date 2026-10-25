@@ -25,6 +25,6 @@ func _on_dash_charge_fraction_update(fraction: float) -> void:
 			dash_charge_effect.emitting = true
 			dash_charge_effect.amount_ratio = _config.amount_ratio_from_charge(fraction)
 
-func _on_player_dash() -> void:
+func _on_player_dash(_fraction: float) -> void:
 	dash_charge_effect.emitting = false
 	dash_trail_effect.emitting = true

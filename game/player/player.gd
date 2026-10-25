@@ -6,6 +6,7 @@ class_name Player
 @export var damage_config: PlayerDamageConfig = null
 @export var force_field_config: PlayerForceFieldConfig = null
 @export var particle_emitter_config: PlayerParticleEmitterConfig = null
+@export var player_stretch_config: PlayerStretchConfig = null
 
 @export_category("nodes")
 @export var force_field: PlayerForceField = null
@@ -14,6 +15,7 @@ class_name Player
 
 var _movement: PlayerMovement = null
 var _damage: PlayerDamage = null
+var _stretcher: PlayerStretcher = null
 
 func _ready() -> void:
 	_movement = PlayerMovement.new(
@@ -21,6 +23,11 @@ func _ready() -> void:
 		movement_config,
 	)
 	_damage = PlayerDamage.new(damage_config)
+	_stretcher = PlayerStretcher.new(
+		self, 
+		player_stretch_config
+	)
+	
 	force_field.configure(self)
 	particle_emitter.configure(self)
 
