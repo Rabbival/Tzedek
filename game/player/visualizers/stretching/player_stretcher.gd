@@ -14,9 +14,9 @@ func _init(player: Player, config: PlayerStretchConfig) -> void:
 	player.player_dashing_signal().connect(_on_dash)
 	player.charge_fraction_updated_signal().connect(_on_dash_charge)
 
-func _on_dash(fraction: float) -> void:
+func _on_dash(charge_fraction: float) -> void:
 	_fire_stretch_tween(
-		fraction * _config.max_stretch, 
+		charge_fraction * _config.max_stretch, 
 		_config.stretch_on_release_duration,
 		_stretch_back_to_default
 	)

@@ -5,7 +5,7 @@ var _player: Player = null
 const FEAR: bool = false
 
 signal charge_fraction_updated(fraction: float)
-signal player_dashing(fraction: float)
+signal player_dashing(charge_fraction: float)
 
 var _config: PlayerDashConfig = PlayerDashConfig.new()
 
