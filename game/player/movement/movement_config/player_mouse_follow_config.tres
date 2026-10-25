@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PlayerMouseFollowConfig" format=3 uid="uid://bbcln7h6w3ekh"]
+
+[ext_resource type="Script" uid="uid://d136ugvq5kkla" path="res://game/player/movement/movement_config/player_mouse_follow_config.gd" id="1_tdojq"]
+
+[resource]
+script = ExtResource("1_tdojq")
+metadata/_custom_type_script = "uid://d136ugvq5kkla"

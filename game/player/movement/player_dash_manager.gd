@@ -13,9 +13,9 @@ var _charging_dash: bool = false
 var _pulse_next_physics_process: bool = false
 var _active_velocity_applier_count: int = 0
 
-func _init(player: Player, movement_config: PlayerMovementConfig) -> void:
+func _init(player: Player, config: PlayerDashConfig) -> void:
 	_player = player
-	_config = movement_config.dash_config
+	_config = config
 	
 	_charging_dash = false
 	_pulse_next_physics_process = false
@@ -73,6 +73,12 @@ func _on_velocity_applier_finished(_applier: PulseVelocityApplier) -> void:
 	if _active_velocity_applier_count == 0:
 		_player._damage.reset_damage_causer()
 		charge_fraction_updated.emit(0.0)
+	
+func handle_input(event: InputEvent) -> void:
+	if event.is_action_pressed("DASH"):
+		toggle_dash_charge(true)
+	elif event.is_action_released("DASH"):
+		toggle_dash_charge(false)
 	
 func toggle_dash_charge(is_charging: bool) -> void:
 	_charging_dash = is_charging
