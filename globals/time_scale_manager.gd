@@ -38,7 +38,10 @@ func _on_time_scale_request(target: float, duration: float) -> void:
 		clampf(target, 0.0, 1.0),
 		duration
 	)
-	
+	_ongoing_time_scaler.tween_callback(_on_time_scaler_done)
+
+func _on_time_scaler_done() -> void:
+	_ongoing_time_scaler = null
 
 func _set_scale_when_ongoing(value: float) -> void:
 	_time_scale_when_ongoing = value

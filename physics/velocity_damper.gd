@@ -15,6 +15,10 @@ func _init(
 	_damping = clampf(damping, 0.0, 1.0)
 	
 func _physics_process(delta: float) -> void:
+	if delta <= 0.0:
+		return
+		
+	
 	var previous_velocity: Vector3 = _target.velocity
 	var tick_damping: Vector3 = previous_velocity - (previous_velocity * _damping)
 	var velocity_delta := tick_damping * delta * ETERNAL_DAMPING_FACTOR

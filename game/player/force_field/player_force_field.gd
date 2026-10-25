@@ -63,11 +63,16 @@ func _fire_max_alpha_tween(
 		target_alpha,
 		_config.max_alpha_change_duration
 	)
+	_ongoing_alpha_tween.tween_callback(_make_tween_callback(turning_off))
+		
+func _make_tween_callback(turning_off: bool) -> Callable:
 	if turning_off:
-		_ongoing_alpha_tween.tween_callback(
-			func(): 
-				_mesh_material.set_shader_parameter(ENERGY_FACTOR_NAME, 0.0)
-		)
+		return func(): 
+			_mesh_material.set_shader_parameter(ENERGY_FACTOR_NAME, 0.0)
+			_ongoing_alpha_tween = null
+	else:
+		return func():
+			_ongoing_alpha_tween = null
 	
 func _make_shader_tween_method(parameter_name: String) -> Callable:
 	return func (new_value):

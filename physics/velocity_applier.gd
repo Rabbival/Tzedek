@@ -26,6 +26,9 @@ func _init(
 	_target.tree_exiting.connect(func(): queue_free())
 	
 func _physics_process(delta: float) -> void:
+	if delta <= 0.0:
+		return
+		
 	if _existence_duration <= 0.0:
 		queue_free()
 		
