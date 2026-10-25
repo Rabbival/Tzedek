@@ -6,7 +6,55 @@
 [ext_resource type="Resource" uid="uid://cyt4sjmyf7e78" path="res://game/player/force_field/player_force_field_config.tres" id="4_anr75"]
 [ext_resource type="ArrayMesh" uid="uid://dbdqqvtmrcaku" path="res://assets/meshes/player_mesh.res" id="5_4ste8"]
 [ext_resource type="Script" uid="uid://bcqkxqia6hjv2" path="res://game/player/force_field/player_force_field.gd" id="5_5fytw"]
+[ext_resource type="Script" uid="uid://bgp5bdktr07sj" path="res://game/player/player_particle_emitter.gd" id="6_epvkq"]
 [ext_resource type="ArrayMesh" uid="uid://vk2lwilk0h3h" path="res://assets/meshes/player_force_field.res" id="7_anr75"]
+
+[sub_resource type="Curve" id="Curve_anr75"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_epvkq"]
+curve = SubResource("Curve_anr75")
+
+[sub_resource type="Gradient" id="Gradient_anr75"]
+offsets = PackedFloat32Array(0.00477327, 0.12649165, 0.46300715, 0.5704057, 1)
+colors = PackedColorArray(0, 0.7372549, 0.7372549, 0, 0, 0.7372549, 0.7372549, 0.19607843, 1.92523e-06, 0.7364348, 0.73643446, 1, 0.42745098, 0.8509804, 0.8509804, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_anr75"]
+gradient = SubResource("Gradient_anr75")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g55rb"]
+emission_shape = 2
+emission_sphere_radius = 10.0
+angle_curve = SubResource("CurveTexture_epvkq")
+use_rotation_3d = true
+rotation_3d_min = Vector3(-180, -180, -180)
+rotation_3d_max = Vector3(180, 180, 180)
+orbit_velocity_min = 5.0000005
+orbit_velocity_max = 10.000001
+radial_velocity_min = -20.000021
+radial_velocity_max = -12.000022
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = -2.2351742e-06
+radial_accel_min = -40.0
+radial_accel_max = -30.000002
+tangential_accel_min = 9.999997
+tangential_accel_max = 19.999998
+scale_min = 2.0
+scale_max = 6.0
+color_ramp = SubResource("GradientTexture1D_anr75")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = -2.2351742e-08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_anr75"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_3bm3n"]
+material = SubResource("StandardMaterial3D_anr75")
+size = Vector3(0.1, 0.1, 0.1)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
 margin = 0.1
@@ -15,7 +63,7 @@ points = PackedVector3Array(0, 0, 2, 1.2, 0, -2.5, 0, 0, -3.5, -1.2, 0, -2.5)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_anr75"]
 points = PackedVector3Array(0, 5, 0, -2.3, -1.2, 0, 0, -3.7, 0, 2.3, -1.2, 0)
 
-[node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "mesh")]
+[node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("particle_emitter", "force_field", "mesh")]
 collision_mask = 2
 axis_lock_angular_x = true
 axis_lock_angular_y = true
@@ -25,28 +73,41 @@ script = ExtResource("1_wobib")
 movement_config = ExtResource("2_8soms")
 damage_config = ExtResource("3_a4w0n")
 force_field_config = ExtResource("4_anr75")
-force_field = NodePath("forceField")
+particle_emitter = NodePath("ParticleEmitter")
+force_field = NodePath("ForceField")
 mesh = NodePath("PlayerMesh")
 
 [node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=822946573]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 mesh = ExtResource("5_4ste8")
 
+[node name="ParticleEmitter" type="Node3D" parent="." unique_id=1473818883 node_paths=PackedStringArray("dash_charge_effect")]
+script = ExtResource("6_epvkq")
+dash_charge_effect = NodePath("DashChargeEffect")
+
+[node name="DashChargeEffect" type="GPUParticles3D" parent="ParticleEmitter" unique_id=1503005835]
+emitting = false
+amount = 1
+lifetime = 0.2
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_g55rb")
+draw_pass_1 = SubResource("BoxMesh_3bm3n")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1965576617]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_4u27x")
 debug_color = Color(1.4439225e-06, 0.6175501, 0.5845289, 0.41960785)
 
-[node name="forceField" type="Area3D" parent="." unique_id=1334948346 node_paths=PackedStringArray("mesh")]
+[node name="ForceField" type="Area3D" parent="." unique_id=1334948346 node_paths=PackedStringArray("mesh")]
 collision_mask = 2
 script = ExtResource("5_5fytw")
 mesh = NodePath("fieldMesh")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="forceField" unique_id=1863769149]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="ForceField" unique_id=1863769149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.70306396, 0)
 shape = SubResource("ConvexPolygonShape3D_anr75")
 debug_color = Color(0.838798, 0.38539237, 1.92523e-07, 0.41960785)
 
-[node name="fieldMesh" type="MeshInstance3D" parent="forceField" unique_id=815238606]
+[node name="fieldMesh" type="MeshInstance3D" parent="ForceField" unique_id=815238606]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 mesh = ExtResource("7_anr75")

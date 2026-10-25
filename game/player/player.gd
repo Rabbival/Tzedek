@@ -4,6 +4,7 @@ class_name Player
 @export var movement_config: PlayerMovementConfig = null
 @export var damage_config: PlayerDamageConfig = null
 @export var force_field_config: PlayerForceFieldConfig = null
+@export var particle_emitter: PlayerParticleEmitter = null
 
 @export var force_field: PlayerForceField = null
 @export var mesh: MeshInstance3D = null
@@ -18,6 +19,7 @@ func _ready() -> void:
 	)
 	_damage = PlayerDamage.new(damage_config)
 	force_field.configure(self, force_field_config)
+	particle_emitter.configure(self)
 
 func _input(event: InputEvent) -> void:
 	if get_viewport().is_input_handled():
