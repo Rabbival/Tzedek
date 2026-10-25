@@ -10,9 +10,9 @@ func _init(
 	provided_start_pulling_from: float = 100.0,
 	provided_pull_exponent: float = 1.0
 ) -> void:
-	self.center = provided_center
-	self.start_pulling_from = provided_start_pulling_from
-	self.pull_exponent = provided_pull_exponent
+	center = provided_center
+	start_pulling_from = provided_start_pulling_from
+	pull_exponent = provided_pull_exponent
 
 func pull_speed_to_apply(player_location: Vector2) -> Vector2:
 	var pull_speed = Vector2.ZERO

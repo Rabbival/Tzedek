@@ -12,7 +12,7 @@ func _init(
 	provided_pull_to_center_config: PlayerCenterPullConfig = PlayerCenterPullConfig.new(),
 	provided_mouse_follow_config: PlayerMouseFollowConfig = PlayerMouseFollowConfig.new()
 ) -> void:
-	self.velocity_damp_factor = provided_velocity_damp_factor
-	self.dash_config = provided_dash_config
-	self.pull_to_center_config = provided_pull_to_center_config
-	self.mouse_follow_config = provided_mouse_follow_config
+	velocity_damp_factor = provided_velocity_damp_factor
+	dash_config = provided_dash_config
+	pull_to_center_config = provided_pull_to_center_config
+	mouse_follow_config = provided_mouse_follow_config

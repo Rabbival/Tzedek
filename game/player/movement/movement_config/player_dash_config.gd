@@ -16,9 +16,9 @@ func _init(
 	provided_time_scaling_on_charge_duration: float = 0.4,
 	provided_time_scaling_on_dash_duration: float = 0.2
 ) -> void:
-	self.time_to_full_charge = provided_time_to_full_charge
-	self.full_dash_velocity = provided_full_dash_velocity
-	self.dash_duration = provided_dash_duration
-	self.time_scale_on_charge = provided_time_scale_on_charge
-	self.time_scaling_on_charge_duration = provided_time_scaling_on_charge_duration
-	self.time_scaling_on_dash_duration = provided_time_scaling_on_dash_duration
+	time_to_full_charge = provided_time_to_full_charge
+	full_dash_velocity = provided_full_dash_velocity
+	dash_duration = provided_dash_duration
+	time_scale_on_charge = provided_time_scale_on_charge
+	time_scaling_on_charge_duration = provided_time_scaling_on_charge_duration
+	time_scaling_on_dash_duration = provided_time_scaling_on_dash_duration

@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://cyt4sjmyf7e78" path="res://game/player/force_field/player_force_field_config.tres" id="4_anr75"]
 [ext_resource type="ArrayMesh" uid="uid://dbdqqvtmrcaku" path="res://assets/meshes/player_mesh.res" id="5_4ste8"]
 [ext_resource type="Script" uid="uid://bcqkxqia6hjv2" path="res://game/player/force_field/player_force_field.gd" id="5_5fytw"]
-[ext_resource type="Script" uid="uid://bgp5bdktr07sj" path="res://game/player/player_particle_emitter.gd" id="6_epvkq"]
+[ext_resource type="Script" uid="uid://bgp5bdktr07sj" path="res://game/player/particle_emitter/player_particle_emitter.gd" id="6_epvkq"]
 [ext_resource type="ArrayMesh" uid="uid://vk2lwilk0h3h" path="res://assets/meshes/player_force_field.res" id="7_anr75"]
 
 [sub_resource type="Curve" id="Curve_anr75"]

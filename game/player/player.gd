@@ -18,7 +18,7 @@ func _ready() -> void:
 		movement_config,
 	)
 	_damage = PlayerDamage.new(damage_config)
-	force_field.configure(self, force_field_config)
+	force_field.configure(self)
 	particle_emitter.configure(self)
 
 func _input(event: InputEvent) -> void:

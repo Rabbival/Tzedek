@@ -10,9 +10,9 @@ func _init(
 	provided_max_roll_in_pis: float = 0.3,
 	provided_roll_fraction_of_rotation: float = 0.2
 ) -> void:
-	self.rotation_duration = provided_rotation_duration
-	self.max_roll_in_pis = provided_max_roll_in_pis
-	self.roll_fraction_of_rotation = provided_roll_fraction_of_rotation
+	rotation_duration = provided_rotation_duration
+	max_roll_in_pis = provided_max_roll_in_pis
+	roll_fraction_of_rotation = provided_roll_fraction_of_rotation
 
 func roll_duration() -> float:
 	return roll_fraction_of_rotation * rotation_duration
