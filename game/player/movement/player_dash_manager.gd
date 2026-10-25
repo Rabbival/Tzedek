@@ -45,6 +45,10 @@ func _dash_forward() -> void:
 	var charge_fraction := _dash_charge_time / _config.time_to_full_charge
 	_apply_velocities(charge_fraction)
 	_player._damage.set_damage_causer_by_fraction(charge_fraction)
+	TimeScaleManager.time_scale_request.emit(
+		TimeScaleManager.DEFAULT_TIME_SCALE, 
+		_config.time_scaling_on_dash_duration
+	)
 	
 func _apply_velocities(charge_fraction: float) -> void:
 	var dash_velocity := charge_fraction * _config.full_dash_velocity * _player.transform.basis.y
@@ -72,6 +76,11 @@ func _on_velocity_applier_finished(_applier: PulseVelocityApplier) -> void:
 	
 func toggle_dash_charge(is_charging: bool) -> void:
 	_charging_dash = is_charging
-	if not is_charging:
+	if is_charging:
+		TimeScaleManager.time_scale_request.emit(
+			_config.time_scale_on_charge,
+			_config.time_scaling_on_charge_duration
+		)
+	else:
 		_pulse_next_physics_process = true
 		

@@ -33,11 +33,13 @@ func _on_time_scale_request(target: float, duration: float) -> void:
 	_ongoing_time_scaler = Game.get_scene_tree().create_tween()
 	_ongoing_time_scaler.set_ignore_time_scale(true)
 	_ongoing_time_scaler.tween_method(
-		_time_scale_tween_method, 
+		_set_scale_when_ongoing, 
 		_time_scale_when_ongoing, 
 		clampf(target, 0.0, 1.0),
 		duration
 	)
 	
-func _time_scale_tween_method(new_value: float):
-	_time_scale_when_ongoing = new_value
+
+func _set_scale_when_ongoing(value: float) -> void:
+	_time_scale_when_ongoing = value
+	Engine.time_scale = value

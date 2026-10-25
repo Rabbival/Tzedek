@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("1_qpmx5")
-rotation_duration = 0.24
+rotation_duration = 0.14
 velocity_damp_factor = 0.82
 dash_config = ExtResource("1_sffds")
 pull_to_center_config = ExtResource("1_hg4xh")
