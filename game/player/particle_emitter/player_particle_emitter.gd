@@ -17,13 +17,14 @@ func configure(player: Player) -> void:
 	
 func _on_dash_charge_fraction_update(fraction: float) -> void:
 	if fraction <= 0.0:
-		return
-	
-	if fraction >= _config.max_dash_charge_fraction:
-		dash_charge_effect.emitting = false
+		dash_trail_effect.emitting = false
 	else:
-		dash_charge_effect.emitting = true
-		dash_charge_effect.amount_ratio = _config.amount_ratio_from_charge(fraction)
+		if fraction >= _config.max_dash_charge_fraction:
+			dash_charge_effect.emitting = false
+		else:
+			dash_charge_effect.emitting = true
+			dash_charge_effect.amount_ratio = _config.amount_ratio_from_charge(fraction)
 
 func _on_player_dash() -> void:
 	dash_charge_effect.emitting = false
+	dash_trail_effect.emitting = true
