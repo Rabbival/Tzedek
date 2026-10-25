@@ -6,25 +6,21 @@ const FEAR: bool = false
 
 signal charge_fraction_updated(fraction: float)
 
-var _dash_charge_time: float = 0.0
-var _time_to_full_dash_charge: float = 0.0
-var _full_dash_velocity: float = 0.0
-var _dash_duration: float = 0.0
+var _config: PlayerDashConfig = PlayerDashConfig.new()
 
+var _dash_charge_time: float = 0.0
 var _charging_dash: bool = false
 var _pulse_next_physics_process: bool = false
 var _active_velocity_applier_count: int = 0
 
 func _init(player: Player, movement_config: PlayerMovementConfig) -> void:
 	_player = player
+	_config = movement_config.dash_config
 	
 	_charging_dash = false
 	_pulse_next_physics_process = false
 	_active_velocity_applier_count = 0
 	_dash_charge_time = 0.0
-	_time_to_full_dash_charge = movement_config.time_to_full_dash_charge
-	_full_dash_velocity = movement_config.full_dash_velocity	
-	_dash_duration = movement_config.dash_duration
 
 func handle_process(delta: float) -> void:
 	if _charging_dash:
@@ -34,9 +30,9 @@ func _handle_dash_charging(delta: float) -> void:
 	_dash_charge_time = clampf(
 		_dash_charge_time + delta, 
 		0.0, 
-		_time_to_full_dash_charge
+		_config.time_to_full_charge
 	)
-	var new_fraction = _dash_charge_time / _time_to_full_dash_charge
+	var new_fraction = _dash_charge_time / _config.time_to_full_charge
 	charge_fraction_updated.emit(new_fraction)
 	
 func handle_physics_process(_delta: float) -> void:
@@ -46,16 +42,16 @@ func handle_physics_process(_delta: float) -> void:
 		_dash_charge_time = 0.0
 		
 func _dash_forward() -> void:
-	var charge_fraction := _dash_charge_time / _time_to_full_dash_charge
+	var charge_fraction := _dash_charge_time / _config.time_to_full_charge
 	_apply_velocities(charge_fraction)
 	_player._damage.set_damage_causer_by_fraction(charge_fraction)
 	
 func _apply_velocities(charge_fraction: float) -> void:
-	var dash_velocity := charge_fraction * _full_dash_velocity * _player.transform.basis.y
+	var dash_velocity := charge_fraction * _config.full_dash_velocity * _player.transform.basis.y
 	var velocity_applier := PulseVelocityApplier.new(
 		_player, 
 		dash_velocity, 
-		_dash_duration, 
+		_config.dash_duration, 
 		false
 	)
 	_active_velocity_applier_count += 1

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PlayerDashConfig" format=3 uid="uid://cvarnceo5aadi"]
+
+[ext_resource type="Script" uid="uid://7wkt8j8lohwd" path="res://game/player/movement/movement_config/player_dash_config.gd" id="1_psbwq"]
+
+[resource]
+script = ExtResource("1_psbwq")
+metadata/_custom_type_script = "uid://7wkt8j8lohwd"
