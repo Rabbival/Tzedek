@@ -2,11 +2,13 @@ extends Node3D
 class_name PlayerParticleEmitter
 
 @export var dash_charge_effect: GPUParticles3D = null
+@export var dash_trail_effect: GPUParticles3D = null
 
 var _config: PlayerParticleEmitterConfig = null
 
 func _ready() -> void:
 	dash_charge_effect.emitting = false
+	dash_trail_effect.emitting = false
 	
 func configure(player: Player) -> void:
 	player.charge_fraction_updated_signal().connect(_on_dash_charge_fraction_update)
