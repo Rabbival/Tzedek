@@ -50,3 +50,6 @@ func get_level() -> Level:
 
 func make_child_of_root(node: Node) -> void:
 	_active_scene_tree.root.add_child(node) 
+
+func reparent_to_root(node: Node) -> void:
+	node.reparent(_active_scene_tree.root)

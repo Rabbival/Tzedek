@@ -7,6 +7,7 @@ signal time_freeze_request(duration: float)
 
 var _time_scale_when_ongoing: float = DEFAULT_TIME_SCALE
 var _ongoing_time_scaler: Tween = null
+var _ongoing_time_freeze_timer: Timer = null
 
 func _ready() -> void:
 	Game.game_pause_toggled.connect(_on_pause_toggle)
@@ -14,6 +15,9 @@ func _ready() -> void:
 	time_freeze_request.connect(_on_time_freeze_request)
 	
 	_time_scale_when_ongoing = DEFAULT_TIME_SCALE
+	
+	_ongoing_time_scaler = null
+	_ongoing_time_freeze_timer = null
 	
 func _on_pause_toggle(paused: bool) -> void:
 	if paused:
@@ -50,4 +54,11 @@ func _set_scale_when_ongoing(value: float) -> void:
 	Engine.time_scale = value
 
 func _on_time_freeze_request(duration: float) -> void:
-	pass
+	if _ongoing_time_scaler:
+		_ongoing_time_scaler.pause()
+		
+	#_flash_canceler = Timer.new()
+	#Game.make_child_of_root(_flash_canceler)
+	#_flash_canceler.wait_time = flash_duration
+	#_flash_canceler.start()
+	#_flash_canceler.timeout.connect(_cancel_material_override)

@@ -8,6 +8,7 @@ var _mesh: MeshInstance3D
 var _particle_effects: EnemyParticleEffects = null
 var _flash_canceler: Timer = null
 var _ongoing_effects: Array[GPUParticles3D] = []
+var _post_death_parent: ParticlesPostDeathParent = null
 
 func _init(mesh: MeshInstance3D, damage_taker: DamageTaker) -> void:
 	_mesh = mesh
@@ -17,6 +18,7 @@ func _init(mesh: MeshInstance3D, damage_taker: DamageTaker) -> void:
 	
 	_flash_canceler = null
 	_ongoing_effects = []
+	_post_death_parent = null
 
 func _on_level_set(level: Level) -> void:
 	if level:
@@ -44,6 +46,7 @@ func _spawn_particles(
 	effect.emitting = true
 	effect.amount_ratio = pow(damage_ratio, PARTICLE_FACTOR_POWER)
 	effect.finished.connect(_make_effect_free_callback(effect))
+	_ongoing_effects.push_back(effect)
 
 func _make_effect_free_callback(effect: GPUParticles3D) -> Callable:
 	return func():
@@ -51,6 +54,8 @@ func _make_effect_free_callback(effect: GPUParticles3D) -> Callable:
 			func(e): return e != effect
 		)
 		effect.queue_free()
+		if _ongoing_effects.is_empty() and _post_death_parent:
+			_post_death_parent.queue_free()
 	
 func _flash_color(color: Color, flash_duration: float) -> void:
 	if _flash_canceler:
@@ -67,13 +72,10 @@ func _flash_color(color: Color, flash_duration: float) -> void:
 	_flash_canceler.timeout.connect(_cancel_material_override)
 	
 func _cancel_material_override():
-	_mesh.material_override = null
+	if _mesh:
+		_mesh.material_override = null
 
 func _disconnect_effects_with_velocity(velocity: Vector3) -> void:
-	var level := Game.get_level()
-	if !level:
-		return 
-		
-	for effect in _ongoing_effects:
-		effect.reparent(level)
-		effect.velocity = velocity
+	_post_death_parent = ParticlesPostDeathParent.new(_ongoing_effects)
+	_post_death_parent.velocity = velocity
+	Game.make_child_of_root(_post_death_parent)
