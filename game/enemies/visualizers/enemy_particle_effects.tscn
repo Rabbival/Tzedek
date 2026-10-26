@@ -2,6 +2,62 @@
 
 [ext_resource type="Script" uid="uid://xunnd6n47y3r" path="res://game/enemies/visualizers/enemy_particle_effects.gd" id="1_c3mr2"]
 
+[sub_resource type="Gradient" id="Gradient_dt8g2"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.0032733225, 0.06873614, 0.60088694, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dgyhu"]
+gradient = SubResource("Gradient_dt8g2")
+
+[sub_resource type="Curve" id="Curve_vudmh"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_lmcmd"]
+curve = SubResource("Curve_vudmh")
+
+[sub_resource type="Curve" id="Curve_rvwk1"]
+_data = [Vector2(0, 0.14444447), 0.0, 1.7416466, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_bdvk2"]
+curve = SubResource("Curve_rvwk1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ng53v"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+use_rotation_3d = true
+rotation_3d_min = Vector3(-720, -720, -720)
+rotation_3d_max = Vector3(720, 720, 720)
+angular_velocity_min = 179.99998
+angular_velocity_max = 179.99998
+orbit_velocity_min = 30.000002
+orbit_velocity_max = 30.000002
+radial_velocity_min = 23.999977
+radial_velocity_max = 31.999977
+use_rotation_velocity_3d = true
+rotation_velocity_3d_min = Vector3(-720, -720, -720)
+rotation_velocity_3d_max = Vector3(720, 720, 720)
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -42.0
+radial_accel_max = -24.000002
+scale_min = 0.59999996
+scale_curve = SubResource("CurveTexture_bdvk2")
+color = Color(1, 0.30981788, 0.4202765, 1)
+color_ramp = SubResource("GradientTexture1D_dgyhu")
+emission_curve = SubResource("CurveTexture_lmcmd")
+turbulence_noise_strength = 10.0
+turbulence_influence_min = 1.0
+turbulence_influence_max = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c3mr2"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_dt8g2"]
+material = SubResource("StandardMaterial3D_c3mr2")
+
 [sub_resource type="Gradient" id="Gradient_c3mr2"]
 interpolation_mode = 2
 offsets = PackedFloat32Array(0, 0.0032733225, 0.04091653, 1)
@@ -38,13 +94,6 @@ turbulence_noise_strength = 10.0
 turbulence_influence_min = 1.0
 turbulence_influence_max = 1.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c3mr2"]
-transparency = 1
-vertex_color_use_as_albedo = true
-
-[sub_resource type="BoxMesh" id="BoxMesh_dt8g2"]
-material = SubResource("StandardMaterial3D_c3mr2")
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vudmh"]
 transparency = 1
 vertex_color_use_as_albedo = true
@@ -62,12 +111,13 @@ debris = NodePath("Debris")
 ring = NodePath("Ring")
 
 [node name="Debris" type="GPUParticles3D" parent="." unique_id=727136069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016324997, 0.016325593, 0)
 emitting = false
 amount = 100
 lifetime = 0.4
 one_shot = true
 explosiveness = 0.6
-process_material = SubResource("ParticleProcessMaterial_c3mr2")
+process_material = SubResource("ParticleProcessMaterial_ng53v")
 draw_pass_1 = SubResource("BoxMesh_dt8g2")
 
 [node name="Ring" type="GPUParticles3D" parent="." unique_id=751033882]
