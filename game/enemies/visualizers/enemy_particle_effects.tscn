@@ -32,11 +32,11 @@ vertex_color_use_as_albedo = true
 [sub_resource type="BoxMesh" id="BoxMesh_dt8g2"]
 material = SubResource("StandardMaterial3D_c3mr2")
 
-[node name="EnemyParticleEffects" type="Node3D" unique_id=338441815 node_paths=PackedStringArray("hurt")]
+[node name="EnemyParticleEffects" type="Node3D" unique_id=338441815 node_paths=PackedStringArray("debris")]
 script = ExtResource("1_c3mr2")
-hurt = NodePath("Hurt")
+debris = NodePath("Debris")
 
-[node name="Hurt" type="GPUParticles3D" parent="." unique_id=727136069]
+[node name="Debris" type="GPUParticles3D" parent="." unique_id=727136069]
 emitting = false
 amount = 100
 lifetime = 0.4

@@ -46,7 +46,7 @@ func _spawn_particles(
 	damage_ratio: float,
 	offset: Vector3
 ) -> void:
-	var effect = _particle_effects.hurt.duplicate()
+	var effect = _particle_effects.debris.duplicate()
 	effect.position = offset
 	_mesh.add_child(effect)
 	effect.emitting = true
