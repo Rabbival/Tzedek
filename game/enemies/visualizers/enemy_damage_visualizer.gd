@@ -2,6 +2,7 @@ class_name EnemyDamageVisualizer
 
 const DAMAGE_TAKEN_FLASH_DURATION: float = 0.1
 const PARTICLE_FACTOR_POWER: float = 2.0
+const TIME_FREEZE_ON_HIT_DURATION: float = 0.2
 
 var _mesh: MeshInstance3D
 
@@ -35,6 +36,7 @@ func _on_damage_taken(
 		damage_ratio = float(damage_taken) / float(to.get_max_health())
 	_spawn_particles(damage_ratio, offset)
 	_flash_color(Color.WHITE, DAMAGE_TAKEN_FLASH_DURATION)
+	TimeScaleManager.time_freeze_request.emit(TIME_FREEZE_ON_HIT_DURATION)
 	
 func _spawn_particles(
 	damage_ratio: float,

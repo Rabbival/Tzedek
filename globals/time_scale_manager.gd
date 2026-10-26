@@ -7,7 +7,7 @@ signal time_freeze_request(duration: float)
 
 var _time_scale_when_ongoing: float = DEFAULT_TIME_SCALE
 var _ongoing_time_scaler: Tween = null
-var _ongoing_time_freeze_timer: Timer = null
+var _ongoing_unfreeze_timer: Timer = null
 
 func _ready() -> void:
 	Game.game_pause_toggled.connect(_on_pause_toggle)
@@ -17,18 +17,29 @@ func _ready() -> void:
 	_time_scale_when_ongoing = DEFAULT_TIME_SCALE
 	
 	_ongoing_time_scaler = null
-	_ongoing_time_freeze_timer = null
+	_ongoing_unfreeze_timer = null
 	
 func _on_pause_toggle(paused: bool) -> void:
 	if paused:
-		Engine.time_scale = 0.0
-		if _ongoing_time_scaler:
-			_ongoing_time_scaler.pause()
+		_pause_time()
+	else:
+		_unpause_time()
+
+func _pause_time() -> void:
+	Engine.time_scale = 0.0
+	if _ongoing_time_scaler:
+		_ongoing_time_scaler.pause()
+	if _ongoing_unfreeze_timer:
+		_ongoing_unfreeze_timer.pause()
+	
+func _unpause_time() -> void:
+	if _ongoing_time_scaler:
+		_ongoing_time_scaler.play()
+	if _ongoing_unfreeze_timer:
+		_ongoing_unfreeze_timer.play()
 	else:
 		Engine.time_scale = _time_scale_when_ongoing
-		if _ongoing_time_scaler:
-			_ongoing_time_scaler.play()
-
+			
 func _on_time_scale_request(target: float, duration: float) -> void:
 	if Game._paused:
 		return
@@ -54,18 +65,27 @@ func _set_scale_when_ongoing(value: float) -> void:
 	Engine.time_scale = value
 
 func _on_time_freeze_request(duration: float) -> void:
+	if _ongoing_unfreeze_timer:
+		_ongoing_unfreeze_timer.queue_free()
 	if _ongoing_time_scaler:
 		_ongoing_time_scaler.pause()
 		
-#	TODO:
-#	freezing: set scale to 0, make unfreeze timer (ignore time scale, but if paused pause self)
-#	unfreezing: set scale to scale_when_ongoing, continue ongoing time scaler if exists, clean unfreeze timer
-#	add to pasuing: pause freeze timer if exists
-#	add to unpasuing: continue freeze timer if exists
-		
-#		HOW TO TIMER
-	#_flash_canceler = Timer.new()
-	#Game.make_child_of_root(_flash_canceler)
-	#_flash_canceler.wait_time = flash_duration
-	#_flash_canceler.start()
-	#_flash_canceler.timeout.connect(_cancel_material_override)
+	Engine.time_scale = 0.0
+	
+	_ongoing_unfreeze_timer = Timer.new()
+	Game.make_child_of_root(_ongoing_unfreeze_timer)
+	_ongoing_unfreeze_timer.wait_time = duration
+	_ongoing_unfreeze_timer.ignore_time_scale = true
+	_ongoing_unfreeze_timer.timeout.connect(_unfreeze_game)
+	
+	if !Game._paused:
+		_ongoing_unfreeze_timer.start()
+
+func _unfreeze_game() -> void:
+	_ongoing_unfreeze_timer.queue_free()
+	_ongoing_unfreeze_timer = null
+	
+	if !Game._paused:
+		Engine.time_scale = _time_scale_when_ongoing
+	if _ongoing_time_scaler:
+		_ongoing_time_scaler.play()
