@@ -33,6 +33,7 @@ func _ready() -> void:
 	
 	_state_manager = EnemyStateManager.new(target_tracker)
 	_shooting_manager = EnemyShootingManager.new(
+		self,
 		_state_manager, 
 		target_tracker,
 		shooting_config

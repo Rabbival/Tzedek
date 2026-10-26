@@ -4,15 +4,19 @@ const EnemyState = EnemyStateManager.EnemyState
 
 var _config: EnemyShootingConfig = null
 
-var _shooting_readiness: float = 0.0
+var _enemy: Enemy = null
 var _target_tracker: TargetTracker = null
+
+var _shooting_readiness: float = 0.0
 var _shooting_readiness_tween: Tween = null
 
 func _init(
+	enemy: Enemy,
 	state_manager: EnemyStateManager,
 	target_tracker: TargetTracker,
 	config: EnemyShootingConfig
 ) -> void:
+	_enemy = enemy
 	_config = config
 	_target_tracker = target_tracker
 	
@@ -69,4 +73,12 @@ func _shoot() -> void:
 	if !target:
 		return
 	var target_position := target.global_position
-	print("shooting to: ", target_position)
+	var target_direction := (target_position - _enemy.position).normalized()
+	_spawn_bullet(target_direction)
+
+func _spawn_bullet(direction: Vector3) -> void:
+	var bullet = Bullet.new(direction, _config.bullet_speed)
+	bullet.position = _enemy.position
+	var angle_from_y = Vector3.UP.angle_to(direction)
+	bullet.rotate_z(angle_from_y)
+	Game.make_child_of_root(bullet)

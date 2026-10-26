@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c44p8sxuq4o1r"]
+
+[ext_resource type="ArrayMesh" uid="uid://dtpuk3x3qlttb" path="res://assets/meshes/test_enemy_bullet.res" id="1_8ny4c"]
+[ext_resource type="Script" uid="uid://cthhahjwm7wxp" path="res://game/enemies/shooting/bullet/bullet.gd" id="1_jryvy"]
+
+[node name="Bullet" type="Node3D" unique_id=198354908]
+script = ExtResource("1_jryvy")
+
+[node name="TestEnemyBullet" type="MeshInstance3D" parent="." unique_id=537677639]
+transform = Transform3D(5, 0, 0, 0, -2.1855695e-07, 5, 0, -5, -2.1855695e-07, 0, 0, 0.2862649)
+mesh = ExtResource("1_8ny4c")
