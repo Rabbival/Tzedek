@@ -63,6 +63,8 @@ RESTART={
 3d_physics/layer_1="player_friendly"
 3d_physics/layer_2="hostile_trigger"
 3d_physics/layer_3="hostile_physical"
+3d_physics/layer_4="player_trackable"
+3d_physics/layer_5="hostile_target_tracker"
 
 [physics]
 

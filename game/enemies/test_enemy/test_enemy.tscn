@@ -5,10 +5,14 @@
 [ext_resource type="Script" uid="uid://b0esdypwetc1n" path="res://physics/trigger_collider.gd" id="3_oqc07"]
 [ext_resource type="Resource" uid="uid://de3dhd8cqd3wr" path="res://game/enemies/visualizers/damage_visualizer/enemy_damage_visualizer_config.tres" id="3_v0kwb"]
 [ext_resource type="ArrayMesh" uid="uid://dpdq6mft88jdl" path="res://assets/meshes/test_enemy_mesh.res" id="4_j3wix"]
+[ext_resource type="Script" uid="uid://cxjodmqan44ih" path="res://target_tracking/target_tracker.gd" id="6_ugb5v"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fhvbv"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g55rb"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g55rb"]
+radius = 30.0
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "mesh")]
 collision_layer = 4
@@ -35,3 +39,14 @@ debug_color = Color(0.8682193, 0.35353187, 0, 0.41960785)
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1097265486]
 mesh = ExtResource("4_j3wix")
+
+[node name="TargetTracker" type="Area3D" parent="." unique_id=45236537]
+collision_layer = 16
+collision_mask = 8
+script = ExtResource("6_ugb5v")
+metadata/_custom_type_script = "uid://cxjodmqan44ih"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TargetTracker" unique_id=1774227450]
+visible = false
+shape = SubResource("SphereShape3D_g55rb")
+debug_color = Color(0.86337405, 0.00062377454, 0.8686024, 0.41960785)

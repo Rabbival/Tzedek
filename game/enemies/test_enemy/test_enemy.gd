@@ -8,6 +8,7 @@ class_name Enemy
 @export_category("nodes")
 @export var trigger_collider: TriggerCollider = null
 @export var mesh: MeshInstance3D = null
+@export var target_tracker: TargetTracker = null
 
 @export var velocity_damp_factor: float = 0.84
 
