@@ -37,4 +37,5 @@ func _on_velocity_application_request(velocity_to_apply: Vector3) -> void:
 
 func _on_death(_by: DamageCauser) -> void:
 	await Game.get_scene_tree().create_timer(EnemyDamageVisualizer.DAMAGE_TAKEN_FLASH_DURATION).timeout
+	_damage_visualizer._disconnect_effects_with_velocity(velocity)
 	queue_free()
