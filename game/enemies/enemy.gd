@@ -14,6 +14,7 @@ class_name Enemy
 
 var _damage_taker: DamageTaker = null
 var _damage_visualizer: EnemyDamageVisualizer = null
+var _state_manager: EnemyStateManager = null
 
 func _ready() -> void:
 	trigger_collider.area_entered.connect(_on_trigger_area_entered)
@@ -28,11 +29,14 @@ func _ready() -> void:
 		damage_visualizer_config
 	)
 	
+	_state_manager = EnemyStateManager.new(self)
+	
 	var velocity_damper = VelocityDamper.new(self, velocity_damp_factor)
 	add_child(velocity_damper)
 	
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	_state_manager.handle_physics_process(delta)
 	move_and_slide()
 
 func _on_trigger_area_entered(area: Area3D) -> void:
