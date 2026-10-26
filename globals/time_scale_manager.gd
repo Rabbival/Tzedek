@@ -57,6 +57,13 @@ func _on_time_freeze_request(duration: float) -> void:
 	if _ongoing_time_scaler:
 		_ongoing_time_scaler.pause()
 		
+#	TODO:
+#	freezing: set scale to 0, make unfreeze timer (ignore time scale, but if paused pause self)
+#	unfreezing: set scale to scale_when_ongoing, continue ongoing time scaler if exists, clean unfreeze timer
+#	add to pasuing: pause freeze timer if exists
+#	add to unpasuing: continue freeze timer if exists
+		
+#		HOW TO TIMER
 	#_flash_canceler = Timer.new()
 	#Game.make_child_of_root(_flash_canceler)
 	#_flash_canceler.wait_time = flash_duration
