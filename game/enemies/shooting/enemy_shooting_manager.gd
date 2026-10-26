@@ -27,25 +27,46 @@ func _on_enemy_state_set(
 ) -> void:
 	match new_state:
 		EnemyState.IDLE:
-			_cool_down()
+			_fire_shooting_readiness_tween(false)
 		EnemyState.ATTACKING:
-			_warm_up()
+			_fire_shooting_readiness_tween(true)
 	
 func handle_physics_process(_delta: float) -> void:
 	if _shooting_readiness >= 1.0:
 		_shoot()
+	elif !_shooting_readiness_tween:
+		_fire_shooting_readiness_tween(true)
 
-func _cool_down() -> void:
-	pass
+func _fire_shooting_readiness_tween(warm_up: bool) -> void:
+	if _shooting_readiness_tween:
+		_shooting_readiness_tween.kill()
+		
+	var target = 0.0
+	if warm_up:
+		target = 1.0	
+			
+	var delta_to_target = absf(target - _shooting_readiness)
+	var change_duration = delta_to_target * _config.shot_charge_duration
 	
-func _warm_up() -> void:
-	pass
+	_shooting_readiness_tween = Game.get_scene_tree().create_tween()
+	_shooting_readiness_tween.tween_method(
+		_set_readiness_value, 
+		_shooting_readiness, 
+		target, 
+		change_duration
+	)
+	_shooting_readiness_tween.tween_callback(_on_readiness_tween_end)
+	
+func _set_readiness_value(value: float) -> void:
+	_shooting_readiness = value
+	
+func _on_readiness_tween_end() -> void:
+	_shooting_readiness_tween = null
 	
 func _shoot() -> void:
+	_shooting_readiness = 0.0
 	var target := _target_tracker._tracked_target
 	if !target:
 		return
 	var target_position := target.global_position
-	print("target position is ", target_position)
-#	TODO: shoot at target, force cooldown after
-#		force cooldown by changing state using state manager signal?
+	print("shooting to: ", target_position)
