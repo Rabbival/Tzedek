@@ -1,5 +1,5 @@
 extends CharacterBody3D
-class_name TestEnemy
+class_name Enemy
 
 @export_category("configs")
 @export var damage_taker_config: DamageTakerConfig = null
@@ -10,7 +10,6 @@ class_name TestEnemy
 @export var mesh: MeshInstance3D = null
 
 @export var velocity_damp_factor: float = 0.84
-
 
 var _damage_taker: DamageTaker = null
 var _damage_visualizer: EnemyDamageVisualizer = null
