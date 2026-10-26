@@ -3,6 +3,7 @@ extends Node
 const DEFAULT_TIME_SCALE: float = 1.0
 
 signal time_scale_request(target: float, duration: float)
+signal time_freeze_request(duration: float)
 
 var _time_scale_when_ongoing: float = DEFAULT_TIME_SCALE
 var _ongoing_time_scaler: Tween = null
@@ -10,6 +11,7 @@ var _ongoing_time_scaler: Tween = null
 func _ready() -> void:
 	Game.game_pause_toggled.connect(_on_pause_toggle)
 	time_scale_request.connect(_on_time_scale_request)
+	time_freeze_request.connect(_on_time_freeze_request)
 	
 	_time_scale_when_ongoing = DEFAULT_TIME_SCALE
 	
@@ -46,3 +48,6 @@ func _on_time_scaler_done() -> void:
 func _set_scale_when_ongoing(value: float) -> void:
 	_time_scale_when_ongoing = value
 	Engine.time_scale = value
+
+func _on_time_freeze_request(duration: float) -> void:
+	pass
