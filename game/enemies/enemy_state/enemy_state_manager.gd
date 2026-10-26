@@ -30,7 +30,8 @@ func handle_physics_process(_delta: float) -> void:
 		EnemyState.IDLE:
 			return
 		EnemyState.SHOOTING:
-			print("shootin at ", _target_tracker._tracked_target.global_position)
+			#TODO
+			pass
 	
 	
 	

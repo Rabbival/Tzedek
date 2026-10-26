@@ -1,6 +1,7 @@
 extends Node
 
 const DEFAULT_TIME_SCALE: float = 1.0
+const GAME_FREEZE_TIME_SCALE: float = 0.01
 
 signal time_scale_request(target: float, duration: float)
 signal time_freeze_request(duration: float)
@@ -70,7 +71,7 @@ func _on_time_freeze_request(duration: float) -> void:
 	if _ongoing_time_scaler:
 		_ongoing_time_scaler.pause()
 		
-	Engine.time_scale = 0.0
+	Engine.time_scale = GAME_FREEZE_TIME_SCALE
 	
 	_ongoing_unfreeze_timer = Timer.new()
 	Game.make_child_of_root(_ongoing_unfreeze_timer)
