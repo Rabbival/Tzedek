@@ -1,18 +1,20 @@
 class_name EnemyDamageVisualizer
 
-const DAMAGE_TAKEN_FLASH_DURATION: float = 0.1
-const PARTICLE_FACTOR_POWER: float = 2.0
-const TIME_FREEZE_ON_HIT_DURATION: float = 0.2
-
-var _mesh: MeshInstance3D
+var _mesh: MeshInstance3D = null
+var _config: EnemyDamageVisualizerConfig = null
 
 var _particle_effects: EnemyParticleEffects = null
 var _flash_canceler: Timer = null
 var _ongoing_effects: Array[GPUParticles3D] = []
 var _post_death_parent: ParticlesPostDeathParent = null
 
-func _init(mesh: MeshInstance3D, damage_taker: DamageTaker) -> void:
+func _init(
+	mesh: MeshInstance3D, 
+	damage_taker: DamageTaker,
+	config: EnemyDamageVisualizerConfig
+) -> void:
 	_mesh = mesh
+	_config = config
 	damage_taker.took_damage.connect(_on_damage_taken)
 	
 	Game.active_level_set.connect(_on_level_set)
@@ -35,8 +37,10 @@ func _on_damage_taken(
 	if !to.dead():
 		damage_ratio = float(damage_taken) / float(to.get_max_health())
 	_spawn_particles(damage_ratio, offset)
-	_flash_color(Color.WHITE, DAMAGE_TAKEN_FLASH_DURATION)
-	TimeScaleManager.time_freeze_request.emit(TIME_FREEZE_ON_HIT_DURATION)
+	_flash_color(Color.WHITE, _config.damage_taken_flash_duration)
+	TimeScaleManager.time_freeze_request.emit(
+		damage_ratio * _config.time_freeze_on_hit_max_duration
+	)
 	
 func _spawn_particles(
 	damage_ratio: float,
@@ -46,7 +50,10 @@ func _spawn_particles(
 	effect.position = offset
 	_mesh.add_child(effect)
 	effect.emitting = true
-	effect.amount_ratio = pow(damage_ratio, PARTICLE_FACTOR_POWER)
+	effect.amount_ratio = pow(
+		damage_ratio, 
+		_config.hurt_particle_amount_factor_power
+	)
 	effect.finished.connect(_make_effect_free_callback(effect))
 	_ongoing_effects.push_back(effect)
 

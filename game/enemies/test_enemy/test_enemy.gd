@@ -1,11 +1,16 @@
 extends CharacterBody3D
 class_name TestEnemy
 
+@export_category("configs")
+@export var damage_taker_config: DamageTakerConfig = null
+@export var damage_visualizer_config: EnemyDamageVisualizerConfig = null
+
+@export_category("nodes")
 @export var trigger_collider: TriggerCollider = null
 @export var mesh: MeshInstance3D = null
 
 @export var velocity_damp_factor: float = 0.84
-@export var damage_taker_config: DamageTakerConfig = null
+
 
 var _damage_taker: DamageTaker = null
 var _damage_visualizer: EnemyDamageVisualizer = null
@@ -17,7 +22,11 @@ func _ready() -> void:
 	_damage_taker = DamageTaker.from_config(damage_taker_config)
 	_damage_taker.killed.connect(_on_death)
 	
-	_damage_visualizer = EnemyDamageVisualizer.new(mesh, _damage_taker)
+	_damage_visualizer = EnemyDamageVisualizer.new(
+		mesh, 
+		_damage_taker, 
+		damage_visualizer_config
+	)
 	
 	var velocity_damper = VelocityDamper.new(self, velocity_damp_factor)
 	add_child(velocity_damper)
@@ -36,6 +45,8 @@ func _on_velocity_application_request(velocity_to_apply: Vector3) -> void:
 	velocity += velocity_to_apply
 
 func _on_death(_by: DamageCauser) -> void:
-	await Game.get_scene_tree().create_timer(EnemyDamageVisualizer.DAMAGE_TAKEN_FLASH_DURATION).timeout
+	await Game.get_scene_tree().create_timer(
+		damage_visualizer_config.damage_taken_flash_duration
+	).timeout
 	_damage_visualizer._disconnect_effects_with_velocity(velocity)
 	queue_free()

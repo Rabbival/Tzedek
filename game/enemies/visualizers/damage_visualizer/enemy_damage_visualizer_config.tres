@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="EnemyDamageVisualizerConfig" format=3 uid="uid://de3dhd8cqd3wr"]
+
+[ext_resource type="Script" uid="uid://1261pp0knbut" path="res://game/enemies/visualizers/damage_visualizer/enemy_damage_visualizer_config.gd" id="1_50ocr"]
+
+[resource]
+script = ExtResource("1_50ocr")
+metadata/_custom_type_script = "uid://1261pp0knbut"
