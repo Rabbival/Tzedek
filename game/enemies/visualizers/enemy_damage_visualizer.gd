@@ -47,7 +47,9 @@ func _spawn_particles(
 
 func _make_effect_free_callback(effect: GPUParticles3D) -> Callable:
 	return func():
-		_ongoing_effects = _ongoing_effects.filter(func(e): e != effect)
+		_ongoing_effects = _ongoing_effects.filter(
+			func(e): return e != effect
+		)
 		effect.queue_free()
 	
 func _flash_color(color: Color, flash_duration: float) -> void:
