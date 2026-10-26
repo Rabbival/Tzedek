@@ -3,27 +3,40 @@
 [ext_resource type="Script" uid="uid://xunnd6n47y3r" path="res://game/enemies/visualizers/enemy_particle_effects.gd" id="1_c3mr2"]
 
 [sub_resource type="Gradient" id="Gradient_c3mr2"]
-offsets = PackedFloat32Array(0, 0.062200956, 0.6100478, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.9098039, 1, 1, 1, 0)
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.0032733225, 0.04091653, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.96862745, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_dt8g2"]
 gradient = SubResource("Gradient_c3mr2")
 
+[sub_resource type="Curve" id="Curve_dgyhu"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_dt8g2"]
+curve = SubResource("Curve_dgyhu")
+
+[sub_resource type="Curve" id="Curve_c3mr2"]
+_data = [Vector2(0, 0.14444447), 0.0, 1.7416466, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_c3mr2"]
+curve = SubResource("Curve_c3mr2")
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c3mr2"]
-emission_shape = 1
-emission_sphere_radius = 1.0
-radial_velocity_min = 19.999977
-radial_velocity_max = 23.999977
-use_rotation_velocity_3d = true
-rotation_velocity_3d_min = Vector3(-720, -720, -720)
-rotation_velocity_3d_max = Vector3(720, 720, 720)
 gravity = Vector3(0, 0, 0)
 radial_accel_min = -16.000002
 radial_accel_max = -8.000002
-scale_min = 0.29999998
-scale_max = 0.59999996
+scale_min = 12.0
+scale_max = 12.0
+scale_curve = SubResource("CurveTexture_c3mr2")
 color = Color(1, 0.30981788, 0.4202765, 1)
 color_ramp = SubResource("GradientTexture1D_dt8g2")
+emission_curve = SubResource("CurveTexture_dt8g2")
+turbulence_noise_strength = 10.0
+turbulence_influence_min = 1.0
+turbulence_influence_max = 1.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c3mr2"]
 transparency = 1
@@ -32,9 +45,21 @@ vertex_color_use_as_albedo = true
 [sub_resource type="BoxMesh" id="BoxMesh_dt8g2"]
 material = SubResource("StandardMaterial3D_c3mr2")
 
-[node name="EnemyParticleEffects" type="Node3D" unique_id=338441815 node_paths=PackedStringArray("debris")]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vudmh"]
+transparency = 1
+vertex_color_use_as_albedo = true
+emission = Color(0.82809025, 0, 0.24889144, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_dgyhu"]
+material = SubResource("StandardMaterial3D_vudmh")
+inner_radius = 1.0
+outer_radius = 1.02
+ring_segments = 3
+
+[node name="EnemyParticleEffects" type="Node3D" unique_id=338441815 node_paths=PackedStringArray("debris", "ring")]
 script = ExtResource("1_c3mr2")
 debris = NodePath("Debris")
+ring = NodePath("Ring")
 
 [node name="Debris" type="GPUParticles3D" parent="." unique_id=727136069]
 emitting = false
@@ -44,3 +69,12 @@ one_shot = true
 explosiveness = 0.6
 process_material = SubResource("ParticleProcessMaterial_c3mr2")
 draw_pass_1 = SubResource("BoxMesh_dt8g2")
+
+[node name="Ring" type="GPUParticles3D" parent="." unique_id=751033882]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+emitting = false
+amount = 1
+lifetime = 0.3
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_c3mr2")
+draw_pass_1 = SubResource("TorusMesh_dgyhu")

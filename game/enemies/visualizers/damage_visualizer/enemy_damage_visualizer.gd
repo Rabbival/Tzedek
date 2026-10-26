@@ -46,16 +46,22 @@ func _spawn_particles(
 	damage_ratio: float,
 	offset: Vector3
 ) -> void:
-	var effect = _particle_effects.debris.duplicate()
-	effect.position = offset
-	_mesh.add_child(effect)
-	effect.emitting = true
-	effect.amount_ratio = pow(
+	var debris := _particle_effects.debris.duplicate()
+	debris.amount_ratio = pow(
 		damage_ratio, 
 		_config.hurt_particle_amount_factor_power
 	)
-	effect.finished.connect(_make_effect_free_callback(effect))
-	_ongoing_effects.push_back(effect)
+	var ring := _particle_effects.ring.duplicate()
+	var ring_material = ring.process_material
+	if ring_material is ParticleProcessMaterial:
+		ring_material.color.a = damage_ratio
+	
+	for effect in [debris, ring]:
+		effect.position = offset
+		_mesh.add_child(effect)
+		effect.emitting = true
+		effect.finished.connect(_make_effect_free_callback(effect))
+		_ongoing_effects.push_back(effect)
 
 func _make_effect_free_callback(effect: GPUParticles3D) -> Callable:
 	return func():
