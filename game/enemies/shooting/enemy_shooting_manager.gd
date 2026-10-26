@@ -77,8 +77,9 @@ func _shoot() -> void:
 	_spawn_bullet(target_direction)
 
 func _spawn_bullet(direction: Vector3) -> void:
-	var bullet = Bullet.new(direction, _config.bullet_speed)
-	bullet.position = _enemy.position
-	var angle_from_y = Vector3.UP.angle_to(direction)
-	bullet.rotate_z(angle_from_y)
-	Game.make_child_of_root(bullet)
+	var bullet := _config.bullet_scene.instantiate()
+	if bullet is Bullet:
+		bullet.position = _enemy.position
+		var angle_from_y = Vector3.UP.signed_angle_to(direction, Vector3.BACK)
+		bullet.rotate_z(angle_from_y)
+		Game.make_child_of_root(bullet)
