@@ -21,14 +21,19 @@ func _on_level_set(level: Level) -> void:
 func _on_damage_taken(
 	damage_taken: int, 
 	_from: DamageCauser,
-	to: DamageTaker
+	to: DamageTaker,
+	offset: Vector3
 ) -> void:
 	var damage_percentage = float(damage_taken) / float(to.get_max_health())
-	_spawn_particles(damage_percentage)
+	_spawn_particles(damage_percentage, offset)
 	_flash_color(Color.WHITE, DAMAGE_TAKEN_FLASH_DURATION)
 	
-func _spawn_particles(damage_percentage: float) -> void:
+func _spawn_particles(
+	damage_percentage: float,
+	offset: Vector3
+) -> void:
 	var effect = _particle_effects.hurt.duplicate()
+	effect.position = offset
 	_mesh.add_child(effect)
 	effect.emitting = true
 	effect.amount_ratio = pow(damage_percentage, PARTICLE_FACTOR_POWER)

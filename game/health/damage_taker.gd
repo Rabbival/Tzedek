@@ -3,7 +3,8 @@ class_name DamageTaker
 signal took_damage(
 	damage_taken: int, 
 	from: DamageCauser, 
-	to: DamageTaker
+	to: DamageTaker,
+	hit_offset: Vector3
 )
 signal killed(killed_by: DamageCauser)
 
@@ -25,7 +26,10 @@ static func from_config(config: DamageTakerConfig) -> DamageTaker:
 		summed_layers += layer
 	return DamageTaker.new(config.max_health, summed_layers)
 
-func take_damage(from: DamageCauser) -> bool:
+func take_damage(
+	from: DamageCauser, 
+	hit_offset: Vector3 = Vector3.ZERO
+) -> bool:
 	var damagable := _damagable_by(from)
 	if damagable:
 		var new_health: int = max(0, _current_health - from._damage)
@@ -35,7 +39,12 @@ func take_damage(from: DamageCauser) -> bool:
 		if _current_health <= 0:
 			killed.emit(from)
 		if damage_taken > 0:
-			took_damage.emit(damage_taken, from, self)
+			took_damage.emit(
+				damage_taken, 
+				from, 
+				self,
+				hit_offset
+			)
 			return true
 			
 	return false
