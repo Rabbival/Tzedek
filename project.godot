@@ -13,6 +13,7 @@ config_version=5
 config/name="Tzedek"
 run/main_scene="uid://c4ttj32w31uhf"
 config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/bg_color=Color(0, 0, 0, 1)
 
 [autoload]
 
@@ -75,3 +76,4 @@ RESTART={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)
