@@ -4,6 +4,7 @@ class_name Enemy
 @export_category("configs")
 @export var damage_taker_config: DamageTakerConfig = null
 @export var damage_visualizer_config: EnemyDamageVisualizerConfig = null
+@export var shooting_config: EnemyShootingConfig = null
 
 @export_category("nodes")
 @export var trigger_collider: TriggerCollider = null
@@ -30,8 +31,12 @@ func _ready() -> void:
 		damage_visualizer_config
 	)
 	
-	_state_manager = EnemyStateManager.new(self)
-	_shooting_manager = EnemyShootingManager.new(self)
+	_state_manager = EnemyStateManager.new(target_tracker)
+	_shooting_manager = EnemyShootingManager.new(
+		_state_manager, 
+		target_tracker,
+		shooting_config
+	)
 	
 	var velocity_damper = VelocityDamper.new(self, velocity_damp_factor)
 	add_child(velocity_damper)

@@ -9,10 +9,10 @@ signal enemy_state_set_to(state: EnemyState)
 
 var _current_state: EnemyState = EnemyState.IDLE
 
-func _init(enemy: Enemy) -> void:
+func _init(target_tracker: TargetTracker) -> void:
 	_current_state = EnemyState.IDLE
 	
-	enemy.target_tracker.tracked_target_changed.connect(
+	target_tracker.tracked_target_changed.connect(
 		_on_tracked_target_change
 	)
 
