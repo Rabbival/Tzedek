@@ -6,6 +6,7 @@ var _config: EnemyShootingConfig = null
 
 var _shooting_readiness: float = 0.0
 var _target_tracker: TargetTracker = null
+var _shooting_readiness_tween: Tween = null
 
 func _init(
 	state_manager: EnemyStateManager,
@@ -26,9 +27,25 @@ func _on_enemy_state_set(
 ) -> void:
 	match new_state:
 		EnemyState.IDLE:
-			pass
+			_cool_down()
 		EnemyState.ATTACKING:
-			pass
+			_warm_up()
 	
-func handle_physics_process(delta: float) -> void:
+func handle_physics_process(_delta: float) -> void:
+	if _shooting_readiness >= 1.0:
+		_shoot()
+
+func _cool_down() -> void:
 	pass
+	
+func _warm_up() -> void:
+	pass
+	
+func _shoot() -> void:
+	var target := _target_tracker._tracked_target
+	if !target:
+		return
+	var target_position := target.global_position
+	print("target position is ", target_position)
+#	TODO: shoot at target, force cooldown after
+#		force cooldown by changing state using state manager signal?
