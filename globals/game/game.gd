@@ -2,12 +2,14 @@ extends Node
 
 signal game_camera_set(camera: Camera3D)
 signal game_scene_tree_set(scene_tree: SceneTree)
+signal active_level_set(level: Level)
 
 signal game_about_to_restart
 signal game_pause_toggled(paused: bool)
 
 var _camera: Camera3D = null
 var _active_scene_tree: SceneTree = null
+var _active_level: Level = null
 
 var _paused: bool = false
 
@@ -23,19 +25,28 @@ func set_camera(camera: Camera3D) -> void:
 	_camera = camera
 	game_camera_set.emit(camera)
 
-func set_scene_tree(scene_tree: SceneTree) -> void:
-	_active_scene_tree = scene_tree
-	game_scene_tree_set.emit(scene_tree)
-
 func get_camera() -> Camera3D:
 	if !_camera:
 		push_error("Game camera is uninitialized")
 	return _camera
+	
+func set_scene_tree(scene_tree: SceneTree) -> void:
+	_active_scene_tree = scene_tree
+	game_scene_tree_set.emit(scene_tree)
 
 func get_scene_tree() -> SceneTree:
 	if !_active_scene_tree:
 		push_error("Game active_scene_tree is uninitialized")
 	return _active_scene_tree
+
+func set_level(level: Level) -> void:
+	_active_level = level
+	active_level_set.emit(level)
+	
+func get_level() -> Level:
+	if !_active_level:
+		push_error("Game _active_level is uninitialized")
+	return _active_level
 
 func make_child_of_root(node: Node) -> void:
 	_active_scene_tree.root.add_child(node) 

@@ -8,7 +8,7 @@ class_name TestEnemy
 @export var damage_taker_config: DamageTakerConfig = null
 
 var _damage_taker: DamageTaker = null
-var _status_visualizer: EnemyStatusVisualizer = null
+var _damage_visualizer: EnemyDamageVisualizer = null
 
 func _ready() -> void:
 	trigger_collider.area_entered.connect(_on_trigger_area_entered)
@@ -17,7 +17,7 @@ func _ready() -> void:
 	_damage_taker = DamageTaker.from_config(damage_taker_config)
 	_damage_taker.killed.connect(_on_death)
 	
-	_status_visualizer = EnemyStatusVisualizer.new(mesh, _damage_taker)
+	_damage_visualizer = EnemyDamageVisualizer.new(mesh, _damage_taker)
 	
 	var velocity_damper = VelocityDamper.new(self, velocity_damp_factor)
 	add_child(velocity_damper)
@@ -36,4 +36,5 @@ func _on_velocity_application_request(velocity_to_apply: Vector3) -> void:
 	velocity += velocity_to_apply
 
 func _on_death(_by: DamageCauser) -> void:
+	await Game.get_scene_tree().create_timer(EnemyDamageVisualizer.DAMAGE_TAKEN_FLASH_DURATION).timeout
 	queue_free()

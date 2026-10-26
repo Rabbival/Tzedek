@@ -45,3 +45,6 @@ func _damagable_by(from: DamageCauser) -> bool:
 
 func dead() -> bool:
 	return _current_health <= 0
+
+func get_max_health() -> int:
+	return _max_health

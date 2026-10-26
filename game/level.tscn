@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://c4ttj32w31uhf"]
+
+[ext_resource type="Script" uid="uid://f1ythki50b7o" path="res://game/level.gd" id="1_hjv22"]
+[ext_resource type="PackedScene" uid="uid://cfs5f6dexr1xl" path="res://game/player/player.tscn" id="2_1565f"]
+[ext_resource type="Script" uid="uid://bssorx11pqp81" path="res://game/main_camera.gd" id="3_ogdhh"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="4_a2xg8"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="5_a4abk"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="6_5c5qw"]
+[ext_resource type="PackedScene" uid="uid://d2pwrkkt6c5l" path="res://game/her/her_ship.tscn" id="7_mgnlv"]
+[ext_resource type="PackedScene" uid="uid://dg8pk8ly3n2q3" path="res://game/enemies/test_enemy/test_enemy.tscn" id="8_vbfoy"]
+[ext_resource type="PackedScene" uid="uid://bf6ptt634bu73" path="res://game/enemies/visualizers/enemy_particle_effects.tscn" id="9_1565f"]
+
+[sub_resource type="Resource" id="Resource_wc4sl"]
+script = ExtResource("6_5c5qw")
+duration = 0.5
+
+[node name="Level" type="Node3D" unique_id=776406801 node_paths=PackedStringArray("enemy_particles")]
+script = ExtResource("1_hjv22")
+enemy_particles = NodePath("EnemyParticleEffects")
+
+[node name="Player" parent="." unique_id=703442998 instance=ExtResource("2_1565f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=619712955]
+physics_interpolation_mode = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 1)
+top_level = true
+projection = 1
+size = 100.0
+script = ExtResource("3_ogdhh")
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1275408247]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("4_a2xg8")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=400395336]
+
+[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1690187592 node_paths=PackedStringArray("follow_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 1)
+top_level = true
+script = ExtResource("5_a4abk")
+follow_mode = 5
+follow_target = NodePath("../Player")
+tween_resource = SubResource("Resource_wc4sl")
+follow_damping = true
+follow_damping_value = Vector3(0.12, 0.12, 0.12)
+follow_axis_lock = 3
+dead_zone_width = 0.12
+dead_zone_height = 0.12
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="HerShip" parent="." unique_id=779324656 instance=ExtResource("7_mgnlv")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+
+[node name="enemies" type="Node3D" parent="." unique_id=2135306569]
+
+[node name="TestEnemy2" parent="enemies" unique_id=1573389109 instance=ExtResource("8_vbfoy")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 53.046745, 12.6465225, 0)
+
+[node name="TestEnemy" parent="enemies" unique_id=1467249503 instance=ExtResource("8_vbfoy")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -62.725582, 3.1616306, 0)
+
+[node name="TestEnemy3" parent="enemies" unique_id=714046875 instance=ExtResource("8_vbfoy")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 13.187222, 53.901665, 0)
+
+[node name="EnemyParticleEffects" parent="." unique_id=338441815 instance=ExtResource("9_1565f")]

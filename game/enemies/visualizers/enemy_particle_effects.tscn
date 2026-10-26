@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bf6ptt634bu73"]
+
+[ext_resource type="Script" uid="uid://xunnd6n47y3r" path="res://game/enemies/visualizers/enemy_particle_effects.gd" id="1_c3mr2"]
+
+[sub_resource type="Gradient" id="Gradient_c3mr2"]
+offsets = PackedFloat32Array(0, 0.062200956, 0.6100478, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.9098039, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dt8g2"]
+gradient = SubResource("Gradient_c3mr2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c3mr2"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+radial_velocity_min = 19.999977
+radial_velocity_max = 23.999977
+use_rotation_velocity_3d = true
+rotation_velocity_3d_min = Vector3(-720, -720, -720)
+rotation_velocity_3d_max = Vector3(720, 720, 720)
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -16.000002
+radial_accel_max = -8.000002
+scale_min = 0.29999998
+scale_max = 0.59999996
+color = Color(1, 0.30981788, 0.4202765, 1)
+color_ramp = SubResource("GradientTexture1D_dt8g2")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c3mr2"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_dt8g2"]
+material = SubResource("StandardMaterial3D_c3mr2")
+
+[node name="EnemyParticleEffects" type="Node3D" unique_id=338441815 node_paths=PackedStringArray("hurt")]
+script = ExtResource("1_c3mr2")
+hurt = NodePath("Hurt")
+
+[node name="Hurt" type="GPUParticles3D" parent="." unique_id=727136069]
+emitting = false
+amount = 100
+lifetime = 0.4
+one_shot = true
+explosiveness = 0.6
+process_material = SubResource("ParticleProcessMaterial_c3mr2")
+draw_pass_1 = SubResource("BoxMesh_dt8g2")
