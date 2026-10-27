@@ -22,7 +22,7 @@ curve = SubResource("Curve_anr75")
 
 [sub_resource type="Gradient" id="Gradient_anr75"]
 offsets = PackedFloat32Array(0.00477327, 0.12649165, 0.46300715, 0.5704057, 1)
-colors = PackedColorArray(0, 0.7372549, 0.7372549, 0, 0.6509804, 0.85882354, 0.77254903, 0.2901961, 0.4862745, 0.75686276, 0.6862745, 1, 0.49411765, 0.76862746, 0.69803923, 0.62352943, 1, 1, 1, 0)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.2901961, 1, 1, 1, 1, 1, 1, 1, 0.62352943, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_anr75"]
 gradient = SubResource("Gradient_anr75")
@@ -47,6 +47,7 @@ tangential_accel_min = 9.999997
 tangential_accel_max = 19.999998
 scale_min = 2.0
 scale_max = 8.0
+color = Color(0.40392157, 0.7137255, 0.6862745, 1)
 color_ramp = SubResource("GradientTexture1D_anr75")
 hue_variation_min = -2.2351742e-08
 hue_variation_max = -2.2351742e-08
@@ -55,8 +56,7 @@ hue_variation_max = -2.2351742e-08
 transparency = 1
 vertex_color_use_as_albedo = true
 emission_enabled = true
-emission = Color(0.63529414, 0.8352941, 0.7529412, 1)
-emission_energy_multiplier = 2.0
+emission = Color(0.32941177, 0.5882353, 0.5294118, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_3bm3n"]
 material = SubResource("StandardMaterial3D_anr75")
@@ -65,7 +65,7 @@ size = Vector3(0.1, 0.1, 0.1)
 [sub_resource type="Gradient" id="Gradient_5ghna"]
 interpolation_mode = 2
 offsets = PackedFloat32Array(0, 0.059808612, 0.098086126, 0.7033493)
-colors = PackedColorArray(0, 0, 0, 0, 0, 0.60975605, 0.60975605, 0.60975605, 0.40392157, 0.7137255, 0.6862745, 0.46666667, 0, 1, 1, 0.07058824)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.4627451, 1, 1, 1, 0.3529412, 1, 1, 1, 0.07058824)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_5ghna"]
 gradient = SubResource("Gradient_5ghna")
@@ -82,14 +82,14 @@ gravity = Vector3(0, 0, 0)
 scale_min = 1.1999999
 scale_max = 1.1999999
 scale_curve = SubResource("CurveTexture_m3lsa")
+color = Color(0.13725491, 0.22352941, 0.22352941, 1)
 color_ramp = SubResource("GradientTexture1D_5ghna")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_63s42"]
 transparency = 1
 vertex_color_use_as_albedo = true
 emission_enabled = true
-emission = Color(0.39607844, 0.69803923, 0.6745098, 1)
-emission_energy_multiplier = 2.0
+emission = Color(0.21960784, 0.38039216, 0.37254903, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_aklpw"]
 material = SubResource("StandardMaterial3D_63s42")
@@ -98,8 +98,8 @@ orientation = 2
 
 [sub_resource type="Gradient" id="Gradient_j0mij"]
 interpolation_mode = 2
-offsets = PackedFloat32Array(0, 0.08133971, 0.94258374)
-colors = PackedColorArray(0, 0, 0, 0, 0.654902, 0.8627451, 0.7764706, 1, 1, 1, 1, 0)
+offsets = PackedFloat32Array(0, 0.10483871, 0.94258374)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_j0mij"]
 gradient = SubResource("Gradient_j0mij")
@@ -112,15 +112,16 @@ direction = Vector3(0, -1, 0)
 spread = 28.0
 initial_velocity_min = 20.0
 initial_velocity_max = 30.0
-scale_min = 0.39999998
-scale_max = 0.79999995
+scale_min = 0.19999999
+scale_max = 0.59999996
+color = Color(0.50980395, 0.7921569, 0.7176471, 0.6431373)
 color_ramp = SubResource("GradientTexture1D_j0mij")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j0mij"]
 transparency = 1
 vertex_color_use_as_albedo = true
 emission_enabled = true
-emission = Color(0.90655893, 0.025415901, 0.050901927, 1)
+emission = Color(0.80784315, 0.8901961, 0.77254903, 1)
 emission_energy_multiplier = 0.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_56pq6"]
@@ -179,9 +180,9 @@ process_material = SubResource("ParticleProcessMaterial_fhvbv")
 draw_pass_1 = SubResource("PlaneMesh_aklpw")
 
 [node name="SpeedShowingParticles" type="GPUParticles3D" parent="ParticleEmitter" unique_id=33654960]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8232117, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9670324, 0)
 emitting = false
-amount = 30
+amount = 20
 lifetime = 0.24
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_ts7x6")
