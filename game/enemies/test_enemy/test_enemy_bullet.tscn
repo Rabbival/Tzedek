@@ -3,10 +3,22 @@
 [ext_resource type="Script" uid="uid://cthhahjwm7wxp" path="res://game/enemies/shooting/bullet.gd" id="1_17uua"]
 [ext_resource type="ArrayMesh" uid="uid://dtpuk3x3qlttb" path="res://assets/meshes/test_enemy_bullet.res" id="2_ommbe"]
 
-[node name="TestEnemyBullet" type="Node3D" unique_id=198354908]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fhvbv"]
+points = PackedVector3Array(0, 1.7, 0, -1.4, -0.7, 0, 0, -0.9, 0, 1.4, -0.7, 0)
+
+[node name="TestEnemyBullet" type="Node3D" unique_id=198354908 node_paths=PackedStringArray("area", "mesh")]
 script = ExtResource("1_17uua")
 speed = 1.0
+area = NodePath("Area3D")
+mesh = NodePath("Mesh")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=537677639]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
 mesh = ExtResource("2_ommbe")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1656687276]
+collision_layer = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=227216661]
+shape = SubResource("ConvexPolygonShape3D_fhvbv")
+debug_color = Color(0.8, 0, 0.16862746, 1)

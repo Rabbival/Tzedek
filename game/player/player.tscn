@@ -137,7 +137,7 @@ points = PackedVector3Array(0, 5, 0, -2.3, -1.2, 0, 0, -3.7, 0, 2.3, -1.2, 0)
 size = Vector3(20, 20, 1)
 
 [node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "particle_emitter", "mesh")]
-collision_mask = 2
+collision_mask = 6
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
