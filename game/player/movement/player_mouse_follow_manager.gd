@@ -41,15 +41,15 @@ func _fire_rotation_tween(normalized_direction: Vector2) -> void:
 
 	_ongoing_rotation = Game.get_scene_tree().create_tween()
 	_ongoing_rotation.set_ease(Tween.EASE_OUT)
-	_ongoing_rotation.tween_property(
-		_player, 
-		"rotation:z", 
+	_ongoing_rotation.tween_method(
+		_set_player_z_rotation, 
+		_player.rotation.z, 
 		current_rotation + angle_delta, 
 		tween_duration
 	)
-	_ongoing_rotation.parallel().tween_property(
-		_player.mesh, 
-		"rotation:y", 
+	_ongoing_rotation.parallel().tween_method(
+		_set_mesh_y_rotation, 
+		_player.mesh.rotation.y, 
 		-angle_delta * _config.max_roll_in_pis, 
 		_config.roll_duration()
 	)
@@ -65,10 +65,16 @@ func _fire_roll_revert_tween() -> void:
 		
 	_ongoing_rotation = Game.get_scene_tree().create_tween()
 	_ongoing_rotation.set_ease(Tween.EASE_OUT)
-	_ongoing_rotation.tween_property(
-		_player.mesh, 
-		"rotation:y", 
+	_ongoing_rotation.tween_method(
+		_set_mesh_y_rotation, 
+		_player.mesh.rotation.y, 
 		0.0, 
 		_config.roll_duration()
 	)
 	_ongoing_rotation.tween_callback(func(): _ongoing_rotation = null)
+
+func _set_mesh_y_rotation(value: float) -> void:
+	_player.mesh.rotation.y = value
+	
+func _set_player_z_rotation(value: float) -> void:
+	_player.rotation.z = value
