@@ -41,7 +41,6 @@ func _ready() -> void:
 	
 	var velocity_damper = VelocityDamper.new(self, velocity_damp_factor)
 	add_child(velocity_damper)
-	
 
 func _physics_process(delta: float) -> void:
 	_shooting_manager.handle_physics_process(delta)
@@ -57,6 +56,7 @@ func _on_velocity_application_request(velocity_to_apply: Vector3) -> void:
 	velocity += velocity_to_apply
 
 func _on_death(_by: DamageCauser) -> void:
+	trigger_collider.queue_free()
 	await Game.get_scene_tree().create_timer(
 		damage_visualizer_config.damage_taken_flash_duration
 	).timeout
