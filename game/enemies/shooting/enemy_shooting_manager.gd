@@ -82,4 +82,4 @@ func _spawn_bullet(direction: Vector3) -> void:
 		bullet.position = _enemy.position
 		var angle_from_y = Vector3.UP.signed_angle_to(direction, Vector3.BACK)
 		bullet.rotate_z(angle_from_y)
-		Game.make_child_of_root(bullet)
+		Game.get_level().add_child(bullet)

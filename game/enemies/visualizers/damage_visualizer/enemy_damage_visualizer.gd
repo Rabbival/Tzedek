@@ -99,7 +99,7 @@ func _flash_color(color: Color, flash_duration: float) -> void:
 	_mesh.material_override = material
 	
 	_flash_canceler = Timer.new()
-	Game.make_child_of_root(_flash_canceler)
+	Game.get_level().add_child(_flash_canceler)
 	_flash_canceler.wait_time = flash_duration
 	_flash_canceler.start()
 	_flash_canceler.timeout.connect(_cancel_material_override)
@@ -111,4 +111,4 @@ func _cancel_material_override():
 func _disconnect_effects_with_velocity(velocity: Vector3) -> void:
 	_post_death_parent = ParticlesPostDeathParent.new(_ongoing_effects)
 	_post_death_parent.velocity = velocity
-	Game.make_child_of_root(_post_death_parent)
+	Game.get_level().add_child(_post_death_parent)
