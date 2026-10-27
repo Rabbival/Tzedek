@@ -24,6 +24,8 @@ func _physics_process(time_delta: float) -> void:
 		_dissolve_self()
 
 func _on_area_body_entered(_body: Node3D) -> void:
+	print("woah")
+	
 	_dissolve_self()
 	
 func _dissolve_self() -> void:

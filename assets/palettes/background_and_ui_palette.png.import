@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://csonh3wrycpjh"
-path="res://.godot/imported/background_palette.png-f6f329b847e99a1ec33fc0192e8e595f.ctex"
+uid="uid://0wh347pxicv1"
+path="res://.godot/imported/background_and_ui_palette.png-a881e045e2dec809307ffea6337fd56d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/palettes/background_palette.png"
-dest_files=["res://.godot/imported/background_palette.png-f6f329b847e99a1ec33fc0192e8e595f.ctex"]
+source_file="res://assets/palettes/background_and_ui_palette.png"
+dest_files=["res://.godot/imported/background_and_ui_palette.png-a881e045e2dec809307ffea6337fd56d.ctex"]
 
 [params]
 

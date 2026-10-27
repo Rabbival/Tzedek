@@ -4,7 +4,7 @@
 [ext_resource type="ArrayMesh" uid="uid://dtpuk3x3qlttb" path="res://assets/meshes/test_enemy_bullet.res" id="2_ommbe"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fhvbv"]
-points = PackedVector3Array(0, 1.7, 0, -1.4, -0.7, 0, 0, -0.9, 0, 1.4, -0.7, 0)
+points = PackedVector3Array(0, 1.7, 0, -0.76, 0, 0, -1, -1.2, 0, 1, -1.2, 0, 0.76, 0, 0)
 
 [node name="TestEnemyBullet" type="Node3D" unique_id=198354908 node_paths=PackedStringArray("area", "mesh")]
 script = ExtResource("1_17uua")
