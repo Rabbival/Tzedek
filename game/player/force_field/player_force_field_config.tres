@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_u8mnt")
-lit_color = Color(0, 0.74509805, 0.74509805, 1)
+lit_color = Color(0.39607844, 0.69803923, 0.6745098, 1)
 metadata/_custom_type_script = "uid://kxwgjaq622ka"

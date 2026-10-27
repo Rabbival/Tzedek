@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://btlibjrjkd2fd" path="res://game/enemies/enemy.gd" id="1_d0a55"]
 [ext_resource type="Resource" uid="uid://qltlljlrqw74" path="res://game/enemies/test_enemy/test_enemy_damage_taker.tres" id="2_j3wix"]
 [ext_resource type="Script" uid="uid://b0esdypwetc1n" path="res://physics/trigger_collider.gd" id="3_oqc07"]
-[ext_resource type="Resource" uid="uid://de3dhd8cqd3wr" path="res://game/enemies/visualizers/damage_visualizer/enemy_damage_visualizer_config.tres" id="3_v0kwb"]
+[ext_resource type="Resource" uid="uid://de3dhd8cqd3wr" path="res://game/enemies/test_enemy/test_enemy_damage_visualizer_config.tres" id="3_v0kwb"]
 [ext_resource type="ArrayMesh" uid="uid://dpdq6mft88jdl" path="res://assets/meshes/test_enemy_mesh.res" id="4_j3wix"]
 [ext_resource type="Resource" uid="uid://dco6fvxaxx1bu" path="res://game/enemies/test_enemy/test_enemy_shooting_config.tres" id="4_khxmr"]
 [ext_resource type="Script" uid="uid://cxjodmqan44ih" path="res://target_tracking/target_tracker.gd" id="6_ugb5v"]

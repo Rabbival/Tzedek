@@ -1,6 +1,7 @@
 class_name EnemyDamageVisualizer
 
 var _mesh: MeshInstance3D = null
+var _mesh_material: StandardMaterial3D = null
 var _config: EnemyDamageVisualizerConfig = null
 
 var _particle_effects: EnemyParticleEffects = null
@@ -15,8 +16,11 @@ func _init(
 ) -> void:
 	_mesh = mesh
 	_config = config
-	damage_taker.took_damage.connect(_on_damage_taken)
+	var mesh_material = _mesh.mesh.surface_get_material(0)
+	if mesh_material is StandardMaterial3D:
+		_mesh_material = mesh_material
 	
+	damage_taker.took_damage.connect(_on_damage_taken)
 	Game.active_level_set.connect(_on_level_set)
 	
 	_flash_canceler = null
@@ -37,7 +41,10 @@ func _on_damage_taken(
 	if !to.dead():
 		damage_ratio = float(damage_taken) / float(to.get_max_health())
 	_spawn_particles(damage_ratio, offset)
-	_flash_color(Color.WHITE, _config.damage_taken_flash_duration)
+	_flash_color(
+		_config.flash_color_on_hurt,
+		_config.damage_taken_flash_duration
+	)
 	TimeScaleManager.time_freeze_request.emit(
 		damage_ratio * _config.time_freeze_on_hit_max_duration
 	)
@@ -46,15 +53,8 @@ func _spawn_particles(
 	damage_ratio: float,
 	offset: Vector3
 ) -> void:
-	var debris := _particle_effects.debris.duplicate()
-	debris.amount_ratio = pow(
-		damage_ratio, 
-		_config.hurt_particle_amount_factor_power
-	)
-	var ring := _particle_effects.ring.duplicate()
-	var ring_material = ring.process_material
-	if ring_material is ParticleProcessMaterial:
-		ring_material.color.a = damage_ratio
+	var debris = _create_debris_instance(damage_ratio)
+	var ring = _create_ring_instance(damage_ratio)
 	
 	for effect in [debris, ring]:
 		effect.position = offset
@@ -62,6 +62,24 @@ func _spawn_particles(
 		effect.emitting = true
 		effect.finished.connect(_make_effect_free_callback(effect))
 		_ongoing_effects.push_back(effect)
+
+func _create_debris_instance(damage_ratio: float) -> Node:
+	var debris := _particle_effects.debris.duplicate()
+	debris.amount_ratio = pow(
+		damage_ratio, 
+		_config.hurt_particle_amount_factor_power
+	)
+	var debris_material = debris.process_material
+	if debris_material is ParticleProcessMaterial:
+		debris_material.color = _mesh_material.albedo_color
+	return debris
+
+func _create_ring_instance(damage_ratio: float) -> Node:
+	var ring := _particle_effects.ring.duplicate()
+	var ring_material = ring.process_material
+	if ring_material is ParticleProcessMaterial:
+		ring_material.color.a = damage_ratio
+	return ring
 
 func _make_effect_free_callback(effect: GPUParticles3D) -> Callable:
 	return func():

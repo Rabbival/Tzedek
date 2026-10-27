@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_50ocr")
+flash_color_on_hurt = Color(0.94743246, 0.8998924, 0.9677482, 1)
 metadata/_custom_type_script = "uid://1261pp0knbut"
