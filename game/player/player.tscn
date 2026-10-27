@@ -256,4 +256,5 @@ debug_color = Color(0, 0.6, 0.69803923, 0.6627451)
 
 [node name="ShieldMesh" type="MeshInstance3D" parent="." unique_id=1988335685]
 transform = Transform3D(1.2, 0, 0, 0, -5.2453668e-08, -1.2, 0, 1.2, -5.2453668e-08, 0, 0, 0)
+visible = false
 mesh = ExtResource("7_anr75")
