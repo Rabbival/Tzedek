@@ -7,21 +7,26 @@ signal bullet_hit(bullet: Bullet, hit: Node3D)
 
 @export var speed: float = 0.0
 @export var max_distance_coverage: float = 300.0
-@export var dissolve_duration: float = 1.0
+@export var dissolve_duration: float = 0.1
 
 @export var mesh: MeshInstance3D = null
 
-var distance_covered: float = 0.0
+var _distance_covered: float = 0.0
+var _mesh_material: StandardMaterial3D = null
 	
 func _ready() -> void:
-	distance_covered = 0.0
+	_distance_covered = 0.0
+	var mesh_material = mesh.mesh.surface_get_material(0)
+	if mesh_material is StandardMaterial3D:
+		_mesh_material = mesh_material
+	
 	body_entered.connect(_on_body_entered)
 
 func _physics_process(time_delta: float) -> void:
 	var step_delta_size := speed * time_delta * SPEED_MULTIPLIER
 	position += step_delta_size * transform.basis.y 
-	distance_covered += step_delta_size
-	if monitoring and distance_covered > max_distance_coverage:
+	_distance_covered += step_delta_size
+	if monitoring and _distance_covered > max_distance_coverage:
 		_dissolve_self()
 
 func _on_body_entered(body: Node3D) -> void:
@@ -32,9 +37,15 @@ func _dissolve_self() -> void:
 	monitoring = false
 	monitorable = false
 
-	var mesh_material = mesh.mesh.surface_get_material(0)
-	if mesh_material is StandardMaterial3D:
-#		TODO: tween that
-
-		mesh_material.albedo_color.a = 0.0
+	var dissolve_tween = Game.get_scene_tree().create_tween()
+	dissolve_tween.set_ease(Tween.EASE_OUT)
+	dissolve_tween.tween_method(
+		_set_alpha, 
+		_mesh_material.albedo_color.a, 
+		0.0,
+		dissolve_duration
+	)
+	dissolve_tween.tween_callback(func(): queue_free())
 	
+func _set_alpha(value: float) -> void:
+	_mesh_material.albedo_color.a = value
