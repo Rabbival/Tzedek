@@ -25,7 +25,7 @@ func configure(
 	player = provided_player
 	_config = provided_player.force_field_config
 	
-	player.charge_fraction_updated_signal().connect(_on_charge_fraction_update)
+	player.signals().charge_fraction_updated.connect(_on_charge_fraction_update)
 	_mesh_material.set_shader_parameter(LIT_COLOR_NAME, _config.lit_color)
 	_mesh_material.set_shader_parameter(MAX_ALPHA_NAME, 0.0)
 

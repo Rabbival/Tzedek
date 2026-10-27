@@ -11,8 +11,8 @@ func _init(player: Player, config: PlayerStretchConfig) -> void:
 	_player = player
 	_config = config
 	
-	player.player_dashing_signal().connect(_on_dash)
-	player.charge_fraction_updated_signal().connect(_on_dash_charge)
+	player.signals().player_dashing.connect(_on_dash)
+	player.signals().charge_fraction_updated.connect(_on_dash_charge)
 
 func _on_dash(charge_fraction: float) -> void:
 	var stretch = charge_fraction * _config.max_stretch

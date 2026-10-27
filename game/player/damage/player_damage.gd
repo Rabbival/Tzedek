@@ -15,8 +15,8 @@ func _init(player: Player, config: PlayerDamageConfig) -> void:
 	_damage_causer = DamageCauser.from_config(damage_causer_config)
 
 	GlobalSignals.bullet_hit.connect(_on_bullet_hit)
-	player.player_dashing_signal().connect(_on_player_dash)
-	player.charge_fraction_updated_signal().connect(_on_charge_fraction_update)
+	player.signals().player_dashing.connect(_on_player_dash)
+	player.signals().charge_fraction_updated.connect(_on_charge_fraction_update)
 
 func _on_bullet_hit(bullet: Bullet, hit: Node3D) -> void:
 	if (

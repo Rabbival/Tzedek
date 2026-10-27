@@ -13,8 +13,8 @@ func _ready() -> void:
 	speed_showing_effect.emitting = false
 	
 func configure(player: Player) -> void:
-	player.charge_fraction_updated_signal().connect(_on_dash_charge_fraction_update)
-	player.player_dashing_signal().connect(_on_player_dash)
+	player.signals().charge_fraction_updated.connect(_on_dash_charge_fraction_update)
+	player.signals().player_dashing.connect(_on_player_dash)
 	_config = player.particle_emitter_config
 	
 func _on_dash_charge_fraction_update(fraction: float) -> void:

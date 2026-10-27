@@ -16,16 +16,23 @@ class_name Player
 var _movement: PlayerMovement = null
 var _damage: PlayerDamage = null
 var _stretcher: PlayerStretcher = null
+var _signals: PlayerSignals = null
 
 func _ready() -> void:
+	_signals = PlayerSignals.new()
 	_movement = PlayerMovement.new(
 		self, 
 		movement_config,
 	)
+	_signals.charge_fraction_updated = _movement._dash_manager.charge_fraction_updated
+	_signals.player_dashing = _movement._dash_manager.player_dashing
+	
 	_damage = PlayerDamage.new(
 		self, 
 		damage_config
 	)
+	_signals.player_took_damage = _damage._damage_taker.took_damage
+	
 	_stretcher = PlayerStretcher.new(
 		self, 
 		player_stretch_config
@@ -45,12 +52,10 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	_movement.handle_physics_process(delta)
+	
 
 func damage_causer() -> DamageCauser:
 	return _damage._damage_causer
 
-func charge_fraction_updated_signal() -> Signal:
-	return _movement._dash_manager.charge_fraction_updated
-
-func player_dashing_signal() -> Signal:
-	return _movement._dash_manager.player_dashing
+func signals() -> PlayerSignals:
+	return _signals
