@@ -8,6 +8,7 @@
 points = PackedVector3Array(0, 1.6, 0, -1, -1.2, 0, -0.7, 0.3, 0, 0.7, 0.3, 0, 1, -1.2, 0)
 
 [node name="TestEnemyBullet" type="Area3D" unique_id=396991328 node_paths=PackedStringArray("mesh")]
+collision_layer = 6
 script = ExtResource("1_17uua")
 mesh = NodePath("Mesh")
 speed = 1.0
