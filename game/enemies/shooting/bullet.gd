@@ -3,17 +3,18 @@ class_name Bullet
 
 const SPEED_MULTIPLIER: float = 60.0
 
+signal bullet_hit(bullet: Bullet, hit: Node3D)
+
 @export var speed: float = 0.0
 @export var max_distance_coverage: float = 300.0
 @export var dissolve_duration: float = 1.0
 
-@export var area: Area3D = null
+@export var shape_cast: ShapeCast3D = null
 @export var mesh: MeshInstance3D = null
 
 var distance_covered: float = 0.0
 	
 func _ready() -> void:
-	area.body_entered.connect(_on_area_body_entered)
 	distance_covered = 0.0
 
 func _physics_process(time_delta: float) -> void:
@@ -22,17 +23,33 @@ func _physics_process(time_delta: float) -> void:
 	distance_covered += step_delta_size
 	if distance_covered > max_distance_coverage:
 		_dissolve_self()
+		
+	if shape_cast:
+		_handle_shape_cast(step_delta_size)
 
-func _on_area_body_entered(_body: Node3D) -> void:
-	print("woah")
+func _handle_shape_cast(step_delta_size: float) -> void:
+	shape_cast.target_position.y = -step_delta_size
+
+	var hits := shape_cast.collision_result
 	
-	_dissolve_self()
+#	DEBUG
+	print(hits)
+	
+	for hit in hits:
+		var collider = hit.collider
+		if collider is Node3D:
+			print("nam: ", collider.name)
+			
+			bullet_hit.emit(self, collider)
+			
+	if !hits.is_empty():
+		_dissolve_self()
 	
 func _dissolve_self() -> void:
-	if !area:
+	if !shape_cast:
 		return
 		
-	area.queue_free()
+	shape_cast.queue_free()
 
 	var mesh_material = mesh.mesh.surface_get_material(0)
 	if mesh_material is StandardMaterial3D:

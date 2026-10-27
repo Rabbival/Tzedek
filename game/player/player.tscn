@@ -127,8 +127,7 @@ emission_energy_multiplier = 0.5
 material = SubResource("StandardMaterial3D_j0mij")
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
-margin = 0.1
-points = PackedVector3Array(0, 0, 2, 1.2, 0, -2.5, 0, 0, -3.5, -1.2, 0, -2.5)
+points = PackedVector3Array(0, 2, -1, 1.2, -2.5, -1, 0, -3.5, -1, -1.2, -2.5, -1, 0, 2, 1, 1.2, -2.5, 1, 0, -3.5, 1, -1.2, -2.5, 1)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_anr75"]
 points = PackedVector3Array(0, 5, 0, -2.3, -1.2, 0, 0, -3.7, 0, 2.3, -1.2, 0)
@@ -189,11 +188,11 @@ process_material = SubResource("ParticleProcessMaterial_ts7x6")
 draw_pass_1 = SubResource("BoxMesh_56pq6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1965576617]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_4u27x")
 debug_color = Color(0, 0.6901961, 0.64705884, 1)
 
 [node name="ForceField" type="Area3D" parent="." unique_id=1334948346 node_paths=PackedStringArray("mesh")]
+visible = false
 collision_mask = 2
 script = ExtResource("5_5fytw")
 mesh = NodePath("fieldMesh")
