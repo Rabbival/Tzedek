@@ -74,7 +74,9 @@ func _fire_roll_revert_tween() -> void:
 	_ongoing_rotation.tween_callback(func(): _ongoing_rotation = null)
 
 func _set_mesh_y_rotation(value: float) -> void:
-	_player.mesh.rotation.y = value
+	if _player:
+		_player.mesh.rotation.y = value
 	
 func _set_player_z_rotation(value: float) -> void:
-	_player.rotation.z = value
+	if _player:
+		_player.rotation.z = value

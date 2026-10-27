@@ -68,7 +68,11 @@ func _apply_velocities(charge_fraction: float) -> void:
 func _push_back_intersecting_areas(push_velocity: Vector3) -> void:
 	for intersecting_area in _player.force_field.get_overlapping_areas():
 		if intersecting_area is TriggerCollider:
-			intersecting_area.request_velocity_application(push_velocity)
+			var area_push_velocity = push_velocity
+			var delta_from_trigger = intersecting_area.global_position - _player.global_position
+			if delta_from_trigger.angle_to(push_velocity) > PI/2:
+				area_push_velocity *= -1 
+			intersecting_area.request_velocity_application(area_push_velocity)
 	
 func _on_velocity_applier_finished(_applier: PulseVelocityApplier) -> void:
 	_active_velocity_applier_count -= 1

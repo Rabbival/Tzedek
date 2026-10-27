@@ -65,7 +65,8 @@ func _fire_stretch_tween(
 	_ongoing_stretch_tween.tween_callback(on_tween_end)
 	
 func _set_player_stretch(value: float) -> void:
-	_player.scale.y = value
+	if _player:
+		_player.scale.y = value
 	
 func _clean_ongoing_stretch_tween() -> void:
 	_ongoing_stretch_tween = null
