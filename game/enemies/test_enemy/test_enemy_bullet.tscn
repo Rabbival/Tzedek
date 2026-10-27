@@ -4,19 +4,17 @@
 [ext_resource type="ArrayMesh" uid="uid://dtpuk3x3qlttb" path="res://assets/meshes/test_enemy_bullet.res" id="2_ommbe"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_g55rb"]
-points = PackedVector3Array(0, 2.6, 0, -0.7, 1, 0, -1, -0.2, 0, 1, -0.2, 0, 0.7, 1, 0)
+points = PackedVector3Array(0, 1.6, 0, -1, -1.2, 0, -0.7, 0.3, 0, 0.7, 0.3, 0, 1, -1.2, 0)
 
-[node name="TestEnemyBullet" type="Node3D" unique_id=198354908 node_paths=PackedStringArray("shape_cast", "mesh")]
+[node name="TestEnemyBullet" type="Area3D" unique_id=396991328 node_paths=PackedStringArray("mesh")]
 script = ExtResource("1_17uua")
 speed = 1.0
-shape_cast = NodePath("ShapeCast3D")
 mesh = NodePath("Mesh")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=537677639]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
 mesh = ExtResource("2_ommbe")
 
-[node name="ShapeCast3D" type="ShapeCast3D" parent="." unique_id=1452877940]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1096199814]
 shape = SubResource("ConvexPolygonShape3D_g55rb")
-collide_with_areas = true
-debug_shape_custom_color = Color(1, 0, 0, 1)
+debug_color = Color(0.9951796, 0, 0.20163357, 1)
