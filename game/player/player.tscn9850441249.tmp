@@ -1,0 +1,217 @@
+[gd_scene format=3 uid="uid://cfs5f6dexr1xl"]
+
+[ext_resource type="Script" uid="uid://pu1ho0kwh4ro" path="res://game/player/player.gd" id="1_wobib"]
+[ext_resource type="Resource" uid="uid://i2viugaxjpwb" path="res://game/player/movement/movement_config/player_movement_config.tres" id="2_8soms"]
+[ext_resource type="Resource" uid="uid://d3042ecjiqmsd" path="res://game/player/damage/damage_configs/player_damage_config.tres" id="3_a4w0n"]
+[ext_resource type="Resource" uid="uid://cyt4sjmyf7e78" path="res://game/player/force_field/player_force_field_config.tres" id="4_anr75"]
+[ext_resource type="ArrayMesh" uid="uid://dbdqqvtmrcaku" path="res://assets/meshes/player_mesh.res" id="5_4ste8"]
+[ext_resource type="Script" uid="uid://bcqkxqia6hjv2" path="res://game/player/force_field/player_force_field.gd" id="5_5fytw"]
+[ext_resource type="Resource" uid="uid://cjcqhv6byuxjy" path="res://game/player/visualizers/particle_emitter/player_particle_emitter_config.tres" id="5_5ghna"]
+[ext_resource type="Script" uid="uid://bgp5bdktr07sj" path="res://game/player/visualizers/particle_emitter/player_particle_emitter.gd" id="6_epvkq"]
+[ext_resource type="Resource" uid="uid://iv1wrmwbbynj" path="res://game/player/visualizers/stretching/player_stretch_config.tres" id="6_j0mij"]
+[ext_resource type="ArrayMesh" uid="uid://vk2lwilk0h3h" path="res://assets/meshes/player_force_field.res" id="7_anr75"]
+[ext_resource type="Script" uid="uid://ygrcw22vpxli" path="res://target_tracking/trackable.gd" id="11_gb4gm"]
+
+[sub_resource type="Curve" id="Curve_anr75"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_epvkq"]
+curve = SubResource("Curve_anr75")
+
+[sub_resource type="Gradient" id="Gradient_anr75"]
+offsets = PackedFloat32Array(0.00477327, 0.12649165, 0.46300715, 0.5704057, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.2901961, 1, 1, 1, 1, 1, 1, 1, 0.62352943, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_anr75"]
+gradient = SubResource("Gradient_anr75")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g55rb"]
+emission_shape = 2
+emission_sphere_radius = 6.0
+angle_curve = SubResource("CurveTexture_epvkq")
+use_rotation_3d = true
+rotation_3d_min = Vector3(-180, -180, -180)
+rotation_3d_max = Vector3(180, 180, 180)
+orbit_velocity_min = 5.0000005
+orbit_velocity_max = 10.000001
+radial_velocity_min = -30.000021
+radial_velocity_max = -20.000021
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = -2.2351742e-06
+radial_accel_min = -40.0
+radial_accel_max = -30.000002
+tangential_accel_min = 9.999997
+tangential_accel_max = 19.999998
+scale_min = 2.0
+scale_max = 8.0
+color = Color(0.40392157, 0.7137255, 0.6862745, 1)
+color_ramp = SubResource("GradientTexture1D_anr75")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = -2.2351742e-08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_anr75"]
+transparency = 1
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(0.32941177, 0.5882353, 0.5294118, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3bm3n"]
+material = SubResource("StandardMaterial3D_anr75")
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="Gradient" id="Gradient_5ghna"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.059808612, 0.098086126, 0.7033493)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.4627451, 1, 1, 1, 0.3529412, 1, 1, 1, 0.07058824)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5ghna"]
+gradient = SubResource("Gradient_5ghna")
+
+[sub_resource type="Curve" id="Curve_5ghna"]
+_data = [Vector2(0, 0.875), 0.0, 0.8372581, 0, 0, Vector2(0.6353591, 0.4237805), -1.9701853, -1.9701853, 0, 0, Vector2(1, 0.1258741), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_m3lsa"]
+curve = SubResource("Curve_5ghna")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fhvbv"]
+gravity = Vector3(0, 0, 0)
+scale_min = 1.1999999
+scale_max = 1.1999999
+scale_curve = SubResource("CurveTexture_m3lsa")
+color = Color(0.13725491, 0.22352941, 0.22352941, 1)
+color_ramp = SubResource("GradientTexture1D_5ghna")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_63s42"]
+transparency = 1
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(0.21960784, 0.38039216, 0.37254903, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_aklpw"]
+material = SubResource("StandardMaterial3D_63s42")
+size = Vector2(1.6, 1.6)
+orientation = 2
+
+[sub_resource type="Gradient" id="Gradient_j0mij"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.10483871, 0.94258374)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_j0mij"]
+gradient = SubResource("Gradient_j0mij")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ts7x6"]
+use_rotation_3d = true
+rotation_3d_min = Vector3(-180, -180, -180)
+rotation_3d_max = Vector3(180, 180, 180)
+direction = Vector3(0, -1, 0)
+spread = 28.0
+initial_velocity_min = 20.0
+initial_velocity_max = 30.0
+scale_min = 0.19999999
+scale_max = 0.59999996
+color = Color(0.50980395, 0.7921569, 0.7176471, 0.6431373)
+color_ramp = SubResource("GradientTexture1D_j0mij")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j0mij"]
+transparency = 1
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(0.80784315, 0.8901961, 0.77254903, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_56pq6"]
+material = SubResource("StandardMaterial3D_j0mij")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
+points = PackedVector3Array(0, 2, -1, 1.2, -2.5, -1, 0, -3.5, -1, -1.2, -2.5, -1, 0, 2, 1, 1.2, -2.5, 1, 0, -3.5, 1, -1.2, -2.5, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_anr75"]
+points = PackedVector3Array(0, 5, 0, -2.3, -1.2, 0, 0, -3.7, 0, 2.3, -1.2, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gb4gm"]
+size = Vector3(20, 20, 1)
+
+[node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "particle_emitter", "mesh")]
+collision_mask = 6
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+motion_mode = 1
+script = ExtResource("1_wobib")
+movement_config = ExtResource("2_8soms")
+damage_config = ExtResource("3_a4w0n")
+force_field_config = ExtResource("4_anr75")
+particle_emitter_config = ExtResource("5_5ghna")
+player_stretch_config = ExtResource("6_j0mij")
+force_field = NodePath("ForceField")
+particle_emitter = NodePath("ParticleEmitter")
+mesh = NodePath("PlayerMesh")
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=822946573]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("5_4ste8")
+
+[node name="ParticleEmitter" type="Node3D" parent="." unique_id=1473818883 node_paths=PackedStringArray("dash_charge_effect", "dash_trail_effect", "speed_showing_effect")]
+script = ExtResource("6_epvkq")
+dash_charge_effect = NodePath("DashChargeEffect")
+dash_trail_effect = NodePath("DashTrailEffect")
+speed_showing_effect = NodePath("SpeedShowingParticles")
+
+[node name="DashChargeEffect" type="GPUParticles3D" parent="ParticleEmitter" unique_id=1503005835]
+emitting = false
+amount = 20
+lifetime = 0.2
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_g55rb")
+draw_pass_1 = SubResource("BoxMesh_3bm3n")
+
+[node name="DashTrailEffect" type="GPUParticles3D" parent="ParticleEmitter" unique_id=594009486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8704822, 0)
+emitting = false
+amount = 300
+lifetime = 0.1
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_fhvbv")
+draw_pass_1 = SubResource("PlaneMesh_aklpw")
+
+[node name="SpeedShowingParticles" type="GPUParticles3D" parent="ParticleEmitter" unique_id=33654960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9670324, 0)
+emitting = false
+amount = 20
+lifetime = 0.24
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_ts7x6")
+draw_pass_1 = SubResource("BoxMesh_56pq6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1965576617]
+shape = SubResource("ConvexPolygonShape3D_4u27x")
+debug_color = Color(0, 0.6901961, 0.64705884, 1)
+
+[node name="ForceField" type="Area3D" parent="." unique_id=1334948346 node_paths=PackedStringArray("mesh")]
+collision_mask = 2
+script = ExtResource("5_5fytw")
+mesh = NodePath("fieldMesh")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="ForceField" unique_id=1863769149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.70306396, 0)
+shape = SubResource("ConvexPolygonShape3D_anr75")
+debug_color = Color(0.8392157, 0.827451, 0, 1)
+
+[node name="fieldMesh" type="MeshInstance3D" parent="ForceField" unique_id=815238606]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("7_anr75")
+
+[node name="Trackable" type="Area3D" parent="." unique_id=1552743475]
+collision_layer = 8
+collision_mask = 16
+script = ExtResource("11_gb4gm")
+metadata/_custom_type_script = "uid://ygrcw22vpxli"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trackable" unique_id=1510512361]
+shape = SubResource("BoxShape3D_gb4gm")
+debug_color = Color(0, 0.6, 0.69803923, 0.6627451)

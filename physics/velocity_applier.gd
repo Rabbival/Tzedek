@@ -6,6 +6,7 @@ signal velocity_applier_finished(applier: PulseVelocityApplier)
 var _target: PhysicsBody3D = null
 var _initial_velocity: Vector3 = Vector3.ZERO
 var _existence_duration: float = 0.0
+var _slope_power: float = 1.0
 var _local: bool = false
 
 var _passed_time: float = 0.0
@@ -14,11 +15,13 @@ func _init(
 	target: PhysicsBody3D,
 	initial_velocity: Vector3,
 	existence_duration: float,
+	slope_power: float,
 	local: bool
 ) -> void:
 	_target = target
 	_initial_velocity = initial_velocity
 	_existence_duration = existence_duration
+	_slope_power = slope_power
 	_local = local
 	
 	_passed_time = 0.0
@@ -34,7 +37,7 @@ func _physics_process(delta: float) -> void:
 		
 	_passed_time += clampf(delta, 0.0, _existence_duration)
 	var time_percentage_left := (_existence_duration - _passed_time) / _existence_duration
-	var tick_velocity = time_percentage_left * _initial_velocity
+	var tick_velocity = pow(time_percentage_left, _slope_power) * _initial_velocity
 	if _local:
 		tick_velocity = _rotate_by_target_direction(tick_velocity)
 	_target.velocity += tick_velocity

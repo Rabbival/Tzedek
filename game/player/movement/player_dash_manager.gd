@@ -50,17 +50,22 @@ func _dash_forward() -> void:
 	)
 	
 func _apply_velocities(charge_fraction: float) -> void:
-	var dash_velocity := charge_fraction * _config.full_dash_velocity * _player.transform.basis.y
+	var dash_velocity_size := charge_fraction * _config.full_dash_velocity
 	var velocity_applier := PulseVelocityApplier.new(
 		_player, 
-		dash_velocity, 
+		dash_velocity_size * Vector3.UP, 
 		_config.dash_duration, 
-		false
+		_config.dash_slope_power,
+		true
 	)
 	_active_velocity_applier_count += 1
 	velocity_applier.velocity_applier_finished.connect(_on_velocity_applier_finished)
 	Game.get_level().add_child(velocity_applier)
-	_push_back_intersecting_areas(-dash_velocity * _config.dash_start_push_back_multiplier)
+	_push_back_intersecting_areas(
+		-dash_velocity_size 
+		* _player.transform.basis.y
+		* _config.dash_start_push_back_multiplier
+	)
 	
 func _push_back_intersecting_areas(push_velocity: Vector3) -> void:
 	for intersecting_area in _player.force_field.get_overlapping_areas():
