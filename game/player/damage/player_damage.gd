@@ -2,14 +2,14 @@ class_name PlayerDamage
 
 var _damage_taker: DamageTaker = null
 var _damage_causer: DamageCauser = null
-var _max_damage: int = 0
+var _config: PlayerDamageConfig = PlayerDamageConfig.new()
 
 var _player: Player = null
 
 func _init(player: Player, config: PlayerDamageConfig) -> void:
 	_player = player
 	_damage_taker = DamageTaker.from_config(config.damage_taker)
-	_max_damage = config.max_damage
+	_config = config
 	
 	var damage_causer_config = DamageCauserConfig.new(0, config.damage_layers)
 	_damage_causer = DamageCauser.from_config(damage_causer_config)
@@ -27,12 +27,15 @@ func _on_bullet_hit(bullet: Bullet, hit: Node3D) -> void:
 		_damage_taker.take_damage(bullet.get_damage_causer())
 
 func _on_player_dash(fraction: float) -> void:
-	_damage_causer._damage = int(float(_max_damage) * fraction)
+	_damage_causer._damage = int(float(_config.max_damage) * fraction)
 	_damage_taker.set_active(false)
 
 func _on_charge_fraction_update(fraction: float) -> void:
-	if fraction > 0.0:
-		return 
-		
-	_damage_causer._damage = 0
-	_damage_taker.set_active(true)
+	match fraction:
+		var f when f <= 0.0:
+			_damage_causer._damage = 0
+			_damage_taker.set_active(true)
+		var f when f >= _config.charged_enough_to_shield:
+			_damage_taker.set_active(false)
+		_:
+			return
