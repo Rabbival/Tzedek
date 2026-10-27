@@ -43,7 +43,7 @@ func _fire_rotation_tween(normalized_direction: Vector2) -> void:
 	_ongoing_rotation.set_ease(Tween.EASE_OUT)
 	_ongoing_rotation.tween_method(
 		_set_player_z_rotation, 
-		_player.rotation.z, 
+		current_rotation, 
 		current_rotation + angle_delta, 
 		tween_duration
 	)
