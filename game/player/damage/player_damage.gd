@@ -20,7 +20,7 @@ func _init(player: Player, config: PlayerDamageConfig) -> void:
 
 func _on_bullet_hit(bullet: Bullet, hit: Node3D) -> void:
 	if (
-		_damage_taker.active() 
+		_damage_taker.is_active() 
 		and hit is Player 
 		and hit == _player
 	):
@@ -28,9 +28,11 @@ func _on_bullet_hit(bullet: Bullet, hit: Node3D) -> void:
 
 func _on_player_dash(fraction: float) -> void:
 	_damage_causer._damage = int(float(_max_damage) * fraction)
+	_damage_taker.set_active(false)
 
 func _on_charge_fraction_update(fraction: float) -> void:
 	if fraction > 0.0:
 		return 
 		
 	_damage_causer._damage = 0
+	_damage_taker.set_active(true)

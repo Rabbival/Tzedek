@@ -7,7 +7,6 @@
 
 [resource]
 script = ExtResource("1_qpmx5")
-velocity_damp_factor = 0.93
 dash_config = ExtResource("1_sffds")
 pull_to_center_config = ExtResource("1_hg4xh")
 mouse_follow_config = ExtResource("2_qvc2u")

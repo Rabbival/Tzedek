@@ -66,5 +66,8 @@ func dead() -> bool:
 func get_max_health() -> int:
 	return _max_health
 
-func active() -> bool:
+func is_active() -> bool:
 	return _active
+	
+func set_active(new_active: bool) -> void:
+	_active = new_active
