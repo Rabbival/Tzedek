@@ -22,7 +22,10 @@ func _ready() -> void:
 		self, 
 		movement_config,
 	)
-	_damage = PlayerDamage.new(damage_config)
+	_damage = PlayerDamage.new(
+		self, 
+		damage_config
+	)
 	_stretcher = PlayerStretcher.new(
 		self, 
 		player_stretch_config

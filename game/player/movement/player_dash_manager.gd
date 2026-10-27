@@ -45,7 +45,6 @@ func handle_physics_process(_delta: float) -> void:
 func _dash_forward() -> void:
 	var charge_fraction := _dash_charge_time / _config.time_to_full_charge
 	_apply_velocities(charge_fraction)
-	_player._damage.set_damage_causer_by_fraction(charge_fraction)
 	player_dashing.emit(charge_fraction)
 	TimeScaleManager.time_scale_request.emit(
 		TimeScaleManager.DEFAULT_TIME_SCALE, 
@@ -77,7 +76,6 @@ func _push_back_intersecting_areas(push_velocity: Vector3) -> void:
 func _on_velocity_applier_finished(_applier: PulseVelocityApplier) -> void:
 	_active_velocity_applier_count -= 1
 	if _active_velocity_applier_count == 0:
-		_player._damage.reset_damage_causer()
 		charge_fraction_updated.emit(0.0)
 	
 func handle_input(event: InputEvent) -> void:
