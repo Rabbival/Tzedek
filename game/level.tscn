@@ -36,6 +36,7 @@ script = ExtResource("4_a2xg8")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=400395336]
+sky_mode = 1
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1690187592 node_paths=PackedStringArray("follow_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 1)
