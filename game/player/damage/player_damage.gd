@@ -4,15 +4,27 @@ var _damage_taker: DamageTaker = null
 var _damage_causer: DamageCauser = null
 var _max_damage: int = 0
 
-func _init(_player: Player, config: PlayerDamageConfig) -> void:
+var _player: Player = null
+
+func _init(player: Player, config: PlayerDamageConfig) -> void:
+	_player = player
 	_damage_taker = DamageTaker.from_config(config.damage_taker)
 	_max_damage = config.max_damage
 	
 	var damage_causer_config = DamageCauserConfig.new(0, config.damage_layers)
 	_damage_causer = DamageCauser.from_config(damage_causer_config)
 
-	_player.player_dashing_signal().connect(_on_player_dash)
-	_player.charge_fraction_updated_signal().connect(_on_charge_fraction_update)
+	GlobalSignals.bullet_hit.connect(_on_bullet_hit)
+	player.player_dashing_signal().connect(_on_player_dash)
+	player.charge_fraction_updated_signal().connect(_on_charge_fraction_update)
+
+func _on_bullet_hit(bullet: Bullet, hit: Node3D) -> void:
+	if (
+		_damage_taker.active() 
+		and hit is Player 
+		and hit == _player
+	):
+		_damage_taker.take_damage(bullet.get_damage_causer())
 
 func _on_player_dash(fraction: float) -> void:
 	_damage_causer._damage = int(float(_max_damage) * fraction)

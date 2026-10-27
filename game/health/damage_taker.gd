@@ -12,19 +12,27 @@ var _max_health: int = 0
 var _current_health: int = 0
 
 var _damage_layers: int = 0
+var _active: bool = true
 
-
-func _init(max_health: int, damage_layers: int) -> void:
+func _init(
+	max_health: int, 
+	damage_layers: int,
+	starts_active: bool
+) -> void:
 	_max_health = max(0, max_health)
 	_current_health = _max_health
-	
+	_active = starts_active
 	_damage_layers = damage_layers
 	
 static func from_config(config: DamageTakerConfig) -> DamageTaker:
 	var summed_layers = 0
 	for layer in config.damage_layers:
 		summed_layers += layer
-	return DamageTaker.new(config.max_health, summed_layers)
+	return DamageTaker.new(
+		config.max_health, 
+		summed_layers,
+		config.starts_active
+	)
 
 func take_damage(
 	from: DamageCauser, 
@@ -57,3 +65,6 @@ func dead() -> bool:
 
 func get_max_health() -> int:
 	return _max_health
+
+func active() -> bool:
+	return _active
