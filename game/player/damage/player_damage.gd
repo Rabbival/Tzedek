@@ -1,6 +1,7 @@
 class_name PlayerDamage
 
 signal toggled_damage_taker_active(active: bool)
+signal player_done_dying
 
 var _player: Player = null
 var _config: PlayerDamageConfig = PlayerDamageConfig.new()
@@ -28,6 +29,7 @@ func _init(player: Player, config: PlayerDamageConfig) -> void:
 	player.signals().player_dashing.connect(_on_player_dash)
 	player.signals().charge_fraction_updated.connect(_on_charge_fraction_update)
 	_damage_taker.took_damage.connect(_freeze_time_on_damage)
+	_damage_taker.killed.connect(_on_player_death)
 
 func _on_bullet_hit(bullet: Bullet, hit: Node3D) -> void:
 	if (
@@ -64,3 +66,15 @@ func _freeze_time_on_damage(
 	TimeScaleManager.time_freeze_request.emit(
 		_config.time_freeze_on_player_taking_hit
 	)
+	
+func _on_player_death(_killed_by: DamageCauser) -> void:
+	_player.dead = true
+	
+	var delay_timer = Timer.new()
+	Game.get_level().add_child(delay_timer)
+	delay_timer.wait_time = _config.player_death_duration
+	delay_timer.start()
+	delay_timer.timeout.connect(_declare_player_done_dying)
+	
+func _declare_player_done_dying() -> void:
+	player_done_dying.emit()

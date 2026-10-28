@@ -4,5 +4,4 @@
 
 [resource]
 script = ExtResource("1_psbwq")
-dash_duration = 0.2
 metadata/_custom_type_script = "uid://7wkt8j8lohwd"

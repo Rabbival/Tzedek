@@ -20,21 +20,13 @@ var _damage: PlayerDamage = null
 var _stretcher: PlayerStretcher = null
 var _signals: PlayerSignals = null
 
+var dead = false
+
 func _ready() -> void:
 	_signals = PlayerSignals.new()
-	_movement = PlayerMovement.new(
-		self, 
-		movement_config,
-	)
-	_signals.charge_fraction_updated = _movement._dash_manager.charge_fraction_updated
-	_signals.player_dashing = _movement._dash_manager.player_dashing
 	
-	_damage = PlayerDamage.new(
-		self, 
-		damage_config
-	)
-	_signals.player_took_damage = _damage._damage_taker.took_damage
-	_signals.toggled_damage_taker_active = _damage.toggled_damage_taker_active
+	_spawn_movement_and_connect_signals()
+	_spawn_damage_and_connect_signals()
 	
 	_stretcher = PlayerStretcher.new(
 		self, 
@@ -53,6 +45,26 @@ func _ready() -> void:
 		_signals,
 		player_shield_config
 	)
+	
+	dead = false
+
+func _spawn_movement_and_connect_signals() -> void:
+	_movement = PlayerMovement.new(
+		self, 
+		movement_config,
+	)
+	_signals.charge_fraction_updated = _movement._dash_manager.charge_fraction_updated
+	_signals.player_dashing = _movement._dash_manager.player_dashing
+
+func _spawn_damage_and_connect_signals() -> void:
+	_damage = PlayerDamage.new(
+		self, 
+		damage_config
+	)
+	_signals.player_took_damage = _damage._damage_taker.took_damage
+	_signals.player_killed = _damage._damage_taker.killed
+	_signals.toggled_damage_taker_active = _damage.toggled_damage_taker_active
+	_signals.player_done_dying = _damage.player_done_dying
 
 func _input(event: InputEvent) -> void:
 	if get_viewport().is_input_handled():
