@@ -172,6 +172,16 @@ vertex_color_use_as_albedo = true
 [sub_resource type="BoxMesh" id="BoxMesh_rqcxa"]
 material = SubResource("StandardMaterial3D_2mv0n")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gh012"]
+transparency = 1
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_2mv0n"]
+material = SubResource("StandardMaterial3D_gh012")
+
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
 points = PackedVector3Array(0, 2, -1, 1.2, -2.5, -1, 0, -3.5, -1, -1.2, -2.5, -1, 0, 2, 1, 1.2, -2.5, 1, 0, -3.5, 1, -1.2, -2.5, 1)
 
@@ -240,12 +250,13 @@ mesh = NodePath("PlayerMesh")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 mesh = ExtResource("5_4ste8")
 
-[node name="ParticleEmitter" type="Node3D" parent="." unique_id=158952969 node_paths=PackedStringArray("dash_charge_effect", "dash_trail_effect", "speed_showing_effect", "damage_debris_effect")]
+[node name="ParticleEmitter" type="Node3D" parent="." unique_id=158952969 node_paths=PackedStringArray("dash_charge_effect", "dash_trail_effect", "speed_showing_effect", "damage_debris_effect", "damage_energy_effect")]
 script = ExtResource("6_epvkq")
 dash_charge_effect = NodePath("MovementParticles/DashChargeEffect")
 dash_trail_effect = NodePath("MovementParticles/DashTrailEffect")
 speed_showing_effect = NodePath("MovementParticles/SpeedShowingParticles")
-damage_debris_effect = NodePath("DamageParticles")
+damage_debris_effect = NodePath("DamageParticles/Debris")
+damage_energy_effect = NodePath("DamageParticles/Energy")
 
 [node name="MovementParticles" type="Node3D" parent="ParticleEmitter" unique_id=2062217937]
 
@@ -275,13 +286,24 @@ local_coords = true
 process_material = SubResource("ParticleProcessMaterial_ts7x6")
 draw_pass_1 = SubResource("BoxMesh_56pq6")
 
-[node name="DamageParticles" type="GPUParticles3D" parent="ParticleEmitter" unique_id=1647366930]
+[node name="DamageParticles" type="Node3D" parent="ParticleEmitter" unique_id=718930396]
+
+[node name="Debris" type="GPUParticles3D" parent="ParticleEmitter/DamageParticles" unique_id=1647366930]
 emitting = false
 amount = 60
 lifetime = 0.3
 one_shot = true
+explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_3ep63")
 draw_pass_1 = SubResource("BoxMesh_rqcxa")
+
+[node name="Energy" type="GPUParticles3D" parent="ParticleEmitter/DamageParticles" unique_id=1040953910]
+visible = false
+emitting = false
+lifetime = 0.09999999999999999
+preprocess = 0.1
+explosiveness = 1.0
+draw_pass_1 = SubResource("BoxMesh_2mv0n")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1965576617]
 visible = false

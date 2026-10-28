@@ -6,7 +6,9 @@ class_name PlayerParticleEmitter
 @export var dash_trail_effect: GPUParticles3D = null
 @export var speed_showing_effect: GPUParticles3D = null
 
+@export_category("damage particle emitters")
 @export var damage_debris_effect: GPUParticles3D = null
+@export var damage_energy_effect: GPUParticles3D = null
 
 var _config: PlayerParticleEmitterConfig = null
 var _movement_particles: PlayerMovementParticles = null
@@ -27,5 +29,6 @@ func configure(
 	_damage_particles = PlayerDamageParticleEmitter.new(
 		signals,
 		config.damage_particles,
-		damage_debris_effect
+		damage_debris_effect,
+		damage_energy_effect
 	)

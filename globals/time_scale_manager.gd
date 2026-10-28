@@ -31,13 +31,14 @@ func _pause_time() -> void:
 	if _ongoing_time_scaler:
 		_ongoing_time_scaler.pause()
 	if _ongoing_unfreeze_timer:
-		_ongoing_unfreeze_timer.pause()
+		_ongoing_unfreeze_timer.paused = true
 	
 func _unpause_time() -> void:
 	if _ongoing_time_scaler:
 		_ongoing_time_scaler.play()
 	if _ongoing_unfreeze_timer:
-		_ongoing_unfreeze_timer.play()
+		_ongoing_unfreeze_timer.paused = false
+		_ongoing_unfreeze_timer.start(_ongoing_unfreeze_timer.time_left)
 	else:
 		Engine.time_scale = _time_scale_when_ongoing
 			
