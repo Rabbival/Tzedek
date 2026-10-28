@@ -27,8 +27,11 @@ func configure(
 	_config = config
 	
 	player.signals().charge_fraction_updated.connect(_on_charge_fraction_update)
+	player.signals().player_killed.connect(_on_player_killed)
+	
 	_mesh_material.set_shader_parameter(LIT_COLOR_NAME, _config.lit_color)
 	_mesh_material.set_shader_parameter(MAX_ALPHA_NAME, 0.0)
+	
 
 func _on_charge_fraction_update(factor: float) -> void:
 	var turning_off := factor <= 0.0
@@ -36,6 +39,15 @@ func _on_charge_fraction_update(factor: float) -> void:
 	if turning_off:
 		return
 	_mesh_material.set_shader_parameter(ENERGY_FACTOR_NAME, factor)
+
+func _on_player_killed(_damage_causer: DamageCauser) -> void:
+	player.signals().charge_fraction_updated.disconnect(_on_charge_fraction_update)
+	_disable_self.call_deferred()
+	_set_max_alpha(true)
+
+func _disable_self() -> void:
+	monitoring = false
+	monitorable = false
 
 func _set_max_alpha(turning_off: bool) -> void:
 	var target_alpha := 1.0

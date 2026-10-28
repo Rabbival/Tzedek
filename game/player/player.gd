@@ -14,13 +14,14 @@ class_name Player
 @export var particle_emitter: PlayerParticleEmitter = null
 @export var shield: PlayerShield = null
 @export var mesh: MeshInstance3D = null
+@export var collider: CollisionShape3D = null
 
 var _movement: PlayerMovement = null
 var _damage: PlayerDamage = null
 var _stretcher: PlayerStretcher = null
 var _signals: PlayerSignals = null
 
-var _dead = false
+var dead = false
 
 func _ready() -> void:
 	_signals = PlayerSignals.new()
@@ -46,7 +47,7 @@ func _ready() -> void:
 		player_shield_config
 	)
 	
-	_dead = false
+	dead = false
 
 func _spawn_movement_and_connect_signals() -> void:
 	_movement = PlayerMovement.new(
@@ -65,9 +66,11 @@ func _spawn_damage_and_connect_signals() -> void:
 	_signals.player_killed = _damage._damage_taker.killed
 	_signals.toggled_damage_taker_active = _damage.toggled_damage_taker_active
 	_signals.player_done_dying = _damage.player_done_dying
+	
+	_signals.player_killed.connect(_on_player_killed)
 
 func _input(event: InputEvent) -> void:
-	if _dead or get_viewport().is_input_handled():
+	if dead or get_viewport().is_input_handled():
 		return
 		
 	_movement.handle_input(event)
@@ -76,11 +79,25 @@ func _process(delta: float) -> void:
 	_movement.handle_process(delta)
 
 func _physics_process(delta: float) -> void:
+	if dead:
+		return
+		
 	_movement.handle_physics_process(delta)
 	
+func _on_player_killed(_by: DamageCauser) -> void:
+	dead = true 
+	mesh.visible = false
+	_disable_detection.call_deferred()
+	
+func _disable_detection() -> void:
+	collider.disabled = true
+
 
 func damage_causer() -> DamageCauser:
 	return _damage._damage_causer
 
 func signals() -> PlayerSignals:
 	return _signals
+
+func dying_duration() -> float:
+	return damage_config.player_death_duration

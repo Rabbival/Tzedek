@@ -26,11 +26,13 @@ func _on_player_took_damage(
 	to: DamageTaker,
 ) -> void:
 	var max_health = to.get_max_health()
-	var damage_ratio = float(damage_taken) / float(max_health)
-	var amount_ratio = minf(
-		damage_ratio * _config.amount_ratio_multiplier, 
-		1.0
-	)
+	var amount_ratio = 1.0
+	if !to.dead():
+		var damage_ratio = float(damage_taken) / float(max_health)
+		amount_ratio = minf(
+			damage_ratio * _config.amount_ratio_multiplier, 
+			1.0
+		)
 	
 	for effect in [_debris_effect, _energy_effect]:
 		effect.amount_ratio = amount_ratio

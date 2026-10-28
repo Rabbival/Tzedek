@@ -21,7 +21,7 @@ func handle_physics_process(_delta: float) -> void:
 		_rotate_to_look_at_mouse(Vec3.truncate(CustomCursor.global_position))
 
 func _rotate_to_look_at_mouse(mouse_position: Vector2):
-	if !_player or _player._dead:
+	if !_player or _player.dead:
 		return
 	
 	var target_direction := mouse_position - Vec3.truncate(_player.global_position)

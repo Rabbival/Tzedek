@@ -4,6 +4,7 @@ class_name PlayerShield
 const ALPHA_PARAMETER_NAME: String = "alpha"
 
 var _config: PlayerShieldConfig = null
+var _signals: PlayerSignals = null
 
 var _ongoing_fade_tween: Tween = null
 var _material: ShaderMaterial = null 
@@ -20,18 +21,29 @@ func configure(
 	signals: PlayerSignals,
 	config: PlayerShieldConfig
 ) -> void:
+	_signals = signals
 	_config = config
 	
 	signals.toggled_damage_taker_active.connect(
 		_on_damage_taker_active_toggle
 	)
+	signals.player_killed.connect(_on_player_killed)
+	
+func _on_player_killed(_damage_causer: DamageCauser) -> void:
+	_signals.toggled_damage_taker_active.disconnect(
+		_on_damage_taker_active_toggle
+	)
+	_fade_shield(false)
 
 func _on_damage_taker_active_toggle(active: bool) -> void:
+	_fade_shield(!active)
+	
+func _fade_shield(fade_in: bool) -> void:
 	if _ongoing_fade_tween:
 		_ongoing_fade_tween.kill()
 
 	var target_alpha = _config.max_shield_alpha
-	if active:
+	if !fade_in:
 		target_alpha = 0.0
 
 	_ongoing_fade_tween = Game.get_scene_tree().create_tween()
