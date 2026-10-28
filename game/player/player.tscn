@@ -174,8 +174,8 @@ material = SubResource("StandardMaterial3D_2mv0n")
 
 [sub_resource type="Gradient" id="Gradient_rqcxa"]
 interpolation_mode = 2
-offsets = PackedFloat32Array(0, 0.4030837, 0.5859031, 0.74449337, 0.8876652, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0.61960787, 0.61960787, 0.61960787, 0, 1, 1, 1, 0.72156864, 0.67058825, 0.67058825, 0.67058825, 0, 1, 1, 1, 0.34509805, 0, 0, 0, 0)
+offsets = PackedFloat32Array(0, 0.012903226, 0.4030837, 0.5859031, 0.74449337, 0.8876652, 1)
+colors = PackedColorArray(1, 1, 1, 0.21176471, 0.9843137, 0.9843137, 0.9843137, 1, 0.61960787, 0.61960787, 0.61960787, 0, 1, 1, 1, 0.72156864, 0.67058825, 0.67058825, 0.67058825, 0, 1, 1, 1, 0.34509805, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_qbk32"]
 gradient = SubResource("Gradient_rqcxa")
