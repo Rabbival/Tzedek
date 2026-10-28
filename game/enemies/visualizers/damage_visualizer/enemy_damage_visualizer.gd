@@ -34,13 +34,12 @@ func _on_level_set(level: Level) -> void:
 func _on_damage_taken(
 	damage_taken: int, 
 	_from: DamageCauser,
-	to: DamageTaker,
-	offset: Vector3
+	to: DamageTaker
 ) -> void:
 	var damage_ratio = 1.0
 	if !to.dead():
 		damage_ratio = float(damage_taken) / float(to.get_max_health())
-	_spawn_particles(damage_ratio, offset)
+	_spawn_particles(damage_ratio)
 	_flash_color(
 		_config.flash_color_on_hurt,
 		_config.damage_taken_flash_duration
@@ -51,13 +50,11 @@ func _on_damage_taken(
 	
 func _spawn_particles(
 	damage_ratio: float,
-	offset: Vector3
 ) -> void:
 	var debris = _create_debris_instance(damage_ratio)
 	var ring = _create_ring_instance(damage_ratio)
 	
 	for effect in [debris, ring]:
-		effect.position = offset
 		_mesh.add_child(effect)
 		effect.emitting = true
 		effect.finished.connect(_make_effect_free_callback(effect))

@@ -130,6 +130,48 @@ emission_energy_multiplier = 0.5
 [sub_resource type="BoxMesh" id="BoxMesh_56pq6"]
 material = SubResource("StandardMaterial3D_j0mij")
 
+[sub_resource type="Gradient" id="Gradient_3ep63"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.10151188, 0.7019438, 1)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3ep63"]
+gradient = SubResource("Gradient_3ep63")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3ep63"]
+emission_shape = 1
+emission_sphere_radius = 0.4
+use_rotation_3d = true
+rotation_3d_min = Vector3(-180, -180, -180)
+rotation_3d_max = Vector3(180, 180, 180)
+angular_velocity_min = 29.999983
+angular_velocity_max = 29.999983
+orbit_velocity_min = 1.0000001
+orbit_velocity_max = 5.0000005
+radial_velocity_min = 19.999977
+radial_velocity_max = 29.999977
+use_rotation_velocity_3d = true
+rotation_velocity_3d_min = Vector3(-720, -720, -720)
+rotation_velocity_3d_max = Vector3(720, 720, 720)
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -30.000002
+linear_accel_max = -20.000002
+radial_accel_min = -30.000002
+radial_accel_max = -20.000002
+tangential_accel_min = 9.999997
+tangential_accel_max = 19.999998
+scale_min = 0.29999998
+scale_max = 0.5
+color = Color(0.80574685, 0.94467646, 0.9036618, 1)
+color_ramp = SubResource("GradientTexture1D_3ep63")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2mv0n"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_rqcxa"]
+material = SubResource("StandardMaterial3D_2mv0n")
+
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
 points = PackedVector3Array(0, 2, -1, 1.2, -2.5, -1, 0, -3.5, -1, -1.2, -2.5, -1, 0, 2, 1, 1.2, -2.5, 1, 0, -3.5, 1, -1.2, -2.5, 1)
 
@@ -198,13 +240,16 @@ mesh = NodePath("PlayerMesh")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 mesh = ExtResource("5_4ste8")
 
-[node name="ParticleEmitter" type="Node3D" parent="." unique_id=1473818883 node_paths=PackedStringArray("dash_charge_effect", "dash_trail_effect", "speed_showing_effect")]
+[node name="ParticleEmitter" type="Node3D" parent="." unique_id=158952969 node_paths=PackedStringArray("dash_charge_effect", "dash_trail_effect", "speed_showing_effect", "damage_debris_effect")]
 script = ExtResource("6_epvkq")
-dash_charge_effect = NodePath("DashChargeEffect")
-dash_trail_effect = NodePath("DashTrailEffect")
-speed_showing_effect = NodePath("SpeedShowingParticles")
+dash_charge_effect = NodePath("MovementParticles/DashChargeEffect")
+dash_trail_effect = NodePath("MovementParticles/DashTrailEffect")
+speed_showing_effect = NodePath("MovementParticles/SpeedShowingParticles")
+damage_debris_effect = NodePath("DamageParticles")
 
-[node name="DashChargeEffect" type="GPUParticles3D" parent="ParticleEmitter" unique_id=1503005835]
+[node name="MovementParticles" type="Node3D" parent="ParticleEmitter" unique_id=2062217937]
+
+[node name="DashChargeEffect" type="GPUParticles3D" parent="ParticleEmitter/MovementParticles" unique_id=1503005835]
 emitting = false
 amount = 20
 lifetime = 0.2
@@ -212,7 +257,7 @@ local_coords = true
 process_material = SubResource("ParticleProcessMaterial_g55rb")
 draw_pass_1 = SubResource("BoxMesh_3bm3n")
 
-[node name="DashTrailEffect" type="GPUParticles3D" parent="ParticleEmitter" unique_id=594009486]
+[node name="DashTrailEffect" type="GPUParticles3D" parent="ParticleEmitter/MovementParticles" unique_id=594009486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8704822, 0)
 emitting = false
 amount = 300
@@ -221,7 +266,7 @@ fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_fhvbv")
 draw_pass_1 = SubResource("PlaneMesh_aklpw")
 
-[node name="SpeedShowingParticles" type="GPUParticles3D" parent="ParticleEmitter" unique_id=33654960]
+[node name="SpeedShowingParticles" type="GPUParticles3D" parent="ParticleEmitter/MovementParticles" unique_id=33654960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9670324, 0)
 emitting = false
 amount = 20
@@ -230,7 +275,16 @@ local_coords = true
 process_material = SubResource("ParticleProcessMaterial_ts7x6")
 draw_pass_1 = SubResource("BoxMesh_56pq6")
 
+[node name="DamageParticles" type="GPUParticles3D" parent="ParticleEmitter" unique_id=1647366930]
+emitting = false
+amount = 60
+lifetime = 0.3
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_3ep63")
+draw_pass_1 = SubResource("BoxMesh_rqcxa")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1965576617]
+visible = false
 shape = SubResource("ConvexPolygonShape3D_4u27x")
 debug_color = Color(0, 0.6901961, 0.64705884, 1)
 
@@ -241,6 +295,7 @@ mesh = NodePath("fieldMesh")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="ForceField" unique_id=1863769149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.70306396, 0)
+visible = false
 shape = SubResource("ConvexPolygonShape3D_anr75")
 debug_color = Color(0.8392157, 0.827451, 0, 1)
 
@@ -249,6 +304,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 mesh = SubResource("ArrayMesh_3ep63")
 
 [node name="Trackable" type="Area3D" parent="." unique_id=1552743475]
+visible = false
 collision_layer = 8
 collision_mask = 16
 script = ExtResource("11_gb4gm")

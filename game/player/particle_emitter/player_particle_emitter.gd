@@ -1,12 +1,16 @@
-extends Node3D
+extends Node
 class_name PlayerParticleEmitter
 
+@export_category("movement particle emitters")
 @export var dash_charge_effect: GPUParticles3D = null
 @export var dash_trail_effect: GPUParticles3D = null
 @export var speed_showing_effect: GPUParticles3D = null
 
+@export var damage_debris_effect: GPUParticles3D = null
+
 var _config: PlayerParticleEmitterConfig = null
 var _movement_particles: PlayerMovementParticles = null
+var _damage_particles: PlayerDamageParticleEmitter = null
 
 func configure(
 	signals: PlayerSignals, 
@@ -19,4 +23,9 @@ func configure(
 		dash_charge_effect,
 		dash_trail_effect,
 		speed_showing_effect
+	)
+	_damage_particles = PlayerDamageParticleEmitter.new(
+		signals,
+		config.damage_particles,
+		damage_debris_effect
 	)

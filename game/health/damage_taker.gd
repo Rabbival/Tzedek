@@ -4,7 +4,6 @@ signal took_damage(
 	damage_taken: int, 
 	from: DamageCauser, 
 	to: DamageTaker,
-	hit_offset: Vector3
 )
 signal killed(killed_by: DamageCauser)
 
@@ -35,8 +34,7 @@ static func from_config(config: DamageTakerConfig) -> DamageTaker:
 	)
 
 func take_damage(
-	from: DamageCauser, 
-	hit_offset: Vector3 = Vector3.ZERO
+	from: DamageCauser
 ) -> bool:
 	var damagable := _damagable_by(from)
 	if damagable:
@@ -50,8 +48,7 @@ func take_damage(
 			took_damage.emit(
 				damage_taken, 
 				from, 
-				self,
-				hit_offset
+				self
 			)
 			return true
 			
