@@ -1,8 +1,8 @@
 extends Resource
 class_name PlayerDashConfig
 
-@export var time_to_full_charge: float = 0.8
-@export var full_dash_velocity: float = 140.0
+@export var time_to_full_charge: float = 0.6
+@export var full_dash_velocity: float = 100.0
 @export var dash_duration: float = 0.24
 @export var time_scale_on_charge: float = 0.2
 @export var time_scaling_on_charge_duration: float = 0.4
