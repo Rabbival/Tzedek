@@ -2,11 +2,13 @@ class_name PlayerDamage
 
 signal toggled_damage_taker_active(active: bool)
 
-var _damage_taker: DamageTaker = null
-var _damage_causer: DamageCauser = null
+var _player: Player = null
 var _config: PlayerDamageConfig = PlayerDamageConfig.new()
 
-var _player: Player = null
+var _damage_taker: DamageTaker = null
+var _damage_causer: DamageCauser = null
+
+var _damage_flasher: PlayerDamageFlasher = null
 
 func _init(player: Player, config: PlayerDamageConfig) -> void:
 	_player = player
@@ -15,6 +17,12 @@ func _init(player: Player, config: PlayerDamageConfig) -> void:
 	
 	var damage_causer_config = DamageCauserConfig.new(0, config.damage_layers)
 	_damage_causer = DamageCauser.from_config(damage_causer_config)
+
+	_damage_flasher = PlayerDamageFlasher.new(
+		_player.mesh,
+		_damage_taker,
+		_config.flasher_config
+	)
 
 	GlobalSignals.bullet_hit.connect(_on_bullet_hit)
 	player.signals().player_dashing.connect(_on_player_dash)
