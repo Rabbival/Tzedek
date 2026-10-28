@@ -20,7 +20,7 @@ var _damage: PlayerDamage = null
 var _stretcher: PlayerStretcher = null
 var _signals: PlayerSignals = null
 
-var dead = false
+var _dead = false
 
 func _ready() -> void:
 	_signals = PlayerSignals.new()
@@ -46,7 +46,7 @@ func _ready() -> void:
 		player_shield_config
 	)
 	
-	dead = false
+	_dead = false
 
 func _spawn_movement_and_connect_signals() -> void:
 	_movement = PlayerMovement.new(
@@ -67,7 +67,7 @@ func _spawn_damage_and_connect_signals() -> void:
 	_signals.player_done_dying = _damage.player_done_dying
 
 func _input(event: InputEvent) -> void:
-	if get_viewport().is_input_handled():
+	if _dead or get_viewport().is_input_handled():
 		return
 		
 	_movement.handle_input(event)

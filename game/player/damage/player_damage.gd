@@ -68,7 +68,7 @@ func _freeze_time_on_damage(
 	)
 	
 func _on_player_death(_killed_by: DamageCauser) -> void:
-	_player.dead = true
+	_player._dead = true
 	
 	var delay_timer = Timer.new()
 	Game.get_level().add_child(delay_timer)
