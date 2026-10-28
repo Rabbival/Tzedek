@@ -46,11 +46,11 @@ func _ready() -> void:
 		force_field_config
 	)
 	particle_emitter.configure(
-		self,
+		_signals,
 		particle_emitter_config
 	)
 	shield.configure(
-		self,
+		_signals,
 		player_shield_config
 	)
 

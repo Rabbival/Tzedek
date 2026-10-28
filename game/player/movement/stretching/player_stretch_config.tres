@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="PlayerStretchConfig" format=3 uid="uid://iv1wrmwbbynj"]
 
-[ext_resource type="Script" uid="uid://bqivglk5s6xqo" path="res://game/player/visualizers/stretching/player_stretch_config.gd" id="1_sbqnt"]
+[ext_resource type="Script" uid="uid://bqivglk5s6xqo" path="res://game/player/movement/stretching/player_stretch_config.gd" id="1_sbqnt"]
 
 [resource]
 script = ExtResource("1_sbqnt")

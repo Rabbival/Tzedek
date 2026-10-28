@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PlayerMovementParticlesConfig" format=3 uid="uid://cq8ugseueleip"]
+
+[ext_resource type="Script" uid="uid://dogc43cvso5d2" path="res://game/player/movement/particles/player_movement_particles_config.gd" id="1_vbai6"]
+
+[resource]
+script = ExtResource("1_vbai6")
+metadata/_custom_type_script = "uid://dogc43cvso5d2"

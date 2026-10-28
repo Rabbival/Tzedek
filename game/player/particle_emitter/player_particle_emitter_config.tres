@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PlayerParticleEmitterConfig" format=3 uid="uid://cjcqhv6byuxjy"]
+
+[ext_resource type="Resource" uid="uid://cq8ugseueleip" path="res://game/player/movement/particles/player_movement_particles_config.tres" id="1_uhquq"]
+[ext_resource type="Script" uid="uid://cjw6uf4s65rgx" path="res://game/player/particle_emitter/player_particle_emitter_config.gd" id="2_g6pgi"]
+
+[resource]
+script = ExtResource("2_g6pgi")
+movement_particles = ExtResource("1_uhquq")
+metadata/_custom_type_script = "uid://cjw6uf4s65rgx"

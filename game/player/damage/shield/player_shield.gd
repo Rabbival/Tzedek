@@ -17,18 +17,18 @@ func _ready() -> void:
 	_set_shader_alpha(0.0)
 		
 func configure(
-	player: Player,
+	signals: PlayerSignals,
 	config: PlayerShieldConfig
 ) -> void:
 	_config = config
 	
-	player.signals().toggled_damage_taker_active.connect(
+	signals.toggled_damage_taker_active.connect(
 		_on_damage_taker_active_toggle
 	)
 
 func _on_damage_taker_active_toggle(active: bool) -> void:
 	if _ongoing_fade_tween:
-		_ongoing_fade_tween.queue_free()
+		_ongoing_fade_tween.kill()
 
 	var target_alpha = _config.max_shield_alpha
 	if active:

@@ -1,5 +1,5 @@
 extends Resource
-class_name PlayerParticleEmitterConfig
+class_name PlayerMovementParticlesConfig
 
 @export var min_dash_charge_amount_ratio: float = 0.1
 @export var max_dash_charge_fraction: float = 0.94
