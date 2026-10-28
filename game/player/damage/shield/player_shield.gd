@@ -9,6 +9,8 @@ var _ongoing_fade_tween: Tween = null
 var _material: ShaderMaterial = null 
 
 func _ready() -> void:
+	visible = true
+	
 	var material = mesh.surface_get_material(0)
 	if material is ShaderMaterial:
 		_material = material
