@@ -23,7 +23,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 0)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=619712955]
 physics_interpolation_mode = 1
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 101)
 top_level = true
 projection = 1
 size = 100.0
@@ -39,12 +39,13 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 sky_mode = 1
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1690187592 node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 101)
 top_level = true
 script = ExtResource("5_a4abk")
 follow_mode = 5
 follow_target = NodePath("../Player")
 tween_resource = SubResource("Resource_wc4sl")
+follow_offset = Vector3(0, 0, 100)
 follow_damping = true
 follow_damping_value = Vector3(0.12, 0.12, 0.12)
 follow_axis_lock = 3
