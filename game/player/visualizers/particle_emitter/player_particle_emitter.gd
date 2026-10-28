@@ -12,10 +12,13 @@ func _ready() -> void:
 	dash_trail_effect.emitting = false
 	speed_showing_effect.emitting = false
 	
-func configure(player: Player) -> void:
+func configure(
+	player: Player, 
+	config: PlayerParticleEmitterConfig
+) -> void:
 	player.signals().charge_fraction_updated.connect(_on_dash_charge_fraction_update)
 	player.signals().player_dashing.connect(_on_player_dash)
-	_config = player.particle_emitter_config
+	_config = config
 	
 func _on_dash_charge_fraction_update(fraction: float) -> void:
 	if fraction <= 0.0:

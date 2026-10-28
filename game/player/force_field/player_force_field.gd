@@ -21,9 +21,10 @@ func _ready() -> void:
 
 func configure(
 	provided_player: Player,
+	config: PlayerForceFieldConfig
 ) -> void:
 	player = provided_player
-	_config = provided_player.force_field_config
+	_config = config
 	
 	player.signals().charge_fraction_updated.connect(_on_charge_fraction_update)
 	_mesh_material.set_shader_parameter(LIT_COLOR_NAME, _config.lit_color)

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PlayerShieldConfig" format=3 uid="uid://cmndl26mhsjeg"]
+
+[ext_resource type="Script" uid="uid://dad63uvrfjmxu" path="res://game/player/damage/shield/player_shield_config.gd" id="1_t2lui"]
+
+[resource]
+script = ExtResource("1_t2lui")
+metadata/_custom_type_script = "uid://dad63uvrfjmxu"

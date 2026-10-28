@@ -7,10 +7,12 @@ class_name Player
 @export var force_field_config: PlayerForceFieldConfig = null
 @export var particle_emitter_config: PlayerParticleEmitterConfig = null
 @export var player_stretch_config: PlayerStretchConfig = null
+@export var player_shield_config: PlayerShieldConfig = null
 
 @export_category("nodes")
 @export var force_field: PlayerForceField = null
 @export var particle_emitter: PlayerParticleEmitter = null
+@export var shield: PlayerShield = null
 @export var mesh: MeshInstance3D = null
 
 var _movement: PlayerMovement = null
@@ -32,14 +34,25 @@ func _ready() -> void:
 		damage_config
 	)
 	_signals.player_took_damage = _damage._damage_taker.took_damage
+	_signals.toggled_damage_taker_active = _damage.toggled_damage_taker_active
 	
 	_stretcher = PlayerStretcher.new(
 		self, 
 		player_stretch_config
 	)
 	
-	force_field.configure(self)
-	particle_emitter.configure(self)
+	force_field.configure(
+		self,
+		force_field_config
+	)
+	particle_emitter.configure(
+		self,
+		particle_emitter_config
+	)
+	shield.configure(
+		self,
+		player_shield_config
+	)
 
 func _input(event: InputEvent) -> void:
 	if get_viewport().is_input_handled():

@@ -9,9 +9,11 @@
 [ext_resource type="Resource" uid="uid://cjcqhv6byuxjy" path="res://game/player/visualizers/particle_emitter/player_particle_emitter_config.tres" id="5_5ghna"]
 [ext_resource type="Script" uid="uid://bgp5bdktr07sj" path="res://game/player/visualizers/particle_emitter/player_particle_emitter.gd" id="6_epvkq"]
 [ext_resource type="Resource" uid="uid://iv1wrmwbbynj" path="res://game/player/visualizers/stretching/player_stretch_config.tres" id="6_j0mij"]
+[ext_resource type="Resource" uid="uid://cmndl26mhsjeg" path="res://game/player/damage/shield/player_shield_config.tres" id="7_3ep63"]
 [ext_resource type="ArrayMesh" uid="uid://vk2lwilk0h3h" path="res://assets/meshes/player_force_field.res" id="7_anr75"]
 [ext_resource type="Shader" uid="uid://dtgx0ukgfphv6" path="res://assets/shaders/player_froce_field.gdshader" id="10_uv2nh"]
 [ext_resource type="Script" uid="uid://ygrcw22vpxli" path="res://target_tracking/trackable.gd" id="11_gb4gm"]
+[ext_resource type="Script" uid="uid://boplb4ay8yo66" path="res://game/player/damage/shield/player_shield.gd" id="13_n270p"]
 
 [sub_resource type="Curve" id="Curve_anr75"]
 _limits = [-360.0, 360.0, 0.0, 1.0]
@@ -174,7 +176,7 @@ shadow_mesh = SubResource("ArrayMesh_n270p")
 [sub_resource type="BoxShape3D" id="BoxShape3D_gb4gm"]
 size = Vector3(20, 20, 1)
 
-[node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "particle_emitter", "mesh")]
+[node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "particle_emitter", "shield", "mesh")]
 collision_mask = 2
 axis_lock_angular_x = true
 axis_lock_angular_y = true
@@ -186,8 +188,10 @@ damage_config = ExtResource("3_a4w0n")
 force_field_config = ExtResource("4_anr75")
 particle_emitter_config = ExtResource("5_5ghna")
 player_stretch_config = ExtResource("6_j0mij")
+player_shield_config = ExtResource("7_3ep63")
 force_field = NodePath("ForceField")
 particle_emitter = NodePath("ParticleEmitter")
+shield = NodePath("ShieldMesh")
 mesh = NodePath("PlayerMesh")
 
 [node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=822946573]
@@ -256,5 +260,5 @@ debug_color = Color(0, 0.6, 0.69803923, 0.6627451)
 
 [node name="ShieldMesh" type="MeshInstance3D" parent="." unique_id=1988335685]
 transform = Transform3D(1.2, 0, 0, 0, -5.2453668e-08, -1.2, 0, 1.2, -5.2453668e-08, 0, 0, 0)
-visible = false
 mesh = ExtResource("7_anr75")
+script = ExtResource("13_n270p")
