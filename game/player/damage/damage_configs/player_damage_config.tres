@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="PlayerDamageConfig" format=3 uid="uid://d3042ecjiqmsd"]
 
-[ext_resource type="Resource" uid="uid://coi1vor1yh8xs" path="res://game/player/damage/damage_configs/DEBUG_player_damage_taker.tres" id="1_d21g3"]
+[ext_resource type="Resource" uid="uid://b5yqdbagj6ib7" path="res://game/player/damage/damage_configs/player_damage_taker.tres" id="1_d21g3"]
 [ext_resource type="Script" uid="uid://4yxjpb4fr7hl" path="res://game/player/damage/damage_configs/player_damage_config.gd" id="1_dikia"]
 [ext_resource type="Resource" uid="uid://ddchy6yub65m1" path="res://game/player/damage/damage_visualizers/flash/player_damage_flasher_config.tres" id="2_d21g3"]
 
