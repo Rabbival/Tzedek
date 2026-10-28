@@ -19,6 +19,7 @@ func _init(player: Player, config: PlayerDamageConfig) -> void:
 	GlobalSignals.bullet_hit.connect(_on_bullet_hit)
 	player.signals().player_dashing.connect(_on_player_dash)
 	player.signals().charge_fraction_updated.connect(_on_charge_fraction_update)
+	_damage_taker.took_damage.connect(_freeze_time_on_damage)
 
 func _on_bullet_hit(bullet: Bullet, hit: Node3D) -> void:
 	if (
@@ -46,3 +47,12 @@ func _set_damage_taker_if_different(should_activate: bool) -> void:
 	if should_activate != _damage_taker.is_active():
 		_damage_taker.set_active(should_activate)
 		toggled_damage_taker_active.emit(should_activate)
+
+func _freeze_time_on_damage(
+	_damage_taken: int, 
+	_from: DamageCauser, 
+	_to: DamageTaker,
+) -> void:
+	TimeScaleManager.time_freeze_request.emit(
+		_config.time_freeze_on_player_taking_hit
+	)
