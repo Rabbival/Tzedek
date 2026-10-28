@@ -7,7 +7,7 @@ class_name PlayerDamageConfig
 @export var max_damage: int = 30
 @export var charged_enough_to_shield: float = 0.7
 @export var time_freeze_on_player_taking_hit: float = 0.3
-@export var player_death_duration: float = 0.2
+@export var player_death_duration: float = 0.8
 
 
 func _init(
@@ -17,7 +17,7 @@ func _init(
 	provided_max_damage: int = 30,
 	provided_charged_enough_to_shield: float = 0.7,
 	provided_time_freeze_on_player_taking_hit: float = 0.3,
-	provided_player_death_duration: float = 0.2
+	provided_player_death_duration: float = 0.8
 ) -> void:
 	damage_layers = provided_damage_layers
 	damage_taker = provided_damage_taker

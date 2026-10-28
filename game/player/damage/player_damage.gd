@@ -1,7 +1,6 @@
 class_name PlayerDamage
 
 signal toggled_damage_taker_active(active: bool)
-signal player_done_dying
 
 var _player: Player = null
 var _config: PlayerDamageConfig = PlayerDamageConfig.new()
@@ -75,4 +74,4 @@ func _on_player_death(_killed_by: DamageCauser) -> void:
 	delay_timer.timeout.connect(_declare_player_done_dying)
 	
 func _declare_player_done_dying() -> void:
-	player_done_dying.emit()
+	GlobalSignals.player_done_dying.emit()

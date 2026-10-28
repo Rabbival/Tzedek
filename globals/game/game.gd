@@ -13,13 +13,19 @@ var _active_level: Level = null
 
 var _paused: bool = false
 
+func _ready() -> void:
+	GlobalSignals.player_done_dying.connect(_reset_game)
+
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("RESTART"):
-		game_about_to_restart.emit()
-		get_tree().reload_current_scene()
+		_reset_game()
 	elif event.is_action_pressed("TOGGLE_PAUSE"):
 		_paused = !_paused
 		game_pause_toggled.emit(_paused)
+		
+func _reset_game() -> void:
+	game_about_to_restart.emit()
+	get_tree().reload_current_scene()
 
 func set_camera(camera: Camera3D) -> void:
 	_camera = camera

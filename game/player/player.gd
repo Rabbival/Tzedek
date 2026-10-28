@@ -65,7 +65,6 @@ func _spawn_damage_and_connect_signals() -> void:
 	_signals.player_took_damage = _damage._damage_taker.took_damage
 	_signals.player_killed = _damage._damage_taker.killed
 	_signals.toggled_damage_taker_active = _damage.toggled_damage_taker_active
-	_signals.player_done_dying = _damage.player_done_dying
 	
 	_signals.player_killed.connect(_on_player_killed)
 
