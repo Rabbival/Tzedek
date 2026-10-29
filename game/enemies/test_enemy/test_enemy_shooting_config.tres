@@ -6,4 +6,5 @@
 [resource]
 script = ExtResource("1_75sh1")
 bullet_scene = ExtResource("1_wu73f")
+time_to_rotate_pi = 3.0
 metadata/_custom_type_script = "uid://6kw8q7j27so4"

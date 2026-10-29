@@ -14,7 +14,9 @@ func _ready() -> void:
 	
 func _physics_process(_delta: float) -> void:
 	if _tracked_target:
-		_last_track_location.location = _tracked_target.global_position
+		_last_track_location = LastTrackLocation.new(
+			_tracked_target.global_position
+		)
 	
 func _on_area_entered(area: Area3D) -> void:
 	if area is Trackable and !_tracked_target:

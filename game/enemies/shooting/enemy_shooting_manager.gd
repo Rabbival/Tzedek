@@ -54,34 +54,16 @@ func _should_run_gun_seek() -> bool:
 		and _target_tracker.last_track_location())
 	
 func _pick_gun_to_shoot_from(target_position: Vector3) -> Gun:
-	var direction_to_target := (target_position - _enemy.global_position).normalized()
-	var available_guns: Array[Gun] = []
+	var quickest_to_use_gun: Gun =  _guns.get(0)
+	var quickest_gun_availability_time := INF
 	for gun in _guns:
-		if gun.ready():
-			available_guns.push_back(gun)
-	if !available_guns.is_empty():
-		return _closest_facing_gun(direction_to_target, available_guns)
-	else:
-		return _closest_to_loaded_gun()
-		
-func _closest_facing_gun(direction: Vector3, guns: Array[Gun]) -> Gun:
-	var closest_gun: Gun = guns.get(0)
-	var closest_angle_size = PI
-	for gun in guns:
-		var angle := gun.basis.y.signed_angle_to(direction, Vector3.BACK)
-		if absf(angle) < closest_angle_size:
-			closest_angle_size = angle
-			closest_gun = gun
-	return closest_gun
-		
-func _closest_to_loaded_gun() -> Gun:
-	var closest_to_loaded_gun = _guns.get(0)
-	var highest_shooting_readiness = 0.0
-	for gun in _guns:
-		if gun._shooting_readiness > highest_shooting_readiness:
-			highest_shooting_readiness = gun._shooting_readiness
-			closest_to_loaded_gun = closest_to_loaded_gun
-	return closest_to_loaded_gun
+		var rotation_time := time_for_gun_to_face_target(gun, target_position)
+		var time_until_ready_to_shoot := (1.0 - gun._shooting_readiness) * _config.shot_charge_duration 
+		var time_to_availability := maxf(rotation_time, time_until_ready_to_shoot)
+		if time_to_availability < quickest_gun_availability_time:
+			quickest_gun_availability_time = time_to_availability
+			quickest_to_use_gun = gun
+	return quickest_to_use_gun
 		
 func _face_and_shoot(gun: Gun, target_position: Vector3) -> void:
 #	TODO: rotate to face target with gun
@@ -92,3 +74,8 @@ func _face_and_shoot(gun: Gun, target_position: Vector3) -> void:
 	
 	if gun.ready():
 		gun.shoot_and_reload()
+
+func time_for_gun_to_face_target(gun: Gun, target_position: Vector3) -> float:
+	var line_to_target = target_position - gun.global_position
+	var angle_to_target = gun.basis.y.signed_angle_to(line_to_target, Vector3.BACK)
+	return (angle_to_target / PI) * _config.time_to_rotate_pi
