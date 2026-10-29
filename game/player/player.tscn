@@ -174,28 +174,27 @@ material = SubResource("StandardMaterial3D_2mv0n")
 
 [sub_resource type="Gradient" id="Gradient_rqcxa"]
 interpolation_mode = 2
-offsets = PackedFloat32Array(0, 0.012903226, 0.4030837, 0.5859031, 0.74449337, 0.8876652, 1)
-colors = PackedColorArray(1, 1, 1, 0.21176471, 0.9843137, 0.9843137, 0.9843137, 1, 0.61960787, 0.61960787, 0.61960787, 0, 1, 1, 1, 0.72156864, 0.67058825, 0.67058825, 0.67058825, 0, 1, 1, 1, 0.34509805, 0, 0, 0, 0)
+offsets = PackedFloat32Array(0, 0.016774194, 0.4030837, 0.5859031, 0.74449337, 0.8876652, 1)
+colors = PackedColorArray(1, 1, 1, 0.43137255, 0.9843137, 0.9843137, 0.9843137, 1, 0.61960787, 0.61960787, 0.61960787, 0, 1, 1, 1, 0.72156864, 0.67058825, 0.67058825, 0.67058825, 0, 1, 1, 1, 0.34509805, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_qbk32"]
 gradient = SubResource("Gradient_rqcxa")
 
 [sub_resource type="Curve" id="Curve_56pq6"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.36023623, 0.3636363), -2.8159657, -2.8159657, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.030156817, 0.108036816), 0.0, 0.0, 0, 0, Vector2(0.06634499, 0.088274), -0.5041044, -0.5041044, 0, 0, Vector2(0.49215922, 0.01449275), 0.0, 0.0, 0, 0, Vector2(0.99999, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 6
 
 [sub_resource type="CurveTexture" id="CurveTexture_ts7x6"]
 curve = SubResource("Curve_56pq6")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rqcxa"]
-lifetime_randomness = 0.05
 emission_shape = 2
-emission_sphere_radius = 4.0
+emission_sphere_radius = 3.0
 use_rotation_3d = true
 rotation_3d_min = Vector3(-180, -180, -180)
 rotation_3d_max = Vector3(180, 180, 180)
-radial_velocity_min = 79.99998
-radial_velocity_max = 99.99998
+radial_velocity_min = 1999.9999
+radial_velocity_max = 2200.0
 radial_velocity_curve = SubResource("CurveTexture_ts7x6")
 gravity = Vector3(0, 0, 0)
 scale_min = 0.39999998
@@ -213,7 +212,6 @@ transparency = 1
 vertex_color_use_as_albedo = true
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 2.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_2mv0n"]
 material = SubResource("StandardMaterial3D_gh012")
@@ -336,8 +334,8 @@ draw_pass_1 = SubResource("BoxMesh_rqcxa")
 
 [node name="Energy" type="GPUParticles3D" parent="ParticleEmitter/DamageParticles" unique_id=1040953910]
 emitting = false
-amount = 300
-lifetime = 0.2
+amount = 220
+lifetime = 0.22
 one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_rqcxa")
