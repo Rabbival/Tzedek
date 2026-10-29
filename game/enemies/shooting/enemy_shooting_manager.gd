@@ -4,7 +4,8 @@ const EnemyState = EnemyStateManager.EnemyState
 
 var _enemy: Enemy = null
 var _target_tracker: TargetTracker = null
-var _state_manager: EnemyStateManager
+var _state_manager: EnemyStateManager = null
+var _config: EnemyShootingConfig = null
 var _guns: Array[Gun] = []
 
 func _init(
@@ -17,6 +18,7 @@ func _init(
 	_enemy = enemy
 	_target_tracker = target_tracker
 	_state_manager = state_manager
+	_config = config
 	_guns = guns
 	
 	for gun in guns:
