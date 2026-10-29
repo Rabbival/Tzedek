@@ -172,6 +172,14 @@ vertex_color_use_as_albedo = true
 [sub_resource type="BoxMesh" id="BoxMesh_rqcxa"]
 material = SubResource("StandardMaterial3D_2mv0n")
 
+[sub_resource type="Curve" id="Curve_3ep63"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.19179736, 91.541504), 0.0, 0.0, 0, 0, Vector2(0.6151991, -55.49405), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_rqcxa"]
+curve = SubResource("Curve_3ep63")
+
 [sub_resource type="Gradient" id="Gradient_rqcxa"]
 interpolation_mode = 2
 offsets = PackedFloat32Array(0, 0.016774194, 0.5522581, 1)
@@ -180,33 +188,43 @@ colors = PackedColorArray(1, 1, 1, 0.43137255, 0.9843137, 0.9843137, 0.9843137, 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_qbk32"]
 gradient = SubResource("Gradient_rqcxa")
 
-[sub_resource type="Curve" id="Curve_rqcxa"]
-_data = [Vector2(0, 0.019762754), 0.0, 0.0, 0, 0, Vector2(0.06996381, 0.49011856), 7.099474, 7.099474, 0, 0, Vector2(1, 0.99868244), 0.0, 0.0, 0, 0]
+[sub_resource type="Curve" id="Curve_2mv0n"]
+_limits = [-2.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.07641649), 0.0, 0.0, 0, 0, Vector2(0.22557299, 1.1093545), -1.2411673, -1.2411673, 0, 0, Vector2(1, 0.06060624), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_3ep63"]
+curve = SubResource("Curve_2mv0n")
+
+[sub_resource type="Curve" id="Curve_rqcxa"]
+_data = [Vector2(0, 0.019762754), 0.0, 0.0, 0, 0, Vector2(0.06996381, 0.49011856), 7.099474, 7.099474, 0, 0, Vector2(0.33655006, 0.9222661), -0.4075478, -0.4075478, 0, 0, Vector2(0.9987938, 0.08432144), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_gh012"]
 curve = SubResource("Curve_rqcxa")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rqcxa"]
 emission_shape = 2
-emission_sphere_radius = 1.0
+emission_sphere_radius = 1.6
 use_rotation_3d = true
 rotation_3d_min = Vector3(-180, -180, -180)
 rotation_3d_max = Vector3(180, 180, 180)
-angular_velocity_min = 2000.0
-angular_velocity_max = 3000.0
-orbit_velocity_min = 4000.0002
-orbit_velocity_max = 5000.0
+angular_velocity_min = 59.99998
+angular_velocity_max = 199.99998
+angular_velocity_curve = SubResource("CurveTexture_rqcxa")
+orbit_velocity_curve = SubResource("CurveTexture_3ep63")
 radial_velocity_min = 299.99997
-radial_velocity_max = 499.99997
-radial_velocity_curve = SubResource("CurveTexture_3ep63")
+radial_velocity_max = 319.99997
+radial_velocity_curve = SubResource("CurveTexture_gh012")
 use_rotation_velocity_3d = true
 rotation_velocity_3d_min = Vector3(-60, -60, -60)
 rotation_velocity_3d_max = Vector3(60, 60, 60)
 gravity = Vector3(0, 0, 0)
-tangential_accel_min = 3000.0
-tangential_accel_max = 3400.0
-scale_min = 0.39999998
+radial_accel_min = -500.0
+radial_accel_max = -460.0
+tangential_accel_min = 9.999997
+tangential_accel_max = 19.999998
+scale_min = 0.59999996
 scale_max = 1.1999999
 color = Color(1, 1, 1, 0.27450982)
 color_ramp = SubResource("GradientTexture1D_qbk32")
@@ -342,8 +360,8 @@ draw_pass_1 = SubResource("BoxMesh_rqcxa")
 
 [node name="Energy" type="GPUParticles3D" parent="ParticleEmitter/DamageParticles" unique_id=1040953910]
 emitting = false
-amount = 220
-lifetime = 0.22
+amount = 400
+lifetime = 0.4
 one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_rqcxa")
