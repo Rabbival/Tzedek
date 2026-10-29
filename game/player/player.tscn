@@ -11,7 +11,7 @@
 [ext_resource type="Resource" uid="uid://iv1wrmwbbynj" path="res://game/player/movement/stretching/player_stretch_config.tres" id="6_j0mij"]
 [ext_resource type="Resource" uid="uid://cmndl26mhsjeg" path="res://game/player/damage/shield/player_shield_config.tres" id="7_3ep63"]
 [ext_resource type="ArrayMesh" uid="uid://vk2lwilk0h3h" path="res://assets/meshes/player_force_field.res" id="7_anr75"]
-[ext_resource type="Shader" uid="uid://dtgx0ukgfphv6" path="res://assets/shaders/player_froce_field.gdshader" id="10_uv2nh"]
+[ext_resource type="Material" uid="uid://c1wiej71qa3uk" path="res://assets/materials/player/player_force_field_material.tres" id="11_3ep63"]
 [ext_resource type="Script" uid="uid://ygrcw22vpxli" path="res://target_tracking/trackable.gd" id="11_gb4gm"]
 [ext_resource type="Script" uid="uid://boplb4ay8yo66" path="res://game/player/damage/shield/player_shield.gd" id="13_n270p"]
 
@@ -248,13 +248,6 @@ points = PackedVector3Array(0, 2, -1, 1.2, -2.5, -1, 0, -3.5, -1, -1.2, -2.5, -1
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_anr75"]
 points = PackedVector3Array(0, 5, 0, -2.3, -1.2, 0, 0, -3.7, 0, 2.3, -1.2, 0)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_l8rbd"]
-render_priority = 0
-shader = ExtResource("10_uv2nh")
-shader_parameter/lit_color = Color(1, 1, 1, 1)
-shader_parameter/energy_factor = 0.0
-shader_parameter/max_alpha = 0.0
-
 [sub_resource type="ArrayMesh" id="ArrayMesh_n270p"]
 _surfaces = [{
 "aabb": AABB(-2.228105, -1.2500228, -4.078109, 4.45621, 3.0400214, 8.364184),
@@ -276,7 +269,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 60,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACwAMAA0ADgAPABAADgARAA8AEgATABQAEgAVABMAFgAXABgAFgAZABcAGgAbABwAHQAeAB8AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkA"),
-"material": SubResource("ShaderMaterial_l8rbd"),
+"material": ExtResource("11_3ep63"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 44,

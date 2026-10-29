@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c1wiej71qa3uk"]
+
+[ext_resource type="Shader" uid="uid://dtgx0ukgfphv6" path="res://assets/shaders/player_froce_field.gdshader" id="1_cov77"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cov77")
+shader_parameter/lit_color = Color(1, 1, 1, 1)
+shader_parameter/energy_factor = 0.0
+shader_parameter/max_alpha = 0.0

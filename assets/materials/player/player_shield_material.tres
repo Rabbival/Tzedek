@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cqaj84u5d2emk"]
+
+[ext_resource type="Shader" uid="uid://caf7r3jaws4a0" path="res://assets/meshes/player_shield_shader.gdshader" id="1_pn2ca"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_pn2ca")
+shader_parameter/base_colour = Color(0, 0.75, 0.72, 1)
+shader_parameter/secondary_colour = Color(0.15, 1, 0.9, 1)
+shader_parameter/alpha = 0.30000001425
+shader_parameter/outline_strength = 1.0
+shader_parameter/line_speed = 1.4000000665
+shader_parameter/line_width = 0.10000000149012
+shader_parameter/noise_strength = 0.10000000149012
+shader_parameter/line_visibility = 0.400000019

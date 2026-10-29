@@ -49,6 +49,15 @@ _subresources={
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://assets/meshes/test_enemy_mesh.res",
 "save_to_file/path": "uid://dpdq6mft88jdl"
+},
+"TestEnemy_Cube_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/meshes/test_enemy_gun.res",
+"save_to_file/path": "uid://b0oae2duyqjef"
 }
 }
 }
