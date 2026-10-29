@@ -4,8 +4,6 @@ class_name Gun
 const EnemyState = EnemyStateManager.EnemyState
 
 var _config: EnemyShootingConfig = null
-var _enemy: Enemy = null
-var _target_tracker: TargetTracker = null
 
 var _shooting_readiness: float = 0.0
 var _shooting_readiness_tween: Tween = null
@@ -14,13 +12,9 @@ func _ready() -> void:
 	_shooting_readiness = 0.0
 	
 func configure(
-	enemy: Enemy,
-	target_tracker: TargetTracker,
 	config: EnemyShootingConfig,
 ) -> void:
-	_enemy = enemy
 	_config = config
-	_target_tracker = target_tracker
 
 func fire_shooting_readiness_tween(warm_up: bool) -> void:
 	if _shooting_readiness_tween:
@@ -51,7 +45,13 @@ func _set_readiness_value(value: float) -> void:
 func _on_readiness_tween_end() -> void:
 	_shooting_readiness_tween = null
 	
+func ready() -> bool:
+	return _shooting_readiness >= 1.0
+	
 func shoot_and_reload() -> void:
+	if !ready():
+		return
+		
 	_shooting_readiness = 0.0
 	fire_shooting_readiness_tween(true)
 	
