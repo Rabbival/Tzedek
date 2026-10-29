@@ -42,14 +42,14 @@ func handle_physics_process(_delta: float) -> void:
 	if !_should_run_gun_seek():
 		return
 		
-	var target_position = _target_tracker._tracked_target.global_position
+	var target_position = _target_tracker.last_track_location().location
 	var picked_gun := _pick_gun_to_shoot_from(target_position)
 	_face_and_shoot(picked_gun, target_position)
 	
 func _should_run_gun_seek() -> bool:
 	return (!_guns.is_empty() 
 		and _state_manager._current_state == EnemyState.ATTACKING
-		and _target_tracker._tracked_target)
+		and _target_tracker.last_track_location())
 	
 func _pick_gun_to_shoot_from(target_position: Vector3) -> Gun:
 	var direction_to_target := (target_position - _enemy.global_position).normalized()
