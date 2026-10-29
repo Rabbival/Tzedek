@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://cqaj84u5d2emk"]
 
-[ext_resource type="Shader" uid="uid://caf7r3jaws4a0" path="res://assets/meshes/player_shield_shader.gdshader" id="1_pn2ca"]
+[ext_resource type="Shader" uid="uid://caf7r3jaws4a0" path="res://assets/shaders/player_shield_shader.gdshader" id="1_pn2ca"]
 
 [resource]
 render_priority = 0

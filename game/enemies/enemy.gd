@@ -10,6 +10,7 @@ class_name Enemy
 @export var trigger_collider: TriggerCollider = null
 @export var mesh: MeshInstance3D = null
 @export var target_tracker: TargetTracker = null
+@export var guns: Array[Gun] = []
 
 @export var velocity_damp_factor: float = 0.84
 
@@ -36,7 +37,8 @@ func _ready() -> void:
 		self,
 		_state_manager, 
 		target_tracker,
-		shooting_config
+		shooting_config,
+		guns
 	)
 	
 	var velocity_damper = VelocityDamper.new(self, velocity_damp_factor)

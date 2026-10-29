@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://dco6fvxaxx1bu" path="res://game/enemies/test_enemy/test_enemy_shooting_config.tres" id="4_khxmr"]
 [ext_resource type="Script" uid="uid://cxjodmqan44ih" path="res://target_tracking/target_tracker.gd" id="6_ugb5v"]
 [ext_resource type="ArrayMesh" uid="uid://b0oae2duyqjef" path="res://assets/meshes/test_enemy_gun.res" id="8_egj00"]
+[ext_resource type="Script" uid="uid://b1mi575ino2tl" path="res://game/enemies/test_enemy/gun.gd" id="9_mj1cw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fhvbv"]
 
@@ -16,7 +17,7 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_g55rb"]
 radius = 30.0
 
-[node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "mesh", "target_tracker")]
+[node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "mesh", "target_tracker", "guns")]
 collision_layer = 4
 collision_mask = 4
 motion_mode = 1
@@ -27,6 +28,7 @@ shooting_config = ExtResource("4_khxmr")
 trigger_collider = NodePath("TriggerCollider")
 mesh = NodePath("Mesh")
 target_tracker = NodePath("TargetTracker")
+guns = [NodePath("Guns/Gun1"), NodePath("Guns/Gun2")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556272548]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
@@ -61,7 +63,9 @@ debug_color = Color(0.86337405, 0.00062377454, 0.8686024, 0.41960785)
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -1, 0, 0)
 layers = 33
 mesh = ExtResource("8_egj00")
+script = ExtResource("9_mj1cw")
 
 [node name="Gun2" type="MeshInstance3D" parent="Guns" unique_id=1426050115]
 transform = Transform3D(-1, 8.742278e-08, -3.821371e-15, 0, -4.371139e-08, -1, -8.742278e-08, -1, 4.371139e-08, 1, 0, 0)
 mesh = ExtResource("8_egj00")
+script = ExtResource("9_mj1cw")

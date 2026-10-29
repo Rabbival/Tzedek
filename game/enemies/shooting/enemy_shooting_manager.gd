@@ -6,6 +6,7 @@ var _config: EnemyShootingConfig = null
 
 var _enemy: Enemy = null
 var _target_tracker: TargetTracker = null
+var _guns: Array[Gun] = []
 
 var _shooting_readiness: float = 0.0
 var _shooting_readiness_tween: Tween = null
@@ -14,11 +15,13 @@ func _init(
 	enemy: Enemy,
 	state_manager: EnemyStateManager,
 	target_tracker: TargetTracker,
-	config: EnemyShootingConfig
+	config: EnemyShootingConfig,
+	guns: Array[Gun]
 ) -> void:
 	_enemy = enemy
 	_config = config
 	_target_tracker = target_tracker
+	_guns = guns
 	
 	state_manager.enemy_state_set_to.connect(
 		_on_enemy_state_set
