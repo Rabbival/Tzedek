@@ -66,11 +66,9 @@ func _pick_gun_to_shoot_from(target_position: Vector3) -> Gun:
 	return quickest_to_use_gun
 		
 func _face_and_shoot(gun: Gun, target_position: Vector3) -> void:
-#	TODO: rotate to face target with gun
-# 	rotation should have a speed and not a duration
+	var rotation_duration = time_for_gun_to_face_target(gun, target_position)
 	
-#	DEBUG , dummy
-	await  Game.get_tree().create_timer(1.0).timeout
+	
 	
 	if gun.ready():
 		gun.shoot_and_reload()

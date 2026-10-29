@@ -40,6 +40,7 @@ func _fire_rotation_tween(normalized_direction: Vector2) -> void:
 	var tween_duration = _config.rotation_duration * rotation_pi_ratio
 
 	_ongoing_rotation = Game.get_scene_tree().create_tween()
+	_ongoing_rotation.set_process_mode(Tween.TweenProcessMode.TWEEN_PROCESS_PHYSICS)
 	_ongoing_rotation.set_ease(Tween.EASE_OUT)
 	_ongoing_rotation.tween_method(
 		_set_player_z_rotation, 
@@ -65,6 +66,7 @@ func _fire_roll_revert_tween() -> void:
 		
 	_ongoing_rotation = Game.get_scene_tree().create_tween()
 	_ongoing_rotation.set_ease(Tween.EASE_OUT)
+	_ongoing_rotation.set_process_mode(Tween.TweenProcessMode.TWEEN_PROCESS_PHYSICS)
 	_ongoing_rotation.tween_method(
 		_set_mesh_y_rotation, 
 		_player.mesh.rotation.y, 
