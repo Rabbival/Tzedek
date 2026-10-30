@@ -1,11 +1,44 @@
-[gd_scene format=3 uid="uid://cj3v8dkommug2"]
+[gd_scene format=4 uid="uid://cj3v8dkommug2"]
 
-[ext_resource type="ArrayMesh" uid="uid://b0oae2duyqjef" path="res://assets/meshes/test_enemy_gun.res" id="1_707np"]
 [ext_resource type="Script" uid="uid://b1mi575ino2tl" path="res://game/enemies/shooting/gun.gd" id="2_1r4lk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3agy0"]
+albedo_color = Color(0.50980395, 0.23529412, 0.57254905, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_82kdl"]
+_surfaces = [{
+"aabb": AABB(-0.37008476, -0.26973987, -0.565723, 0.7401695, 0.53947973, 1.131446),
+"format": 34896613377,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAwAEAAIABQADAAEAAAAFAAEABgAEAAMABQAGAAMABwACAAQABwAAAAIABgAHAAQACAAFAAAACQAHAAYACgAGAAUACgAJAAYACAAKAAUACQALAAcACwAAAAcACgALAAkACwAIAAAACgAIAAsA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAD/f///AAAAAP//jioAAAAA//9w1QAA////v0ZVAAD///+/uKoAAAAA/38AAAAA////f/8/AAD///9//78AAAAAAABw1QAA////P0ZVAAAAAAAAjioAAP///z+4qgAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_707np"]
+resource_name = "TestEnemy_Cube_001"
+_surfaces = [{
+"aabb": AABB(-0.37008476, -0.26973987, -0.565723, 0.7401695, 0.53947973, 1.131446),
+"attribute_data": PackedByteArray("/3////+f/7//n////3//v/9f////X/+//3//v/+f/3//n/+//3//f/9//3//n/8//5//f/9//z//X/9//1//P/9//z//nwAA/5//P/9/AAD/H/9//1//P/9f/3//H/8//5//f//f/z//3/9//5//P/9f/z//fwAA/3//P/9fAAD/X/+//3//f/9//7//X/9/"),
+"format": 34896613399,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAADAAAABAAFAAMABgAHAAgABgAJAAcACgALAAwACgANAAsADgANAAoADgAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEA"),
+"material": SubResource("StandardMaterial3D_3agy0"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("AAD/f///z9AAAP//jioeywAA//9w1dfkAAD/fwAAz9AAAAAAcNUeywAAAACOKtfkAAD/fwAAOPf///+/RlU49wAA//+OKjj3////f/8/OPf///9//z/P0P///7+4qh7L////v0ZV1+T///9//7/P0P///z9GVR7L////P7iq1+T///9//7/wwAAA//9w1fDA////v7iq8MAAAP9////wwAAAAACOKhDA////P7iqWMD///8/RlXRwQAAAABw1QrA////v0ZV8foAAP//cNX09wAA//+OKsPz////v7iqG/7///8/uKr1xwAA/3////XH////f/+/9ccAAAAAcNX1xwAAAACOKizm////f/8/LOYAAP9/AAAs5v///z9GVSzmcs9F2DbG49yC5T3Ncs9F2DbG49yC5T3NXrZhsV62YbFetmGxXrZhsYwwuSfIORsjfBrBMowwuSfIORsjfBrBMibaDQ0m2g0NJtoNDSbaDQ0+D1NsiglobGADI5mXGddpJj2sBQE/jQJWwBYCXowquU4MUtxODFLcTgxS3E4MUtyeR+xBnkfsQZ5H7EGeR+xB")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_82kdl")
 
 [node name="Gun1" type="MeshInstance3D" unique_id=1394652966]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 layers = 33
-mesh = ExtResource("1_707np")
+mesh = SubResource("ArrayMesh_707np")
 script = ExtResource("2_1r4lk")
 local_shot_direction = Vector3(-1, 0, 0)
+ready_color = Color(0.91764706, 0.8392157, 0.95686275, 1)
