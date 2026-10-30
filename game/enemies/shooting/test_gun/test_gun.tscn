@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cj3v8dkommug2"]
+
+[ext_resource type="ArrayMesh" uid="uid://b0oae2duyqjef" path="res://assets/meshes/test_enemy_gun.res" id="1_707np"]
+[ext_resource type="Script" uid="uid://b1mi575ino2tl" path="res://game/enemies/shooting/gun.gd" id="2_1r4lk"]
+
+[node name="Gun1" type="MeshInstance3D" unique_id=1394652966]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+layers = 33
+mesh = ExtResource("1_707np")
+script = ExtResource("2_1r4lk")
+local_shot_direction = Vector3(-1, 0, 0)

@@ -7,8 +7,7 @@
 [ext_resource type="ArrayMesh" uid="uid://dpdq6mft88jdl" path="res://assets/meshes/test_enemy_mesh.res" id="4_j3wix"]
 [ext_resource type="Resource" uid="uid://dco6fvxaxx1bu" path="res://game/enemies/test_enemy/test_enemy_shooting_config.tres" id="4_khxmr"]
 [ext_resource type="Script" uid="uid://cxjodmqan44ih" path="res://target_tracking/target_tracker.gd" id="6_ugb5v"]
-[ext_resource type="ArrayMesh" uid="uid://b0oae2duyqjef" path="res://assets/meshes/test_enemy_gun.res" id="8_egj00"]
-[ext_resource type="Script" uid="uid://b1mi575ino2tl" path="res://game/enemies/shooting/gun.gd" id="9_mj1cw"]
+[ext_resource type="PackedScene" uid="uid://cj3v8dkommug2" path="res://game/enemies/shooting/test_gun/test_gun.tscn" id="7_egj00"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fhvbv"]
 
@@ -47,18 +46,11 @@ debug_color = Color(0.8682193, 0.35353187, 0, 0.41960785)
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = ExtResource("4_j3wix")
 
-[node name="Gun1" type="MeshInstance3D" parent="Mesh" unique_id=2123999640]
+[node name="Gun1" parent="Mesh" unique_id=1394652966 instance=ExtResource("7_egj00")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -1, 0, 0)
-layers = 33
-mesh = ExtResource("8_egj00")
-script = ExtResource("9_mj1cw")
-local_shot_direction = Vector3(-1, 0, 0)
 
-[node name="Gun2" type="MeshInstance3D" parent="Mesh" unique_id=1426050115]
-transform = Transform3D(-8.742277e-08, 4.3711392e-08, -1, -1, 4.371139e-08, 8.742277e-08, 4.3711392e-08, 1, 4.371139e-08, 0, 1, 0)
-mesh = ExtResource("8_egj00")
-script = ExtResource("9_mj1cw")
-local_shot_direction = Vector3(-1, 0, 0)
+[node name="Gun2" parent="Mesh" unique_id=299462269 instance=ExtResource("7_egj00")]
+transform = Transform3D(1.910685e-15, -4.371139e-08, -0.9999998, -0.9999998, -4.371139e-08, 0, -4.371138e-08, 1, -4.371138e-08, 0, 1, 0)
 
 [node name="TargetTracker" type="Area3D" parent="." unique_id=45236537]
 collision_layer = 16
