@@ -44,6 +44,7 @@ shape = SubResource("BoxShape3D_g55rb")
 debug_color = Color(0.8682193, 0.35353187, 0, 0.41960785)
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1097265486]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = ExtResource("4_j3wix")
 
 [node name="Gun1" type="MeshInstance3D" parent="Mesh" unique_id=2123999640]
