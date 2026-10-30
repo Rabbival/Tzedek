@@ -52,6 +52,9 @@ func _on_readiness_tween_end() -> void:
 func ready() -> bool:
 	return _shooting_readiness >= 1.0
 	
+func global_shooting_direction() -> Vector3:
+	return global_basis * local_shot_direction
+	
 func shoot_and_reload() -> void:
 	if !ready():
 		return
@@ -59,7 +62,7 @@ func shoot_and_reload() -> void:
 	_shooting_readiness = 0.0
 	fire_shooting_readiness_tween(true)
 	
-	_spawn_bullet(global_basis * local_shot_direction)
+	_spawn_bullet(global_shooting_direction())
 
 func _spawn_bullet(shot_direction: Vector3) -> void:
 	var bullet := _config.bullet_scene.instantiate()

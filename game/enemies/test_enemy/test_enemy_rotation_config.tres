@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_o4hce")
-time_to_rotate_pi = 1.0
+time_to_rotate_pi = 0.6
 max_roll_in_pis = 0.0
 roll_fraction_of_rotation_duration = 0.0
 metadata/_custom_type_script = "uid://bia7dkq85ade1"

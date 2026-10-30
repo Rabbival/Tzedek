@@ -85,12 +85,12 @@ func _face_and_shoot(gun: Gun, target_position: Vector3) -> void:
 	if _ongoing_rotation:
 		_ongoing_rotation.kill()
 
-	var rotation_axis =  Vector3.BACK
-	if _enemy.basis.y.x < 0.0:
-		rotation_axis = Vector3.FORWARD
-	var _enemy_angle_to_gun := _enemy.basis.y.signed_angle_to(gun.basis.y, rotation_axis)
+	var _gun_angle_to_enemy_up := gun.global_shooting_direction().signed_angle_to(
+		_enemy.basis.y, 
+		Vector3.BACK
+	)
 	var direction_to_target := Vec3.truncate(target_position - _enemy.global_position)
-	var target_rotation := direction_to_target.rotated(_enemy_angle_to_gun)
+	var target_rotation := direction_to_target.rotated(_gun_angle_to_enemy_up)
 	
 	_ongoing_rotation = _rotation_tween_maker.make_main_rotation_tween(
 		target_rotation
@@ -111,5 +111,9 @@ func _on_main_rotation_tween_done() -> void:
 
 func time_for_gun_to_face_target(gun: Gun, target_position: Vector3) -> float:
 	var line_to_target = target_position - _enemy.global_position
-	var angle_to_target = gun.basis.y.signed_angle_to(line_to_target, Vector3.BACK)
-	return (angle_to_target / PI) * _config.rotation_maker_config.time_to_rotate_pi
+	var signed_angle_to_target = gun.global_shooting_direction().signed_angle_to(
+		line_to_target, 
+		Vector3.BACK
+	)
+	var fraction_of_pi = absf(signed_angle_to_target) / PI
+	return fraction_of_pi * _config.rotation_maker_config.time_to_rotate_pi
