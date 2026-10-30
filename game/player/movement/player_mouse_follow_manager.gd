@@ -1,24 +1,20 @@
 class_name PlayerMouseFollowManager
 
 var _player: Player = null
-var _config: PlayerMouseFollowConfig = null
 
 var _ongoing_rotation: Tween = null
 var _rotation_tween_maker: RotationTweenMaker = null
 
 func _init(
 	player: Player, 
-	config: PlayerMouseFollowConfig,
+	tween_maker_config: RotationTweenMakerConfig,
 ):
 	_player = player
-	_config = config
 	
 	_rotation_tween_maker = RotationTweenMaker.new(
 		_player,
 		_player.mesh,
-		_config.rotation_duration,
-		_config.max_roll_in_pis,
-		_config.roll_duration(),
+		tween_maker_config
 	)
 
 	CustomCursor.mouse_position_updated.connect(_rotate_to_look_at_mouse)

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="RotationTweenMakerConfig" format=3 uid="uid://fu6588j6sxhc"]
+
+[ext_resource type="Script" uid="uid://bia7dkq85ade1" path="res://common_logic/tweens/rotation_tween_maker_config.gd" id="1_oaeiy"]
+
+[resource]
+script = ExtResource("1_oaeiy")
+metadata/_custom_type_script = "uid://bia7dkq85ade1"

@@ -3,13 +3,13 @@ class_name EnemyShootingConfig
 
 @export var bullet_scene: PackedScene = null
 @export var shot_charge_duration: float = 1.0
-@export var time_to_rotate_pi: float = 1.0
+@export var rotation_maker_config: RotationTweenMakerConfig = RotationTweenMakerConfig.new()
 
 func _init(
 	provided_shot_charge_duration: float = 1.0,
 	provided_bullet_scene: PackedScene = null,
-	provided_time_to_rotate_pi: float = 1.0
+	provided_rotation_maker_config: RotationTweenMakerConfig = RotationTweenMakerConfig.new()
 ) -> void:
 	shot_charge_duration = provided_shot_charge_duration
 	bullet_scene = provided_bullet_scene
-	time_to_rotate_pi = provided_time_to_rotate_pi
+	rotation_maker_config = provided_rotation_maker_config

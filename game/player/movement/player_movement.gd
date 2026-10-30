@@ -15,7 +15,7 @@ func _init(
 	
 	_dash_manager = PlayerDashManager.new(player, config.dash_config)
 	_center_pull_manager = PlayerPullToCenterManager.new(player, config.pull_to_center_config)
-	_mouse_follow_manager = PlayerMouseFollowManager.new(player, config.mouse_follow_config)
+	_mouse_follow_manager = PlayerMouseFollowManager.new(player, config.rotation_tween_maker_config)
 	
 	var velocity_damper = VelocityDamper.new(_player, config.velocity_damp_factor)
 	_player.add_child(velocity_damper)

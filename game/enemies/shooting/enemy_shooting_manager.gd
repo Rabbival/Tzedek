@@ -8,6 +8,11 @@ var _state_manager: EnemyStateManager = null
 var _config: EnemyShootingConfig = null
 var _guns: Array[Gun] = []
 
+var _ongoing_rotation: Tween = null
+var _rotation_tween_maker: RotationTweenMaker = null
+var _next_gun_to_shoot_from: Gun = null
+var _currently_aiming_and_shooting: bool = false
+
 func _init(
 	enemy: Enemy,
 	state_manager: EnemyStateManager,
@@ -21,12 +26,20 @@ func _init(
 	_config = config
 	_guns = guns
 	
+	_rotation_tween_maker = RotationTweenMaker.new(
+		_enemy,
+		_enemy.mesh,
+		_config.rotation_maker_config
+	)
+	
 	for gun in guns:
 		gun.configure(config)
 	
 	state_manager.enemy_state_set_to.connect(
 		_on_enemy_state_set
 	)
+	
+	_currently_aiming_and_shooting = false
 
 func _on_enemy_state_set(
 	new_state: EnemyState
@@ -43,13 +56,16 @@ func _on_enemy_state_set(
 func handle_physics_process(_delta: float) -> void:
 	if !_should_run_gun_seek():
 		return
-		
+
+	_currently_aiming_and_shooting = true
 	var target_position = _target_tracker.last_track_location().location
-	var picked_gun := _pick_gun_to_shoot_from(target_position)
-	_face_and_shoot(picked_gun, target_position)
+	_next_gun_to_shoot_from = _pick_gun_to_shoot_from(target_position)
+	if _next_gun_to_shoot_from:
+		_face_and_shoot(_next_gun_to_shoot_from, target_position)
 	
 func _should_run_gun_seek() -> bool:
-	return (!_guns.is_empty() 
+	return (!_currently_aiming_and_shooting
+		and !_guns.is_empty() 
 		and _state_manager._current_state == EnemyState.ATTACKING
 		and _target_tracker.last_track_location())
 	
@@ -66,14 +82,34 @@ func _pick_gun_to_shoot_from(target_position: Vector3) -> Gun:
 	return quickest_to_use_gun
 		
 func _face_and_shoot(gun: Gun, target_position: Vector3) -> void:
-	var rotation_duration = time_for_gun_to_face_target(gun, target_position)
+	if _ongoing_rotation:
+		_ongoing_rotation.kill()
+
+	var rotation_axis =  Vector3.BACK
+	if _enemy.basis.y.x < 0.0:
+		rotation_axis = Vector3.FORWARD
+	var _enemy_angle_to_gun := _enemy.basis.y.signed_angle_to(gun.basis.y, rotation_axis)
+	var direction_to_target := Vec3.truncate(target_position - _enemy.global_position)
+	var target_rotation := direction_to_target.rotated(_enemy_angle_to_gun)
 	
+	_ongoing_rotation = _rotation_tween_maker.make_main_rotation_tween(
+		target_rotation
+	)
+	_ongoing_rotation.tween_callback(_on_main_rotation_tween_done)
+		
+func _on_main_rotation_tween_done() -> void:
+	_currently_aiming_and_shooting = false
 	
-	
-	if gun.ready():
-		gun.shoot_and_reload()
+	if _next_gun_to_shoot_from and _next_gun_to_shoot_from.ready():	
+		_next_gun_to_shoot_from.shoot_and_reload()
+		_next_gun_to_shoot_from = null
+		
+	_ongoing_rotation = _rotation_tween_maker.make_roll_back_tween()
+	_ongoing_rotation.tween_callback(
+		func(): _ongoing_rotation = null
+	)
 
 func time_for_gun_to_face_target(gun: Gun, target_position: Vector3) -> float:
-	var line_to_target = target_position - gun.global_position
+	var line_to_target = target_position - _enemy.global_position
 	var angle_to_target = gun.basis.y.signed_angle_to(line_to_target, Vector3.BACK)
-	return (angle_to_target / PI) * _config.time_to_rotate_pi
+	return (angle_to_target / PI) * _config.rotation_maker_config.time_to_rotate_pi

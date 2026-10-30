@@ -28,7 +28,7 @@ shooting_config = ExtResource("4_khxmr")
 trigger_collider = NodePath("TriggerCollider")
 mesh = NodePath("Mesh")
 target_tracker = NodePath("TargetTracker")
-guns = [NodePath("Guns/Gun1"), NodePath("Guns/Gun2")]
+guns = [NodePath("Mesh/Gun1"), NodePath("Mesh/Gun2")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556272548]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
@@ -46,6 +46,19 @@ debug_color = Color(0.8682193, 0.35353187, 0, 0.41960785)
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1097265486]
 mesh = ExtResource("4_j3wix")
 
+[node name="Gun1" type="MeshInstance3D" parent="Mesh" unique_id=2123999640]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -1, 0, 0)
+layers = 33
+mesh = ExtResource("8_egj00")
+script = ExtResource("9_mj1cw")
+local_shot_direction = Vector3(-1, 0, 0)
+
+[node name="Gun2" type="MeshInstance3D" parent="Mesh" unique_id=1426050115]
+transform = Transform3D(-1, 8.742278e-08, -3.821371e-15, 0, -4.371139e-08, -1, -8.742278e-08, -1, 4.371139e-08, 1, 0, 0)
+mesh = ExtResource("8_egj00")
+script = ExtResource("9_mj1cw")
+local_shot_direction = Vector3(-1, 0, 0)
+
 [node name="TargetTracker" type="Area3D" parent="." unique_id=45236537]
 collision_layer = 16
 collision_mask = 8
@@ -56,16 +69,3 @@ metadata/_custom_type_script = "uid://cxjodmqan44ih"
 visible = false
 shape = SubResource("SphereShape3D_g55rb")
 debug_color = Color(0.86337405, 0.00062377454, 0.8686024, 0.41960785)
-
-[node name="Guns" type="Node3D" parent="." unique_id=2128314125]
-
-[node name="Gun1" type="MeshInstance3D" parent="Guns" unique_id=2123999640]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -1, 0, 0)
-layers = 33
-mesh = ExtResource("8_egj00")
-script = ExtResource("9_mj1cw")
-
-[node name="Gun2" type="MeshInstance3D" parent="Guns" unique_id=1426050115]
-transform = Transform3D(-1, 8.742278e-08, -3.821371e-15, 0, -4.371139e-08, -1, -8.742278e-08, -1, 4.371139e-08, 1, 0, 0)
-mesh = ExtResource("8_egj00")
-script = ExtResource("9_mj1cw")

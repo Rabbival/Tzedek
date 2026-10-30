@@ -3,11 +3,11 @@
 [ext_resource type="Resource" uid="uid://ditsxa6036ncf" path="res://game/player/movement/movement_config/player_center_pull_config.tres" id="1_hg4xh"]
 [ext_resource type="Script" uid="uid://362ddb5u5md5" path="res://game/player/movement/movement_config/player_movement_config.gd" id="1_qpmx5"]
 [ext_resource type="Resource" uid="uid://cvarnceo5aadi" path="res://game/player/movement/movement_config/player_dash_config.tres" id="1_sffds"]
-[ext_resource type="Resource" uid="uid://bbcln7h6w3ekh" path="res://game/player/movement/movement_config/player_mouse_follow_config.tres" id="2_qvc2u"]
+[ext_resource type="Resource" uid="uid://fu6588j6sxhc" path="res://game/player/movement/movement_config/player_rotation_tween_config.tres" id="3_qvc2u"]
 
 [resource]
 script = ExtResource("1_qpmx5")
 dash_config = ExtResource("1_sffds")
 pull_to_center_config = ExtResource("1_hg4xh")
-mouse_follow_config = ExtResource("2_qvc2u")
+rotation_tween_maker_config = ExtResource("3_qvc2u")
 metadata/_custom_type_script = "uid://362ddb5u5md5"

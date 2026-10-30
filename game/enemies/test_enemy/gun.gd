@@ -3,6 +3,8 @@ class_name Gun
 
 const EnemyState = EnemyStateManager.EnemyState
 
+@export var local_shot_direction: Vector3 = Vector3.ZERO
+
 var _config: EnemyShootingConfig = null
 
 var _shooting_readiness: float = 0.0
@@ -10,6 +12,8 @@ var _shooting_readiness_tween: Tween = null
 
 func _ready() -> void:
 	_shooting_readiness = 0.0
+	if local_shot_direction.is_zero_approx():
+		push_warning("Gun ", name, " has no shot direction configured")
 	
 func configure(
 	config: EnemyShootingConfig,
@@ -55,8 +59,7 @@ func shoot_and_reload() -> void:
 	_shooting_readiness = 0.0
 	fire_shooting_readiness_tween(true)
 	
-	var shot_direction = transform.basis.y
-	_spawn_bullet(shot_direction)
+	_spawn_bullet(global_basis * local_shot_direction)
 
 func _spawn_bullet(shot_direction: Vector3) -> void:
 	var bullet := _config.bullet_scene.instantiate()

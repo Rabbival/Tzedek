@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://6kw8q7j27so4" path="res://game/enemies/shooting/enemy_shooting_config.gd" id="1_75sh1"]
 [ext_resource type="PackedScene" uid="uid://c44p8sxuq4o1r" path="res://game/enemies/test_enemy/test_enemy_bullet.tscn" id="1_wu73f"]
+[ext_resource type="Resource" uid="uid://boplgtulp535a" path="res://game/enemies/test_enemy/test_enemy_rotation_config.tres" id="2_raarh"]
 
 [resource]
 script = ExtResource("1_75sh1")
 bullet_scene = ExtResource("1_wu73f")
-time_to_rotate_pi = 2.0
+rotation_maker_config = ExtResource("2_raarh")
 metadata/_custom_type_script = "uid://6kw8q7j27so4"

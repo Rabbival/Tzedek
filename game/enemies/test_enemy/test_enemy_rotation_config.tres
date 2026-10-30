@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RotationTweenMakerConfig" format=3 uid="uid://boplgtulp535a"]
+
+[ext_resource type="Script" uid="uid://bia7dkq85ade1" path="res://common_logic/tweens/rotation_tween_maker_config.gd" id="1_o4hce"]
+
+[resource]
+script = ExtResource("1_o4hce")
+time_to_rotate_pi = 1.0
+max_roll_in_pis = 0.0
+roll_fraction_of_rotation_duration = 0.0
+metadata/_custom_type_script = "uid://bia7dkq85ade1"

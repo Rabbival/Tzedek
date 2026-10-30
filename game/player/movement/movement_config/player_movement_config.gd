@@ -4,15 +4,15 @@ class_name PlayerMovementConfig
 @export var velocity_damp_factor: float = 0.93
 @export var dash_config: PlayerDashConfig = PlayerDashConfig.new()
 @export var pull_to_center_config: PlayerCenterPullConfig = PlayerCenterPullConfig.new()
-@export var mouse_follow_config: PlayerMouseFollowConfig = PlayerMouseFollowConfig.new()
+@export var rotation_tween_maker_config: RotationTweenMakerConfig = RotationTweenMakerConfig.new()
 
 func _init(
 	provided_velocity_damp_factor: float = 0.93,
 	provided_dash_config: PlayerDashConfig = PlayerDashConfig.new(),
 	provided_pull_to_center_config: PlayerCenterPullConfig = PlayerCenterPullConfig.new(),
-	provided_mouse_follow_config: PlayerMouseFollowConfig = PlayerMouseFollowConfig.new()
+	provided_rotation_tween_maker_config: RotationTweenMakerConfig = RotationTweenMakerConfig.new()
 ) -> void:
 	velocity_damp_factor = provided_velocity_damp_factor
 	dash_config = provided_dash_config
 	pull_to_center_config = provided_pull_to_center_config
-	mouse_follow_config = provided_mouse_follow_config
+	rotation_tween_maker_config = provided_rotation_tween_maker_config
