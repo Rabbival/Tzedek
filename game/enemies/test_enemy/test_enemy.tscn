@@ -55,7 +55,7 @@ script = ExtResource("9_mj1cw")
 local_shot_direction = Vector3(-1, 0, 0)
 
 [node name="Gun2" type="MeshInstance3D" parent="Mesh" unique_id=1426050115]
-transform = Transform3D(-1, 8.742278e-08, -3.821371e-15, 0, -4.371139e-08, -1, -8.742278e-08, -1, 4.371139e-08, 1, 0, 0)
+transform = Transform3D(-8.742277e-08, 4.3711392e-08, -1, -1, 4.371139e-08, 8.742277e-08, 4.3711392e-08, 1, 4.371139e-08, 0, 1, 0)
 mesh = ExtResource("8_egj00")
 script = ExtResource("9_mj1cw")
 local_shot_direction = Vector3(-1, 0, 0)
