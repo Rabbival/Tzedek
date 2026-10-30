@@ -1,14 +1,15 @@
 class_name EnemyDamageVisualizer
 
 var _mesh: MeshInstance3D = null
-var _mesh_material: StandardMaterial3D = null
 var _config: EnemyDamageVisualizerConfig = null
 
+var _mesh_color: Color = Color.WHITE
 var _particle_effects: EnemyParticleEffects = null
 var _flash_canceler: Timer = null
 var _ongoing_effects: Array[GPUParticles3D] = []
 var _post_death_parent: ParticlesPostDeathParent = null
 var _hurt_sign_manager: HurtSignManager = null
+var _color_flasher: ColorFlasher = null
 
 func _init(
 	mesh: MeshInstance3D, 
@@ -19,19 +20,22 @@ func _init(
 	_config = config
 	var mesh_material = _mesh.mesh.surface_get_material(0)
 	if mesh_material is StandardMaterial3D:
-		_mesh_material = mesh_material
+		_mesh_color = mesh_material.albedo_color
 	
 	damage_taker.took_damage.connect(_on_damage_taken)
 	Game.active_level_set.connect(_on_level_set)
 	
-	_flash_canceler = null
-	_ongoing_effects = []
-	_post_death_parent = null
 	_hurt_sign_manager = HurtSignManager.new(
 		mesh,
 		damage_taker,
 		config.hurt_sign_manager_config
 	)
+	_color_flasher = ColorFlasher.new(mesh)
+	
+	_flash_canceler = null
+	_ongoing_effects = []
+	_post_death_parent = null
+	
 
 func _on_level_set(level: Level) -> void:
 	if level:
@@ -74,7 +78,7 @@ func _create_debris_instance(damage_ratio: float) -> Node:
 	)
 	var debris_material = debris.process_material
 	if debris_material is ParticleProcessMaterial:
-		debris_material.color = _mesh_material.albedo_color
+		debris_material.color = _mesh_color
 	return debris
 
 func _create_ring_instance(damage_ratio: float) -> Node:
@@ -97,19 +101,11 @@ func _flash_color(color: Color, flash_duration: float) -> void:
 	if _flash_canceler:
 		_flash_canceler.queue_free()
 		
-	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_color = color
-	_mesh.material_override = material
-	
-	_flash_canceler = Timer.new()
-	_mesh.add_child(_flash_canceler)
-	_flash_canceler.wait_time = flash_duration
-	_flash_canceler.start()
-	_flash_canceler.timeout.connect(_cancel_material_override)
-	
-func _cancel_material_override():
-	_mesh.material_override = null
-
+	_flash_canceler = _color_flasher.flash_color(
+		color,
+		flash_duration
+	)
+		
 func _disconnect_effects_with_velocity(velocity: Vector3) -> void:
 	_post_death_parent = ParticlesPostDeathParent.new(_ongoing_effects)
 	_post_death_parent.velocity = velocity
