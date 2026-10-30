@@ -54,7 +54,7 @@ func _fire_stretch_tween(
 	if _ongoing_stretch_tween:
 		_ongoing_stretch_tween.kill()
 		
-	_ongoing_stretch_tween = Game.get_scene_tree().create_tween()
+	_ongoing_stretch_tween = _player.create_tween()
 	_ongoing_stretch_tween.set_process_mode(Tween.TweenProcessMode.TWEEN_PROCESS_PHYSICS)
 	_ongoing_stretch_tween.set_ease(ease_type)
 	_ongoing_stretch_tween.tween_method(
@@ -66,8 +66,7 @@ func _fire_stretch_tween(
 	_ongoing_stretch_tween.tween_callback(on_tween_end)
 	
 func _set_player_stretch(value: float) -> void:
-	if _player:
-		_player.scale.y = value
+	_player.scale.y = value
 	
 func _clean_ongoing_stretch_tween() -> void:
 	_ongoing_stretch_tween = null

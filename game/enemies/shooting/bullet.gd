@@ -38,7 +38,7 @@ func _dissolve_self() -> void:
 	monitoring = false
 	monitorable = false
 
-	var dissolve_tween = Game.get_scene_tree().create_tween()
+	var dissolve_tween = create_tween()
 	dissolve_tween.set_ease(Tween.EASE_OUT)
 	dissolve_tween.tween_method(
 		_set_alpha, 

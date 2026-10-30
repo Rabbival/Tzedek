@@ -46,7 +46,7 @@ func _fade_shield(fade_in: bool) -> void:
 	if !fade_in:
 		target_alpha = 0.0
 
-	_ongoing_fade_tween = Game.get_scene_tree().create_tween()
+	_ongoing_fade_tween = create_tween()
 	_ongoing_fade_tween.set_ease(Tween.EASE_OUT)
 	_ongoing_fade_tween.tween_method(
 		_set_shader_alpha, 

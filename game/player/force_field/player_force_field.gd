@@ -67,7 +67,7 @@ func _fire_max_alpha_tween(
 	if _ongoing_alpha_tween:
 		_ongoing_alpha_tween.kill()
 		
-	_ongoing_alpha_tween = Game.get_scene_tree().create_tween()
+	_ongoing_alpha_tween = create_tween()
 	_ongoing_alpha_tween.set_ease(Tween.EASE_OUT)
 	_ongoing_alpha_tween.tween_method(
 		_make_shader_tween_method(MAX_ALPHA_NAME), 
