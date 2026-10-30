@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cthhahjwm7wxp" path="res://game/enemies/shooting/bullet.gd" id="1_17uua"]
 [ext_resource type="ArrayMesh" uid="uid://dtpuk3x3qlttb" path="res://assets/meshes/test_bullet.res" id="2_ommbe"]
-[ext_resource type="Resource" uid="uid://cn5onbbxwunbs" path="res://game/enemies/test_enemy/test_enemy_bullet_damage_causer_config.tres" id="2_shyf6"]
+[ext_resource type="Resource" uid="uid://cn5onbbxwunbs" path="res://game/enemies/shooting/test_gun/test_bullet_damage_causer_config.tres" id="2_shyf6"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_g55rb"]
 points = PackedVector3Array(0, 1.6, 0, -1, -1.2, 0, -0.7, 0.3, 0, 0.7, 0.3, 0, 1, -1.2, 0)

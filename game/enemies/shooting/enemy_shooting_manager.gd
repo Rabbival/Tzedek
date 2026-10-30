@@ -33,7 +33,7 @@ func _init(
 	)
 	
 	for gun in guns:
-		gun.configure(config)
+		gun.configure(config.gun_config)
 	
 	state_manager.enemy_state_set_to.connect(
 		_on_enemy_state_set
@@ -74,7 +74,10 @@ func _pick_gun_to_shoot_from(target_position: Vector3) -> Gun:
 	var quickest_gun_availability_time := INF
 	for gun in _guns:
 		var rotation_time := time_for_gun_to_face_target(gun, target_position)
-		var time_until_ready_to_shoot := (1.0 - gun._shooting_readiness) * _config.shot_charge_duration 
+		var time_until_ready_to_shoot := (
+			(1.0 - gun._shooting_readiness)
+			* gun._config.shot_charge_duration 
+		) 
 		var time_to_availability := maxf(rotation_time, time_until_ready_to_shoot)
 		if time_to_availability < quickest_gun_availability_time:
 			quickest_gun_availability_time = time_to_availability
