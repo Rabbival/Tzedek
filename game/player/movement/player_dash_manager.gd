@@ -60,7 +60,7 @@ func _apply_velocities(charge_fraction: float) -> void:
 	)
 	_active_velocity_applier_count += 1
 	velocity_applier.velocity_applier_finished.connect(_on_velocity_applier_finished)
-	Game.get_level().add_child(velocity_applier)
+	_player.add_child(velocity_applier)
 	_push_back_intersecting_areas(
 		-dash_velocity_size 
 		* _player.transform.basis.y

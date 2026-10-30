@@ -40,11 +40,10 @@ func _flash_color(color: Color, flash_duration: float) -> void:
 	_mesh.material_override = material
 	
 	_flash_canceler = Timer.new()
-	Game.get_level().add_child(_flash_canceler)
+	_mesh.add_child(_flash_canceler)
 	_flash_canceler.wait_time = flash_duration
 	_flash_canceler.start()
 	_flash_canceler.timeout.connect(_cancel_material_override)
 	
 func _cancel_material_override():
-	if _mesh:
-		_mesh.material_override = null
+	_mesh.material_override = null
