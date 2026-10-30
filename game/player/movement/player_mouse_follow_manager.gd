@@ -4,6 +4,7 @@ var _player: Player = null
 var _config: PlayerMouseFollowConfig = null
 
 var _ongoing_rotation: Tween = null
+var _rotation_tween_maker: RotationTweenMaker = null
 
 func _init(
 	player: Player, 
@@ -11,6 +12,14 @@ func _init(
 ):
 	_player = player
 	_config = config
+	
+	_rotation_tween_maker = RotationTweenMaker.new(
+		_player,
+		_player.mesh,
+		_config.rotation_duration,
+		_config.max_roll_in_pis,
+		_config.roll_duration(),
+	)
 
 	CustomCursor.mouse_position_updated.connect(_rotate_to_look_at_mouse)
 	
@@ -31,18 +40,14 @@ func _fire_rotation_tween(normalized_direction: Vector2) -> void:
 	if _ongoing_rotation:
 		_ongoing_rotation.kill()
 	
-	_ongoing_rotation = RotationTweenMaker.fire_rotation_tween(
-		_player,
-		_player.mesh,
-		normalized_direction,
-		_config.rotation_duration,
-		_config.max_roll_in_pis,
-		_config.roll_duration(),
-		func(ending_tween: Tween):
-			_ongoing_rotation = ending_tween
-			ending_tween.tween_callback(_on_main_rotation_tween_done)
+	_ongoing_rotation = _rotation_tween_maker.make_main_rotation_tween(
+		normalized_direction
 	)
 	_ongoing_rotation.tween_callback(_on_main_rotation_tween_done)
-
+	
 func _on_main_rotation_tween_done() -> void:
-	_ongoing_rotation = null
+	_ongoing_rotation = _rotation_tween_maker.make_roll_back_tween()
+	_ongoing_rotation.tween_callback(
+		func(): _ongoing_rotation = null
+	)
+	
