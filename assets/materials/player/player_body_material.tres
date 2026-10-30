@@ -1,7 +1,21 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dqau41jafqave"]
 
+[ext_resource type="Shader" uid="uid://ba3a8v2sbi36v" path="res://assets/shaders/cracks_material.gdshader" id="1_844op"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3ep63"]
+render_priority = 0
+shader = ExtResource("1_844op")
+shader_parameter/crack_color = Color(0.105882354, 0.15686275, 0.16470589, 1)
+shader_parameter/flash_color = Color(0.884823, 0.9599903, 0.9266354, 1)
+shader_parameter/crack_intensity = 0.0
+shader_parameter/scale = 1.0
+shader_parameter/distortion = 1.0
+shader_parameter/flash_speed = 4.00000018674012
+shader_parameter/flash_duration = 0.8000000373014801
+
 [resource]
 resource_name = "Material"
+next_pass = SubResource("ShaderMaterial_3ep63")
 cull_mode = 2
 albedo_color = Color(0.50980395, 0.7921569, 0.7176471, 1)
 roughness = 0.5

@@ -68,3 +68,6 @@ func is_active() -> bool:
 	
 func set_active(new_active: bool) -> void:
 	_active = new_active
+
+func remaining_health_ratio() -> float:
+	return float(_current_health)/float(_max_health)

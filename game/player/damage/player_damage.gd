@@ -9,6 +9,7 @@ var _damage_taker: DamageTaker = null
 var _damage_causer: DamageCauser = null
 
 var _damage_flasher: PlayerDamageFlasher = null
+var _hurt_signs_manager: HurtSignManager = null
 
 func _init(player: Player, config: PlayerDamageConfig) -> void:
 	_player = player
@@ -22,6 +23,11 @@ func _init(player: Player, config: PlayerDamageConfig) -> void:
 		_player.mesh,
 		_damage_taker,
 		_config.flasher_config
+	)
+	_hurt_signs_manager = HurtSignManager.new(
+		_player.mesh,
+		_damage_taker,
+		_config.hurt_signs_config
 	)
 
 	GlobalSignals.bullet_hit.connect(_on_bullet_hit)

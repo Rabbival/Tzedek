@@ -27,12 +27,12 @@ func _ready() -> void:
 	_signals = PlayerSignals.new()
 	
 	_spawn_movement_and_connect_signals()
-	_spawn_damage_and_connect_signals()
-	
 	_stretcher = PlayerStretcher.new(
 		self, 
 		player_stretch_config
 	)
+	
+	_spawn_damage_and_connect_signals()
 	
 	force_field.configure(
 		self,
