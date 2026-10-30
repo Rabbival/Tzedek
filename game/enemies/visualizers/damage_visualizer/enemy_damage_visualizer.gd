@@ -8,6 +8,7 @@ var _particle_effects: EnemyParticleEffects = null
 var _flash_canceler: Timer = null
 var _ongoing_effects: Array[GPUParticles3D] = []
 var _post_death_parent: ParticlesPostDeathParent = null
+var _hurt_sign_manager: HurtSignManager = null
 
 func _init(
 	mesh: MeshInstance3D, 
@@ -26,6 +27,11 @@ func _init(
 	_flash_canceler = null
 	_ongoing_effects = []
 	_post_death_parent = null
+	_hurt_sign_manager = HurtSignManager.new(
+		mesh,
+		damage_taker,
+		config.hurt_sign_manager_config
+	)
 
 func _on_level_set(level: Level) -> void:
 	if level:

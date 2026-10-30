@@ -22,6 +22,8 @@ func _init(
 		_cracks_material = mesh_material_next_pass
 	
 	damage_taker.took_damage.connect(_on_damage_taken)
+	
+	_set_cracks_intensity(1.0 - damage_taker.remaining_health_ratio())
 
 func _on_damage_taken(
 	_damage_taken: int, 
