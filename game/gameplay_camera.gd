@@ -5,7 +5,7 @@ signal camera_zoom_changed(zoom: float)
 
 @export var player: Player = null
 @export var max_zoom: float = 180.0
-@export var min_dash_to_zoom: float = 0.5
+@export var min_dash_to_react: float = 0.5
 @export var zoom_out_tween_duration: float = 0.8
 @export var zoom_in_tween_duration: float = 1.4
 
@@ -20,18 +20,28 @@ func _ready() -> void:
 	player.signals().player_dashing.connect(_on_player_dashing)
 
 func _on_player_dash_charge(charge: float) -> void:
-	if min_dash_to_zoom >= 1.0:
+	var normalized_charge = _relevant_charge_normalized(charge)
+	if normalized_charge <= 0.0:
 		return
-	var relevant_charge = charge - min_dash_to_zoom
-	if relevant_charge > 0.0:
-		var charge_normalized = relevant_charge / (1.0 - min_dash_to_zoom)
-		var delta_range = max_zoom - default_size
-		var target_zoom = default_size + delta_range * charge_normalized
-		_tween_camera_zoom(target_zoom, zoom_out_tween_duration)
+	var delta_range = max_zoom - default_size
+	var target_zoom = default_size + delta_range * normalized_charge
+	_tween_camera_zoom(target_zoom, zoom_out_tween_duration)
 	
-func _on_player_dashing(_charge: float) -> void:
+func _on_player_dashing(charge: float) -> void:
 	if size > default_size:
 		_tween_camera_zoom(default_size, zoom_in_tween_duration)
+	
+	var normalized_charge = _relevant_charge_normalized(charge)
+	if normalized_charge <= 0.0:
+		return
+	
+	
+func _relevant_charge_normalized(charge: float) -> float:
+	if min_dash_to_react < 1.0 and min_dash_to_react >= 0.0:
+		var relevant_charge = charge - min_dash_to_react
+		if relevant_charge > 0.0:
+			return relevant_charge / (1.0 - min_dash_to_react)
+	return 0.0
 
 func _tween_camera_zoom(
 	target_zoom: float,
