@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_dy3bi")
 flash_color_on_hurt = Color(0.89960545, 0.9712307, 0.94933707, 1)
+flickers_after_hurt_flash = 6
 metadata/_custom_type_script = "uid://bbcwd531auggg"
