@@ -47,6 +47,8 @@ func _ready() -> void:
 		player_shield_config
 	)
 	
+	Game.active_level_set.connect(_on_active_level_set)
+	
 	dead = false
 
 func _spawn_movement_and_connect_signals() -> void:
@@ -72,6 +74,10 @@ func _spawn_damage_and_connect_signals() -> void:
 	_signals.player_killed.connect(_on_player_killed)
 	_signals.player_grace_period_toggled.connect(_on_grace_period_toggle)
 
+func _on_active_level_set(level: Level) -> void:
+	if level:
+		level.set_player(self)
+
 func _input(event: InputEvent) -> void:
 	if dead or get_viewport().is_input_handled():
 		return
@@ -88,6 +94,7 @@ func _physics_process(delta: float) -> void:
 	_movement.handle_physics_process(delta)
 	
 func _on_player_killed(_by: DamageCauser) -> void:
+	Game.get_level().set_player(null)
 	dead = true 
 	mesh.visible = false
 	set_collider_enabled.call_deferred(false)
