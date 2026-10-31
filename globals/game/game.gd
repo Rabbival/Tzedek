@@ -7,7 +7,7 @@ signal active_level_set(level: Level)
 signal game_about_to_restart
 signal game_pause_toggled(paused: bool)
 
-var _camera: MainCamera = null
+var _camera: GameplayCamera = null
 var _active_scene_tree: SceneTree = null
 var _active_level: Level = null
 

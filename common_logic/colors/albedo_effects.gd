@@ -33,12 +33,10 @@ func flash_continuously(
 ) -> CounterLoopsTimer:
 	var set_color_by_flash := func(loops_left: int):
 		match loops_left:
-			var loops when loops <= 0:
-				return
 			var loops when loops % 2 == 0:
-				_mesh_material.albedo_color = color_to_flash
-			_:
 				_mesh_material.albedo_color = _mesh_original_color
+			_:
+				_mesh_material.albedo_color = color_to_flash
 	
 	var loop_count = how_many_flashes * 2
 	var loop_duration = full_duration / loop_count

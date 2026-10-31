@@ -7,10 +7,13 @@ signal mouse_position_updated(new_position: Vector2)
 
 @export var _mouse_sensitivity: float = 1.0
 
+var _camera: Camera3D = null
 var _constraints: Constraints2D = Constraints2D.new()
+var _camera_default_zoom: float = 1.0
 
 func _ready() -> void:
 	Game.game_camera_set.connect(_on_game_camera_set)
+	
 	Game.game_about_to_restart.connect(_on_game_about_to_restart)
 	Game.game_pause_toggled.connect(_on_game_pause_toggle)
 	get_viewport().size_changed.connect(_on_viewport_size_change)
@@ -21,15 +24,29 @@ func _ready() -> void:
 	
 
 func _on_game_camera_set(camera: Camera3D) -> void:
-	self.reparent.call_deferred(camera)
-	position = Vec2.extend(Vector2.ZERO, DEPTH_OFFSET_FROM_CAMERA)
+	_camera = camera
+	if camera:
+		self.reparent.call_deferred(camera)
+		position = Vec2.extend(Vector2.ZERO, DEPTH_OFFSET_FROM_CAMERA)
+		if camera is GameplayCamera:
+			_camera_default_zoom = camera.size
+			camera.camera_zoom_changed.connect(_on_zoom_change)
+	else:
+		self.reparent(get_tree().root)
+	
+func _on_zoom_change(_zoom: float) -> void:
+	_on_viewport_size_change()
+	_clamp_and_update_mouse_position(Vec3.truncate(position))
 	
 func _on_game_about_to_restart() -> void:
 	self.reparent(get_tree().root)
 	
 func _on_viewport_size_change() -> void:
+	var zoom_ratio = 1.0
+	if _camera:
+		zoom_ratio = _camera.size / _camera_default_zoom
 	var rect_size = get_viewport().get_visible_rect().size
-	_constraints = Constraints2D.from_rectangle_size(rect_size * MAGIC_CONSTRAINT_NUMBER)
+	_constraints = Constraints2D.from_rectangle_size(rect_size * MAGIC_CONSTRAINT_NUMBER * zoom_ratio)
 	
 func _disable_system_cursor():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -45,10 +62,13 @@ func _input(event: InputEvent) -> void:
 		var delta: Vector2 = _mouse_sensitivity * event.screen_relative
 		delta.y *= -1.0
 		var unclamped_position := Vec3.truncate(self.position) + delta
-		var clamped_position := _constraints.clamp(unclamped_position)
-		var full_position := Vec2.extend(clamped_position, DEPTH_OFFSET_FROM_CAMERA)
-		if full_position != position:
-			position = full_position
-			mouse_position_updated.emit(Vec3.truncate(global_position))
+		_clamp_and_update_mouse_position(unclamped_position)
+		
+func _clamp_and_update_mouse_position(unclamped_position: Vector2) -> void:
+	var clamped_position := _constraints.clamp(unclamped_position)
+	var full_position := Vec2.extend(clamped_position, DEPTH_OFFSET_FROM_CAMERA)
+	if full_position != position:
+		position = full_position
+		mouse_position_updated.emit(Vec3.truncate(global_position))
 	
 	

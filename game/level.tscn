@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://f1ythki50b7o" path="res://game/level.gd" id="1_hjv22"]
 [ext_resource type="PackedScene" uid="uid://cfs5f6dexr1xl" path="res://game/player/player.tscn" id="2_1565f"]
-[ext_resource type="Script" uid="uid://bssorx11pqp81" path="res://game/main_camera.gd" id="3_ogdhh"]
+[ext_resource type="Script" uid="uid://bssorx11pqp81" path="res://game/gameplay_camera.gd" id="3_ogdhh"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="4_a2xg8"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="5_a4abk"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="6_5c5qw"]
@@ -21,13 +21,14 @@ enemy_particles = NodePath("EnemyParticleEffects")
 [node name="Player" parent="." unique_id=703442998 instance=ExtResource("2_1565f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 0)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=619712955]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=619712955 node_paths=PackedStringArray("player")]
 physics_interpolation_mode = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 101)
 top_level = true
 projection = 1
 size = 100.0
 script = ExtResource("3_ogdhh")
+player = NodePath("../Player")
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1275408247]
 process_priority = 300

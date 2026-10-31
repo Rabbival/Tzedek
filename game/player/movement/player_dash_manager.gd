@@ -4,6 +4,7 @@ var _player: Player = null
 
 signal charge_fraction_updated(fraction: float)
 signal player_dashing(charge_fraction: float)
+signal player_done_dashing
 
 var _config: PlayerDashConfig = PlayerDashConfig.new()
 
@@ -79,6 +80,7 @@ func _push_back_intersecting_areas(push_velocity: Vector3) -> void:
 func _on_velocity_applier_finished(_applier: PulseVelocityApplier) -> void:
 	_active_velocity_applier_count -= 1
 	if _active_velocity_applier_count == 0:
+		player_done_dashing.emit()
 		charge_fraction_updated.emit(0.0)
 	
 func handle_input(event: InputEvent) -> void:
