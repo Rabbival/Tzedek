@@ -1,4 +1,4 @@
-class_name ColorFlasher
+class_name AlbedoEffectMaker
 
 var _mesh: MeshInstance3D = null
 var _mesh_material: StandardMaterial3D = null

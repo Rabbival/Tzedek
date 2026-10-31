@@ -9,7 +9,7 @@ var _flash_canceler: Timer = null
 var _ongoing_effects: Array[GPUParticles3D] = []
 var _post_death_parent: ParticlesPostDeathParent = null
 var _hurt_sign_manager: HurtSignManager = null
-var _color_flasher: ColorFlasher = null
+var _albedo_effects: AlbedoEffectMaker = null
 
 func _init(
 	mesh: MeshInstance3D, 
@@ -30,7 +30,7 @@ func _init(
 		damage_taker,
 		config.hurt_sign_manager_config
 	)
-	_color_flasher = ColorFlasher.new(mesh)
+	_albedo_effects = AlbedoEffectMaker.new(mesh)
 	
 	_flash_canceler = null
 	_ongoing_effects = []
@@ -101,7 +101,7 @@ func _flash_color(color: Color, flash_duration: float) -> void:
 	if _flash_canceler:
 		_flash_canceler.queue_free()
 		
-	_flash_canceler = _color_flasher.flash_color(
+	_flash_canceler = _albedo_effects.flash_color(
 		color,
 		flash_duration
 	)
