@@ -20,6 +20,7 @@ func flash_color(
 	var flash_canceler = Timer.new()
 	_mesh.add_child(flash_canceler)
 	flash_canceler.wait_time = flash_duration
+	flash_canceler.one_shot = true
 	flash_canceler.start()
 	flash_canceler.timeout.connect(_revert_color_to_default)
 	

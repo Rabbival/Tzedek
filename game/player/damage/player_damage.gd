@@ -10,6 +10,7 @@ var _damage_causer: DamageCauser = null
 
 var _damage_flasher: PlayerDamageFlasher = null
 var _hurt_signs_manager: HurtSignManager = null
+var _grace_period_maker: GracePeriodMaker = null
 
 func _init(player: Player, config: PlayerDamageConfig) -> void:
 	_player = player
@@ -19,10 +20,16 @@ func _init(player: Player, config: PlayerDamageConfig) -> void:
 	var damage_causer_config = DamageCauserConfig.new(0, config.damage_layers)
 	_damage_causer = DamageCauser.from_config(damage_causer_config)
 
+	_grace_period_maker = GracePeriodMaker.new(
+		_player,
+		_damage_taker,
+		config.grace_period_config
+	)
 	_damage_flasher = PlayerDamageFlasher.new(
 		_player.mesh,
 		_damage_taker,
-		_config.flasher_config
+		_config.flasher_config,
+		config.grace_period_config
 	)
 	_hurt_signs_manager = HurtSignManager.new(
 		_player.mesh,
@@ -75,6 +82,7 @@ func _freeze_time_on_damage(
 func _on_player_death(_killed_by: DamageCauser) -> void:
 	var delay_timer = Timer.new()
 	Game.get_level().add_child(delay_timer)
+	delay_timer.one_shot = true
 	delay_timer.wait_time = _config.player_death_duration
 	delay_timer.start()
 	delay_timer.timeout.connect(_declare_player_done_dying)

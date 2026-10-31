@@ -76,6 +76,7 @@ func _on_time_freeze_request(duration: float) -> void:
 	
 	_ongoing_unfreeze_timer = Timer.new()
 	Game.make_child_of_root(_ongoing_unfreeze_timer)
+	_ongoing_unfreeze_timer.one_shot = true
 	_ongoing_unfreeze_timer.wait_time = duration
 	_ongoing_unfreeze_timer.ignore_time_scale = true
 	_ongoing_unfreeze_timer.timeout.connect(_unfreeze_game)
