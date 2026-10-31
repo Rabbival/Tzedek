@@ -15,19 +15,19 @@ var _movement_particles: PlayerMovementParticles = null
 var _damage_particles: PlayerDamageParticleEmitter = null
 
 func configure(
-	signals: PlayerSignals, 
+	player: Player, 
 	config: PlayerParticleEmitterConfig
 ) -> void:
 	_config = config
 	_movement_particles = PlayerMovementParticles.new(
-		signals,
+		player.signals(),
 		config.movement_particles,
 		dash_charge_effect,
 		dash_trail_effect,
 		speed_showing_effect
 	)
 	_damage_particles = PlayerDamageParticleEmitter.new(
-		signals,
+		player,
 		config.damage_particles,
 		damage_debris_effect,
 		damage_energy_effect

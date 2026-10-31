@@ -39,7 +39,7 @@ func _ready() -> void:
 		force_field_config
 	)
 	particle_emitter.configure(
-		_signals,
+		self,
 		particle_emitter_config
 	)
 	shield.configure(
@@ -86,10 +86,10 @@ func _physics_process(delta: float) -> void:
 func _on_player_killed(_by: DamageCauser) -> void:
 	dead = true 
 	mesh.visible = false
-	_disable_detection.call_deferred()
+	set_collider_enabled.call_deferred(false)
 	
-func _disable_detection() -> void:
-	collider.disabled = true
+func set_collider_enabled(enabled: bool) -> void:
+	collider.disabled = !enabled
 
 
 func damage_causer() -> DamageCauser:

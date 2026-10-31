@@ -3,19 +3,21 @@ class_name PlayerDamageParticleEmitter
 var _debris_effect: GPUParticles3D = null
 var _energy_effect: GPUParticles3D = null
 
+var _player: Player = null
 var _config: PlayerDamageParticlesConfig = null
 
 func _init(
-	signals: PlayerSignals,
+	player: Player,
 	config: PlayerDamageParticlesConfig,
 	debris_effect: GPUParticles3D,
 	energy_effect: GPUParticles3D,
 ) -> void:
+	_player = player
 	_config = config
 	_debris_effect = debris_effect
 	_energy_effect = energy_effect
 	
-	signals.player_took_damage.connect(_on_player_took_damage)
+	player.signals().player_took_damage.connect(_on_player_took_damage)
 	
 	_debris_effect.emitting = false
 	_energy_effect.emitting = false
@@ -35,5 +37,8 @@ func _on_player_took_damage(
 		)
 	
 	for effect in [_debris_effect, _energy_effect]:
-		effect.amount_ratio = amount_ratio
-		effect.emitting = true
+		var new_instance = effect.duplicate()
+		new_instance.amount_ratio = amount_ratio
+		new_instance.emitting = true
+		_player.add_child(new_instance)
+		new_instance.finished.connect(func(): new_instance.queue_free())
