@@ -21,9 +21,35 @@ func flash_color(
 	_mesh.add_child(flash_canceler)
 	flash_canceler.wait_time = flash_duration
 	flash_canceler.start()
-	flash_canceler.timeout.connect(_on_flash_done)
+	flash_canceler.timeout.connect(_revert_color_to_default)
 	
 	return flash_canceler
 	
-func _on_flash_done():
+func flash_continuously(
+	color_to_flash: Color,
+	full_duration: float,
+	how_many_flashes: int
+) -> CounterLoopsTimer:
+	var set_color_by_flash := func(loops_left: int):
+		match loops_left:
+			var loops when loops <= 0:
+				return
+			var loops when loops % 2 == 0:
+				_mesh_material.albedo_color = color_to_flash
+			_:
+				_mesh_material.albedo_color = _mesh_original_color
+	
+	var loop_count = how_many_flashes * 2
+	var loop_duration = full_duration / loop_count
+	
+	var flasher := CounterLoopsTimer.new(loop_duration, loop_count)
+	_mesh.add_child(flasher)
+	flasher.start()
+	flasher.loop_finished.connect(set_color_by_flash)
+	
+	_mesh_material.albedo_color = color_to_flash
+	
+	return flasher
+	
+func _revert_color_to_default():
 	_mesh_material.albedo_color = _mesh_original_color
