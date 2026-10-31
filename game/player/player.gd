@@ -65,8 +65,10 @@ func _spawn_damage_and_connect_signals() -> void:
 	_signals.player_took_damage = _damage._damage_taker.took_damage
 	_signals.player_killed = _damage._damage_taker.killed
 	_signals.toggled_damage_taker_active = _damage.toggled_damage_taker_active
+	_signals.player_grace_period_toggled = _damage._grace_period_maker.grace_period_toggled
 	
 	_signals.player_killed.connect(_on_player_killed)
+	_signals.player_grace_period_toggled.connect(_on_grace_period_toggle)
 
 func _input(event: InputEvent) -> void:
 	if dead or get_viewport().is_input_handled():
@@ -87,6 +89,9 @@ func _on_player_killed(_by: DamageCauser) -> void:
 	dead = true 
 	mesh.visible = false
 	set_collider_enabled.call_deferred(false)
+	
+func _on_grace_period_toggle(active: bool) -> void:
+	set_collider_enabled(!active)
 	
 func set_collider_enabled(enabled: bool) -> void:
 	collider.disabled = !enabled
