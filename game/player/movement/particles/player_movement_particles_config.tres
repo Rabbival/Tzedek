@@ -1,7 +1,11 @@
 [gd_resource type="Resource" script_class="PlayerMovementParticlesConfig" format=3 uid="uid://cq8ugseueleip"]
 
 [ext_resource type="Script" uid="uid://dogc43cvso5d2" path="res://game/player/movement/particles/player_movement_particles_config.gd" id="1_vbai6"]
+[ext_resource type="Resource" uid="uid://ulo73c8ql2be" path="res://game/player/movement/particles/player_dash_alpha_size_range.tres" id="2_x753g"]
+[ext_resource type="Resource" uid="uid://c4tcssvl228hc" path="res://game/player/movement/particles/player_dash_trail_size_range.tres" id="3_8hx63"]
 
 [resource]
 script = ExtResource("1_vbai6")
+trail_alpha_range = ExtResource("2_x753g")
+trail_size_range = ExtResource("3_8hx63")
 metadata/_custom_type_script = "uid://dogc43cvso5d2"

@@ -323,7 +323,7 @@ process_material = SubResource("ParticleProcessMaterial_g55rb")
 draw_pass_1 = SubResource("BoxMesh_3bm3n")
 
 [node name="DashTrailEffect" type="GPUParticles3D" parent="ParticleEmitter/MovementParticles" unique_id=594009486]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8704822, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8704822, -6.4621553)
 emitting = false
 amount = 300
 lifetime = 0.1
