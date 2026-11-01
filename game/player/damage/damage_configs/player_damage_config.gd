@@ -3,7 +3,7 @@ class_name PlayerDamageConfig
 
 @export var damage_layers: Array[DamageLayer.DamageLayer] = []
 @export var damage_taker: DamageTakerConfig = DamageTakerConfig.new()
-@export var flasher_config: PlayerDamageFlasherConfig = PlayerDamageFlasherConfig.new()
+@export var flasher_config: DamageFlasherConfig = DamageFlasherConfig.new()
 @export var hurt_signs_config: HurtSignManagerConfig = HurtSignManagerConfig.new()
 @export var grace_period_config: GracePeriodConfig = GracePeriodConfig.new()
 @export var max_damage: int = 30
@@ -15,7 +15,7 @@ class_name PlayerDamageConfig
 func _init(
 	provided_damage_layers: Array[DamageLayer.DamageLayer] = [],
 	provided_damage_taker: DamageTakerConfig = DamageTakerConfig.new(),
-	provided_flasher_config: PlayerDamageFlasherConfig = PlayerDamageFlasherConfig.new(),
+	provided_flasher_config: DamageFlasherConfig = DamageFlasherConfig.new(),
 	provided_hurt_signs_config: HurtSignManagerConfig = HurtSignManagerConfig.new(),
 	provided_grace_period_config: GracePeriodConfig = GracePeriodConfig.new(),
 	provided_max_damage: int = 30,

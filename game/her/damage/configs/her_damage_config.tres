@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HerDamageConfig" format=3 uid="uid://boiq0awp3iy5b"]
+
+[ext_resource type="Resource" uid="uid://ion48yp5ap1c" path="res://game/her/damage/visualizers/flash/her_damage_flasher_config.tres" id="1_1fyg6"]
+[ext_resource type="Resource" uid="uid://bvyki0hvjo1a1" path="res://game/her/damage/configs/her_damage_taker.tres" id="1_01wai"]
+[ext_resource type="Script" uid="uid://bvik6i7t4f6i4" path="res://game/her/damage/configs/her_damage_config.gd" id="2_01wai"]
+[ext_resource type="Resource" uid="uid://fvo7chva3l4h" path="res://game/her/damage/configs/her_hurt_signs_config.tres" id="3_6elxs"]
+[ext_resource type="Resource" uid="uid://bvn2gfrd6t6n1" path="res://game/her/damage/configs/her_grace_period_config.tres" id="3_u2dvj"]
+
+[resource]
+script = ExtResource("2_01wai")
+damage_taker = ExtResource("1_01wai")
+flasher_config = ExtResource("1_1fyg6")
+hurt_signs_config = ExtResource("3_6elxs")
+grace_period_config = ExtResource("3_u2dvj")
+time_freeze_when_taking_hit = 0.4
+metadata/_custom_type_script = "uid://bvik6i7t4f6i4"

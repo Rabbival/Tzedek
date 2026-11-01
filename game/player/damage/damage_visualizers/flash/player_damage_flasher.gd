@@ -1,7 +1,7 @@
 class_name PlayerDamageFlasher
 
 var _mesh: MeshInstance3D = null
-var _config: PlayerDamageFlasherConfig = null
+var _config: DamageFlasherConfig = null
 var _albedo_effects: AlbedoEffectMaker = null
 var _grace_period_duration: float = 0.0
 
@@ -11,7 +11,7 @@ var _blink_timer: CounterLoopsTimer = null
 func _init(
 	mesh: MeshInstance3D, 
 	damage_taker: DamageTaker,
-	config: PlayerDamageFlasherConfig,
+	config: DamageFlasherConfig,
 	grace_period_config: GracePeriodConfig
 ) -> void:
 	_mesh = mesh

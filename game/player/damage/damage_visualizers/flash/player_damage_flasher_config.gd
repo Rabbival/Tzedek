@@ -1,5 +1,5 @@
 extends Resource
-class_name PlayerDamageFlasherConfig
+class_name DamageFlasherConfig
 
 @export var flash_color_on_hurt: Color = Color.WHITE
 @export var flash_duration: float = 0.3

@@ -1,8 +1,38 @@
 [gd_scene format=3 uid="uid://d2pwrkkt6c5l"]
 
+[ext_resource type="Script" uid="uid://colrkse7hacif" path="res://game/her/her_ship.gd" id="1_gf23u"]
 [ext_resource type="ArrayMesh" uid="uid://cmkjtwaxglpmu" path="res://assets/meshes/her_ship.res" id="1_l5m4i"]
+[ext_resource type="Resource" uid="uid://boiq0awp3iy5b" path="res://game/her/damage/configs/her_damage_config.tres" id="2_elwwl"]
+[ext_resource type="Script" uid="uid://ygrcw22vpxli" path="res://target_tracking/trackable.gd" id="3_fvwiq"]
 
-[node name="HerShip" type="Node3D" unique_id=779324656]
+[sub_resource type="SphereShape3D" id="SphereShape3D_g55rb"]
+radius = 10.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fhvbv"]
+radius = 0.8
+
+[node name="HerShip" type="CharacterBody3D" unique_id=258486236 node_paths=PackedStringArray("mesh", "collider")]
+collision_mask = 2
+motion_mode = 1
+script = ExtResource("1_gf23u")
+damage_config = ExtResource("2_elwwl")
+mesh = NodePath("HerShip")
+collider = NodePath("CollisionShape3D")
 
 [node name="HerShip" type="MeshInstance3D" parent="." unique_id=1184351789]
 mesh = ExtResource("1_l5m4i")
+
+[node name="Trackable" type="Area3D" parent="." unique_id=720369491]
+collision_layer = 8
+collision_mask = 16
+script = ExtResource("3_fvwiq")
+metadata/_custom_type_script = "uid://ygrcw22vpxli"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trackable" unique_id=870627399]
+visible = false
+shape = SubResource("SphereShape3D_g55rb")
+debug_color = Color(1, 0.014136483, 0.037320778, 0.41960785)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=970808592]
+visible = false
+shape = SubResource("SphereShape3D_fhvbv")

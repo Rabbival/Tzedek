@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GracePeriodConfig" format=3 uid="uid://bvn2gfrd6t6n1"]
+
+[ext_resource type="Script" uid="uid://dyp31j8mc2imm" path="res://game/health/grace_period_maker/grace_period_config.gd" id="1_au7et"]
+
+[resource]
+script = ExtResource("1_au7et")
+duration = 2.0
+metadata/_custom_type_script = "uid://dyp31j8mc2imm"

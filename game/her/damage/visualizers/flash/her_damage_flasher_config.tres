@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DamageFlasherConfig" format=3 uid="uid://ion48yp5ap1c"]
+
+[ext_resource type="Script" uid="uid://bbcwd531auggg" path="res://game/player/damage/damage_visualizers/flash/player_damage_flasher_config.gd" id="1_3isni"]
+
+[resource]
+script = ExtResource("1_3isni")
+flash_color_on_hurt = Color(0.7735282, 0.9201156, 0.8570993, 1)
+flickers_after_hurt_flash = 8
+metadata/_custom_type_script = "uid://bbcwd531auggg"
