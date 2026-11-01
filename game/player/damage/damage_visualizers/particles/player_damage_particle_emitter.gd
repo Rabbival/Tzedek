@@ -28,17 +28,29 @@ func _on_player_took_damage(
 	to: DamageTaker,
 ) -> void:
 	var max_health = to.get_max_health()
-	var amount_ratio = 1.0
+	var modified_ratio = 1.0
+	var damage_ratio = float(damage_taken) / float(max_health)
 	if !to.dead():
-		var damage_ratio = float(damage_taken) / float(max_health)
-		amount_ratio = minf(
+		modified_ratio = minf(
 			damage_ratio * _config.amount_ratio_multiplier, 
 			1.0
 		)
 	
-	for effect in [_debris_effect, _energy_effect]:
-		var new_instance = effect.duplicate()
-		new_instance.amount_ratio = amount_ratio
-		new_instance.emitting = true
-		_player.add_child(new_instance)
-		new_instance.finished.connect(func(): new_instance.queue_free())
+	instantiate_effect(
+		_debris_effect,
+		modified_ratio
+	)
+	instantiate_effect(
+		_energy_effect,
+		damage_ratio
+	)
+
+func instantiate_effect(
+	effect: GPUParticles3D,
+	amount_ratio: float
+) -> void:
+	var new_instance = effect.duplicate()
+	new_instance.amount_ratio = amount_ratio
+	new_instance.emitting = true
+	_player.add_child(new_instance)
+	new_instance.finished.connect(func(): new_instance.queue_free())
