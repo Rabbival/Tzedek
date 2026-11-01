@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b1mi575ino2tl" path="res://game/enemies/shooting/gun.gd" id="2_1r4lk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3agy0"]
-albedo_color = Color(1, 0.23529412, 0.57254905, 1)
+albedo_color = Color(1, 0.02745098, 0.14509805, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_82kdl"]
 _surfaces = [{

@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bd4qayhtvhvxc"]
+
+[ext_resource type="Material" uid="uid://cq1il1v08xwmb" path="res://assets/materials/test_enemy_cracks_material.tres" id="1_p57uu"]
+
+[resource]
+next_pass = ExtResource("1_p57uu")
+albedo_color = Color(1, 0, 0, 1)

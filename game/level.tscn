@@ -9,7 +9,7 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fhvbv"]
 transparency = 1
-albedo_color = Color(0.27783665, 0.20669195, 0.07540197, 1)
+albedo_color = Color(0.2502243, 0.071001075, 2.4065375e-08, 0.6431373)
 
 [sub_resource type="SphereMesh" id="SphereMesh_g55rb"]
 material = SubResource("StandardMaterial3D_fhvbv")
@@ -17,9 +17,6 @@ radius = 200.0
 height = 200.0
 
 [sub_resource type="Environment" id="Environment_g55rb"]
-ambient_light_source = 2
-ambient_light_color = Color(1, 1, 1, 1)
-glow_enabled = true
 glow_normalized = true
 glow_intensity = 0.5
 glow_bloom = 0.2
@@ -40,6 +37,8 @@ mesh = SubResource("SphereMesh_g55rb")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=935399213]
 environment = SubResource("Environment_g55rb")
 script = ExtResource("3_nspj4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=851891296]
 
 [node name="HerShip" parent="." unique_id=779324656 instance=ExtResource("7_mgnlv")]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
