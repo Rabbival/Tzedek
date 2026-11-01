@@ -66,9 +66,11 @@ func _spawn_damage_and_connect_signals() -> void:
 		self, 
 		damage_config
 	)
-	_signals.player_took_damage = _damage._damage_taker.took_damage
-	_signals.player_killed = _damage._damage_taker.killed
-	_signals.toggled_damage_taker_active = _damage.toggled_damage_taker_active
+	
+	var damage_taker = _damage._damage_taker
+	_signals.player_took_damage = damage_taker.took_damage
+	_signals.player_killed = damage_taker.killed
+	_signals.toggled_damage_taker_active = damage_taker.toggled_active
 	_signals.player_grace_period_toggled = _damage._grace_period_maker.grace_period_toggled
 	
 	_signals.player_killed.connect(_on_player_killed)

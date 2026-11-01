@@ -6,6 +6,7 @@ signal took_damage(
 	to: DamageTaker,
 )
 signal killed(killed_by: DamageCauser)
+signal toggled_active(active: bool)
 
 var _max_health: int = 0
 var _current_health: int = 0
@@ -67,7 +68,9 @@ func is_active() -> bool:
 	return _active
 	
 func set_active(new_active: bool) -> void:
-	_active = new_active
+	if new_active != _active:
+		toggled_active.emit(new_active)
+		_active = new_active
 
 func remaining_health_ratio() -> float:
 	return float(_current_health)/float(_max_health)

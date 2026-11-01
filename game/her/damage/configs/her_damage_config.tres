@@ -12,5 +12,5 @@ damage_taker = ExtResource("1_01wai")
 flasher_config = ExtResource("1_1fyg6")
 hurt_signs_config = ExtResource("3_6elxs")
 grace_period_config = ExtResource("3_u2dvj")
-time_freeze_when_taking_hit = 0.4
+time_freeze_when_taking_hit = 0.05
 metadata/_custom_type_script = "uid://bvik6i7t4f6i4"

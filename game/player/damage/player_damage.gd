@@ -1,7 +1,5 @@
 class_name PlayerDamage
 
-signal toggled_damage_taker_active(active: bool)
-
 var _player: Player = null
 var _config: PlayerDamageConfig = PlayerDamageConfig.new()
 
@@ -53,22 +51,17 @@ func _on_bullet_hit(bullet: Bullet, hit: Node3D) -> void:
 
 func _on_player_dash(fraction: float) -> void:
 	_damage_causer._damage = int(float(_config.max_damage) * fraction)
-	_set_damage_taker_if_different(false)
+	_damage_taker.set_active(false)
 
 func _on_charge_fraction_update(fraction: float) -> void:
 	match fraction:
 		var f when f <= 0.0:
 			_damage_causer._damage = 0
-			_set_damage_taker_if_different(true)
+			_damage_taker.set_active(true)
 		var f when f >= _config.charged_enough_to_shield:
-			_set_damage_taker_if_different(false)
+			_damage_taker.set_active(false)
 		_:
 			return
-
-func _set_damage_taker_if_different(should_activate: bool) -> void:
-	if should_activate != _damage_taker.is_active():
-		_damage_taker.set_active(should_activate)
-		toggled_damage_taker_active.emit(should_activate)
 
 func _freeze_time_on_damage(
 	_damage_taken: int, 
