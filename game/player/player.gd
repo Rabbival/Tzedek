@@ -76,7 +76,19 @@ func _spawn_damage_and_connect_signals() -> void:
 
 func _on_active_level_set(level: Level) -> void:
 	if level:
-		level.set_player(self)
+		level.environment_set.connect(_on_environment_set)
+
+func _on_environment_set(environment: GameplayEnviorment) -> void:
+	if environment:
+		var flash_on_hit_duration = _damage._config.flasher_config.flash_duration
+		var black_and_white_requester = func(
+			_damage_taken: int,
+			_damage_causer: DamageCauser,
+			_damage_taker: DamageTaker
+		):
+			environment.flash_black_and_white.emit(flash_on_hit_duration)
+			
+		_signals.player_took_damage.connect(black_and_white_requester)
 
 func _input(event: InputEvent) -> void:
 	if dead or get_viewport().is_input_handled():
