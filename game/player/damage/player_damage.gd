@@ -6,7 +6,7 @@ var _config: PlayerDamageConfig = PlayerDamageConfig.new()
 var _damage_taker: DamageTaker = null
 var _damage_causer: DamageCauser = null
 
-var _damage_flasher: PlayerDamageFlasher = null
+var _damage_flasher: DamageFlasher = null
 var _hurt_signs_manager: HurtSignManager = null
 var _grace_period_maker: GracePeriodMaker = null
 
@@ -23,7 +23,7 @@ func _init(player: Player, config: PlayerDamageConfig) -> void:
 		_damage_taker,
 		config.grace_period_config
 	)
-	_damage_flasher = PlayerDamageFlasher.new(
+	_damage_flasher = DamageFlasher.new(
 		_player.mesh,
 		_damage_taker,
 		_config.flasher_config,
@@ -81,4 +81,4 @@ func _on_player_death(_killed_by: DamageCauser) -> void:
 	delay_timer.timeout.connect(_declare_player_done_dying)
 	
 func _declare_player_done_dying() -> void:
-	GlobalSignals.player_done_dying.emit()
+	GlobalSignals.game_reset_request.emit()

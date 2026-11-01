@@ -14,7 +14,7 @@ var _active_level: Level = null
 var _paused: bool = false
 
 func _ready() -> void:
-	GlobalSignals.player_done_dying.connect(_reset_game)
+	GlobalSignals.game_reset_request.connect(_reset_game)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("RESTART"):

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="PlayerDamageFlasherConfig" format=3 uid="uid://ddchy6yub65m1"]
 
-[ext_resource type="Script" uid="uid://bbcwd531auggg" path="res://game/player/damage/damage_visualizers/flash/player_damage_flasher_config.gd" id="1_dy3bi"]
+[ext_resource type="Script" uid="uid://bbcwd531auggg" path="res://game/health/damage_visualizers/flash/damage_flasher_config.gd" id="1_dy3bi"]
 
 [resource]
 script = ExtResource("1_dy3bi")

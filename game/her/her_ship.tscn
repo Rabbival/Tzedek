@@ -9,7 +9,7 @@
 radius = 10.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_fhvbv"]
-radius = 0.8
+radius = 1.6
 
 [node name="HerShip" type="CharacterBody3D" unique_id=258486236 node_paths=PackedStringArray("mesh", "collider")]
 collision_mask = 2
@@ -20,6 +20,7 @@ mesh = NodePath("HerShip")
 collider = NodePath("CollisionShape3D")
 
 [node name="HerShip" type="MeshInstance3D" parent="." unique_id=1184351789]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 mesh = ExtResource("1_l5m4i")
 
 [node name="Trackable" type="Area3D" parent="." unique_id=720369491]
@@ -34,5 +35,4 @@ shape = SubResource("SphereShape3D_g55rb")
 debug_color = Color(1, 0.014136483, 0.037320778, 0.41960785)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=970808592]
-visible = false
 shape = SubResource("SphereShape3D_fhvbv")

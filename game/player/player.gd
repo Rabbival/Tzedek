@@ -108,7 +108,6 @@ func _physics_process(delta: float) -> void:
 	_movement.handle_physics_process(delta)
 	
 func _on_player_killed(_by: DamageCauser) -> void:
-	Game.get_level().set_player(null)
 	dead = true 
 	mesh.visible = false
 	set_collider_enabled.call_deferred(false)

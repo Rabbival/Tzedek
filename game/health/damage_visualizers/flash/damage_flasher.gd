@@ -1,4 +1,4 @@
-class_name PlayerDamageFlasher
+class_name DamageFlasher
 
 var _mesh: MeshInstance3D = null
 var _config: DamageFlasherConfig = null
