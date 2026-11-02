@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="HerShipDamageParticlesConfig" format=3 uid="uid://cpep88bd8rxd4"]
+
+[ext_resource type="Script" uid="uid://cn4f0s0f18s2o" path="res://game/her/damage/visualizers/particles/her_ship_damage_particle_config.gd" id="1_y5s80"]
+
+[resource]
+script = ExtResource("1_y5s80")
+metadata/_custom_type_script = "uid://cn4f0s0f18s2o"
