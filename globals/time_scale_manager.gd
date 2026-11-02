@@ -71,8 +71,6 @@ func _on_time_freeze_request(duration: float) -> void:
 		_ongoing_unfreeze_timer.queue_free()
 	if _ongoing_time_scaler:
 		_ongoing_time_scaler.pause()
-		
-	Engine.time_scale = GAME_FREEZE_TIME_SCALE
 	
 	_ongoing_unfreeze_timer = Timer.new()
 	Game.make_child_of_root(_ongoing_unfreeze_timer)
@@ -82,6 +80,7 @@ func _on_time_freeze_request(duration: float) -> void:
 	_ongoing_unfreeze_timer.timeout.connect(_unfreeze_game)
 	
 	if !Game._paused:
+		Engine.time_scale = GAME_FREEZE_TIME_SCALE
 		_ongoing_unfreeze_timer.start()
 
 func _unfreeze_game() -> void:
