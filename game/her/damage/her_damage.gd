@@ -4,7 +4,6 @@ var _ship: HerShip = null
 var _config: HerDamageConfig = HerDamageConfig.new()
 
 var _damage_taker: DamageTaker = null
-var _damage_causer: DamageCauser = null
 
 var _damage_flasher: DamageFlasher = null
 var _hurt_signs_manager: HurtSignManager = null
