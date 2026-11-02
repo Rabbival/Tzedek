@@ -8,6 +8,7 @@
 
 [resource]
 script = ExtResource("2_01wai")
+damage_layers = Array[int]([1])
 damage_taker = ExtResource("1_01wai")
 flasher_config = ExtResource("1_1fyg6")
 hurt_signs_config = ExtResource("3_6elxs")

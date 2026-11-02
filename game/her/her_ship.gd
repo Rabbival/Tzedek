@@ -21,11 +21,19 @@ func _ready() -> void:
 		damage_config
 	)
 	_signals.took_damage = _damage._damage_taker.took_damage
+	_damage._grace_period_maker.grace_period_toggled.connect(_on_grace_period_toggle)
 	
 	particle_emitter.configure(
 		self,
 		particle_emitter_config
 	)
+
+func _on_grace_period_toggle(active: bool) -> void:
+	set_collider_enabled(!active)
+	
+func set_collider_enabled(enabled: bool) -> void:
+	collider.disabled = !enabled
+
 
 func signals() -> HerShipSignals:
 	return _signals
