@@ -2,9 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://c44p8sxuq4o1r" path="res://game/enemies/shooting/test_gun/test_bullet.tscn" id="1_p8s37"]
 [ext_resource type="Script" uid="uid://d0t8aw6p80wyt" path="res://game/enemies/shooting/gun_config.gd" id="1_r8fmw"]
+[ext_resource type="Script" uid="uid://bmsqg7cx43jrv" path="res://common_logic/float_range.gd" id="2_rsycj"]
+
+[sub_resource type="Resource" id="Resource_egj00"]
+script = ExtResource("2_rsycj")
+range_min = 30.0
+range_max = 60.0
+metadata/_custom_type_script = "uid://bmsqg7cx43jrv"
 
 [resource]
 script = ExtResource("1_r8fmw")
 bullet_scene = ExtResource("1_p8s37")
+preferred_distance = SubResource("Resource_egj00")
 shot_charge_duration = 2.0
 metadata/_custom_type_script = "uid://d0t8aw6p80wyt"

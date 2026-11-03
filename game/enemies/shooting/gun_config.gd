@@ -2,15 +2,18 @@ extends Resource
 class_name GunConfig
 
 @export var bullet_scene: PackedScene = null
+@export var preferred_distance: FloatRange = FloatRange.new()
 @export var shot_charge_duration: float = 1.0
 @export var visual_charge_fraction: float = 0.8
 
 func _init(
 	provided_bullet_scene: PackedScene = null,
+	provided_preferred_distance: FloatRange = FloatRange.new(),
 	provided_shot_charge_duration: float = 1.0,
 	provided_visual_charge_fraction: float = 0.8
 ) -> void:
 	bullet_scene = provided_bullet_scene
+	preferred_distance = provided_preferred_distance
 	shot_charge_duration = provided_shot_charge_duration
 	visual_charge_fraction = provided_visual_charge_fraction
 
