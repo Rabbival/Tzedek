@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://de3dhd8cqd3wr" path="res://game/enemies/test_enemy/test_enemy_damage_visualizer_config.tres" id="3_v0kwb"]
 [ext_resource type="ArrayMesh" uid="uid://dpdq6mft88jdl" path="res://assets/meshes/test_enemy_mesh.res" id="4_j3wix"]
 [ext_resource type="Resource" uid="uid://dco6fvxaxx1bu" path="res://game/enemies/test_enemy/test_enemy_shooting_config.tres" id="4_khxmr"]
+[ext_resource type="Resource" uid="uid://ds8smm1ugw2uw" path="res://game/enemies/test_enemy/test_enemy_movement_config.tres" id="5_mj1cw"]
 [ext_resource type="Script" uid="uid://cxjodmqan44ih" path="res://target_tracking/target_tracker.gd" id="6_ugb5v"]
 [ext_resource type="PackedScene" uid="uid://cj3v8dkommug2" path="res://game/enemies/shooting/test_gun/test_gun.tscn" id="7_egj00"]
 
@@ -24,10 +25,12 @@ script = ExtResource("1_d0a55")
 damage_taker_config = ExtResource("2_j3wix")
 damage_visualizer_config = ExtResource("3_v0kwb")
 shooting_config = ExtResource("4_khxmr")
+movement_config = ExtResource("5_mj1cw")
 trigger_collider = NodePath("TriggerCollider")
 mesh = NodePath("Mesh")
 target_tracker = NodePath("TargetTracker")
 guns = [NodePath("Mesh/Gun1"), NodePath("Mesh/Gun2")]
+velocity_damp_factor = null
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556272548]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)

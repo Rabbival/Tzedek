@@ -13,13 +13,21 @@ var _rotation_tween_maker: RotationTweenMaker = null
 var _next_gun_to_shoot_from: Gun = null
 var _currently_aiming_and_shooting: bool = false
 
+#	TODO: move to movement manager
+var _temp: EnemyMovementConfig = null
+
 func _init(
 	enemy: Enemy,
 	state_manager: EnemyStateManager,
 	target_tracker: TargetTracker,
 	config: EnemyShootingConfig,
-	guns: Array[Gun]
+	guns: Array[Gun],
+#	TODO: move to movement manager
+	temp: EnemyMovementConfig
 ) -> void:
+#	TODO: move
+	_temp = temp
+	
 	_enemy = enemy
 	_target_tracker = target_tracker
 	_state_manager = state_manager
@@ -29,7 +37,8 @@ func _init(
 	_rotation_tween_maker = RotationTweenMaker.new(
 		_enemy,
 		_enemy.mesh,
-		_config.rotation_maker_config
+		#	TODO: move to movement manager
+		_temp.rotation_maker_config
 	)
 	
 	for gun in guns:
@@ -119,4 +128,7 @@ func time_for_gun_to_face_target(gun: Gun, target_position: Vector3) -> float:
 		Vector3.BACK
 	)
 	var fraction_of_pi = absf(signed_angle_to_target) / PI
-	return fraction_of_pi * _config.rotation_maker_config.time_to_rotate_pi
+#	DEBUG
+	var time_to_rotate_pi = _temp.rotation_maker_config.time_to_rotate_pi
+	#var time_to_rotate_pi = _config.rotation_maker_config.time_to_rotate_pi
+	return fraction_of_pi * time_to_rotate_pi
