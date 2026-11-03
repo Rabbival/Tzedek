@@ -103,7 +103,8 @@ func _flash_color(color: Color, flash_duration: float) -> void:
 		
 	_flash_canceler = _albedo_effects.flash_color(
 		color,
-		flash_duration
+		flash_duration,
+		true
 	)
 		
 func _disconnect_effects_with_velocity(velocity: Vector3) -> void:

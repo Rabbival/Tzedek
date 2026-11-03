@@ -36,7 +36,8 @@ func _on_damage_taken(
 		
 	_flash_canceller = _albedo_effects.flash_color(
 		_config.flash_color_on_hurt,
-		_config.flash_duration
+		_config.flash_duration,
+		false
 	)
 	
 	if _grace_period_visualization_duration() >= 0.0:
@@ -46,21 +47,13 @@ func _on_flash_done() -> void:
 	_flash_canceller = null
 	var flicker_duration = _grace_period_visualization_duration()
 	_blink_timer = _albedo_effects.flash_continuously(
-		Color.TRANSPARENT,
+		_config.color_when_blinking,
 		flicker_duration,
 		_config.flickers_after_hurt_flash
 	)
-	_blink_timer.loop_finished.connect(_on_blink_timer_loop_end)
 	_blink_timer.finished.connect(
 		func(): _blink_timer = null
 	)
 	
-func _on_blink_timer_loop_end(loops_left: int) -> void:
-	match loops_left:
-		var loops when loops % 2 == 0:
-			_mesh.visible = true
-		_:
-			_mesh.visible = false
-
 func _grace_period_visualization_duration() -> float:
 	return _grace_period_duration - _config.flash_duration

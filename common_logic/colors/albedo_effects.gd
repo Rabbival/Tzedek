@@ -14,6 +14,7 @@ func _init(mesh: MeshInstance3D) -> void:
 func flash_color(
 	color: Color, 
 	flash_duration: float,
+	revert_once_done: bool
 ) -> Timer:
 	_mesh_material.albedo_color = color
 	
@@ -22,7 +23,9 @@ func flash_color(
 	flash_canceler.wait_time = flash_duration
 	flash_canceler.one_shot = true
 	flash_canceler.start()
-	flash_canceler.timeout.connect(_revert_color_to_default)
+	
+	if revert_once_done:
+		flash_canceler.timeout.connect(_revert_color_to_default)
 	
 	return flash_canceler
 	
@@ -34,10 +37,10 @@ func flash_continuously(
 	var set_color_by_flash := func(loops_left: int):
 		match loops_left:
 			var loops when loops % 2 == 0:
-				_mesh_material.albedo_color = _mesh_original_color
-			_:
 				_mesh_material.albedo_color = color_to_flash
-	
+			_:
+				_mesh_material.albedo_color = _mesh_original_color
+				
 	var loop_count = how_many_flashes * 2
 	var loop_duration = full_duration / loop_count
 	
@@ -45,6 +48,7 @@ func flash_continuously(
 	_mesh.add_child(flasher)
 	flasher.start()
 	flasher.loop_finished.connect(set_color_by_flash)
+	flasher.finished.connect(_revert_color_to_default)
 	
 	_mesh_material.albedo_color = color_to_flash
 	

@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="PlayerDamageFlasherConfig" format=3 uid="uid://ddchy6yub65m1"]
+[gd_resource type="Resource" script_class="DamageFlasherConfig" format=3 uid="uid://ddchy6yub65m1"]
 
 [ext_resource type="Script" uid="uid://bbcwd531auggg" path="res://game/health/damage_visualizers/flash/damage_flasher_config.gd" id="1_dy3bi"]
 
 [resource]
 script = ExtResource("1_dy3bi")
 flash_color_on_hurt = Color(0.89960545, 0.9712307, 0.94933707, 1)
+color_when_blinking = Color(0.50980395, 0.7921569, 0.7176471, 0.05882353)
 flickers_after_hurt_flash = 6
 metadata/_custom_type_script = "uid://bbcwd531auggg"

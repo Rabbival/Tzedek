@@ -1,7 +1,11 @@
 extends Area3D
 class_name TargetTracker
 
+const Policy = TargetTrackerPolicy.TrackerPolicy
+
 signal tracked_target_changed(new_target: Trackable)
+
+@export var policy: Policy = Policy.CLOSEST 
 
 var _tracked_target: Trackable = null
 var _last_track_location: LastTrackLocation = null
