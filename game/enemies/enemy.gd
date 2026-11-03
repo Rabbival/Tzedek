@@ -19,6 +19,7 @@ var _damage_taker: DamageTaker = null
 var _damage_visualizer: EnemyDamageVisualizer = null
 var _state_manager: EnemyStateManager = null
 var _shooting_manager: EnemyShootingManager = null
+var _movement: EnemyMovement = null
 
 func _ready() -> void:
 	trigger_collider.area_entered.connect(_on_trigger_area_entered)
@@ -40,8 +41,12 @@ func _ready() -> void:
 		target_tracker,
 		shooting_config,
 		guns,
-		#		TODO: move to movement manager
+		movement_config.rotation_maker_config.time_to_rotate_pi
+	)
+	_movement = EnemyMovement.new(
+		self,
 		movement_config,
+		_shooting_manager
 	)
 	
 	var velocity_damper = VelocityDamper.new(self, velocity_damp_factor)

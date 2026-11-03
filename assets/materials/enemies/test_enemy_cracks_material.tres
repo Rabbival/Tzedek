@@ -3,6 +3,7 @@
 [ext_resource type="Shader" uid="uid://ba3a8v2sbi36v" path="res://assets/shaders/cracks_material.gdshader" id="1_py5mn"]
 
 [resource]
+resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("1_py5mn")
 shader_parameter/crack_color = Color(0.12156863, 0.05490196, 0.19215687, 1)

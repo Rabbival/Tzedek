@@ -30,7 +30,6 @@ trigger_collider = NodePath("TriggerCollider")
 mesh = NodePath("Mesh")
 target_tracker = NodePath("TargetTracker")
 guns = [NodePath("Mesh/Gun1"), NodePath("Mesh/Gun2")]
-velocity_damp_factor = null
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556272548]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
