@@ -7,6 +7,7 @@ var _shooting_manager: EnemyShootingManager = null
 
 var _ongoing_rotation: Tween = null
 var _movement_target: HeapedLocation = null
+var _movement_target_accumulated_velocity: float = 0.0
 
 func _init(
 	enemy: Enemy,
@@ -25,6 +26,12 @@ func _init(
 	
 	shooting_manager.decided_to_use_gun.connect(_on_gun_pick)
 	
+	var velocity_damper = VelocityDamper.new(
+		_enemy, 
+		_config.velocity_damp_factor
+	)
+	_enemy.add_child(velocity_damper)
+	
 func handle_physics_process(delta: float) -> void:
 	_move_to_target(delta)
 		
@@ -34,12 +41,16 @@ func _move_to_target(delta: float) -> void:
 		var target_location = _movement_target.location
 		var distance_to_target := _enemy.position.distance_to(target_location)
 		if distance_to_target <= _config.close_enough_to_targert_distance:
-			_movement_target = null
+			_clear_movement_target()
 		else:
 			_move_towards_target(
 				target_location,
 				delta
 			)
+
+func _clear_movement_target() -> void:
+	_movement_target = null
+	_movement_target_accumulated_velocity = 0.0
 
 func _move_towards_target(
 	target: Vector3,
@@ -47,8 +58,15 @@ func _move_towards_target(
 ) -> void:
 	var location_delta := target - _enemy.position
 	var step := time_delta * _config.movement_speed * location_delta.normalized() 
-#		TODO: cap velocity
-	_enemy.velocity += step
+	var velocity_increase = _increase_movement_velocity(step)
+	_enemy.velocity += velocity_increase
+	
+func _increase_movement_velocity(
+	unclamped_velocity: Vector3
+) -> Vector2:
+#	TODO: impl
+#	TODO: reduce tracked movement velocity using velocity_damp_factor 
+	return Vector2.ZERO
 	
 func _on_gun_pick(
 	gun: Gun, 

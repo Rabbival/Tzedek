@@ -13,8 +13,6 @@ class_name Enemy
 @export var target_tracker: TargetTracker = null
 @export var guns: Array[Gun] = []
 
-@export var velocity_damp_factor: float = 0.84
-
 var _damage_taker: DamageTaker = null
 var _damage_visualizer: EnemyDamageVisualizer = null
 var _state_manager: EnemyStateManager = null
@@ -48,9 +46,6 @@ func _ready() -> void:
 		movement_config,
 		_shooting_manager
 	)
-	
-	var velocity_damper = VelocityDamper.new(self, velocity_damp_factor)
-	add_child(velocity_damper)
 
 func _physics_process(delta: float) -> void:
 	_shooting_manager.handle_physics_process(delta)
