@@ -22,10 +22,20 @@ func _init(
 		_config.rotation_maker_config
 	)
 	
-	shooting_manager.decided_to_use_gun.connect(_face_and_shoot)
+	shooting_manager.decided_to_use_gun.connect(_on_gun_pick)
 	
+func _on_gun_pick(
+	gun: Gun, 
+	target_position: Vector3
+) -> void:
+	var delta_to_target := Vec3.truncate(target_position - _enemy.global_position)
+	_rotate_to_face_target_with_gun(gun, delta_to_target)
+	_get_to_good_distance_from_target(gun, delta_to_target)
 		
-func _face_and_shoot(gun: Gun, target_position: Vector3) -> void:
+func _rotate_to_face_target_with_gun(
+	gun: Gun, 
+	delta_to_target: Vector2
+) -> void:
 	if _ongoing_rotation:
 		_ongoing_rotation.kill()
 
@@ -33,8 +43,7 @@ func _face_and_shoot(gun: Gun, target_position: Vector3) -> void:
 		_enemy.basis.y, 
 		Vector3.BACK
 	)
-	var direction_to_target := Vec3.truncate(target_position - _enemy.global_position)
-	var target_rotation := direction_to_target.rotated(_gun_angle_to_enemy_up)
+	var target_rotation := delta_to_target.rotated(_gun_angle_to_enemy_up)
 	
 	_ongoing_rotation = _rotation_tween_maker.make_main_rotation_tween(
 		target_rotation
@@ -48,3 +57,16 @@ func _on_main_rotation_tween_done() -> void:
 	)
 	
 	_shooting_manager.planned_gun_shot_request.emit()
+
+func _get_to_good_distance_from_target(
+	gun: Gun, 
+	delta_to_target: Vector2
+) -> void:
+	var distance := delta_to_target.length()
+	var preferred := gun.preferred_distance()
+	if preferred.in_range(distance):
+		return
+		
+#	TODO: save preferred target in a var then
+# 	process it in physics process
+	

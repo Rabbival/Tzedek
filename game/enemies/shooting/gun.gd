@@ -126,3 +126,6 @@ func _spawn_bullet(shot_direction: Vector3) -> void:
 		var angle_from_y = Vector3.UP.signed_angle_to(shot_direction, Vector3.BACK)
 		bullet.rotate_z(angle_from_y)
 		Game.get_level().add_child(bullet)
+
+func preferred_distance() -> FloatRange:
+	return _config.preferred_distance

@@ -16,3 +16,10 @@ func in_range(number: float) -> bool:
 	
 func lerp(factor: float) -> float:
 	return range_min + (range_max-range_min) * factor
+	
+func clamp(value: float) -> float:
+	return clampf(value, range_min, range_max)
+
+	
+	
+	
