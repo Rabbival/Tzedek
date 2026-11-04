@@ -54,6 +54,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_shooting_manager.handle_physics_process(delta)
+	_movement.handle_physics_process(delta)
 	move_and_slide()
 
 func _on_trigger_area_entered(area: Area3D) -> void:

@@ -1,4 +1,4 @@
-class_name LastTrackLocation
+class_name HeapedLocation
 
 var location: Vector3 = Vector3.ZERO
 

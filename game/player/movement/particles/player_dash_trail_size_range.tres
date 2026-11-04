@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="FloatRange" format=3 uid="uid://c4tcssvl228hc"]
 
-[ext_resource type="Script" uid="uid://bmsqg7cx43jrv" path="res://common_logic/float_range.gd" id="1_qrub0"]
+[ext_resource type="Script" uid="uid://bmsqg7cx43jrv" path="res://common_logic/new_types/float_range.gd" id="1_qrub0"]
 
 [resource]
 script = ExtResource("1_qrub0")
