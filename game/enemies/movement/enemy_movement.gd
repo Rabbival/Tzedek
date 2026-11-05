@@ -7,8 +7,8 @@ var _shooting_manager: EnemyShootingManager = null
 
 var _ongoing_rotation: Tween = null
 var _velocity_damper: VelocityDamper = null
-var _movement_target: HeapedLocation = null
-var _movement_target_accumulated_velocity: float = 0.0
+var _movement_target: HeapedVector3 = null
+var _movement_target_accumulated_velocity: HeapedVector3 = null
 
 func _init(
 	enemy: Enemy,
@@ -34,12 +34,24 @@ func _init(
 	_enemy.add_child(_velocity_damper)
 	
 func handle_physics_process(delta: float) -> void:
+	_damp_accumulated_velocity(delta)
 	_move_to_target(delta)
+	
+func _damp_accumulated_velocity(time_delta: float) -> void:
+	if _movement_target_accumulated_velocity:
+		var tracked_velocity = _movement_target_accumulated_velocity.vec
+		var damped_velocity = _velocity_damper.damped_velocity(
+			tracked_velocity,
+			time_delta
+		)
+		var velocity_delta = damped_velocity - tracked_velocity
+		_enemy.velocity += velocity_delta
+		_movement_target_accumulated_velocity.vec = damped_velocity
 		
 func _move_to_target(delta: float) -> void:
 #	TODO: return if stunned
 	if _movement_target:
-		var target_location = _movement_target.location
+		var target_location = _movement_target.vec
 		var distance_to_target := _enemy.position.distance_to(target_location)
 		if distance_to_target <= _config.close_enough_to_targert_distance:
 			_clear_movement_target()
@@ -51,7 +63,7 @@ func _move_to_target(delta: float) -> void:
 
 func _clear_movement_target() -> void:
 	_movement_target = null
-	_movement_target_accumulated_velocity = 0.0
+	_movement_target_accumulated_velocity = null
 
 func _move_towards_target(
 	target: Vector3,
@@ -59,15 +71,28 @@ func _move_towards_target(
 ) -> void:
 	var location_delta := target - _enemy.position
 	var step := time_delta * _config.movement_speed * location_delta.normalized() 
-	var velocity_increase = _increase_movement_velocity(step)
+	var velocity_increase = _clamp_to_movement_velocity(step)
+	if _movement_target_accumulated_velocity:
+		_movement_target_accumulated_velocity.vec += velocity_increase
+	else:
+		_movement_target_accumulated_velocity = HeapedVector3.new(velocity_increase)
 	_enemy.velocity += velocity_increase
 	
-func _increase_movement_velocity(
-	unclamped_velocity: Vector3
+func _clamp_to_movement_velocity(
+	unclamped_step: Vector3
 ) -> Vector3:
-#	TODO: impl
-#	TODO: reduce tracked movement velocity using velocity_damp_factor 
-	return Vector3.ZERO
+	if _movement_target_accumulated_velocity:
+		var tracked_velocity = _movement_target_accumulated_velocity.vec
+		var existing_length = tracked_velocity.length()
+		var delta_to_max = _config.movement_speed - existing_length
+		var length_to_apply = minf(delta_to_max, unclamped_step.length())
+		if length_to_apply >= 0:
+			return length_to_apply * unclamped_step.normalized()
+		else:
+			return Vector3.ZERO
+	else:
+		return unclamped_step
+	
 	
 func _on_gun_pick(
 	gun: Gun, 
@@ -123,6 +148,6 @@ func _get_to_good_distance_from_target(
 		Vec3.truncate(target_position) 
 		+ clamped_distance * direction_from_target
 	)
-	_movement_target = HeapedLocation.new(
+	_movement_target = HeapedVector3.new(
 		Vec2.extend(movement_target_location, 0.0)
 	)

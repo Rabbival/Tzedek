@@ -56,7 +56,7 @@ func handle_physics_process(_delta: float) -> void:
 	if !_should_run_gun_seek():
 		return
 
-	var target_position = _target_tracker.last_track_location().location
+	var target_position = _target_tracker.last_track_location().vec
 	_next_gun_to_shoot_from = _pick_gun_to_shoot_from(target_position)
 	if _next_gun_to_shoot_from:
 		_currently_aiming_and_shooting = true

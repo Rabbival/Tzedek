@@ -8,7 +8,7 @@ signal tracked_target_changed(new_target: Trackable)
 @export var policy_type: PolicyType = PolicyType.CLOSEST 
 
 var _tracked_target: Trackable = null
-var _last_track_location: HeapedLocation = null
+var _last_track_location: HeapedVector3 = null
 var _policy: TargetTrackerPolicy = null
 
 func _ready() -> void:
@@ -20,7 +20,7 @@ func _ready() -> void:
 	
 func _physics_process(_delta: float) -> void:
 	if _tracked_target:
-		_last_track_location = HeapedLocation.new(
+		_last_track_location = HeapedVector3.new(
 			_tracked_target.global_position
 		)
 	_policy.handle_physics_process()
@@ -31,5 +31,5 @@ func set_target_if_different(new_target: Trackable) -> void:
 	_tracked_target = new_target
 	tracked_target_changed.emit(_tracked_target)
 	
-func last_track_location() -> HeapedLocation:
+func last_track_location() -> HeapedVector3:
 	return _last_track_location
