@@ -6,6 +6,7 @@ var _rotation_tween_maker: RotationTweenMaker = null
 var _shooting_manager: EnemyShootingManager = null
 
 var _ongoing_rotation: Tween = null
+var _velocity_damper: VelocityDamper = null
 var _movement_target: HeapedLocation = null
 var _movement_target_accumulated_velocity: float = 0.0
 
@@ -26,11 +27,11 @@ func _init(
 	
 	shooting_manager.decided_to_use_gun.connect(_on_gun_pick)
 	
-	var velocity_damper = VelocityDamper.new(
+	_velocity_damper = VelocityDamper.new(
 		_enemy, 
 		_config.velocity_damp_factor
 	)
-	_enemy.add_child(velocity_damper)
+	_enemy.add_child(_velocity_damper)
 	
 func handle_physics_process(delta: float) -> void:
 	_move_to_target(delta)
@@ -63,10 +64,10 @@ func _move_towards_target(
 	
 func _increase_movement_velocity(
 	unclamped_velocity: Vector3
-) -> Vector2:
+) -> Vector3:
 #	TODO: impl
 #	TODO: reduce tracked movement velocity using velocity_damp_factor 
-	return Vector2.ZERO
+	return Vector3.ZERO
 	
 func _on_gun_pick(
 	gun: Gun, 
