@@ -34,13 +34,7 @@ transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, -13.181286, 0)
 
 [node name="enemies" type="Node3D" parent="." unique_id=2135306569]
 
-[node name="TestEnemy2" parent="enemies" unique_id=1573389109 instance=ExtResource("8_vbfoy")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 53.046745, 12.6465225, 0)
-
 [node name="TestEnemy3" parent="enemies" unique_id=1273341620 instance=ExtResource("8_vbfoy")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -0.46035767, 40.12616, 0)
-
-[node name="TestEnemy4" parent="enemies" unique_id=168288090 instance=ExtResource("8_vbfoy")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -58.99421, 12.6465225, 0)
 
 [node name="EnemyParticleEffects" parent="." unique_id=338441815 instance=ExtResource("9_1565f")]

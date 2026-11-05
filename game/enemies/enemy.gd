@@ -13,6 +13,9 @@ class_name Enemy
 @export var target_tracker: TargetTracker = null
 @export var guns: Array[Gun] = []
 
+@export_category("uncategorized configs")
+@export var stun_duration_on_hit: float = 1.0
+
 var _damage_taker: DamageTaker = null
 var _damage_visualizer: EnemyDamageVisualizer = null
 var _state_manager: EnemyStateManager = null
@@ -23,8 +26,13 @@ func _ready() -> void:
 	trigger_collider.area_entered.connect(_on_trigger_area_entered)
 	trigger_collider.velocity_application_request.connect(_on_velocity_application_request)
 
+	_state_manager = EnemyStateManager.new(
+		target_tracker
+	)
+
 	_damage_taker = DamageTaker.from_config(damage_taker_config)
 	_damage_taker.killed.connect(_on_death)
+	_damage_taker.took_damage.connect(_on_damage_taken)
 	
 	_damage_visualizer = EnemyDamageVisualizer.new(
 		mesh, 
@@ -32,7 +40,6 @@ func _ready() -> void:
 		damage_visualizer_config
 	)
 	
-	_state_manager = EnemyStateManager.new(target_tracker)
 	_shooting_manager = EnemyShootingManager.new(
 		self,
 		_state_manager, 
@@ -60,6 +67,16 @@ func _on_trigger_area_entered(area: Area3D) -> void:
 
 func _on_velocity_application_request(velocity_to_apply: Vector3) -> void:
 	velocity += velocity_to_apply
+
+func _on_damage_taken(
+	_damage_taken: int, 
+	_from: DamageCauser, 
+	_to: DamageTaker,
+) -> void:
+	_state_manager.set_state_for_a_time(
+		EnemyStateManager.EnemyState.STUNNED,
+		stun_duration_on_hit
+	)
 
 func _on_death(_by: DamageCauser) -> void:
 	trigger_collider.queue_free()
