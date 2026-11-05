@@ -35,10 +35,6 @@ func set_state_for_a_time(
 	_spawn_state_reverter(duration)
 	
 func _spawn_state_reverter(duration: float) -> void:
-	
-#	DEBUG
-	print(duration)
-	
 	if _ongoing_state_reverter:
 		_ongoing_state_reverter.queue_free()
 	
@@ -50,12 +46,8 @@ func _spawn_state_reverter(duration: float) -> void:
 	_ongoing_state_reverter.timeout.connect(_revert_state_to_previous)
 	
 func _revert_state_to_previous() -> void:
-		
-#	DEBUG
-	print("done")
-	
 	_ongoing_state_reverter = null
-	_current_state = _previous_state
+	_set_state(_previous_state)
 
 func _on_tracked_target_change(new_target: Trackable) -> void:
 	match _current_state:
@@ -67,8 +59,5 @@ func _on_tracked_target_change(new_target: Trackable) -> void:
 				_set_state(EnemyState.IDLE)
 
 func _set_state(new_state: EnemyState) -> void:
-#	DEBUG
-	print("changing enemy state to ", new_state)
-	
 	_current_state = new_state
 	enemy_state_set_to.emit(new_state)
