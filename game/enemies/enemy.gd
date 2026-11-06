@@ -85,3 +85,6 @@ func _on_death(_by: DamageCauser) -> void:
 	).timeout
 	_damage_visualizer._disconnect_effects_with_velocity(velocity)
 	queue_free()
+
+func state_is(state: EnemyStateManager.EnemyState) -> bool:
+	return _state_manager._current_state == state

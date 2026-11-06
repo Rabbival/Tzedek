@@ -54,7 +54,9 @@ func fire_shooting_readiness_tween(warm_up: bool) -> void:
 		target, 
 		change_duration
 	)
-	_shooting_readiness_tween.tween_callback(_on_readiness_tween_end)
+	_shooting_readiness_tween.tween_callback(
+		_on_readiness_tween_end
+	)
 	
 func _fire_color_change_tween(warm_up: bool, change_duration: float) -> void:
 	if _color_change_tween:
@@ -129,3 +131,19 @@ func _spawn_bullet(shot_direction: Vector3) -> void:
 
 func preferred_distance() -> FloatRange:
 	return _config.preferred_distance
+
+func toggle_tween_pause_by_state(
+	state: EnemyState
+) -> void:
+	var should_pause: bool = false
+	if state == EnemyState.STUNNED:
+		should_pause = true
+	for tween in [
+		_shooting_readiness_tween,
+		_color_change_tween
+	]:
+		if tween and tween.is_valid():
+			if should_pause:
+				tween.pause()
+			else:
+				tween.play()

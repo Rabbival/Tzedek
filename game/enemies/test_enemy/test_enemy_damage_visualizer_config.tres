@@ -1,8 +1,10 @@
 [gd_resource type="Resource" script_class="EnemyDamageVisualizerConfig" format=3 uid="uid://de3dhd8cqd3wr"]
 
 [ext_resource type="Script" uid="uid://1261pp0knbut" path="res://game/enemies/visualizers/damage_visualizer/enemy_damage_visualizer_config.gd" id="1_50ocr"]
+[ext_resource type="Resource" uid="uid://x6l5y7urvvmk" path="res://game/enemies/test_enemy/test_enemy_hurt_sign_manager_config.tres" id="1_gfum7"]
 
 [resource]
 script = ExtResource("1_50ocr")
+hurt_sign_manager_config = ExtResource("1_gfum7")
 flash_color_on_hurt = Color(0.94743246, 0.8998924, 0.9677482, 1)
 metadata/_custom_type_script = "uid://1261pp0knbut"

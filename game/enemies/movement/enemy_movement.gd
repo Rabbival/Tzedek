@@ -1,5 +1,7 @@
 class_name EnemyMovement
 
+const EnemyState = EnemyStateManager.EnemyState
+
 var _enemy: Enemy = null
 var _config: EnemyMovementConfig = null
 var _rotation_tween_maker: RotationTweenMaker = null
@@ -26,6 +28,9 @@ func _init(
 	)
 	
 	shooting_manager.decided_to_use_gun.connect(_on_gun_pick)
+	_enemy._state_manager.enemy_state_set_to.connect(
+		_toggle_tween_pause_by_state
+	)
 	
 	_velocity_damper = VelocityDamper.new(
 		_enemy, 
@@ -49,7 +54,8 @@ func _damp_accumulated_velocity(time_delta: float) -> void:
 		_movement_target_accumulated_velocity.vec = damped_velocity
 		
 func _move_to_target(delta: float) -> void:
-#	TODO: return if stunned
+	if _enemy.state_is(EnemyState.STUNNED):
+		return
 	if _movement_target:
 		var target_location = _movement_target.vec
 		var distance_to_target := _enemy.position.distance_to(target_location)
@@ -151,3 +157,15 @@ func _get_to_good_distance_from_target(
 	_movement_target = HeapedVector3.new(
 		Vec2.extend(movement_target_location, 0.0)
 	)
+
+func _toggle_tween_pause_by_state(
+	state: EnemyState
+) -> void:
+	var should_pause: bool = false
+	if state == EnemyState.STUNNED:
+		should_pause = true
+	if _ongoing_rotation:
+		if should_pause:
+			_ongoing_rotation.pause()
+		else:
+			_ongoing_rotation.play()

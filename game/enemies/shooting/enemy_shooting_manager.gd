@@ -51,6 +51,7 @@ func _on_enemy_state_set(
 			warm_up = true
 	for gun in _guns:
 		gun.fire_shooting_readiness_tween(warm_up)
+		gun.toggle_tween_pause_by_state(new_state)
 	
 func handle_physics_process(_delta: float) -> void:
 	if !_should_run_gun_seek():

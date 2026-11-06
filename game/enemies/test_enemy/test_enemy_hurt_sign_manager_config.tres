@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="HurtSignManagerConfig" format=3 uid="uid://x6l5y7urvvmk"]
+
+[ext_resource type="Script" uid="uid://bfxevi1ge2nbv" path="res://game/health/hurt_sign_manager/hurt_sign_manager_config.gd" id="1_ci6yx"]
+
+[resource]
+script = ExtResource("1_ci6yx")
+metadata/_custom_type_script = "uid://bfxevi1ge2nbv"
