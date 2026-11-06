@@ -53,7 +53,7 @@ func _freeze_time_on_damage(
 	)
 	
 func _on_her_ship_death(_killed_by: DamageCauser) -> void:
-	var delay_timer = Timer.new()
+	var delay_timer := Timer.new()
 	Game.get_level().add_child(delay_timer)
 	delay_timer.one_shot = true
 	delay_timer.wait_time = _config.death_duration

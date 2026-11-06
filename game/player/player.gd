@@ -56,7 +56,7 @@ func _spawn_movement_and_connect_signals() -> void:
 		self, 
 		movement_config,
 	)
-	var dash_manager = _movement._dash_manager
+	var dash_manager := _movement._dash_manager
 	_signals.charge_fraction_updated = dash_manager.charge_fraction_updated
 	_signals.player_dashing = dash_manager.player_dashing
 	_signals.player_done_dashing = dash_manager.player_done_dashing
@@ -67,7 +67,7 @@ func _spawn_damage_and_connect_signals() -> void:
 		damage_config
 	)
 	
-	var damage_taker = _damage._damage_taker
+	var damage_taker := _damage._damage_taker
 	_signals.player_took_damage = damage_taker.took_damage
 	_signals.player_killed = damage_taker.killed
 	_signals.toggled_damage_taker_active = damage_taker.toggled_active
@@ -82,8 +82,8 @@ func _on_active_level_set(level: Level) -> void:
 
 func _on_environment_set(environment: GameplayEnviorment) -> void:
 	if environment:
-		var flash_on_hit_duration = _damage._config.flasher_config.flash_duration
-		var black_and_white_requester = func(
+		var flash_on_hit_duration := _damage._config.flasher_config.flash_duration
+		var black_and_white_requester := func(
 			_damage_taken: int,
 			_damage_causer: DamageCauser,
 			_damage_taker: DamageTaker

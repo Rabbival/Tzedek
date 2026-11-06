@@ -20,11 +20,11 @@ func _ready() -> void:
 	player.signals().player_dashing.connect(_on_player_dashing)
 
 func _on_player_dash_charge(charge: float) -> void:
-	var normalized_charge = _relevant_charge_normalized(charge)
+	var normalized_charge := _relevant_charge_normalized(charge)
 	if normalized_charge <= 0.0:
 		return
-	var delta_range = max_zoom - default_size
-	var target_zoom = default_size + delta_range * normalized_charge
+	var delta_range := max_zoom - default_size
+	var target_zoom := default_size + delta_range * normalized_charge
 	_tween_camera_zoom(target_zoom, zoom_out_tween_duration)
 	
 func _on_player_dashing(charge: float) -> void:

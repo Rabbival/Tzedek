@@ -4,11 +4,11 @@ class_name VelocityDamper
 const MINIMAL_VELOCITY: float = 0.01
 const ETERNAL_DAMPING_FACTOR: float = 60.0
 
-var _target: PhysicsBody3D = null
+var _target: CharacterBody3D = null
 var _damping: float = 0.0
 
 func _init(
-	target: PhysicsBody3D,
+	target: CharacterBody3D,
 	damping: float
 ) -> void:
 	_target = target

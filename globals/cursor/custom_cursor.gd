@@ -7,7 +7,7 @@ signal mouse_position_updated(new_position: Vector2)
 
 @export var _mouse_sensitivity: float = 1.0
 
-var _camera: Camera3D = null
+var _camera: GameplayCamera = null
 var _constraints: Constraints2D = Constraints2D.new()
 var _camera_default_zoom: float = 1.0
 
@@ -23,7 +23,7 @@ func _ready() -> void:
 	_on_viewport_size_change()
 	
 
-func _on_game_camera_set(camera: Camera3D) -> void:
+func _on_game_camera_set(camera: GameplayCamera) -> void:
 	_camera = camera
 	if camera:
 		self.reparent.call_deferred(camera)
@@ -42,10 +42,10 @@ func _on_game_about_to_restart() -> void:
 	self.reparent(get_tree().root)
 	
 func _on_viewport_size_change() -> void:
-	var zoom_ratio = 1.0
+	var zoom_ratio := 1.0
 	if _camera:
 		zoom_ratio = _camera.size / _camera_default_zoom
-	var rect_size = get_viewport().get_visible_rect().size
+	var rect_size := get_viewport().get_visible_rect().size
 	_constraints = Constraints2D.from_rectangle_size(rect_size * MAGIC_CONSTRAINT_NUMBER * zoom_ratio)
 	
 func _disable_system_cursor():

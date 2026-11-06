@@ -46,7 +46,7 @@ func _on_damage_taken(
 	_from: DamageCauser,
 	to: DamageTaker
 ) -> void:
-	var damage_ratio = 1.0
+	var damage_ratio := 1.0
 	if !to.dead():
 		damage_ratio = float(damage_taken) / float(to.get_max_health())
 	_spawn_particles(damage_ratio)
@@ -64,26 +64,26 @@ func _spawn_particles(
 	var debris = _create_debris_instance(damage_ratio)
 	var ring = _create_ring_instance(damage_ratio)
 	
-	for effect in [debris, ring]:
+	for effect: GPUParticles3D in [debris, ring]:
 		_mesh.add_child(effect)
 		effect.emitting = true
 		effect.finished.connect(_make_effect_free_callback(effect))
 		_ongoing_effects.push_back(effect)
 
 func _create_debris_instance(damage_ratio: float) -> Node:
-	var debris := _particle_effects.debris.duplicate()
+	var debris: GPUParticles3D = _particle_effects.debris.duplicate()
 	debris.amount_ratio = pow(
 		damage_ratio, 
 		_config.hurt_particle_amount_factor_power
 	)
-	var debris_material = debris.process_material
+	var debris_material := debris.process_material
 	if debris_material is ParticleProcessMaterial:
 		debris_material.color = _mesh_color
 	return debris
 
 func _create_ring_instance(damage_ratio: float) -> Node:
 	var ring := _particle_effects.ring.duplicate()
-	var ring_material = ring.process_material
+	var ring_material: Material = ring.process_material
 	if ring_material is ParticleProcessMaterial:
 		ring_material.color.a = damage_ratio
 	return ring

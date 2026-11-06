@@ -15,7 +15,7 @@ func _init(player: Player, config: PlayerStretchConfig) -> void:
 	player.signals().charge_fraction_updated.connect(_on_dash_charge)
 
 func _on_dash(charge_fraction: float) -> void:
-	var stretch = charge_fraction * _config.max_stretch
+	var stretch := charge_fraction * _config.max_stretch
 	if stretch < DEFAULT_STRETCH:
 		return 
 		
@@ -35,7 +35,7 @@ func _stretch_back_to_default() -> void:
 	)
 	
 func _on_dash_charge(fraction: float) -> void:
-	var target = DEFAULT_STRETCH - (DEFAULT_STRETCH - _config.min_stretch) * fraction
+	var target := DEFAULT_STRETCH - (DEFAULT_STRETCH - _config.min_stretch) * fraction
 	_fire_stretch_tween(
 		target, 
 		_config.stretch_on_charge_duration,

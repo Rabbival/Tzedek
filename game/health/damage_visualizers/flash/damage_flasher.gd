@@ -45,7 +45,7 @@ func _on_damage_taken(
 		
 func _on_flash_done() -> void:
 	_flash_canceller = null
-	var flicker_duration = _grace_period_visualization_duration()
+	var flicker_duration := _grace_period_visualization_duration()
 	_blink_timer = _albedo_effects.flash_continuously(
 		_config.color_when_blinking,
 		flicker_duration,

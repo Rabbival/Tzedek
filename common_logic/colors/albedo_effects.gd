@@ -18,7 +18,7 @@ func flash_color(
 ) -> Timer:
 	_mesh_material.albedo_color = color
 	
-	var flash_canceler = Timer.new()
+	var flash_canceler := Timer.new()
 	_mesh.add_child(flash_canceler)
 	flash_canceler.wait_time = flash_duration
 	flash_canceler.one_shot = true
@@ -41,8 +41,8 @@ func flash_continuously(
 			_:
 				_mesh_material.albedo_color = _mesh_original_color
 				
-	var loop_count = how_many_flashes * 2
-	var loop_duration = full_duration / loop_count
+	var loop_count := how_many_flashes * 2
+	var loop_duration := full_duration / loop_count
 	
 	var flasher := CounterLoopsTimer.new(loop_duration, loop_count)
 	_mesh.add_child(flasher)

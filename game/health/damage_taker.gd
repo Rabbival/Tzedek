@@ -25,7 +25,7 @@ func _init(
 	_damage_layers = damage_layers
 	
 static func from_config(config: DamageTakerConfig) -> DamageTaker:
-	var summed_layers = 0
+	var summed_layers := 0
 	for layer in config.damage_layers:
 		summed_layers += layer
 	return DamageTaker.new(

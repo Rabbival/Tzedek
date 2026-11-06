@@ -36,15 +36,15 @@ func fire_shooting_readiness_tween(warm_up: bool) -> void:
 	if _shooting_readiness_tween:
 		_shooting_readiness_tween.kill()
 		
-	var target = 0.0
+	var target := 0.0
 	if warm_up:
 		target = 1.0	
 			
-	var delta_to_target = absf(target - _shooting_readiness)
+	var delta_to_target := absf(target - _shooting_readiness)
 	if delta_to_target <= 0.0:
 		return
 	
-	var change_duration = delta_to_target * _config.shot_charge_duration
+	var change_duration := delta_to_target * _config.shot_charge_duration
 	_fire_color_change_tween(warm_up, change_duration)
 	
 	_shooting_readiness_tween = create_tween()
@@ -64,9 +64,9 @@ func _fire_color_change_tween(warm_up: bool, change_duration: float) -> void:
 		
 	var first_tween_duration := 0.0
 	var first_tween_target_color: Color = _base_color
-	var first_tween_callback = _on_color_change_tween_end
+	var first_tween_callback := _on_color_change_tween_end
 		
-	var down_then_up = warm_up and change_duration > _config.warm_up_duration()
+	var down_then_up := warm_up and change_duration > _config.warm_up_duration()
 	if down_then_up:
 		first_tween_duration = change_duration - _config.warm_up_duration()
 		first_tween_callback = func():
@@ -122,12 +122,11 @@ func shoot_and_reload() -> void:
 	_spawn_bullet(global_shooting_direction())
 
 func _spawn_bullet(shot_direction: Vector3) -> void:
-	var bullet = _config.bullet_scene.instantiate()
-	if bullet is Bullet:
-		bullet.position = global_position
-		var angle_from_y = Vector3.UP.signed_angle_to(shot_direction, Vector3.BACK)
-		bullet.rotate_z(angle_from_y)
-		Game.get_level().add_child(bullet)
+	var bullet: Bullet = _config.bullet_scene.instantiate()
+	bullet.position = global_position
+	var angle_from_y := Vector3.UP.signed_angle_to(shot_direction, Vector3.BACK)
+	bullet.rotate_z(angle_from_y)
+	Game.get_level().add_child(bullet)
 
 func preferred_distance() -> FloatRange:
 	return _config.preferred_distance
@@ -138,7 +137,7 @@ func toggle_tween_pause_by_state(
 	var should_pause: bool = false
 	if state == EnemyState.STUNNED:
 		should_pause = true
-	for tween in [
+	for tween: Tween in [
 		_shooting_readiness_tween,
 		_color_change_tween
 	]:

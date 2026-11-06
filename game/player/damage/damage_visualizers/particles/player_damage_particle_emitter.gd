@@ -27,9 +27,9 @@ func _on_player_took_damage(
 	_from: DamageCauser, 
 	to: DamageTaker,
 ) -> void:
-	var max_health = to.get_max_health()
-	var modified_ratio = 1.0
-	var damage_ratio = float(damage_taken) / float(max_health)
+	var max_health := to.get_max_health()
+	var modified_ratio := 1.0
+	var damage_ratio := float(damage_taken) / float(max_health)
 	if !to.dead():
 		modified_ratio = minf(
 			damage_ratio * _config.amount_ratio_multiplier, 
@@ -49,7 +49,7 @@ func instantiate_effect(
 	effect: GPUParticles3D,
 	amount_ratio: float
 ) -> void:
-	var new_instance = effect.duplicate()
+	var new_instance: GPUParticles3D = effect.duplicate()
 	new_instance.amount_ratio = amount_ratio
 	new_instance.emitting = true
 	_player.add_child(new_instance)

@@ -6,7 +6,7 @@ var _mesh: MeshInstance3D = null
 var _cracks_material: ShaderMaterial = null
 var _config: HurtSignManagerConfig = null
 
-var _ongoing_fade = null
+var _ongoing_fade: Tween = null
 
 func _init(
 	mesh: MeshInstance3D, 

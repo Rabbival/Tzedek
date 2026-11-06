@@ -22,7 +22,7 @@ func make_main_rotation_tween(
 	var target_angle := atan2(-rotate_to_face.x, rotate_to_face.y)
 	var angle_delta := wrapf(target_angle - current_rotation, -PI, PI)
 	var rotation_pi_ratio := maxf(absf(angle_delta) / PI, MINIMAL_ROTATION_DURATION_FACTOR)
-	var tween_duration = _config.time_to_rotate_pi * rotation_pi_ratio
+	var tween_duration := _config.time_to_rotate_pi * rotation_pi_ratio
 
 	var tween := _entity_to_rotate.create_tween()
 	tween.set_process_mode(Tween.TweenProcessMode.TWEEN_PROCESS_PHYSICS)

@@ -57,7 +57,7 @@ func handle_physics_process(_delta: float) -> void:
 	if !_should_run_gun_seek():
 		return
 
-	var target_position = _target_tracker.last_track_location().vec
+	var target_position := _target_tracker.last_track_location().vec
 	_next_gun_to_shoot_from = _pick_gun_to_shoot_from(target_position)
 	if _next_gun_to_shoot_from:
 		_currently_aiming_and_shooting = true
@@ -85,12 +85,12 @@ func _pick_gun_to_shoot_from(target_position: Vector3) -> Gun:
 	return quickest_to_use_gun
 
 func time_for_gun_to_face_target(gun: Gun, target_position: Vector3) -> float:
-	var line_to_target = target_position - _enemy.global_position
-	var signed_angle_to_target = gun.global_shooting_direction().signed_angle_to(
+	var line_to_target := target_position - _enemy.global_position
+	var signed_angle_to_target := gun.global_shooting_direction().signed_angle_to(
 		line_to_target, 
 		Vector3.BACK
 	)
-	var fraction_of_pi = absf(signed_angle_to_target) / PI
+	var fraction_of_pi := absf(signed_angle_to_target) / PI
 	return fraction_of_pi * _time_to_rotate_pi
 
 func _on_planned_gun_shot_request() -> void:

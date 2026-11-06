@@ -44,12 +44,12 @@ func handle_physics_process(delta: float) -> void:
 	
 func _damp_accumulated_velocity(time_delta: float) -> void:
 	if _movement_target_accumulated_velocity:
-		var tracked_velocity = _movement_target_accumulated_velocity.vec
-		var damped_velocity = _velocity_damper.damped_velocity(
+		var tracked_velocity := _movement_target_accumulated_velocity.vec
+		var damped_velocity := _velocity_damper.damped_velocity(
 			tracked_velocity,
 			time_delta
 		)
-		var velocity_delta = damped_velocity - tracked_velocity
+		var velocity_delta := damped_velocity - tracked_velocity
 		_enemy.velocity += velocity_delta
 		_movement_target_accumulated_velocity.vec = damped_velocity
 		
@@ -57,7 +57,7 @@ func _move_to_target(delta: float) -> void:
 	if _enemy.state_is(EnemyState.STUNNED):
 		return
 	if _movement_target:
-		var target_location = _movement_target.vec
+		var target_location := _movement_target.vec
 		var distance_to_target := _enemy.position.distance_to(target_location)
 		if distance_to_target <= _config.close_enough_to_targert_distance:
 			_clear_movement_target()
@@ -88,10 +88,10 @@ func _clamp_to_movement_velocity(
 	unclamped_step: Vector3
 ) -> Vector3:
 	if _movement_target_accumulated_velocity:
-		var tracked_velocity = _movement_target_accumulated_velocity.vec
-		var existing_length = tracked_velocity.length()
-		var delta_to_max = _config.movement_speed - existing_length
-		var length_to_apply = minf(delta_to_max, unclamped_step.length())
+		var tracked_velocity := _movement_target_accumulated_velocity.vec
+		var existing_length := tracked_velocity.length()
+		var delta_to_max := _config.movement_speed - existing_length
+		var length_to_apply := minf(delta_to_max, unclamped_step.length())
 		if length_to_apply >= 0:
 			return length_to_apply * unclamped_step.normalized()
 		else:

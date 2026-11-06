@@ -25,18 +25,18 @@ func _init(
 	trail_size_range = provided_trail_size_range
 
 func amount_ratio_from_charge(charge_fraction: float) -> float:
-	var min_ratio = min_dash_charge_amount_ratio
+	var min_ratio := min_dash_charge_amount_ratio
 	return min_ratio + charge_fraction * (1.0 - min_ratio)
 
 func speed_particles_amount_ratio(charge_fraction: float) -> float:
-	var min_for_particles = min_dash_fraction_for_speed_particles
-	var delta_from_min = charge_fraction - min_for_particles
+	var min_for_particles := min_dash_fraction_for_speed_particles
+	var delta_from_min := charge_fraction - min_for_particles
 	if delta_from_min <= 0.0:
 		return 0.0
 	
-	var full_range_length = 1.0 - min_for_particles
-	var normalized_fraction = delta_from_min / full_range_length
-	var squared = pow(normalized_fraction, 2)
+	var full_range_length := 1.0 - min_for_particles
+	var normalized_fraction := delta_from_min / full_range_length
+	var squared := pow(normalized_fraction, 2)
 	if squared < min_speed_particles_amount_ratio:
 		return 0.0
 		

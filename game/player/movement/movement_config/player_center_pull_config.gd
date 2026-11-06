@@ -15,7 +15,7 @@ func _init(
 	pull_exponent = provided_pull_exponent
 
 func pull_speed_to_apply(player_location: Vector2) -> Vector2:
-	var pull_speed = Vector2.ZERO
+	var pull_speed := Vector2.ZERO
 	var distance_from_center := player_location.distance_to(center)
 	var delta_from_pull_start := distance_from_center - start_pulling_from
 	if delta_from_pull_start > 0:
