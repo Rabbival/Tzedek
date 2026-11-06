@@ -3,7 +3,10 @@ class_name TargetTracker
 
 const PolicyType = TargetTrackerPolicy.TrackerPolicyType
 
-signal tracked_target_changed(new_target: Trackable)
+signal tracked_target_changed(
+	new_target: Trackable,
+	target_tracker: TargetTracker
+)
 
 @export var policy_type: PolicyType = PolicyType.CLOSEST 
 
@@ -29,7 +32,15 @@ func set_target_if_different(new_target: Trackable) -> void:
 	if _tracked_target == new_target:
 		return
 	_tracked_target = new_target
-	tracked_target_changed.emit(_tracked_target)
+	tracked_target_changed.emit(
+		_tracked_target,
+		self
+	)
 	
 func last_track_location() -> HeapedVector3:
 	return _last_track_location
+	
+func take_last_track_location() -> HeapedVector3:
+	var last_location = _last_track_location
+	_last_track_location = null
+	return last_location

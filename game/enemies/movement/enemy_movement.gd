@@ -6,6 +6,7 @@ var _enemy: Enemy = null
 var _config: EnemyMovementConfig = null
 var _rotation_tween_maker: RotationTweenMaker = null
 var _shooting_manager: EnemyShootingManager = null
+var _state_manager: EnemyStateManager = null
 
 var _ongoing_rotation: Tween = null
 var _velocity_damper: VelocityDamper = null
@@ -15,11 +16,13 @@ var _movement_target_accumulated_velocity: HeapedVector3 = null
 func _init(
 	enemy: Enemy,
 	config: EnemyMovementConfig,
-	shooting_manager: EnemyShootingManager
+	shooting_manager: EnemyShootingManager,
+	state_manager: EnemyStateManager
 ) -> void:
 	_enemy = enemy
 	_config = config
 	_shooting_manager = shooting_manager
+	_state_manager = state_manager
 	
 	_rotation_tween_maker = RotationTweenMaker.new(
 		_enemy,
@@ -31,6 +34,9 @@ func _init(
 	_enemy._state_manager.enemy_state_set_to.connect(
 		_toggle_tween_pause_by_state
 	)
+	_enemy.target_tracker.tracked_target_changed.connect(
+		_on_target_changed
+	)
 	
 	_velocity_damper = VelocityDamper.new(
 		_enemy, 
@@ -41,6 +47,30 @@ func _init(
 func handle_physics_process(delta: float) -> void:
 	_damp_accumulated_velocity(delta)
 	_move_to_target(delta)
+	_run_debug()
+	
+var last_mesh: MeshInstance3D = null
+	
+func _run_debug() -> void:
+	if !_movement_target:
+		return
+	if last_mesh:
+		last_mesh.queue_free()
+		
+	var sphere = MeshInstance3D.new()
+	sphere.mesh = SphereMesh.new()
+	sphere.mesh.radius = 2.0
+	sphere.mesh.height = 3.0
+	
+	# Optional: Add a bright material so it's easy to see
+	var material = StandardMaterial3D.new()
+	material.albedo_color = Color.RED
+	material.roughness = 0.2
+	sphere.material_override = material
+	
+	Game.get_tree().root.add_child(sphere)
+	sphere.global_position = _movement_target.vec
+	last_mesh = sphere
 	
 func _damp_accumulated_velocity(time_delta: float) -> void:
 	if _movement_target_accumulated_velocity:
@@ -58,24 +88,24 @@ func _move_to_target(delta: float) -> void:
 		return
 	if _movement_target:
 		var target_location := _movement_target.vec
-		var distance_to_target := _enemy.position.distance_to(target_location)
-		if distance_to_target <= _config.close_enough_to_targert_distance:
-			_clear_movement_target()
+		var location_delta := target_location - _enemy.position
+		if location_delta.length() <= _config.close_enough_to_targert_distance:
+			_declare_movement_done()
 		else:
 			_move_towards_target(
 				target_location,
 				delta
 			)
 
-func _clear_movement_target() -> void:
+func _declare_movement_done() -> void:
+	_state_manager.finish_acting_if_no_target.emit()
 	_movement_target = null
 	_movement_target_accumulated_velocity = null
 
 func _move_towards_target(
-	target: Vector3,
+	location_delta: Vector3,
 	time_delta: float
 ) -> void:
-	var location_delta := target - _enemy.position
 	var step := time_delta * _config.movement_speed * location_delta.normalized() 
 	var velocity_increase = _clamp_to_movement_velocity(step)
 	if _movement_target_accumulated_velocity:
@@ -89,15 +119,15 @@ func _clamp_to_movement_velocity(
 ) -> Vector3:
 	if _movement_target_accumulated_velocity:
 		var tracked_velocity := _movement_target_accumulated_velocity.vec
-		var existing_length := tracked_velocity.length()
-		var delta_to_max := _config.movement_speed - existing_length
-		var length_to_apply := minf(delta_to_max, unclamped_step.length())
-		if length_to_apply >= 0:
-			return length_to_apply * unclamped_step.normalized()
-		else:
-			return Vector3.ZERO
+		var unclamped_speed := tracked_velocity + unclamped_step
+		var clamped_velocity := unclamped_speed.limit_length(
+			_config.movement_speed
+		)
+		return clamped_velocity - tracked_velocity
 	else:
-		return unclamped_step
+		return unclamped_step.limit_length(
+			_config.movement_speed
+		)
 	
 	
 func _on_gun_pick(
@@ -169,3 +199,10 @@ func _toggle_tween_pause_by_state(
 			_ongoing_rotation.pause()
 		else:
 			_ongoing_rotation.play()
+
+func _on_target_changed(
+	new_target: Trackable,
+	tracker: TargetTracker
+) -> void:
+	if !new_target:
+		_movement_target = tracker.take_last_track_location()

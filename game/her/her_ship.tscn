@@ -142,13 +142,15 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 mesh = ExtResource("1_l5m4i")
 
 [node name="Trackable" type="Area3D" parent="." unique_id=720369491]
+visible = false
 collision_layer = 8
 collision_mask = 16
+monitoring = false
+monitorable = false
 script = ExtResource("3_fvwiq")
 metadata/_custom_type_script = "uid://ygrcw22vpxli"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Trackable" unique_id=870627399]
-visible = false
 shape = SubResource("SphereShape3D_g55rb")
 debug_color = Color(1, 0.014136483, 0.037320778, 0.41960785)
 

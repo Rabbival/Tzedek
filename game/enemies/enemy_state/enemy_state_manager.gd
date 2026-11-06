@@ -6,6 +6,7 @@ enum EnemyState{
 	STUNNED = 2
 }
 
+signal finish_acting_if_no_target
 signal enemy_state_set_to(state: EnemyState)
 
 var _current_state: EnemyState = EnemyState.IDLE
@@ -24,6 +25,7 @@ func _init(target_tracker: TargetTracker) -> void:
 	target_tracker.tracked_target_changed.connect(
 		_on_tracked_target_change
 	)
+	finish_acting_if_no_target.connect(_on_done_acting)
 	
 func set_state_for_a_time(
 	new_state: EnemyState,
@@ -49,15 +51,28 @@ func _revert_state_to_previous() -> void:
 	_ongoing_state_reverter = null
 	_set_state(_previous_state)
 
-func _on_tracked_target_change(new_target: Trackable) -> void:
+func _on_tracked_target_change(
+	new_target: Trackable,
+	_tracker: TargetTracker
+) -> void:
+	if _current_state == EnemyState.IDLE and new_target:
+		_set_state(EnemyState.ATTACKING)
+
+func _on_done_acting() -> void:
+#	DEBUG
+	print("running done acting")
+	
+	if _target_tracker._tracked_target:
+		return
 	match _current_state:
-		EnemyState.IDLE:
-			if new_target:
-				_set_state(EnemyState.ATTACKING)
 		EnemyState.ATTACKING:
-			if !new_target:
-				_set_state(EnemyState.IDLE)
+			_set_state(EnemyState.IDLE)
+		EnemyState.STUNNED:
+			_previous_state = EnemyState.IDLE
 
 func _set_state(new_state: EnemyState) -> void:
+#	DEBUG
+	print("enemy state set to ", new_state)
+	
 	_current_state = new_state
 	enemy_state_set_to.emit(new_state)

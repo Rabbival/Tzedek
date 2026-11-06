@@ -279,7 +279,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_n270p")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gb4gm"]
-size = Vector3(20, 20, 1)
+size = Vector3(10, 10, 1)
 
 [node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "particle_emitter", "shield", "mesh", "collider")]
 collision_mask = 2
@@ -381,7 +381,6 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 mesh = SubResource("ArrayMesh_3ep63")
 
 [node name="Trackable" type="Area3D" parent="." unique_id=1552743475]
-visible = false
 collision_layer = 8
 collision_mask = 16
 script = ExtResource("11_gb4gm")

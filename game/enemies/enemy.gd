@@ -42,7 +42,8 @@ func _ready() -> void:
 	_movement = EnemyMovement.new(
 		self,
 		movement_config,
-		_shooting_manager
+		_shooting_manager,
+		_state_manager
 	)
 
 func _physics_process(delta: float) -> void:
