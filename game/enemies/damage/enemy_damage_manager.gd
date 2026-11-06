@@ -17,7 +17,7 @@ func _init(
 		config.damage_taker_config
 	)
 	_damage_taker.killed.connect(_on_death)
-	
+	_damage_taker.took_damage.connect(_on_damage_taken)
 	
 	_damage_visualizer = EnemyDamageVisualizer.new(
 		mesh, 
@@ -25,6 +25,16 @@ func _init(
 		config.damage_visualizer_config
 	)
 	
+func _on_damage_taken(
+	_damage_taken: int, 
+	_from: DamageCauser, 
+	_to: DamageTaker,
+) -> void:
+	_enemy._state_manager.set_state_for_a_time(
+		EnemyStateManager.EnemyState.STUNNED,
+		_config.enemy_stun_duration
+	)
+
 
 func _on_death(_by: DamageCauser) -> void:
 	_enemy.trigger_collider.queue_free()
