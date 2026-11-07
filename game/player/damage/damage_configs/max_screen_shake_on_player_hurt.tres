@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ScreenShakeConfig" format=3 uid="uid://bvbkfxuoghpa8"]
+
+[ext_resource type="Script" uid="uid://bcwsaiqc3lrjt" path="res://game/camera/screen_shake_config.gd" id="1_0e4n1"]
+
+[resource]
+script = ExtResource("1_0e4n1")
+amplitude = 100.0
+frequency = 20.0
+duration = 3.0
+metadata/_custom_type_script = "uid://bcwsaiqc3lrjt"

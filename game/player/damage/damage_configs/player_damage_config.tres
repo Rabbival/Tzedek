@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://ddchy6yub65m1" path="res://game/player/damage/damage_configs/player_damage_flasher_config.tres" id="2_udabw"]
 [ext_resource type="Resource" uid="uid://d040vawtygy71" path="res://game/player/damage/damage_configs/player_grace_period_config.tres" id="3_s378l"]
 [ext_resource type="Resource" uid="uid://rx3c3dnaexyh" path="res://game/player/damage/damage_configs/player_hurt_signs_config.tres" id="4_udabw"]
+[ext_resource type="Resource" uid="uid://bvbkfxuoghpa8" path="res://game/player/damage/damage_configs/max_screen_shake_on_player_hurt.tres" id="5_udabw"]
 
 [resource]
 script = ExtResource("1_dikia")
@@ -13,4 +14,5 @@ damage_taker = ExtResource("1_d21g3")
 flasher_config = ExtResource("2_udabw")
 hurt_signs_config = ExtResource("4_udabw")
 grace_period_config = ExtResource("3_s378l")
+max_shake_on_hit = ExtResource("5_udabw")
 metadata/_custom_type_script = "uid://4yxjpb4fr7hl"
