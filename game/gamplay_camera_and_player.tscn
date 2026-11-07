@@ -5,17 +5,29 @@
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_chw4o"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_rtfos"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_8gp2q"]
+[ext_resource type="Script" uid="uid://cuffvge5ad4aa" path="res://addons/phantom_camera/scripts/resources/phantom_camera_noise_3d.gd" id="6_q7erw"]
 
 [sub_resource type="Resource" id="Resource_wc4sl"]
 script = ExtResource("5_8gp2q")
 duration = 0.5
+
+[sub_resource type="Resource" id="Resource_518c5"]
+script = ExtResource("6_q7erw")
+amplitude = 0.0
+frequency = 2.0
+rotational_noise = false
+positional_noise = true
+rotational_multiplier_x = 0.0
+rotational_multiplier_y = 0.0
+rotational_multiplier_z = 0.0
+metadata/_custom_type_script = "uid://cuffvge5ad4aa"
 
 [node name="GamplayCameraAndPlayer" type="Node3D" unique_id=1822991048]
 
 [node name="Player" parent="." unique_id=1696386641 instance=ExtResource("1_wh66o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 0)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=349673357 node_paths=PackedStringArray("player")]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=349673357 node_paths=PackedStringArray("player", "phantom")]
 physics_interpolation_mode = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 101)
 top_level = true
@@ -23,6 +35,7 @@ projection = 1
 size = 100.0
 script = ExtResource("2_q7erw")
 player = NodePath("../Player")
+phantom = NodePath("PhantomCamera3D")
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1530957625]
 process_priority = 300
@@ -43,6 +56,7 @@ follow_damping_value = Vector3(0.12, 0.12, 0.12)
 follow_axis_lock = 3
 dead_zone_width = 0.12
 dead_zone_height = 0.12
+noise = SubResource("Resource_518c5")
 align_transform_with_view = Callable()
 align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"

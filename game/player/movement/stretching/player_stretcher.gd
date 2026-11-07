@@ -49,8 +49,6 @@ func _fire_stretch_tween(
 	ease_type: Tween.EaseType,
 	on_tween_end: Callable
 ) -> void:
-	if !_player:
-		return
 	if _ongoing_stretch_tween:
 		_ongoing_stretch_tween.kill()
 		

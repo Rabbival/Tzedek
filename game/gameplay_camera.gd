@@ -2,8 +2,14 @@ extends Camera3D
 class_name GameplayCamera
 
 signal camera_zoom_changed(zoom: float)
+signal request_shake(
+	amplitude: float, 
+	frequency: float,
+	duration: float
+)
 
 @export var player: Player = null
+@export var phantom: PhantomCamera3D = null
 @export var max_zoom: float = 180.0
 @export var min_dash_to_react: float = 0.5
 @export var zoom_out_tween_duration: float = 0.8
@@ -12,12 +18,16 @@ signal camera_zoom_changed(zoom: float)
 var _ongoing_zoomer: Tween = null
 var default_size: float = 1.0
 
+var _ongoing_shake_reducer: Tween = null
+var _ongoing_shake: PhantomCameraNoise3D = null
+
 func _ready() -> void:
 	Game.set_camera(self)
 	default_size = size
 	
 	player.signals().charge_fraction_updated.connect(_on_player_dash_charge)
 	player.signals().player_dashing.connect(_on_player_dashing)
+	request_shake.connect(_on_shake_request)
 
 func _on_player_dash_charge(charge: float) -> void:
 	var normalized_charge := _relevant_charge_normalized(charge)
@@ -67,3 +77,51 @@ func _set_camera_zoom(value: float) -> void:
 func _free_ongoing_zoom() -> void:
 	_ongoing_zoomer = null
 		
+func _on_shake_request(
+	amplitude: float, 
+	frequency: float,
+	duration: float
+) -> void:
+	var shake = PhantomCameraNoise3D.new()
+	shake.rotational_noise = false
+	shake.positional_noise = true
+	shake.amplitude = amplitude
+	shake.frequency = frequency
+	_shake_then_calm(shake, duration)
+	
+func _shake_then_calm(
+	shake: PhantomCameraNoise3D,
+	duration: float
+) -> void:
+	if _ongoing_shake_reducer:
+		_ongoing_shake_reducer.kill()
+	_ongoing_shake = shake
+	
+	_ongoing_shake_reducer = create_tween()
+	_ongoing_shake_reducer.set_ignore_time_scale(true)
+	_ongoing_shake_reducer.set_ease(Tween.EASE_IN)
+	_ongoing_shake_reducer.tween_method(
+		_set_shake_amplitude,
+		shake.amplitude,
+		0.0, 
+		duration
+	)
+	_ongoing_shake_reducer.parallel().tween_method(
+		_set_shake_frequency, 
+		shake.frequency,
+		0.0, 
+		duration
+	)
+	_ongoing_shake_reducer.tween_callback(_on_shake_end)
+	
+func _set_shake_amplitude(amplitude: float) -> void:
+	if _ongoing_shake:
+		_ongoing_shake.amplitude = amplitude
+	
+func _set_shake_frequency(frequency: float) -> void:
+	if _ongoing_shake:
+		_ongoing_shake.frequency = frequency
+	
+func _on_shake_end() -> void:
+	_ongoing_shake_reducer = null
+	_ongoing_shake = null
