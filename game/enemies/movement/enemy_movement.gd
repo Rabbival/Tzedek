@@ -47,7 +47,7 @@ func _init(
 func handle_physics_process(delta: float) -> void:
 	_damp_accumulated_velocity(delta)
 	_move_to_target(delta)
-	_run_debug()
+	#_show_movement_target()
 
 func _damp_accumulated_velocity(time_delta: float) -> void:
 	if _movement_target_accumulated_velocity:
@@ -82,12 +82,12 @@ func _move_towards_target(
 	time_delta: float
 ) -> void:
 	var step := time_delta * _config.movement_speed * location_delta.normalized() 
-	var velocity_increase = _clamp_to_movement_velocity(step)
+	var clamped_step = _clamp_to_movement_velocity(step)
 	if _movement_target_accumulated_velocity:
-		_movement_target_accumulated_velocity.vec += velocity_increase
+		_movement_target_accumulated_velocity.vec += clamped_step
 	else:
-		_movement_target_accumulated_velocity = HeapedVector3.new(velocity_increase)
-	_enemy.velocity += velocity_increase
+		_movement_target_accumulated_velocity = HeapedVector3.new(clamped_step)
+	_enemy.velocity += clamped_step
 	
 func _clamp_to_movement_velocity(
 	unclamped_step: Vector3
@@ -103,7 +103,6 @@ func _clamp_to_movement_velocity(
 		return unclamped_step.limit_length(
 			_config.movement_speed
 		)
-	
 	
 func _on_gun_pick(
 	gun: Gun, 
@@ -159,9 +158,9 @@ func _get_to_good_distance_from_target(
 		Vec3.truncate(target_position) 
 		+ clamped_distance * direction_from_target
 	)
-	_movement_target = HeapedVector3.new(
+	_set_movement_target(HeapedVector3.new(
 		Vec2.extend(movement_target_location, 0.0)
-	)
+	))
 
 func _toggle_tween_pause_by_state(
 	state: EnemyState
@@ -180,30 +179,31 @@ func _on_target_changed(
 	tracker: TargetTracker
 ) -> void:
 	if !new_target:
-		_movement_target = tracker.take_last_track_location()
+		_set_movement_target(tracker.take_last_track_location())
 
+func _set_movement_target(target: HeapedVector3) -> void:
+	_movement_target = target
 
-	
-var last_mesh: MeshInstance3D = null
-	
-func _run_debug() -> void:
-	if !_movement_target:
-		return
-	if last_mesh:
-		last_mesh.queue_free()
-		
-	var sphere = MeshInstance3D.new()
-	sphere.mesh = SphereMesh.new()
-	sphere.mesh.radius = 2.0
-	sphere.mesh.height = 3.0
-	
-	# Optional: Add a bright material so it's easy to see
-	var material = StandardMaterial3D.new()
-	material.albedo_color = Color.RED
-	material.roughness = 0.2
-	sphere.material_override = material
-	
-	Game.get_tree().root.add_child(sphere)
-	sphere.global_position = _movement_target.vec
-	last_mesh = sphere
-	
+	#
+#var last_mesh: MeshInstance3D = null
+	#
+#func _show_movement_target() -> void:
+	#if !_movement_target:
+		#return
+	#if last_mesh:
+		#last_mesh.queue_free()
+		#
+	#var sphere = MeshInstance3D.new()
+	#sphere.mesh = SphereMesh.new()
+	#sphere.mesh.radius = 2.0
+	#sphere.mesh.height = 3.0
+	#
+	#var material = StandardMaterial3D.new()
+	#material.albedo_color = Color.RED
+	#material.roughness = 0.2
+	#sphere.material_override = material
+	#
+	#Game.get_tree().root.add_child(sphere)
+	#sphere.global_position = _movement_target.vec
+	#last_mesh = sphere
+	#

@@ -24,14 +24,13 @@ func _physics_process(delta: float) -> void:
 	)
 	
 func damped_velocity(velocity: Vector3, time_delta: float) -> Vector3:
-	var previous_velocity: Vector3 = _target.velocity
-	var tick_damping: Vector3 = previous_velocity - (previous_velocity * _damping)
+	var tick_damping: Vector3 = velocity - (velocity * _damping)
 	var velocity_delta := tick_damping * time_delta * ETERNAL_DAMPING_FACTOR
 	var new_velocity = velocity - velocity_delta
 	if (
-		_changed_direction(previous_velocity, _target.velocity) 
+		_changed_direction(velocity, new_velocity) 
 		or 
-		velocity.length() <= MINIMAL_VELOCITY
+		new_velocity.length() <= MINIMAL_VELOCITY
 	):
 		new_velocity = Vector3.ZERO
 	return new_velocity

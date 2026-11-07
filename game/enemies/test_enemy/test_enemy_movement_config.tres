@@ -6,7 +6,5 @@
 [resource]
 script = ExtResource("1_mtnbr")
 rotation_maker_config = ExtResource("1_83wyj")
-movement_speed = 80.0
-close_enough_to_targert_distance = 6.0
-velocity_damp_factor = 0.96
+velocity_damp_factor = 0.94
 metadata/_custom_type_script = "uid://b5iasu74ypuy8"
