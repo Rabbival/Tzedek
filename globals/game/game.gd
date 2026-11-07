@@ -36,6 +36,9 @@ func get_camera() -> Camera3D:
 		push_error("Game camera is uninitialized")
 	return _camera
 	
+func get_camera_without_error_on_null() -> Camera3D:
+	return _camera
+	
 func set_scene_tree(scene_tree: SceneTree) -> void:
 	_active_scene_tree = scene_tree
 	game_scene_tree_set.emit(scene_tree)

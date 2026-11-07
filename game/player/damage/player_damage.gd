@@ -9,6 +9,7 @@ var _damage_causer: DamageCauser = null
 var _damage_flasher: DamageFlasher = null
 var _hurt_signs_manager: HurtSignManager = null
 var _grace_period_maker: GracePeriodMaker = null
+var _screen_shaker: ScreenShakerOnHurt = null
 
 func _init(player: Player, config: PlayerDamageConfig) -> void:
 	_player = player
@@ -33,6 +34,11 @@ func _init(player: Player, config: PlayerDamageConfig) -> void:
 		_player.mesh,
 		_damage_taker,
 		_config.hurt_signs_config
+	)
+	_screen_shaker = ScreenShakerOnHurt.new(
+		_damage_taker,
+		config.max_shake_on_hit,
+		config.max_health_reduction_factor_for_shake
 	)
 
 	GlobalSignals.bullet_hit.connect(_on_bullet_hit)
@@ -64,17 +70,10 @@ func _on_charge_fraction_update(fraction: float) -> void:
 			return
 
 func _on_player_took_damage(
-	damage_taken: int, 
+	_damage_taken: int, 
 	_from: DamageCauser, 
-	to: DamageTaker,
+	_to: DamageTaker,
 ) -> void:
-	var factored_max_health := float(to._max_health) * _config.max_health_reduction_factor_for_shake 
-	var percentage := minf(float(damage_taken) / factored_max_health, 1.0)
-	var factored_shake := _config.max_shake_on_hit.reduced_by_factor(percentage)
-	var camera := Game.get_camera()
-	if camera is GameplayCamera:
-		camera.request_shake.emit(factored_shake)
-	
 	TimeScaleManager.time_freeze_request.emit(
 		_config.time_freeze_on_player_taking_hit
 	)
