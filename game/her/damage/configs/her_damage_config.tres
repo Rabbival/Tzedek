@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://ion48yp5ap1c" path="res://game/her/damage/configs/her_damage_flasher_config.tres" id="2_u2dvj"]
 [ext_resource type="Resource" uid="uid://fvo7chva3l4h" path="res://game/her/damage/configs/her_hurt_signs_config.tres" id="3_6elxs"]
 [ext_resource type="Resource" uid="uid://bvn2gfrd6t6n1" path="res://game/her/damage/configs/her_grace_period_config.tres" id="3_u2dvj"]
+[ext_resource type="Resource" uid="uid://q5x3odfg4uwv" path="res://game/her/damage/configs/max_screen_shake_on_her_ship_hurt.tres" id="5_t4f3u"]
 
 [resource]
 script = ExtResource("2_01wai")
@@ -13,5 +14,7 @@ damage_taker = ExtResource("1_01wai")
 flasher_config = ExtResource("2_u2dvj")
 hurt_signs_config = ExtResource("3_6elxs")
 grace_period_config = ExtResource("3_u2dvj")
+max_shake_on_hit = ExtResource("5_t4f3u")
+max_health_reduction_factor_for_shake = 0.1
 time_freeze_when_taking_hit = 0.05
 metadata/_custom_type_script = "uid://bvik6i7t4f6i4"

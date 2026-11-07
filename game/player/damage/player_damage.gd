@@ -71,7 +71,7 @@ func _on_player_took_damage(
 	var factored_max_health := float(to._max_health) * _config.max_health_reduction_factor_for_shake 
 	var percentage := minf(float(damage_taken) / factored_max_health, 1.0)
 	var factored_shake := _config.max_shake_on_hit.reduced_by_factor(percentage)
-	var camera = Game.get_camera()
+	var camera := Game.get_camera()
 	if camera is GameplayCamera:
 		camera.request_shake.emit(factored_shake)
 	

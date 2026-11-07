@@ -32,7 +32,7 @@ func _init(ship: HerShip, config: HerDamageConfig) -> void:
 	)
 
 	GlobalSignals.bullet_hit.connect(_on_bullet_hit)
-	_damage_taker.took_damage.connect(_freeze_time_on_damage)
+	_damage_taker.took_damage.connect(_on_damage_taken)
 	_damage_taker.killed.connect(_on_her_ship_death)
 
 func _on_bullet_hit(bullet: Bullet, hit: Node3D) -> void:
@@ -43,11 +43,18 @@ func _on_bullet_hit(bullet: Bullet, hit: Node3D) -> void:
 	):
 		_damage_taker.take_damage(bullet.get_damage_causer())
 
-func _freeze_time_on_damage(
-	_damage_taken: int, 
+func _on_damage_taken(
+	damage_taken: int, 
 	_from: DamageCauser, 
-	_to: DamageTaker,
+	to: DamageTaker,
 ) -> void:
+	var factored_max_health := float(to._max_health) * _config.max_health_reduction_factor_for_shake 
+	var percentage := minf(float(damage_taken) / factored_max_health, 1.0)
+	var factored_shake := _config.max_shake_on_hit.reduced_by_factor(percentage)
+	var camera := Game.get_camera()
+	if camera is GameplayCamera:
+		camera.request_shake.emit(factored_shake)
+		
 	TimeScaleManager.time_freeze_request.emit(
 		_config.time_freeze_when_taking_hit
 	)
