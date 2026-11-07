@@ -59,9 +59,6 @@ func _on_tracked_target_change(
 		_set_state(EnemyState.ATTACKING)
 
 func _on_done_acting() -> void:
-#	DEBUG
-	print("running done acting")
-	
 	if _target_tracker._tracked_target:
 		return
 	match _current_state:
@@ -71,8 +68,5 @@ func _on_done_acting() -> void:
 			_previous_state = EnemyState.IDLE
 
 func _set_state(new_state: EnemyState) -> void:
-#	DEBUG
-	print("enemy state set to ", new_state)
-	
 	_current_state = new_state
 	enemy_state_set_to.emit(new_state)

@@ -56,8 +56,6 @@ func _damp_accumulated_velocity(time_delta: float) -> void:
 			tracked_velocity,
 			time_delta
 		)
-		var velocity_delta := damped_velocity - tracked_velocity
-		_enemy.velocity += velocity_delta
 		_movement_target_accumulated_velocity.vec = damped_velocity
 		
 func _move_to_target(delta: float) -> void:
@@ -100,15 +98,6 @@ func _clamp_to_movement_velocity(
 		var clamped_velocity := unclamped_speed.limit_length(
 			_config.movement_speed
 		)
-		
-#		DEBUG
-		printt(
-			tracked_velocity,
-			unclamped_speed,
-			clamped_velocity,
-			clamped_velocity - tracked_velocity
-		)
-		
 		return clamped_velocity - tracked_velocity
 	else:
 		return unclamped_step.limit_length(
