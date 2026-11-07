@@ -48,30 +48,7 @@ func handle_physics_process(delta: float) -> void:
 	_damp_accumulated_velocity(delta)
 	_move_to_target(delta)
 	_run_debug()
-	
-var last_mesh: MeshInstance3D = null
-	
-func _run_debug() -> void:
-	if !_movement_target:
-		return
-	if last_mesh:
-		last_mesh.queue_free()
-		
-	var sphere = MeshInstance3D.new()
-	sphere.mesh = SphereMesh.new()
-	sphere.mesh.radius = 2.0
-	sphere.mesh.height = 3.0
-	
-	# Optional: Add a bright material so it's easy to see
-	var material = StandardMaterial3D.new()
-	material.albedo_color = Color.RED
-	material.roughness = 0.2
-	sphere.material_override = material
-	
-	Game.get_tree().root.add_child(sphere)
-	sphere.global_position = _movement_target.vec
-	last_mesh = sphere
-	
+
 func _damp_accumulated_velocity(time_delta: float) -> void:
 	if _movement_target_accumulated_velocity:
 		var tracked_velocity := _movement_target_accumulated_velocity.vec
@@ -93,7 +70,7 @@ func _move_to_target(delta: float) -> void:
 			_declare_movement_done()
 		else:
 			_move_towards_target(
-				target_location,
+				location_delta,
 				delta
 			)
 
@@ -123,6 +100,15 @@ func _clamp_to_movement_velocity(
 		var clamped_velocity := unclamped_speed.limit_length(
 			_config.movement_speed
 		)
+		
+#		DEBUG
+		printt(
+			tracked_velocity,
+			unclamped_speed,
+			clamped_velocity,
+			clamped_velocity - tracked_velocity
+		)
+		
 		return clamped_velocity - tracked_velocity
 	else:
 		return unclamped_step.limit_length(
@@ -206,3 +192,29 @@ func _on_target_changed(
 ) -> void:
 	if !new_target:
 		_movement_target = tracker.take_last_track_location()
+
+
+	
+var last_mesh: MeshInstance3D = null
+	
+func _run_debug() -> void:
+	if !_movement_target:
+		return
+	if last_mesh:
+		last_mesh.queue_free()
+		
+	var sphere = MeshInstance3D.new()
+	sphere.mesh = SphereMesh.new()
+	sphere.mesh.radius = 2.0
+	sphere.mesh.height = 3.0
+	
+	# Optional: Add a bright material so it's easy to see
+	var material = StandardMaterial3D.new()
+	material.albedo_color = Color.RED
+	material.roughness = 0.2
+	sphere.material_override = material
+	
+	Game.get_tree().root.add_child(sphere)
+	sphere.global_position = _movement_target.vec
+	last_mesh = sphere
+	
