@@ -1,5 +1,7 @@
 class_name EnemyDamageVisualizer
 
+const MAX_DAMAGE_TO_VISUALIZE_BY_PARTICLES: int = 60
+
 var _mesh: MeshInstance3D = null
 var _config: EnemyDamageVisualizerConfig = null
 
@@ -48,7 +50,8 @@ func _on_damage_taken(
 ) -> void:
 	var damage_ratio := 1.0
 	if !to.dead():
-		damage_ratio = float(damage_taken) / float(to.get_max_health())
+		var raw_ratio = float(damage_taken) / float(MAX_DAMAGE_TO_VISUALIZE_BY_PARTICLES)
+		damage_ratio = minf(raw_ratio, 1.0)
 	_spawn_particles(damage_ratio)
 	_flash_color(
 		_config.flash_color_on_hurt,
