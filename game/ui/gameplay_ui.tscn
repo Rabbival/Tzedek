@@ -14,7 +14,7 @@ grow_vertical = 2
 [node name="HealthBarsParent" type="VBoxContainer" parent="AllScreenBox" unique_id=1232188162]
 layout_mode = 2
 
-[node name="Offseter" type="MarginContainer" parent="AllScreenBox/HealthBarsParent" unique_id=840472312]
+[node name="Offseter" type="Control" parent="AllScreenBox/HealthBarsParent" unique_id=884978732]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -28,17 +28,19 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HerHealthBar" type="TextureRect" parent="AllScreenBox/HealthBarsParent/HealthBarsContainer/HerHealthContainer" unique_id=1191183984]
+[node name="HerHealthBar" type="TextureProgressBar" parent="AllScreenBox/HealthBarsParent/HealthBarsContainer/HerHealthContainer" unique_id=759234839]
 layout_mode = 2
-texture = ExtResource("1_p4jli")
+fill_mode = 3
+texture_under = ExtResource("1_p4jli")
 
 [node name="PlayerHealthContainer" type="CenterContainer" parent="AllScreenBox/HealthBarsParent/HealthBarsContainer" unique_id=1450124918]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="PlayerHealthBar" type="TextureRect" parent="AllScreenBox/HealthBarsParent/HealthBarsContainer/PlayerHealthContainer" unique_id=2097473789]
+[node name="PlayerHealthBar" type="TextureProgressBar" parent="AllScreenBox/HealthBarsParent/HealthBarsContainer/PlayerHealthContainer" unique_id=2091053690]
 layout_mode = 2
-texture = ExtResource("1_p4jli")
+fill_mode = 3
+texture_under = ExtResource("1_p4jli")
 
 [node name="EnergyContainer" type="MarginContainer" parent="AllScreenBox" unique_id=344596320]
 layout_mode = 2
@@ -49,18 +51,11 @@ size_flags_vertical = 8
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="PlayerHealthBar" type="TextureRect" parent="AllScreenBox/EnergyContainer/PlayerHealthContainer" unique_id=1059300761]
+[node name="PlayerHealthBar" type="TextureProgressBar" parent="AllScreenBox/EnergyContainer/PlayerHealthContainer" unique_id=337083881]
 layout_mode = 2
-texture = ExtResource("1_p4jli")
+texture_under = ExtResource("1_p4jli")
 
-[node name="Offseter" type="MarginContainer" parent="AllScreenBox" unique_id=140441382]
+[node name="Offseter" type="Control" parent="AllScreenBox" unique_id=841213476]
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="Offseter2" type="MarginContainer" parent="AllScreenBox" unique_id=1477310709]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Offseter3" type="MarginContainer" parent="AllScreenBox" unique_id=1693908075]
-layout_mode = 2
-size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
