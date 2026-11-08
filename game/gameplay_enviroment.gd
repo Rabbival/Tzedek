@@ -10,6 +10,10 @@ func _ready() -> void:
 	Game.active_level_set.connect(_on_level_set)
 	_default_saturation = environment.adjustment_saturation
 	flash_black_and_white.connect(_on_flash_request)
+	
+	Game.game_about_to_restart.connect(
+		_revert_color_to_default
+	)
 
 func _on_level_set(level: Level) -> void:
 	if level:

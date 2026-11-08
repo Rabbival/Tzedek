@@ -11,6 +11,10 @@ func _init(mesh: MeshInstance3D) -> void:
 		_mesh_material = mesh_material
 		_mesh_original_color = mesh_material.albedo_color
 
+	Game.game_about_to_restart.connect(
+		_revert_color_to_default
+	)
+
 func flash_color(
 	color: Color, 
 	flash_duration: float,
@@ -54,5 +58,7 @@ func flash_continuously(
 	
 	return flasher
 	
-func _revert_color_to_default():
+func _revert_color_to_default() -> void:
 	_mesh_material.albedo_color = _mesh_original_color
+
+	
