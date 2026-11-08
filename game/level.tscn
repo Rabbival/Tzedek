@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://f1ythki50b7o" path="res://game/level.gd" id="1_hjv22"]
 [ext_resource type="PackedScene" uid="uid://diw812o5i3phe" path="res://game/gamplay_camera_and_player.tscn" id="2_8vjk3"]
 [ext_resource type="Script" uid="uid://b4dpwb863tc3b" path="res://game/gameplay_enviroment.gd" id="3_nspj4"]
+[ext_resource type="PackedScene" uid="uid://b7c1vhkwoq3dm" path="res://game/ui/gameplay_ui.tscn" id="7_3gsf4"]
 [ext_resource type="PackedScene" uid="uid://d2pwrkkt6c5l" path="res://game/her/her_ship.tscn" id="7_mgnlv"]
 [ext_resource type="PackedScene" uid="uid://dg8pk8ly3n2q3" path="res://game/enemies/test_enemy/test_enemy.tscn" id="8_vbfoy"]
 [ext_resource type="PackedScene" uid="uid://bf6ptt634bu73" path="res://game/enemies/visualizers/enemy_particle_effects.tscn" id="9_1565f"]
@@ -44,3 +45,5 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 53.886932, 12.890327, 0)
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -54.892914, 12.890327, 0)
 
 [node name="EnemyParticleEffects" parent="." unique_id=338441815 instance=ExtResource("9_1565f")]
+
+[node name="GameplayUI" parent="." unique_id=1628496286 instance=ExtResource("7_3gsf4")]
