@@ -67,10 +67,10 @@ func _spawn_damage_and_connect_signals() -> void:
 		damage_config
 	)
 	
-	var damage_taker := _damage._damage_taker
-	_signals.player_took_damage = damage_taker.took_damage
-	_signals.player_killed = damage_taker.killed
-	_signals.toggled_damage_taker_active = damage_taker.toggled_active
+	var taker := _damage._damage_taker
+	_signals.player_took_damage = taker.took_damage
+	_signals.player_killed = taker.killed
+	_signals.toggled_damage_taker_active = taker.toggled_active
 	_signals.player_grace_period_toggled = _damage._grace_period_maker.grace_period_toggled
 	
 	_signals.player_killed.connect(_on_player_killed)
@@ -118,6 +118,8 @@ func _on_grace_period_toggle(active: bool) -> void:
 func set_collider_enabled(enabled: bool) -> void:
 	collider.disabled = !enabled
 
+func damage_taker() -> DamageTaker:
+	return _damage._damage_taker
 
 func damage_causer() -> DamageCauser:
 	return _damage._damage_causer

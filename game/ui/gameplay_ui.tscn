@@ -1,13 +1,20 @@
 [gd_scene format=3 uid="uid://b7c1vhkwoq3dm"]
 
 [ext_resource type="Texture2D" uid="uid://mjvjkt4ooyko" path="res://assets/sprites/ui/bars/tzedek_bar_back.png" id="1_1p2rs"]
+[ext_resource type="Script" uid="uid://bjsx4hs5twjmh" path="res://game/ui/gameplay_ui.gd" id="1_y5laj"]
 [ext_resource type="Texture2D" uid="uid://cxgcsjnhlgyvn" path="res://assets/sprites/ui/bars/tzedek_bar_front.png" id="2_mn4ca"]
 [ext_resource type="Texture2D" uid="uid://dcw1sqnoh4qqc" path="res://assets/sprites/ui/bars/tzedek_health_bar_fill.png" id="3_3hkg0"]
 [ext_resource type="Texture2D" uid="uid://sqe30yvmphej" path="res://assets/sprites/ui/bars/tzedek_energy_bar_fill.png" id="4_t7yhp"]
 [ext_resource type="Texture2D" uid="uid://wf8xtpa3e88i" path="res://assets/sprites/ui/bars/tzedek_bar_back _horizontal.png" id="4_y5laj"]
 [ext_resource type="Texture2D" uid="uid://cvgtqdugerslf" path="res://assets/sprites/ui/bars/tzedek_bar_front_horizontal.png" id="5_xr88a"]
 
-[node name="GameplayUI" type="CanvasLayer" unique_id=1628496286]
+[node name="GameplayUi" type="CanvasLayer" unique_id=1628496286 node_paths=PackedStringArray("bars")]
+script = ExtResource("1_y5laj")
+bars = {
+0: NodePath("AllScreenBox/HealthBarsContainer/HerHealthBarParent/HerHealthContainer/HerHealthBar"),
+1: NodePath("AllScreenBox/HealthBarsContainer/PlayerHealthBarParent/PlayerHealthContainer/PlayerHealthBar"),
+2: NodePath("AllScreenBox/EnergyContainer/PlayerEnergyContainer/PlayerEnergyBar")
+}
 
 [node name="AllScreenBox" type="HBoxContainer" parent="." unique_id=2001936470]
 anchors_preset = 15
