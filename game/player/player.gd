@@ -79,6 +79,7 @@ func _spawn_damage_and_connect_signals() -> void:
 func _on_active_level_set(level: Level) -> void:
 	if level:
 		level.environment_set.connect(_on_environment_set)
+		level.set_player(self)
 
 func _on_environment_set(environment: GameplayEnviorment) -> void:
 	if environment:

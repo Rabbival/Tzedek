@@ -46,4 +46,9 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -54.892914, 12.890327, 0)
 
 [node name="EnemyParticleEffects" parent="." unique_id=338441815 instance=ExtResource("9_1565f")]
 
-[node name="GameplayUI" parent="." unique_id=1628496286 instance=ExtResource("7_3gsf4")]
+[node name="GameplayUI" parent="." unique_id=1628496286 node_paths=PackedStringArray("bars") instance=ExtResource("7_3gsf4")]
+bars = {
+0: NodePath("AllScreenBox/HealthBarsContainer/HerHealthBarParent/HerHealthContainer/HerHealthBar"),
+1: NodePath("AllScreenBox/HealthBarsContainer/PlayerHealthBarParent/PlayerHealthContainer/PlayerHealthBar"),
+2: NodePath("AllScreenBox/EnergyContainer/PlayerEnergyContainer/PlayerEnergyBar")
+}

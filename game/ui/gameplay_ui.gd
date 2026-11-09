@@ -4,7 +4,7 @@ class_name GameplayUi
 enum BarType{
 	HER_HEALTH = 0,
 	PLAYER_HEALTH = 1,
-	PLAYER_ENERGY = 2
+	PLAYER_ENERGY = 2,
 }
 
 @export var bars: Dictionary[BarType, TextureProgressBar] = {}
@@ -16,8 +16,21 @@ var _player: Player = null
 func _ready() -> void:
 	for bar: TextureProgressBar in bars.values():
 		bar.value = 0.0
+		
+	Game.active_level_set.connect(
+		_on_level_set
+	)
+	
 
-func configure_player(player: Player) -> void:
+func _on_level_set(level: Level) -> void:
+	if level:
+		_configure_player(level.get_player())
+
+func _configure_player(player: Player) -> void:
+	
+#	DEBUG
+	print("boop")
+	
 	_player = player
 	
 	var player_health_bar := bars[BarType.PLAYER_HEALTH]
@@ -46,7 +59,7 @@ func _tween_bar_value(
 	tween_duration: float
 ) -> void:
 	var current_value := 0.0
-	var ongoing_tween := _ongoing_tweens[bar_type]
+	var ongoing_tween: Tween = _ongoing_tweens.get(bar_type, null)
 	if ongoing_tween:
 		ongoing_tween.kill()
 	var tween_fn := func(value: float):
@@ -69,12 +82,12 @@ func _tween_bar_value(
 	
 
 func _set_bar_value(bar_type: BarType, value: float) -> void:
-	var bar := bars[bar_type]
+	var bar: TextureProgressBar = bars.get(bar_type, null)
 	if bar:
 		bar.value = value
 		
 func _get_bar_value(bar_type: BarType) -> HeapedFloat:
-	var bar := bars[bar_type]
+	var bar: TextureProgressBar = bars.get(bar_type, null)
 	if bar:
 		return HeapedFloat.new(bar.value)
 	else:
