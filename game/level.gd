@@ -1,13 +1,12 @@
 extends Node3D
 class_name Level
 
-signal player_set(player: Player)
-
 signal environment_set(environment: GameplayEnviorment)
 
 @export var enemy_particles: EnemyParticleEffects = null
 
 var _player: Player = null
+var _her_ship: HerShip = null
 var _environment: GameplayEnviorment = null
 
 func _ready() -> void:
@@ -23,7 +22,12 @@ func get_player() -> Player:
 
 func set_player(player: Player) -> void:
 	_player = player
-	player_set.emit(player)
+	
+func set_her_ship(ship: HerShip) -> void:
+	_her_ship = ship
+
+func get_her_ship() -> HerShip:
+	return _her_ship
 
 func get_environment() -> GameplayEnviorment:
 	return _environment

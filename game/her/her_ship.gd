@@ -27,6 +27,8 @@ func _ready() -> void:
 		self,
 		particle_emitter_config
 	)
+	
+	Game.active_level_set.connect(_on_active_level_set)
 
 func _on_grace_period_toggle(active: bool) -> void:
 	set_collider_enabled(!active)
@@ -34,6 +36,12 @@ func _on_grace_period_toggle(active: bool) -> void:
 func set_collider_enabled(enabled: bool) -> void:
 	collider.disabled = !enabled
 
+func _on_active_level_set(level: Level) -> void:
+	if level:
+		level.set_her_ship(self)
+		
+func damage_taker() -> DamageTaker:
+	return _damage._damage_taker
 
 func signals() -> HerShipSignals:
 	return _signals
