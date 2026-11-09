@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://b7c1vhkwoq3dm"]
 
-[ext_resource type="Texture2D" uid="uid://mjvjkt4ooyko" path="res://assets/sprites/tzedek_bar_back.png" id="1_1p2rs"]
-[ext_resource type="Texture2D" uid="uid://cxgcsjnhlgyvn" path="res://assets/sprites/tzedek_bar_front.png" id="2_mn4ca"]
-[ext_resource type="Texture2D" uid="uid://dcw1sqnoh4qqc" path="res://assets/sprites/tzedek_health_bar_fill.png" id="3_3hkg0"]
-[ext_resource type="Texture2D" uid="uid://sqe30yvmphej" path="res://assets/sprites/tzedek_energy_bar_fill.png" id="4_t7yhp"]
+[ext_resource type="Texture2D" uid="uid://mjvjkt4ooyko" path="res://assets/sprites/ui/bars/tzedek_bar_back.png" id="1_1p2rs"]
+[ext_resource type="Texture2D" uid="uid://cxgcsjnhlgyvn" path="res://assets/sprites/ui/bars/tzedek_bar_front.png" id="2_mn4ca"]
+[ext_resource type="Texture2D" uid="uid://dcw1sqnoh4qqc" path="res://assets/sprites/ui/bars/tzedek_health_bar_fill.png" id="3_3hkg0"]
+[ext_resource type="Texture2D" uid="uid://sqe30yvmphej" path="res://assets/sprites/ui/bars/tzedek_energy_bar_fill.png" id="4_t7yhp"]
+[ext_resource type="Texture2D" uid="uid://wf8xtpa3e88i" path="res://assets/sprites/ui/bars/tzedek_bar_back _horizontal.png" id="4_y5laj"]
+[ext_resource type="Texture2D" uid="uid://cvgtqdugerslf" path="res://assets/sprites/ui/bars/tzedek_bar_front_horizontal.png" id="5_xr88a"]
 
 [node name="GameplayUI" type="CanvasLayer" unique_id=1628496286]
 
@@ -14,40 +16,57 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HealthBarsParent" type="VBoxContainer" parent="AllScreenBox" unique_id=1232188162]
-layout_mode = 2
-
-[node name="Offseter" type="Control" parent="AllScreenBox/HealthBarsParent" unique_id=884978732]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-size_flags_stretch_ratio = 4.0
-
-[node name="HealthBarsContainer" type="HBoxContainer" parent="AllScreenBox/HealthBarsParent" unique_id=2107366266]
+[node name="HealthBarsContainer" type="HBoxContainer" parent="AllScreenBox" unique_id=2107366266]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="HerHealthContainer" type="CenterContainer" parent="AllScreenBox/HealthBarsParent/HealthBarsContainer" unique_id=1587797397]
+[node name="HerHealthBarParent" type="VBoxContainer" parent="AllScreenBox/HealthBarsContainer" unique_id=1232188162]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HerHealthBar" type="TextureProgressBar" parent="AllScreenBox/HealthBarsParent/HealthBarsContainer/HerHealthContainer" unique_id=759234839]
+[node name="Offseter" type="Control" parent="AllScreenBox/HealthBarsContainer/HerHealthBarParent" unique_id=884978732]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="HerHealthContainer" type="CenterContainer" parent="AllScreenBox/HealthBarsContainer/HerHealthBarParent" unique_id=758331199]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HerHealthBar" type="TextureProgressBar" parent="AllScreenBox/HealthBarsContainer/HerHealthBarParent/HerHealthContainer" unique_id=759234839]
+custom_minimum_size = Vector2(60, 240)
 layout_mode = 2
 value = 68.0
 fill_mode = 3
+nine_patch_stretch = true
 texture_under = ExtResource("1_1p2rs")
 texture_over = ExtResource("2_mn4ca")
 texture_progress = ExtResource("3_3hkg0")
 
-[node name="PlayerHealthContainer" type="CenterContainer" parent="AllScreenBox/HealthBarsParent/HealthBarsContainer" unique_id=1450124918]
+[node name="PlayerHealthBarParent" type="VBoxContainer" parent="AllScreenBox/HealthBarsContainer" unique_id=1171260504]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="PlayerHealthBar" type="TextureProgressBar" parent="AllScreenBox/HealthBarsParent/HealthBarsContainer/PlayerHealthContainer" unique_id=2091053690]
+[node name="Offseter" type="Control" parent="AllScreenBox/HealthBarsContainer/PlayerHealthBarParent" unique_id=309882457]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.6
+
+[node name="PlayerHealthContainer" type="CenterContainer" parent="AllScreenBox/HealthBarsContainer/PlayerHealthBarParent" unique_id=1222461870]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PlayerHealthBar" type="TextureProgressBar" parent="AllScreenBox/HealthBarsContainer/PlayerHealthBarParent/PlayerHealthContainer" unique_id=2091053690]
+custom_minimum_size = Vector2(60, 180)
 layout_mode = 2
 value = 32.0
 fill_mode = 3
+nine_patch_stretch = true
 texture_under = ExtResource("1_1p2rs")
 texture_over = ExtResource("2_mn4ca")
 texture_progress = ExtResource("3_3hkg0")
@@ -56,20 +75,28 @@ texture_progress = ExtResource("3_3hkg0")
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
+size_flags_stretch_ratio = 3.0
 
-[node name="PlayerHealthContainer" type="CenterContainer" parent="AllScreenBox/EnergyContainer" unique_id=1001920625]
+[node name="PlayerEnergyContainer" type="HBoxContainer" parent="AllScreenBox/EnergyContainer" unique_id=2016820186]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="PlayerHealthBar" type="TextureProgressBar" parent="AllScreenBox/EnergyContainer/PlayerHealthContainer" unique_id=337083881]
+[node name="PlayerEnergyBar" type="TextureProgressBar" parent="AllScreenBox/EnergyContainer/PlayerEnergyContainer" unique_id=337083881]
+custom_minimum_size = Vector2(200, 60)
 layout_mode = 2
 value = 42.0
-fill_mode = 3
-texture_under = ExtResource("1_1p2rs")
-texture_over = ExtResource("2_mn4ca")
+nine_patch_stretch = true
+texture_under = ExtResource("4_y5laj")
+texture_over = ExtResource("5_xr88a")
 texture_progress = ExtResource("4_t7yhp")
+
+[node name="Offseter" type="Control" parent="AllScreenBox/EnergyContainer/PlayerEnergyContainer" unique_id=319226414]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
 
 [node name="Offseter" type="Control" parent="AllScreenBox" unique_id=841213476]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 2.0
+size_flags_stretch_ratio = 4.0

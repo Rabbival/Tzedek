@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mjvjkt4ooyko"
-path="res://.godot/imported/tzedek_bar_back.png-49054945882031812bef70614e442bb1.ctex"
+uid="uid://wf8xtpa3e88i"
+path="res://.godot/imported/tzedek_bar_back _horizontal.png-d7e3e10bef372a82fdfd4086fea6b295.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/tzedek_bar_back.png"
-dest_files=["res://.godot/imported/tzedek_bar_back.png-49054945882031812bef70614e442bb1.ctex"]
+source_file="res://assets/sprites/ui/bars/tzedek_bar_back _horizontal.png"
+dest_files=["res://.godot/imported/tzedek_bar_back _horizontal.png-d7e3e10bef372a82fdfd4086fea6b295.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxgcsjnhlgyvn"
-path="res://.godot/imported/tzedek_bar_front.png-5428a073d61fdbdba5fd20ca0435f83f.ctex"
+path="res://.godot/imported/tzedek_bar_front.png-c60c8d64c5141b7d8169b73827a30331.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/tzedek_bar_front.png"
-dest_files=["res://.godot/imported/tzedek_bar_front.png-5428a073d61fdbdba5fd20ca0435f83f.ctex"]
+source_file="res://assets/sprites/ui/bars/tzedek_bar_front.png"
+dest_files=["res://.godot/imported/tzedek_bar_front.png-c60c8d64c5141b7d8169b73827a30331.ctex"]
 
 [params]
 

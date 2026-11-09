@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://sqe30yvmphej"
-path="res://.godot/imported/tzedek_energy_bar_fill.png-26c7bdf8be248d8351500843a6380441.ctex"
+uid="uid://dcw1sqnoh4qqc"
+path="res://.godot/imported/tzedek_health_bar_fill.png-3808ad3df4f45bed4d47ea80f8501b88.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/tzedek_energy_bar_fill.png"
-dest_files=["res://.godot/imported/tzedek_energy_bar_fill.png-26c7bdf8be248d8351500843a6380441.ctex"]
+source_file="res://assets/sprites/ui/bars/tzedek_health_bar_fill.png"
+dest_files=["res://.godot/imported/tzedek_health_bar_fill.png-3808ad3df4f45bed4d47ea80f8501b88.ctex"]
 
 [params]
 

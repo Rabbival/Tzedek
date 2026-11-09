@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cuwpdyn0e05jw"]
 
 [ext_resource type="Script" uid="uid://bb24vpypgpady" path="res://globals/cursor/custom_cursor.gd" id="1_re41y"]
-[ext_resource type="Texture2D" uid="uid://c0r68qiwdfx12" path="res://assets/sprites/tzedek_cursor.png" id="2_argx5"]
+[ext_resource type="Texture2D" uid="uid://c0r68qiwdfx12" path="res://assets/sprites/ui/tzedek_cursor.png" id="2_argx5"]
 
 [node name="CustomCursor" type="Node3D" unique_id=1520486643]
 script = ExtResource("1_re41y")
