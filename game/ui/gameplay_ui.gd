@@ -8,7 +8,8 @@ enum BarType{
 }
 
 @export var bars: Dictionary[BarType, TextureProgressBar] = {}
-@export var full_slide_duration: float = 1.0
+@export var health_bars_hurt_flash_color: Color = Color.TRANSPARENT
+@export var full_slide_duration: float = 8.0
 
 var _bar_tweeners: Dictionary[BarType, ProgressBarTweener] = {}
 
@@ -62,7 +63,12 @@ func _make_health_bar_update_fn(
 		to: DamageTaker,
 	):
 		var damage_ratio := float(damage_taken) / float(to.get_max_health())
+		var tween_duration := damage_ratio * full_slide_duration
 		health_bar_tweener.tween_bar_value(
 			to.get_current_health(),
-			damage_ratio * full_slide_duration
+			tween_duration
 		)
+		health_bar_tweener.flash_bar_color_then_revert(
+			health_bars_hurt_flash_color,
+			tween_duration
+		) 

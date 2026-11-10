@@ -15,6 +15,7 @@ bars = {
 1: NodePath("AllScreenBox/HealthBarsContainer/PlayerHealthBarParent/PlayerHealthContainer/PlayerHealthBar"),
 2: NodePath("AllScreenBox/EnergyContainer/PlayerEnergyContainer/PlayerEnergyBar")
 }
+health_bars_hurt_flash_color = Color(0.8666667, 0.10980392, 0, 1)
 
 [node name="AllScreenBox" type="HBoxContainer" parent="." unique_id=2001936470]
 anchors_preset = 15
@@ -52,6 +53,7 @@ nine_patch_stretch = true
 texture_under = ExtResource("1_1p2rs")
 texture_over = ExtResource("2_mn4ca")
 texture_progress = ExtResource("3_3hkg0")
+tint_progress = Color(0.61960787, 0.75686276, 0.6431373, 1)
 
 [node name="PlayerHealthBarParent" type="VBoxContainer" parent="AllScreenBox/HealthBarsContainer" unique_id=1171260504]
 layout_mode = 2
@@ -77,6 +79,7 @@ nine_patch_stretch = true
 texture_under = ExtResource("1_1p2rs")
 texture_over = ExtResource("2_mn4ca")
 texture_progress = ExtResource("3_3hkg0")
+tint_progress = Color(0.61960787, 0.75686276, 0.6431373, 1)
 
 [node name="EnergyContainer" type="MarginContainer" parent="AllScreenBox" unique_id=344596320]
 layout_mode = 2
@@ -96,6 +99,7 @@ nine_patch_stretch = true
 texture_under = ExtResource("4_y5laj")
 texture_over = ExtResource("5_xr88a")
 texture_progress = ExtResource("4_t7yhp")
+tint_progress = Color(0.40392157, 0.7137255, 0.6862745, 1)
 
 [node name="Offseter" type="Control" parent="AllScreenBox/EnergyContainer/PlayerEnergyContainer" unique_id=319226414]
 layout_mode = 2
