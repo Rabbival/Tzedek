@@ -97,7 +97,7 @@ func _on_environment_set(environment: GameplayEnviorment) -> void:
 		
 func _on_energy_manager_set(energy: PlayerEnergyManager) -> void:
 	_movement._dash_manager._energy_manager = energy
-	energy_indicator.configure(energy)
+	energy_indicator.configure(self, energy)
 
 func _input(event: InputEvent) -> void:
 	if dead or get_viewport().is_input_handled():

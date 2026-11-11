@@ -6,7 +6,9 @@ const FILL_RATIO_NAME: String = "fill_ratio"
 @export var full_delta_change_duration: float = 1.0
 
 var _max_energy: float = 1.0
+
 var _mesh_material: ShaderMaterial = null
+var _player: Player = null
 var _ongoing_tween: Tween = null
 
 func _ready() -> void:
@@ -17,10 +19,15 @@ func _ready() -> void:
 	_set_fill_ratio(1.0)
 
 func configure(
+	player: Player,
 	energy_manager: PlayerEnergyManager,
 ) -> void:
+	_player = player
 	_max_energy = energy_manager.max_energy
 	energy_manager.current_energy_set.connect(_on_energy_set)
+	
+func _physics_process(_delta: float) -> void:
+	position = _player.position
 	
 func _on_energy_set(
 	current_energy: float,
