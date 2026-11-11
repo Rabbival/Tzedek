@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://b4dpwb863tc3b" path="res://game/gameplay_enviroment.gd" id="3_nspj4"]
 [ext_resource type="PackedScene" uid="uid://b7c1vhkwoq3dm" path="res://game/ui/gameplay_ui.tscn" id="7_3gsf4"]
 [ext_resource type="PackedScene" uid="uid://d2pwrkkt6c5l" path="res://game/her/her_ship.tscn" id="7_mgnlv"]
+[ext_resource type="Script" uid="uid://cxj2lg2637wgy" path="res://game/player_energy.gd" id="8_hjv22"]
 [ext_resource type="PackedScene" uid="uid://dg8pk8ly3n2q3" path="res://game/enemies/test_enemy/test_enemy.tscn" id="8_vbfoy"]
 [ext_resource type="PackedScene" uid="uid://bf6ptt634bu73" path="res://game/enemies/visualizers/enemy_particle_effects.tscn" id="9_1565f"]
 
@@ -52,3 +53,6 @@ bars = {
 1: NodePath("AllScreenBox/HealthBarsContainer/PlayerHealthBarParent/PlayerHealthContainer/PlayerHealthBar"),
 2: NodePath("AllScreenBox/EnergyContainer/PlayerEnergyContainer/PlayerEnergyBar")
 }
+
+[node name="player_energy_amanger" type="Node" parent="." unique_id=692739198]
+script = ExtResource("8_hjv22")

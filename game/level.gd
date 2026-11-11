@@ -2,12 +2,14 @@ extends Node3D
 class_name Level
 
 signal environment_set(environment: GameplayEnviorment)
+signal player_energy_set(energy: PlayerEnergyManager)
 
 @export var enemy_particles: EnemyParticleEffects = null
 
 var _player: Player = null
 var _her_ship: HerShip = null
 var _environment: GameplayEnviorment = null
+var _player_energy: PlayerEnergyManager = null
 
 func _ready() -> void:
 	Game.set_scene_tree(get_tree())
@@ -16,6 +18,13 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	Game.set_scene_tree(null)
 	Game.set_level(null)
+	
+func get_player_energy() -> PlayerEnergyManager:
+	return _player_energy
+
+func set_player_energy(player_energy: PlayerEnergyManager) -> void:
+	_player_energy = player_energy
+	player_energy_set.emit(player_energy)
 	
 func get_player() -> Player:
 	return _player

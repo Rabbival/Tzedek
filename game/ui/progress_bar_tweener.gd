@@ -1,7 +1,7 @@
 class_name ProgressBarTweener
 
 var _progress_bar: TextureProgressBar = null
-var _tween_parent_node: Node3D = null
+var _tween_parent_node: Node = null
 
 var _original_color: Color = Color.TRANSPARENT
 
@@ -10,7 +10,7 @@ var _ongoing_color_tween: Tween = null
 
 func _init(
 	progress_bar: TextureProgressBar,
-	tween_parent_node: Node3D
+	tween_parent_node: Node
 ) -> void:
 	_tween_parent_node = tween_parent_node
 	_progress_bar = progress_bar
@@ -69,3 +69,6 @@ func flash_bar_color_then_revert(
 	
 func _set_bar_color(color: Color) -> void:
 	_progress_bar.tint_progress = color
+
+func bar_max() -> float:
+	return _progress_bar.max_value

@@ -79,6 +79,7 @@ func _spawn_damage_and_connect_signals() -> void:
 func _on_active_level_set(level: Level) -> void:
 	if level:
 		level.environment_set.connect(_on_environment_set)
+		level.player_energy_set.connect(_on_energy_manager_set)
 		level.set_player(self)
 
 func _on_environment_set(environment: GameplayEnviorment) -> void:
@@ -92,6 +93,9 @@ func _on_environment_set(environment: GameplayEnviorment) -> void:
 			environment.flash_black_and_white.emit(flash_on_hit_duration)
 			
 		_signals.player_took_damage.connect(black_and_white_requester)
+		
+func _on_energy_manager_set(energy: PlayerEnergyManager) -> void:
+	_movement._dash_manager._energy_manager = energy
 
 func _input(event: InputEvent) -> void:
 	if dead or get_viewport().is_input_handled():

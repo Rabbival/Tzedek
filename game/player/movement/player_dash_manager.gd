@@ -8,6 +8,7 @@ signal player_done_dashing
 
 var _config: PlayerDashConfig = PlayerDashConfig.new()
 
+var _energy_manager: PlayerEnergyManager = null
 var _dash_charge_time: float = 0.0
 var _charging_dash: bool = false
 var _pulse_next_physics_process: bool = false
@@ -27,12 +28,16 @@ func handle_process(delta: float) -> void:
 		_handle_dash_charging(delta)
 
 func _handle_dash_charging(delta: float) -> void:
+	var energy_taken := _energy_manager.take_energy(delta * _config.energy_required_per_charge_second)
+	if energy_taken <= 0:
+		return
+	var fraction_of_required_energy := energy_taken / (_config.energy_required_per_charge_second * delta)
 	_dash_charge_time = clampf(
-		_dash_charge_time + delta, 
+		_dash_charge_time + (delta * fraction_of_required_energy), 
 		0.0, 
 		_config.time_to_full_charge
 	)
-	var new_fraction = _dash_charge_time / _config.time_to_full_charge
+	var new_fraction := _dash_charge_time / _config.time_to_full_charge
 	charge_fraction_updated.emit(new_fraction)
 	
 func handle_physics_process(_delta: float) -> void:
@@ -84,7 +89,10 @@ func _on_velocity_applier_finished(_applier: PulseVelocityApplier) -> void:
 		charge_fraction_updated.emit(0.0)
 	
 func handle_input(event: InputEvent) -> void:
-	if event.is_action_pressed("DASH"):
+	if !_energy_manager:
+		push_error("Player tried to toggle dash but no energy manager was set")
+		return
+	if event.is_action_pressed("DASH") and _energy_manager.available():
 		toggle_dash_charge(true)
 	elif event.is_action_released("DASH"):
 		toggle_dash_charge(false)

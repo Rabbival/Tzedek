@@ -23,10 +23,11 @@ func _ready() -> void:
 	
 func _on_level_set(level: Level) -> void:
 	if level:
-		_configure_player(level.get_player())
+		_configure_player_health_bar(level.get_player())
 		_configure_her(level.get_her_ship())
+		level.player_energy_set.connect(_configure_player_energy_bar)
 
-func _configure_player(player: Player) -> void:
+func _configure_player_health_bar(player: Player) -> void:
 	var player_health_bar := bars[BarType.PLAYER_HEALTH]
 	if player_health_bar:
 		player_health_bar.max_value = player.damage_taker().get_max_health()
@@ -40,6 +41,20 @@ func _configure_player(player: Player) -> void:
 		)
 		_bar_tweeners[BarType.PLAYER_HEALTH] = health_bar_tweener
 	
+func _configure_player_energy_bar(energy: PlayerEnergyManager) -> void:
+	var energy_bar := bars[BarType.PLAYER_ENERGY]
+	if energy_bar:
+		energy_bar.max_value = energy.max_energy
+		energy_bar.value = energy_bar.max_value
+		var energy_bar_tweener := ProgressBarTweener.new(
+			energy_bar,
+			energy
+		)
+		energy.current_energy_set.connect(
+			_make_energy_update_fn(energy_bar_tweener)
+		)
+		_bar_tweeners[BarType.PLAYER_ENERGY] = energy_bar_tweener
+
 func _configure_her(her_ship: HerShip) -> void:
 	var her_health_bar := bars[BarType.HER_HEALTH]
 	if her_health_bar:
@@ -72,3 +87,17 @@ func _make_health_bar_update_fn(
 			health_bars_hurt_flash_color,
 			tween_duration
 		) 
+		
+func _make_energy_update_fn(
+	energy_bar_tweener: ProgressBarTweener
+) -> Callable:
+	return func(
+		energy: float,
+		energy_delta: float
+	):
+		var delta_ratio := energy_delta / energy_bar_tweener.bar_max()
+		var tween_duration := delta_ratio * full_slide_duration
+		energy_bar_tweener.tween_bar_value(
+			energy,
+			tween_duration
+		)
