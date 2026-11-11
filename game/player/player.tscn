@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://ygrcw22vpxli" path="res://target_tracking/trackable.gd" id="11_gb4gm"]
 [ext_resource type="Shader" uid="uid://caf7r3jaws4a0" path="res://assets/shaders/player_shield_shader.gdshader" id="13_3ep63"]
 [ext_resource type="Script" uid="uid://boplb4ay8yo66" path="res://game/player/damage/shield/player_shield.gd" id="13_n270p"]
+[ext_resource type="Shader" uid="uid://qtsyg446kfok" path="res://assets/shaders/energy_indicator_on_player.gdshader" id="15_rqcxa"]
 
 [sub_resource type="Curve" id="Curve_anr75"]
 _limits = [-360.0, 360.0, 0.0, 1.0]
@@ -243,10 +244,10 @@ emission = Color(1, 1, 1, 1)
 material = SubResource("StandardMaterial3D_gh012")
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
-points = PackedVector3Array(0, 2, -1, 1.2, -2.5, -1, 0, -3.5, -1, -1.2, -2.5, -1, 0, 2, 1, 1.2, -2.5, 1, 0, -3.5, 1, -1.2, -2.5, 1)
+points = PackedVector3Array(0, 2, -40, 1.2, -2.5, -40, 0, -3.5, -40, -1.2, -2.5, -40, 0, 2, 1, 1.2, -2.5, 1, 0, -3.5, 1, -1.2, -2.5, 1)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_anr75"]
-points = PackedVector3Array(0, 5, 0, -2.3, -1.2, 0, 0, -3.7, 0, 2.3, -1.2, 0)
+points = PackedVector3Array(0, 5, -40, -2.3, -1.2, -40, 0, -3.7, -40, 2.3, -1.2, -40, 0, 5, 1, -2.3, -1.2, 1, 0, -3.7, 1, 2.3, -1.2, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_n270p"]
 _surfaces = [{
@@ -279,7 +280,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_n270p")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gb4gm"]
-size = Vector3(10, 10, 1)
+size = Vector3(10, 10, 40)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3ep63"]
 render_priority = 0
@@ -308,6 +309,20 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAGiUcL7ef4LAAAAAAL8AoL/Aoq4/AAAAAGiUcL6IJ4lAAAAAAL8AoL/E2Qm/AAAAAGiUcL6IJ4lARpkOwA5tPD5Z//I/AAAAAK4e5T9Z//I/RpkOwA5tPL5Z//I/AAAAAK4e5T9Z//I/RpkOwA5tPD5Z//I/AAAAAGiUcL7ef4LARpkOwA5tPD5Z//I/RpkOwA5tPL5Z//I/AAAAAGiUcL7ef4LAAAAAAGiUcL6IJ4lAKHsWv78AoL+IWlA/RpkOwA5tPL5Z//I/AAAAAL8AoL/Aoq4/RpkOwA5tPL5Z//I/AAAAAL8AoL/E2Qm/AAAAAGiUcL7ef4LAKHsWv78AoL+IWlA/AAAAAGiUcL6IJ4lARpkOQA5tPD5Z//I/RpkOQA5tPL5Z//I/AAAAAK4e5T9Z//I/AAAAAK4e5T9Z//I/AAAAAGiUcL7ef4LARpkOQA5tPD5Z//I/RpkOQA5tPD5Z//I/AAAAAGiUcL7ef4LARpkOQA5tPL5Z//I/AAAAAGiUcL6IJ4lAKHsWP78AoL+IWlA/AAAAAL8AoL/Aoq4/RpkOQA5tPL5Z//I/RpkOQA5tPL5Z//I/AAAAAL8AoL/E2Qm/KHsWP78AoL+IWlA/AAAAAGiUcL7ef4LAAAAAAL8AoL/Aoq4/AAAAAL8AoL/E2Qm/KHsWv78AoL+IWlA/KHsWP78AoL+IWlA/////f////7////9/////v////3////+/////f////7+7WFGs8b/g/7tYUazxwD/3u1hRrPQ8WP67WFGst8GT8CU+M9NMuaAnJT4z00y5oCclPjPTTLmgJwAAwaL/fwAAAADBov9/AAAAAMGi/38AAFBj6Db///8/UGPoNv///z9QY+g2////P1Bj6Db///8/djwYMf///792PBgx////v3Y8GDH///+/djwYMf///79Dp1GsDUAeAEOnUawNP78IQ6dRrEc+aw9Dp1GsCsOmAdnBM9OyRl7Y2cEz07JGXtjZwTPTskZe2P//waL/f//////Bov9//////8Gi/3///66c6Db///8/rpzoNv///z+unOg2////P66c6Db///8/iMMYMf///7+Iwxgx////v4jDGDH///+/iMMYMf///7//fwAApEr/P/9/AACkSv8//38AAFq1/7//fwAApEr/Pw==")
 }]
 blend_shape_mode = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rqcxa"]
+render_priority = 0
+shader = ExtResource("15_rqcxa")
+shader_parameter/color = Color(1.2321472e-05, 0.72778416, 0.62090904, 1)
+shader_parameter/outer_radius = 0.9210000437475
+shader_parameter/inner_radius = 0.8070000383325
+shader_parameter/turn = 0.0
+shader_parameter/blur = 0.0
+shader_parameter/fill_ratio = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rqcxa"]
+material = SubResource("ShaderMaterial_rqcxa")
+size = Vector2(8, 8)
 
 [node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "particle_emitter", "shield", "mesh", "collider")]
 collision_mask = 2
@@ -416,6 +431,7 @@ script = ExtResource("11_gb4gm")
 metadata/_custom_type_script = "uid://ygrcw22vpxli"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Trackable" unique_id=1510512361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
 shape = SubResource("BoxShape3D_gb4gm")
 debug_color = Color(0, 0.6, 0.69803923, 0.6627451)
 
@@ -424,3 +440,7 @@ transform = Transform3D(1.3, 0, 0, 0, -5.6824803e-08, -1.3, 0, 1.3, -5.6824803e-
 visible = false
 mesh = SubResource("ArrayMesh_rqcxa")
 script = ExtResource("13_n270p")
+
+[node name="EnergyIndicator" type="MeshInstance3D" parent="." unique_id=1683731529]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.5857041, 5.8765354)
+mesh = SubResource("PlaneMesh_rqcxa")
