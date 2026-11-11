@@ -10,9 +10,9 @@
 [ext_resource type="Script" uid="uid://bgp5bdktr07sj" path="res://game/player/particle_emitter/player_particle_emitter.gd" id="6_epvkq"]
 [ext_resource type="Resource" uid="uid://iv1wrmwbbynj" path="res://game/player/movement/stretching/player_stretch_config.tres" id="6_j0mij"]
 [ext_resource type="Resource" uid="uid://cmndl26mhsjeg" path="res://game/player/damage/shield/player_shield_config.tres" id="7_3ep63"]
-[ext_resource type="ArrayMesh" uid="uid://vk2lwilk0h3h" path="res://assets/meshes/player_force_field.res" id="7_anr75"]
 [ext_resource type="Material" uid="uid://c1wiej71qa3uk" path="res://assets/materials/player/player_force_field_material.tres" id="11_3ep63"]
 [ext_resource type="Script" uid="uid://ygrcw22vpxli" path="res://target_tracking/trackable.gd" id="11_gb4gm"]
+[ext_resource type="Shader" uid="uid://caf7r3jaws4a0" path="res://assets/shaders/player_shield_shader.gdshader" id="13_3ep63"]
 [ext_resource type="Script" uid="uid://boplb4ay8yo66" path="res://game/player/damage/shield/player_shield.gd" id="13_n270p"]
 
 [sub_resource type="Curve" id="Curve_anr75"]
@@ -281,6 +281,34 @@ shadow_mesh = SubResource("ArrayMesh_n270p")
 [sub_resource type="BoxShape3D" id="BoxShape3D_gb4gm"]
 size = Vector3(10, 10, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3ep63"]
+render_priority = 0
+shader = ExtResource("13_3ep63")
+shader_parameter/base_colour = Color(0, 0.75, 0.72, 1)
+shader_parameter/secondary_colour = Color(0.15, 1, 0.9, 1)
+shader_parameter/alpha = 0.30000001425
+shader_parameter/outline_strength = 1.0
+shader_parameter/line_speed = 1.4000000665
+shader_parameter/line_width = 0.10000000149012
+shader_parameter/noise_strength = 0.10000000149012
+shader_parameter/line_visibility = 0.400000019
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_rqcxa"]
+resource_name = "Player_Cube_001"
+_surfaces = [{
+"aabb": AABB(-2.228105, -1.2500228, -4.078109, 4.45621, 3.0400214, 8.364184),
+"attribute_data": PackedByteArray("AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAMA+AAAAPgAAID8AAAAAAAAgPwAAAD4AAMA+AAAAAAAAID8AAAA+AAAgPwAAAAAAAAAAAACAPwAAID8AAAAAAADAPgAAAAAAAAAAAACAPwAAwD4AAAA+AADAPgAAAAAAAMA+AAAAAAAAwD4AAAA+AADAPgAAAAAAAAAAAACAPwAAAAAAAIA/AADAPgAAAAAAAMA+AAAAPgAAID8AAAAAAADAPgAAAAAAACA/AAAAPgAAID8AAAA+AAAAAAAAgD8AACA/AAAAAAAAID8AAAAAAAAAAAAAgD8AAMA+AAAAAAAAwD4AAAA+AADAPgAAAAAAAMA+AAAAPgAAwD4AAAAAAADAPgAAAAAAAAAAAACAPwAAwD4AAAAAAAAAAAAAgD8AAMA+AAAAPgAAAAAAAIA/AADAPgAAAAAAAMA+AAAAAA=="),
+"format": 34359742487,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACwAMAA0ADgAPABAADgARAA8AEgATABQAEgAVABMAFgAXABgAFgAZABcAGgAbABwAHQAeAB8AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkA"),
+"material": SubResource("ShaderMaterial_3ep63"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 44,
+"vertex_data": PackedByteArray("AAAAAGiUcL7ef4LAAAAAAL8AoL/Aoq4/AAAAAGiUcL6IJ4lAAAAAAL8AoL/E2Qm/AAAAAGiUcL6IJ4lARpkOwA5tPD5Z//I/AAAAAK4e5T9Z//I/RpkOwA5tPL5Z//I/AAAAAK4e5T9Z//I/RpkOwA5tPD5Z//I/AAAAAGiUcL7ef4LARpkOwA5tPD5Z//I/RpkOwA5tPL5Z//I/AAAAAGiUcL7ef4LAAAAAAGiUcL6IJ4lAKHsWv78AoL+IWlA/RpkOwA5tPL5Z//I/AAAAAL8AoL/Aoq4/RpkOwA5tPL5Z//I/AAAAAL8AoL/E2Qm/AAAAAGiUcL7ef4LAKHsWv78AoL+IWlA/AAAAAGiUcL6IJ4lARpkOQA5tPD5Z//I/RpkOQA5tPL5Z//I/AAAAAK4e5T9Z//I/AAAAAK4e5T9Z//I/AAAAAGiUcL7ef4LARpkOQA5tPD5Z//I/RpkOQA5tPD5Z//I/AAAAAGiUcL7ef4LARpkOQA5tPL5Z//I/AAAAAGiUcL6IJ4lAKHsWP78AoL+IWlA/AAAAAL8AoL/Aoq4/RpkOQA5tPL5Z//I/RpkOQA5tPL5Z//I/AAAAAL8AoL/E2Qm/KHsWP78AoL+IWlA/AAAAAGiUcL7ef4LAAAAAAL8AoL/Aoq4/AAAAAL8AoL/E2Qm/KHsWv78AoL+IWlA/KHsWP78AoL+IWlA/////f////7////9/////v////3////+/////f////7+7WFGs8b/g/7tYUazxwD/3u1hRrPQ8WP67WFGst8GT8CU+M9NMuaAnJT4z00y5oCclPjPTTLmgJwAAwaL/fwAAAADBov9/AAAAAMGi/38AAFBj6Db///8/UGPoNv///z9QY+g2////P1Bj6Db///8/djwYMf///792PBgx////v3Y8GDH///+/djwYMf///79Dp1GsDUAeAEOnUawNP78IQ6dRrEc+aw9Dp1GsCsOmAdnBM9OyRl7Y2cEz07JGXtjZwTPTskZe2P//waL/f//////Bov9//////8Gi/3///66c6Db///8/rpzoNv///z+unOg2////P66c6Db///8/iMMYMf///7+Iwxgx////v4jDGDH///+/iMMYMf///7//fwAApEr/P/9/AACkSv8//38AAFq1/7//fwAApEr/Pw==")
+}]
+blend_shape_mode = 0
+
 [node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "particle_emitter", "shield", "mesh", "collider")]
 collision_mask = 2
 axis_lock_angular_x = true
@@ -394,5 +422,5 @@ debug_color = Color(0, 0.6, 0.69803923, 0.6627451)
 [node name="ShieldMesh" type="MeshInstance3D" parent="." unique_id=1988335685]
 transform = Transform3D(1.3, 0, 0, 0, -5.6824803e-08, -1.3, 0, 1.3, -5.6824803e-08, 0, 0.42667174, 0)
 visible = false
-mesh = ExtResource("7_anr75")
+mesh = SubResource("ArrayMesh_rqcxa")
 script = ExtResource("13_n270p")
