@@ -85,7 +85,7 @@ tint_progress = Color(0.61960787, 0.75686276, 0.6431373, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
-size_flags_stretch_ratio = 3.0
+size_flags_stretch_ratio = 4.0
 
 [node name="PlayerEnergyContainer" type="HBoxContainer" parent="AllScreenBox/EnergyContainer" unique_id=2016820186]
 layout_mode = 2
@@ -94,6 +94,7 @@ size_flags_horizontal = 3
 [node name="PlayerEnergyBar" type="TextureProgressBar" parent="AllScreenBox/EnergyContainer/PlayerEnergyContainer" unique_id=337083881]
 custom_minimum_size = Vector2(200, 60)
 layout_mode = 2
+size_flags_horizontal = 3
 value = 42.0
 nine_patch_stretch = true
 texture_under = ExtResource("4_y5laj")
@@ -105,9 +106,9 @@ tint_progress = Color(0.40392157, 0.7137255, 0.6862745, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-size_flags_stretch_ratio = 0.5
+size_flags_stretch_ratio = 2.0
 
 [node name="Offseter" type="Control" parent="AllScreenBox" unique_id=841213476]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 4.0
+size_flags_stretch_ratio = 5.0
