@@ -346,7 +346,7 @@ collider = NodePath("CollisionShape3D")
 energy_indicator = NodePath("EnergyIndicator")
 
 [node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=822946573]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.64527917, 0)
 mesh = ExtResource("5_4ste8")
 
 [node name="ParticleEmitter" type="Node3D" parent="." unique_id=158952969 node_paths=PackedStringArray("dash_charge_effect", "dash_trail_effect", "speed_showing_effect", "damage_debris_effect", "damage_energy_effect")]
@@ -444,6 +444,6 @@ mesh = SubResource("ArrayMesh_rqcxa")
 script = ExtResource("13_n270p")
 
 [node name="EnergyIndicator" type="MeshInstance3D" parent="." unique_id=1683731529]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.5857041, 5.8765354)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.07544422, 5.8765354)
 mesh = SubResource("PlaneMesh_rqcxa")
 script = ExtResource("16_2mv0n")

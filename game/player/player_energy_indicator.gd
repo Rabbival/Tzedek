@@ -14,6 +14,7 @@ func _ready() -> void:
 		var material := mesh.surface_get_material(0)
 		if material is ShaderMaterial:
 			_mesh_material = material
+	_set_fill_ratio(1.0)
 
 func configure(
 	energy_manager: PlayerEnergyManager,
