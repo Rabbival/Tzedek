@@ -15,6 +15,7 @@ class_name Player
 @export var shield: PlayerShield = null
 @export var mesh: MeshInstance3D = null
 @export var collider: CollisionShape3D = null
+@export var energy_indicator: PlayerEnergyIndicator = null
 
 var _movement: PlayerMovement = null
 var _damage: PlayerDamage = null
@@ -96,6 +97,7 @@ func _on_environment_set(environment: GameplayEnviorment) -> void:
 		
 func _on_energy_manager_set(energy: PlayerEnergyManager) -> void:
 	_movement._dash_manager._energy_manager = energy
+	energy_indicator.configure(energy)
 
 func _input(event: InputEvent) -> void:
 	if dead or get_viewport().is_input_handled():

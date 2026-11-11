@@ -15,6 +15,7 @@
 [ext_resource type="Shader" uid="uid://caf7r3jaws4a0" path="res://assets/shaders/player_shield_shader.gdshader" id="13_3ep63"]
 [ext_resource type="Script" uid="uid://boplb4ay8yo66" path="res://game/player/damage/shield/player_shield.gd" id="13_n270p"]
 [ext_resource type="Shader" uid="uid://qtsyg446kfok" path="res://assets/shaders/energy_indicator_on_player.gdshader" id="15_rqcxa"]
+[ext_resource type="Script" uid="uid://dsofl4mprimf6" path="res://game/player/player_energy_indicator.gd" id="16_2mv0n"]
 
 [sub_resource type="Curve" id="Curve_anr75"]
 _limits = [-360.0, 360.0, 0.0, 1.0]
@@ -313,7 +314,7 @@ blend_shape_mode = 0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rqcxa"]
 render_priority = 0
 shader = ExtResource("15_rqcxa")
-shader_parameter/color = Color(0.40392157, 0.7137255, 0.6862745, 1)
+shader_parameter/color = Color(0.40392157, 0.7137255, 0.6862745, 0.58431375)
 shader_parameter/outer_radius = 0.9210000437475
 shader_parameter/inner_radius = 0.8070000383325
 shader_parameter/turn = 0.0
@@ -322,9 +323,9 @@ shader_parameter/fill_ratio = 1.0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_rqcxa"]
 material = SubResource("ShaderMaterial_rqcxa")
-size = Vector2(8, 8)
+size = Vector2(10, 10)
 
-[node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "particle_emitter", "shield", "mesh", "collider")]
+[node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "particle_emitter", "shield", "mesh", "collider", "energy_indicator")]
 collision_mask = 2
 axis_lock_angular_x = true
 axis_lock_angular_y = true
@@ -342,6 +343,7 @@ particle_emitter = NodePath("ParticleEmitter")
 shield = NodePath("ShieldMesh")
 mesh = NodePath("PlayerMesh")
 collider = NodePath("CollisionShape3D")
+energy_indicator = NodePath("EnergyIndicator")
 
 [node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=822946573]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
@@ -444,3 +446,4 @@ script = ExtResource("13_n270p")
 [node name="EnergyIndicator" type="MeshInstance3D" parent="." unique_id=1683731529]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.5857041, 5.8765354)
 mesh = SubResource("PlaneMesh_rqcxa")
+script = ExtResource("16_2mv0n")
