@@ -313,7 +313,7 @@ blend_shape_mode = 0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rqcxa"]
 render_priority = 0
 shader = ExtResource("15_rqcxa")
-shader_parameter/color = Color(1.2321472e-05, 0.72778416, 0.62090904, 1)
+shader_parameter/color = Color(0.40392157, 0.7137255, 0.6862745, 1)
 shader_parameter/outer_radius = 0.9210000437475
 shader_parameter/inner_radius = 0.8070000383325
 shader_parameter/turn = 0.0

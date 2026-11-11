@@ -25,11 +25,11 @@ metadata/_custom_type_script = "uid://cuffvge5ad4aa"
 [node name="GamplayCameraAndPlayer" type="Node3D" unique_id=1822991048]
 
 [node name="Player" parent="." unique_id=1696386641 instance=ExtResource("1_wh66o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 56.665054)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 19.632057)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=349673357 node_paths=PackedStringArray("player", "phantom")]
 physics_interpolation_mode = 1
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 157.66505)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 120.63206)
 top_level = true
 projection = 1
 size = 100.0
@@ -44,7 +44,7 @@ script = ExtResource("3_chw4o")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="PhantomCamera3D" type="Node3D" parent="Camera3D" unique_id=1739848076 node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 157.66505)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 120.63206)
 top_level = true
 script = ExtResource("4_rtfos")
 follow_mode = 5
