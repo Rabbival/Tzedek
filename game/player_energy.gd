@@ -7,7 +7,7 @@ signal current_energy_set(
 )
 
 @export var max_energy: float = 100
-@export var fill_per_second: float = 10
+@export var fill_per_second: float = 5
 
 var _current_energy: float = 0
 
