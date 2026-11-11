@@ -11,13 +11,8 @@ var _ongoing_tween: Tween = null
 
 func _ready() -> void:
 	if mesh is PlaneMesh:
-#		DEBUG
-		print("0")
-		
 		var material := mesh.surface_get_material(0)
 		if material is ShaderMaterial:
-			#		DEBUG
-			print("01")
 			_mesh_material = material
 
 func configure(
