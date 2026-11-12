@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bgp5bdktr07sj" path="res://game/player/particle_emitter/player_particle_emitter.gd" id="6_epvkq"]
 [ext_resource type="Resource" uid="uid://iv1wrmwbbynj" path="res://game/player/movement/stretching/player_stretch_config.tres" id="6_j0mij"]
 [ext_resource type="Resource" uid="uid://cmndl26mhsjeg" path="res://game/player/damage/shield/player_shield_config.tres" id="7_3ep63"]
+[ext_resource type="Script" uid="uid://cc51c1io60jr3" path="res://game/player/movement/pull_to_center/player_pull_particles_effect.gd" id="10_gh012"]
 [ext_resource type="Material" uid="uid://c1wiej71qa3uk" path="res://assets/materials/player/player_force_field_material.tres" id="11_3ep63"]
 [ext_resource type="Script" uid="uid://ygrcw22vpxli" path="res://target_tracking/trackable.gd" id="11_gb4gm"]
 [ext_resource type="Shader" uid="uid://caf7r3jaws4a0" path="res://assets/shaders/player_shield_shader.gdshader" id="13_3ep63"]
@@ -395,13 +396,14 @@ visible = false
 shape = SubResource("ConvexPolygonShape3D_4u27x")
 debug_color = Color(0, 0.6901961, 0.64705884, 1)
 
-[node name="ParticleEmitter" type="Node3D" parent="." unique_id=158952969 node_paths=PackedStringArray("dash_charge_effect", "dash_trail_effect", "speed_showing_effect", "damage_debris_effect", "damage_energy_effect")]
+[node name="ParticleEmitter" type="Node3D" parent="." unique_id=158952969 node_paths=PackedStringArray("dash_charge_effect", "dash_trail_effect", "speed_showing_effect", "damage_debris_effect", "damage_energy_effect", "player_pull_effect")]
 script = ExtResource("6_epvkq")
 dash_charge_effect = NodePath("MovementParticles/DashChargeEffect")
 dash_trail_effect = NodePath("MovementParticles/DashTrailEffect")
 speed_showing_effect = NodePath("MovementParticles/SpeedShowingParticles")
 damage_debris_effect = NodePath("DamageParticles/Debris")
 damage_energy_effect = NodePath("DamageParticles/Energy")
+player_pull_effect = NodePath("PlayerPullParticles")
 
 [node name="MovementParticles" type="Node3D" parent="ParticleEmitter" unique_id=2062217937]
 
@@ -451,13 +453,16 @@ explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_rqcxa")
 draw_pass_1 = SubResource("BoxMesh_2mv0n")
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="ParticleEmitter" unique_id=287858853]
+[node name="PlayerPullParticles" type="GPUParticles3D" parent="ParticleEmitter" unique_id=287858853]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2732263, 0)
+top_level = true
+emitting = false
 amount = 42
 lifetime = 2.0
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_gh012")
 draw_pass_1 = SubResource("SphereMesh_0e4oy")
+script = ExtResource("10_gh012")
 
 [node name="ForceField" type="Area3D" parent="." unique_id=1334948346 node_paths=PackedStringArray("mesh")]
 collision_mask = 2

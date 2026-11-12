@@ -61,6 +61,7 @@ func _spawn_movement_and_connect_signals() -> void:
 	_signals.charge_fraction_updated = dash_manager.charge_fraction_updated
 	_signals.player_dashing = dash_manager.player_dashing
 	_signals.player_done_dashing = dash_manager.player_done_dashing
+	_signals.center_pull_applied = _movement._center_pull_manager.applying_center_pull
 
 func _spawn_damage_and_connect_signals() -> void:
 	_damage = PlayerDamage.new(
