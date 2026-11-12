@@ -19,7 +19,7 @@ func _ready() -> void:
 	var mesh_material = mesh.mesh.surface_get_material(0)
 	if mesh_material is StandardMaterial3D:
 		_mesh_material = mesh_material
-	_damage_causer = DamageCauser.from_config(damage_causer_config)
+	_damage_causer = DamageCauser.from_config(self, damage_causer_config)
 	
 	body_entered.connect(_on_body_entered)
 

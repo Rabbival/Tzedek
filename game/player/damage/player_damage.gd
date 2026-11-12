@@ -17,7 +17,7 @@ func _init(player: Player, config: PlayerDamageConfig) -> void:
 	_config = config
 	
 	var damage_causer_config := DamageCauserConfig.new(0, config.damage_layers)
-	_damage_causer = DamageCauser.from_config(damage_causer_config)
+	_damage_causer = DamageCauser.from_config(_player, damage_causer_config)
 
 	_grace_period_maker = GracePeriodMaker.new(
 		_player,

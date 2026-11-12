@@ -20,14 +20,19 @@ func _on_active_level_set(level: Level) -> void:
 		level.set_player_energy(self)
 		
 func _process(delta: float) -> void:
+	add_energy(delta * fill_per_second)
+		
+func add_energy(requested_energy: float) -> float:
 	var previous_energy := _current_energy
-	var unclamped := previous_energy + delta * fill_per_second
+	var unclamped := previous_energy + requested_energy
 	_current_energy = clampf(unclamped, 0.0, max_energy)
+	var energy_added := _current_energy - previous_energy
 	if _current_energy > previous_energy:
 		current_energy_set.emit(
 			_current_energy,
-			_current_energy - previous_energy
+			energy_added
 		)
+	return energy_added
 
 func take_energy(requested_energy: float) -> float:
 	var energy_taken := minf(requested_energy, _current_energy)

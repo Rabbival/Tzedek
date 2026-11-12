@@ -90,6 +90,10 @@ func _create_ring_instance(damage_ratio: float) -> Node:
 	if ring_material is ParticleProcessMaterial:
 		ring_material.color.a = damage_ratio
 	return ring
+	
+func create_death_energy_instance() -> Node:
+	var energy := _particle_effects.death_energy.duplicate()
+	return energy
 
 func _make_effect_free_callback(effect: GPUParticles3D) -> Callable:
 	return func():
