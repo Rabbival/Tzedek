@@ -46,7 +46,7 @@ func fire_shooting_readiness_tween(warm_up: bool) -> void:
 	
 	var change_duration := delta_to_target * _config.shot_charge_duration
 	_fire_color_change_tween(warm_up, change_duration)
-	
+
 	_shooting_readiness_tween = create_tween()
 	_shooting_readiness_tween.tween_method(
 		_set_readiness_value, 
@@ -115,7 +115,7 @@ func global_shooting_direction() -> Vector3:
 func shoot_and_reload() -> void:
 	if !ready():
 		return
-		
+
 	_shooting_readiness = 0.0
 	fire_shooting_readiness_tween(true)
 	

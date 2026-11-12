@@ -139,7 +139,7 @@ func _on_main_rotation_tween_done() -> void:
 	_ongoing_rotation.tween_callback(
 		func(): _ongoing_rotation = null
 	)
-	
+
 	_shooting_manager.planned_gun_shot_request.emit()
 
 func _get_to_good_distance_from_target(

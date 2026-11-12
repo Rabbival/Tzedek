@@ -44,25 +44,22 @@ func _on_enemy_state_set(
 	_previous: EnemyState,
 	new_state: EnemyState
 ) -> void:
-	var warm_up := false
-	match new_state:
-		EnemyState.IDLE:
-			warm_up = false
-		EnemyState.ATTACKING:
-			warm_up = true
-		_:
-			return
-			
 	for gun in _guns:
-		gun.fire_shooting_readiness_tween(warm_up)
+		match new_state:
+			EnemyState.IDLE:
+				gun.fire_shooting_readiness_tween(false)
+			EnemyState.ATTACKING:
+				gun.fire_shooting_readiness_tween(true)
+
 		gun.toggle_tween_pause_by_state(new_state)
 	
 func handle_physics_process(_delta: float) -> void:
 	if !_should_run_gun_seek():
 		return
-
+		
 	var target_position := _target_tracker.last_track_location().vec
 	_next_gun_to_shoot_from = _pick_gun_to_shoot_from(target_position)
+
 	if _next_gun_to_shoot_from:
 		_currently_aiming_and_shooting = true
 		decided_to_use_gun.emit(_next_gun_to_shoot_from, target_position)
@@ -86,6 +83,7 @@ func _pick_gun_to_shoot_from(target_position: Vector3) -> Gun:
 		if time_to_availability < quickest_gun_availability_time:
 			quickest_gun_availability_time = time_to_availability
 			quickest_to_use_gun = gun
+			
 	return quickest_to_use_gun
 
 func time_for_gun_to_face_target(gun: Gun, target_position: Vector3) -> float:
@@ -99,7 +97,7 @@ func time_for_gun_to_face_target(gun: Gun, target_position: Vector3) -> float:
 
 func _on_planned_gun_shot_request() -> void:
 	_currently_aiming_and_shooting = false
-	
+
 	if _next_gun_to_shoot_from and _next_gun_to_shoot_from.ready():	
 		_next_gun_to_shoot_from.shoot_and_reload()
 		_next_gun_to_shoot_from = null
