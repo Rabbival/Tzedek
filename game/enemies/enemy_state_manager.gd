@@ -30,6 +30,7 @@ func _init(target_tracker: TargetTracker, spawn_duration: float) -> void:
 		_on_tracked_target_change
 	)
 	finish_acting_if_no_target.connect(_on_done_acting)
+	enemy_state_set_to.connect(_on_state_change)
 	
 	_spawn_state_reverter(spawn_duration)
 	
@@ -73,7 +74,21 @@ func _on_done_acting() -> void:
 		EnemyState.STUNNED:
 			_previous_state = EnemyState.IDLE
 
+func _on_state_change(
+	previous_state: EnemyState,
+	state: EnemyState
+) -> void:
+	if (
+		state == EnemyState.IDLE 
+		and previous_state == EnemyState.SPAWNING
+		and _target_tracker.has_target()
+	):
+		_set_state(EnemyState.ATTACKING)
+
 func _set_state(new_state: EnemyState) -> void:
+	if _current_state == new_state:
+		return
+		
 	var previous_state := _current_state
 	_current_state = new_state
 	enemy_state_set_to.emit(

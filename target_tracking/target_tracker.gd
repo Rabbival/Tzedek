@@ -44,3 +44,6 @@ func take_last_track_location() -> HeapedVector3:
 	var last_location = _last_track_location
 	_last_track_location = null
 	return last_location
+
+func has_target() -> bool:
+	return _tracked_target != null
