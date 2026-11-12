@@ -25,7 +25,7 @@ func _ready() -> void:
 	trigger_collider.velocity_application_request.connect(_on_velocity_application_request)
 
 	_state_manager = EnemyStateManager.new(
-		target_tracker
+		target_tracker, 2.0
 	)
 	
 	_damage_manager = EnemyDamageManager.new(

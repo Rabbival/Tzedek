@@ -163,6 +163,7 @@ func _get_to_good_distance_from_target(
 	))
 
 func _toggle_tween_pause_by_state(
+	_previous: EnemyState,
 	state: EnemyState
 ) -> void:
 	var should_pause: bool = false

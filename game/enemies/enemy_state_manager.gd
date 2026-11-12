@@ -1,31 +1,37 @@
 class_name EnemyStateManager
 
 enum EnemyState{
+	SPAWNING = -1,
 	IDLE = 0,
 	ATTACKING = 1,
 	STUNNED = 2
 }
 
 signal finish_acting_if_no_target
-signal enemy_state_set_to(state: EnemyState)
+signal enemy_state_set_to(
+	previous_state: EnemyState,
+	state: EnemyState
+)
 
-var _current_state: EnemyState = EnemyState.IDLE
+var _current_state: EnemyState = EnemyState.SPAWNING
 var _previous_state: EnemyState = EnemyState.IDLE
 
 var _target_tracker: TargetTracker = null
 
 var _ongoing_state_reverter: Timer = null
 
-func _init(target_tracker: TargetTracker) -> void:
+func _init(target_tracker: TargetTracker, spawn_duration: float) -> void:
 	_target_tracker = target_tracker
 	
-	_current_state = EnemyState.IDLE
+	_current_state = EnemyState.SPAWNING
 	_previous_state = EnemyState.IDLE
 	
 	target_tracker.tracked_target_changed.connect(
 		_on_tracked_target_change
 	)
 	finish_acting_if_no_target.connect(_on_done_acting)
+	
+	_spawn_state_reverter(spawn_duration)
 	
 func set_state_for_a_time(
 	new_state: EnemyState,
@@ -68,5 +74,9 @@ func _on_done_acting() -> void:
 			_previous_state = EnemyState.IDLE
 
 func _set_state(new_state: EnemyState) -> void:
+	var previous_state := _current_state
 	_current_state = new_state
-	enemy_state_set_to.emit(new_state)
+	enemy_state_set_to.emit(
+		previous_state,
+		new_state
+	)

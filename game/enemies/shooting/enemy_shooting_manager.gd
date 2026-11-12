@@ -41,6 +41,7 @@ func _init(
 	_currently_aiming_and_shooting = false
 
 func _on_enemy_state_set(
+	_previous: EnemyState,
 	new_state: EnemyState
 ) -> void:
 	var warm_up := false
@@ -49,6 +50,9 @@ func _on_enemy_state_set(
 			warm_up = false
 		EnemyState.ATTACKING:
 			warm_up = true
+		_:
+			return
+			
 	for gun in _guns:
 		gun.fire_shooting_readiness_tween(warm_up)
 		gun.toggle_tween_pause_by_state(new_state)
