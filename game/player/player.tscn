@@ -21,6 +21,38 @@
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
 points = PackedVector3Array(0, 2, -40, 1.2, -2.5, -40, 0, -3.5, -40, -1.2, -2.5, -40, 0, 2, 1, 1.2, -2.5, 1, 0, -3.5, 1, -1.2, -2.5, 1)
 
+[sub_resource type="Gradient" id="Gradient_2mv0n"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.067729086, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.44313726, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_usp30"]
+gradient = SubResource("Gradient_2mv0n")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gh012"]
+emission_shape_offset = Vector3(0, -2, 0)
+emission_shape = 3
+emission_box_extents = Vector3(0.1, 2, 0.1)
+use_rotation_3d = true
+rotation_3d_min = Vector3(-90, 0, 0)
+rotation_3d_max = Vector3(-90, 0, 0)
+orbit_velocity_min = 2.0000002
+orbit_velocity_max = 4.0000005
+radial_velocity_min = -16.000023
+radial_velocity_max = -12.000022
+gravity = Vector3(0, -600, 0)
+color = Color(0.29411766, 0.5254902, 0.4745098, 0.14509805)
+color_ramp = SubResource("GradientTexture1D_usp30")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gh012"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="TorusMesh" id="TorusMesh_gh012"]
+material = SubResource("StandardMaterial3D_gh012")
+inner_radius = 0.8
+ring_segments = 64
+
 [sub_resource type="Curve" id="Curve_anr75"]
 _limits = [-360.0, 360.0, 0.0, 1.0]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -239,56 +271,14 @@ turbulence_influence_max = 0.4
 turbulence_initial_displacement_min = 0.2000015
 turbulence_initial_displacement_max = 0.4000015
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gh012"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_usp30"]
 transparency = 1
 vertex_color_use_as_albedo = true
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_2mv0n"]
-material = SubResource("StandardMaterial3D_gh012")
-
-[sub_resource type="Gradient" id="Gradient_2mv0n"]
-offsets = PackedFloat32Array(0, 0.13121273, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_usp30"]
-gradient = SubResource("Gradient_2mv0n")
-
-[sub_resource type="Curve" id="Curve_gh012"]
-_data = [Vector2(0, 0.10629916), 0.0, 0.0, 0, 0, Vector2(0.1346499, 0.94685036), 0.0, 0.0, 0, 0, Vector2(1, 0.4094488), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_2mv0n"]
-curve = SubResource("Curve_gh012")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gh012"]
-emission_shape = 2
-emission_sphere_radius = 2.0
-use_rotation_3d = true
-rotation_3d_min = Vector3(-180, -180, -180)
-rotation_3d_max = Vector3(180, 180, 180)
-orbit_velocity_min = 2.0000002
-orbit_velocity_max = 4.0000005
-radial_velocity_min = -16.000023
-radial_velocity_max = -12.000022
-gravity = Vector3(0, -400, 0)
-scale_max = 2.0
-scale_curve = SubResource("CurveTexture_2mv0n")
-color = Color(0.7996321, 0.94322586, 0.9053546, 0.28627452)
-color_ramp = SubResource("GradientTexture1D_usp30")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eeltd"]
-transparency = 1
-vertex_color_use_as_albedo = true
-emission_enabled = true
-emission = Color(0.32941177, 0.5882353, 0.5294118, 1)
-emission_energy_multiplier = 0.2
-
-[sub_resource type="SphereMesh" id="SphereMesh_0e4oy"]
-material = SubResource("StandardMaterial3D_eeltd")
-radial_segments = 4
-rings = 2
+material = SubResource("StandardMaterial3D_usp30")
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_anr75"]
 points = PackedVector3Array(0, 5, -40, -2.3, -1.2, -40, 0, -3.7, -40, 2.3, -1.2, -40, 0, 5, 1, -2.3, -1.2, 1, 0, -3.7, 1, 2.3, -1.2, 1)
@@ -406,6 +396,16 @@ damage_debris_effect = NodePath("DamageParticles/Debris")
 damage_energy_effect = NodePath("DamageParticles/Energy")
 player_pull_effect = NodePath("PlayerPullParticles")
 
+[node name="PlayerPullParticles" type="GPUParticles3D" parent="ParticleEmitter" unique_id=287858853]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, -1.4070663, 0)
+top_level = true
+amount = 32
+lifetime = 0.2
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_gh012")
+draw_pass_1 = SubResource("TorusMesh_gh012")
+script = ExtResource("10_gh012")
+
 [node name="MovementParticles" type="Node3D" parent="ParticleEmitter" unique_id=2062217937]
 
 [node name="DashChargeEffect" type="GPUParticles3D" parent="ParticleEmitter/MovementParticles" unique_id=1503005835]
@@ -453,17 +453,6 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_rqcxa")
 draw_pass_1 = SubResource("BoxMesh_2mv0n")
-
-[node name="PlayerPullParticles" type="GPUParticles3D" parent="ParticleEmitter" unique_id=287858853]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -1.2732263, 0)
-top_level = true
-emitting = false
-amount = 32
-lifetime = 0.3
-local_coords = true
-process_material = SubResource("ParticleProcessMaterial_gh012")
-draw_pass_1 = SubResource("SphereMesh_0e4oy")
-script = ExtResource("10_gh012")
 
 [node name="ForceField" type="Area3D" parent="." unique_id=1334948346 node_paths=PackedStringArray("mesh")]
 collision_mask = 2
