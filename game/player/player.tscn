@@ -17,6 +17,9 @@
 [ext_resource type="Shader" uid="uid://qtsyg446kfok" path="res://assets/shaders/energy_indicator_on_player.gdshader" id="15_rqcxa"]
 [ext_resource type="Script" uid="uid://dsofl4mprimf6" path="res://game/player/player_energy_indicator.gd" id="16_2mv0n"]
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
+points = PackedVector3Array(0, 2, -40, 1.2, -2.5, -40, 0, -3.5, -40, -1.2, -2.5, -40, 0, 2, 1, 1.2, -2.5, 1, 0, -3.5, 1, -1.2, -2.5, 1)
+
 [sub_resource type="Curve" id="Curve_anr75"]
 _limits = [-360.0, 360.0, 0.0, 1.0]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -244,8 +247,46 @@ emission = Color(1, 1, 1, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_2mv0n"]
 material = SubResource("StandardMaterial3D_gh012")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
-points = PackedVector3Array(0, 2, -40, 1.2, -2.5, -40, 0, -3.5, -40, -1.2, -2.5, -40, 0, 2, 1, 1.2, -2.5, 1, 0, -3.5, 1, -1.2, -2.5, 1)
+[sub_resource type="Gradient" id="Gradient_2mv0n"]
+offsets = PackedFloat32Array(0, 0.13121273, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_usp30"]
+gradient = SubResource("Gradient_2mv0n")
+
+[sub_resource type="Curve" id="Curve_gh012"]
+_data = [Vector2(0, 0.10629916), 0.0, 0.0, 0, 0, Vector2(0.1346499, 0.94685036), 0.0, 0.0, 0, 0, Vector2(1, 0.4094488), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_2mv0n"]
+curve = SubResource("Curve_gh012")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gh012"]
+emission_shape = 2
+emission_sphere_radius = 2.0
+use_rotation_3d = true
+rotation_3d_min = Vector3(-180, -180, -180)
+rotation_3d_max = Vector3(180, 180, 180)
+orbit_velocity_min = 1.0000001
+orbit_velocity_max = 2.0000002
+radial_velocity_min = -8.000022
+radial_velocity_max = -4.0000224
+gravity = Vector3(0, -40, 0)
+scale_curve = SubResource("CurveTexture_2mv0n")
+color = Color(0.32941177, 0.5882353, 0.5294118, 0.68235296)
+color_ramp = SubResource("GradientTexture1D_usp30")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eeltd"]
+transparency = 1
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(0.32941177, 0.5882353, 0.5294118, 1)
+emission_energy_multiplier = 0.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_0e4oy"]
+material = SubResource("StandardMaterial3D_eeltd")
+radial_segments = 4
+rings = 2
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_anr75"]
 points = PackedVector3Array(0, 5, -40, -2.3, -1.2, -40, 0, -3.7, -40, 2.3, -1.2, -40, 0, 5, 1, -2.3, -1.2, 1, 0, -3.7, 1, 2.3, -1.2, 1)
@@ -349,6 +390,11 @@ energy_indicator = NodePath("EnergyIndicator")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.50164366, 0)
 mesh = ExtResource("5_4ste8")
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1965576617]
+visible = false
+shape = SubResource("ConvexPolygonShape3D_4u27x")
+debug_color = Color(0, 0.6901961, 0.64705884, 1)
+
 [node name="ParticleEmitter" type="Node3D" parent="." unique_id=158952969 node_paths=PackedStringArray("dash_charge_effect", "dash_trail_effect", "speed_showing_effect", "damage_debris_effect", "damage_energy_effect")]
 script = ExtResource("6_epvkq")
 dash_charge_effect = NodePath("MovementParticles/DashChargeEffect")
@@ -405,10 +451,13 @@ explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_rqcxa")
 draw_pass_1 = SubResource("BoxMesh_2mv0n")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1965576617]
-visible = false
-shape = SubResource("ConvexPolygonShape3D_4u27x")
-debug_color = Color(0, 0.6901961, 0.64705884, 1)
+[node name="GPUParticles3D" type="GPUParticles3D" parent="ParticleEmitter" unique_id=287858853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2732263, 0)
+amount = 42
+lifetime = 2.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_gh012")
+draw_pass_1 = SubResource("SphereMesh_0e4oy")
 
 [node name="ForceField" type="Area3D" parent="." unique_id=1334948346 node_paths=PackedStringArray("mesh")]
 collision_mask = 2
@@ -446,5 +495,6 @@ script = ExtResource("13_n270p")
 [node name="EnergyIndicator" type="MeshInstance3D" parent="." unique_id=1683731529]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 top_level = true
+visible = false
 mesh = SubResource("PlaneMesh_rqcxa")
 script = ExtResource("16_2mv0n")

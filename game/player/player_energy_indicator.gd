@@ -17,6 +17,7 @@ func _ready() -> void:
 		if material is ShaderMaterial:
 			_mesh_material = material
 	_set_fill_ratio(1.0)
+	visible = true
 
 func configure(
 	player: Player,
