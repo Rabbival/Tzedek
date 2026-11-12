@@ -3,18 +3,32 @@
 [ext_resource type="Script" uid="uid://f1ythki50b7o" path="res://game/level.gd" id="1_hjv22"]
 [ext_resource type="PackedScene" uid="uid://diw812o5i3phe" path="res://game/gamplay_camera_and_player.tscn" id="2_8vjk3"]
 [ext_resource type="Script" uid="uid://b4dpwb863tc3b" path="res://game/gameplay_enviroment.gd" id="3_nspj4"]
+[ext_resource type="Script" uid="uid://b8q40804ju1uw" path="res://game/moon.gd" id="5_ogdhh"]
 [ext_resource type="PackedScene" uid="uid://b7c1vhkwoq3dm" path="res://game/ui/gameplay_ui.tscn" id="7_3gsf4"]
 [ext_resource type="PackedScene" uid="uid://d2pwrkkt6c5l" path="res://game/her/her_ship.tscn" id="7_mgnlv"]
 [ext_resource type="Script" uid="uid://cxj2lg2637wgy" path="res://game/player_energy.gd" id="8_hjv22"]
 [ext_resource type="PackedScene" uid="uid://dg8pk8ly3n2q3" path="res://game/enemies/test_enemy/test_enemy.tscn" id="8_vbfoy"]
 [ext_resource type="PackedScene" uid="uid://bf6ptt634bu73" path="res://game/enemies/visualizers/enemy_particle_effects.tscn" id="9_1565f"]
+[ext_resource type="ArrayMesh" uid="uid://lbui6w80ujfe" path="res://assets/meshes/moon.res" id="9_ogdhh"]
 
 [sub_resource type="Environment" id="Environment_g55rb"]
 glow_enabled = true
 glow_normalized = true
 glow_intensity = 0.5
 glow_bloom = 0.2
-adjustment_enabled = true
+volumetric_fog_albedo = Color(0.029506557, 0.029506557, 0.029506557, 1)
+volumetric_fog_emission_energy = 0.1
+adjustment_brightness = 0.1
+adjustment_contrast = 0.1
+adjustment_saturation = 0.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_ogdhh"]
+radius = 100.0
+height = 200.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a2xg8"]
+transparency = 1
+albedo_color = Color(0.2710274, 0.11313879, 0, 0.2901961)
 
 [node name="Level" type="Node3D" unique_id=776406801 node_paths=PackedStringArray("enemy_particles")]
 script = ExtResource("1_hjv22")
@@ -25,11 +39,28 @@ enemy_particles = NodePath("EnemyParticleEffects")
 [node name="Environment" type="Node3D" parent="." unique_id=2132884949]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=93737750]
+light_angular_distance = 90.0
 sky_mode = 1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=935399213]
 environment = SubResource("Environment_g55rb")
 script = ExtResource("3_nspj4")
+
+[node name="Moon" type="MeshInstance3D" parent="Environment" unique_id=1872379458]
+transform = Transform3D(16.501871, 7.189456, 0, -7.189456, 16.501871, 0, 0, 0, 18, 0, -66.4238, -400)
+mesh = ExtResource("9_ogdhh")
+script = ExtResource("5_ogdhh")
+rotation_speed = 0.01
+
+[node name="AreaLight3D" type="SpotLight3D" parent="Environment" unique_id=654125453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.38818, 75.618744, -382.68982)
+light_energy = 10.0
+spot_range = 200.0
+
+[node name="Jupiter" type="MeshInstance3D" parent="Environment" unique_id=32321494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190.97504, 117.551636, -834.49817)
+mesh = SubResource("SphereMesh_ogdhh")
+surface_material_override/0 = SubResource("StandardMaterial3D_a2xg8")
 
 [node name="HerShip" parent="." unique_id=779324656 instance=ExtResource("7_mgnlv")]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, -13.181286, 0)

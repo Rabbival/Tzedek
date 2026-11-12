@@ -399,6 +399,7 @@ player_pull_effect = NodePath("PlayerPullParticles")
 [node name="PlayerPullParticles" type="GPUParticles3D" parent="ParticleEmitter" unique_id=287858853]
 transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, -1.4070663, 0)
 top_level = true
+emitting = false
 amount = 32
 lifetime = 0.2
 local_coords = true
