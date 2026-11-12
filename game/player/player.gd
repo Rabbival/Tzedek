@@ -84,6 +84,7 @@ func _on_active_level_set(level: Level) -> void:
 		level.player_energy_set.connect(_on_energy_manager_set)
 		level.set_player(self)
 
+
 func _on_environment_set(environment: GameplayEnviorment) -> void:
 	if environment:
 		var flash_on_hit_duration := _damage._config.flasher_config.flash_duration

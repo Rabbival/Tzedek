@@ -3,6 +3,7 @@ class_name Level
 
 signal environment_set(environment: GameplayEnviorment)
 signal player_energy_set(energy: PlayerEnergyManager)
+signal her_ship_set(her_ship: HerShip)
 
 @export var enemy_particles: EnemyParticleEffects = null
 
@@ -34,6 +35,7 @@ func set_player(player: Player) -> void:
 	
 func set_her_ship(ship: HerShip) -> void:
 	_her_ship = ship
+	her_ship_set.emit(ship)
 
 func get_her_ship() -> HerShip:
 	return _her_ship

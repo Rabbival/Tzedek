@@ -20,7 +20,7 @@ var _player_pull_particles: PlayerPullParticleEmitter = null
 
 func configure(
 	player: Player, 
-	config: PlayerParticleEmitterConfig
+	config: PlayerParticleEmitterConfig,
 ) -> void:
 	_config = config
 	_movement_particles = PlayerMovementParticles.new(

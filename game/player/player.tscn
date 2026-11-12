@@ -268,13 +268,14 @@ emission_sphere_radius = 2.0
 use_rotation_3d = true
 rotation_3d_min = Vector3(-180, -180, -180)
 rotation_3d_max = Vector3(180, 180, 180)
-orbit_velocity_min = 1.0000001
-orbit_velocity_max = 2.0000002
-radial_velocity_min = -8.000022
-radial_velocity_max = -4.0000224
-gravity = Vector3(0, -40, 0)
+orbit_velocity_min = 2.0000002
+orbit_velocity_max = 4.0000005
+radial_velocity_min = -16.000023
+radial_velocity_max = -12.000022
+gravity = Vector3(0, -400, 0)
+scale_max = 2.0
 scale_curve = SubResource("CurveTexture_2mv0n")
-color = Color(0.32941177, 0.5882353, 0.5294118, 0.68235296)
+color = Color(0.7996321, 0.94322586, 0.9053546, 0.28627452)
 color_ramp = SubResource("GradientTexture1D_usp30")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eeltd"]
@@ -454,11 +455,11 @@ process_material = SubResource("ParticleProcessMaterial_rqcxa")
 draw_pass_1 = SubResource("BoxMesh_2mv0n")
 
 [node name="PlayerPullParticles" type="GPUParticles3D" parent="ParticleEmitter" unique_id=287858853]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2732263, 0)
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -1.2732263, 0)
 top_level = true
 emitting = false
-amount = 42
-lifetime = 2.0
+amount = 32
+lifetime = 0.3
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_gh012")
 draw_pass_1 = SubResource("SphereMesh_0e4oy")
