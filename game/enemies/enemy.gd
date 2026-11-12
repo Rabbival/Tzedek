@@ -1,6 +1,8 @@
 extends CharacterBody3D
 class_name Enemy
 
+@export var type: EnemyType.Type = EnemyType.Type.TEST
+
 @export_category("configs")
 @export var damage_config: EnemyDamageManagerConfig = null 
 @export var shooting_config: EnemyShootingConfig = null
@@ -16,6 +18,7 @@ var _damage_manager: EnemyDamageManager = null
 var _state_manager: EnemyStateManager = null
 var _shooting_manager: EnemyShootingManager = null
 var _movement: EnemyMovement = null
+var _enemy_type: EnemyType = null
 
 func _ready() -> void:
 	trigger_collider.area_entered.connect(_on_trigger_area_entered)
@@ -45,6 +48,7 @@ func _ready() -> void:
 		_shooting_manager,
 		_state_manager
 	)
+	_enemy_type = EnemyType.new(type)
 
 func _physics_process(delta: float) -> void:
 	_shooting_manager.handle_physics_process(delta)

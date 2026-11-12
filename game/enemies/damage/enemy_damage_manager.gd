@@ -1,8 +1,5 @@
 class_name EnemyDamageManager
 
-#Change to be by-enemy when there will be enemy types?
-const ENERGY_TO_ADD_ON_ENEMY_DEATH: float  = 20.0
-
 var _enemy: Enemy = null
 var _config: EnemyDamageManagerConfig = null
 var _damage_taker: DamageTaker = null
@@ -50,7 +47,8 @@ func _on_death(by: DamageCauser) -> void:
 	_enemy.queue_free()
 
 func _give_player_more_energy(killer: DamageCauser) -> void:
-	Game.get_level().get_player_energy().add_energy(ENERGY_TO_ADD_ON_ENEMY_DEATH)
+	var energy := _enemy._enemy_type.energy_on_death()
+	Game.get_level().get_player_energy().add_energy(energy)
 	var debris_instance := _damage_visualizer.create_death_energy_instance()
 	debris_instance.emitting = true
 	debris_instance.finished.connect(func(): debris_instance.queue_free())

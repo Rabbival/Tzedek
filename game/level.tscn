@@ -84,6 +84,7 @@ bars = {
 1: NodePath("AllScreenBox/HealthBarsContainer/PlayerHealthBarParent/PlayerHealthContainer/PlayerHealthBar"),
 2: NodePath("AllScreenBox/EnergyContainer/PlayerEnergyContainer/PlayerEnergyBar")
 }
+full_slide_duration = 10.0
 
 [node name="player_energy_amanger" type="Node" parent="." unique_id=692739198]
 script = ExtResource("8_hjv22")
