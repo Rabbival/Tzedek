@@ -24,7 +24,7 @@ func handle_physics_process(_delta: float) -> void:
 	if !_her_ship:
 		return 
 		
-	var delta_to_ship = Vec3.truncate((_player.position - _her_ship.position))
+	var delta_to_ship = Vec3.truncate((_her_ship.position - _player.position))
 	var pull_speed := _config.pull_speed_to_apply(delta_to_ship)
 	if pull_speed.length() > 0.0:
 		_player.velocity += Vec2.extend(pull_speed, 0.0)

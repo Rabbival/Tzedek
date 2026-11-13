@@ -6,12 +6,13 @@
 [ext_resource type="Resource" uid="uid://b1sdsypwwqur7" path="res://game/her/particle_emitter/her_ship_particle_emitter_config.tres" id="3_bje55"]
 [ext_resource type="Script" uid="uid://ygrcw22vpxli" path="res://target_tracking/trackable.gd" id="3_fvwiq"]
 [ext_resource type="Script" uid="uid://c03krb80qdx7p" path="res://game/her/particle_emitter/her_ship_particle_emitter.gd" id="5_e3wtt"]
+[ext_resource type="Shader" uid="uid://dqtju00u06u3y" path="res://assets/shaders/arena_ring_shader.gdshader" id="7_cpb8m"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g55rb"]
-radius = 10.0
+radius = 20.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_fhvbv"]
-radius = 1.6
+radius = 6.4
 
 [sub_resource type="Gradient" id="Gradient_bje55"]
 interpolation_mode = 2
@@ -127,6 +128,18 @@ emission = Color(1, 1, 1, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_xea1j"]
 material = SubResource("StandardMaterial3D_gh012")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cpb8m"]
+render_priority = 0
+shader = ExtResource("7_cpb8m")
+shader_parameter/base_color = Color(0, 0.94509804, 0.9137255, 0.03137255)
+shader_parameter/pulse_frequency = 4.000000142499999
+
+[sub_resource type="TorusMesh" id="TorusMesh_bje55"]
+material = SubResource("ShaderMaterial_cpb8m")
+inner_radius = 99.6
+outer_radius = 100.0
+rings = 256
+
 [node name="HerShip" type="CharacterBody3D" unique_id=258486236 node_paths=PackedStringArray("mesh", "collider", "particle_emitter")]
 collision_mask = 2
 motion_mode = 1
@@ -138,11 +151,10 @@ collider = NodePath("CollisionShape3D")
 particle_emitter = NodePath("ParticleEmitter")
 
 [node name="HerShip" type="MeshInstance3D" parent="." unique_id=1184351789]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
 mesh = ExtResource("1_l5m4i")
 
 [node name="Trackable" type="Area3D" parent="." unique_id=720369491]
-visible = false
 collision_layer = 8
 collision_mask = 16
 script = ExtResource("3_fvwiq")
@@ -179,3 +191,7 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_j1rwc")
 draw_pass_1 = SubResource("BoxMesh_xea1j")
+
+[node name="ArenaRing" type="MeshInstance3D" parent="." unique_id=1473821278]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("TorusMesh_bje55")

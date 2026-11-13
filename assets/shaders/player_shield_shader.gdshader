@@ -1,9 +1,9 @@
 shader_type spatial;
 render_mode unshaded, fog_disabled, blend_mix, depth_draw_never, cull_disabled;
 
-group_uniforms colours;
-uniform vec4 base_colour : source_color = vec4(0.0, 0.75, 0.72, 1.0);
-uniform vec4 secondary_colour : source_color = vec4(0.15, 1.0, 0.9, 1.0);
+group_uniforms colors;
+uniform vec4 base_color : source_color = vec4(0.0, 0.75, 0.72, 1.0);
+uniform vec4 secondary_color : source_color = vec4(0.15, 1.0, 0.9, 1.0);
 
 group_uniforms adjustments;
 uniform float alpha : hint_range(0.0, 1.0) = 0.3;
@@ -37,8 +37,8 @@ void fragment() {
 		outline_strength
 	);
 
-	vec3 shield_colour = mix(base_colour.rgb, secondary_colour.rgb, edge);
-	float shield_alpha = alpha * mix(base_colour.a, secondary_colour.a, edge) * edge;
+	vec3 shield_color = mix(base_color.rgb, secondary_color.rgb, edge);
+	float shield_alpha = alpha * mix(base_color.a, secondary_color.a, edge) * edge;
 
 	float noise_value = noise(vec2(UV.x * 18.0, UV.y * 12.0 + TIME * 0.4));
 	float distorted_y = UV.y + (noise_value - 0.5) * noise_strength;
@@ -54,7 +54,7 @@ void fragment() {
 	);
 	float visible_line = energy_line * line_visibility;
 
-	ALBEDO = mix(shield_colour, vec3(1.0), visible_line);
+	ALBEDO = mix(shield_color, vec3(1.0), visible_line);
 	EMISSION = vec3(1.0) * visible_line * shield_alpha;
 	ALPHA = alpha * max(shield_alpha, visible_line * 0.95);
 }

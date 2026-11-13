@@ -24,6 +24,7 @@ Game="*uid://6j82rnnjovdp"
 PhantomCameraManager="*uid://duq6jhf6unyis"
 TimeScaleManager="*uid://b3kvumfxrgcra"
 GlobalSignals="*uid://cgvattwbkif3t"
+GlobalConsts="*uid://dbdrku67trkuh"
 
 [debug]
 
