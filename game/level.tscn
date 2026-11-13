@@ -16,11 +16,7 @@ glow_enabled = true
 glow_normalized = true
 glow_intensity = 0.5
 glow_bloom = 0.2
-volumetric_fog_albedo = Color(0.029506557, 0.029506557, 0.029506557, 1)
-volumetric_fog_emission_energy = 0.1
-adjustment_brightness = 0.1
-adjustment_contrast = 0.1
-adjustment_saturation = 0.1
+adjustment_enabled = true
 
 [sub_resource type="SphereMesh" id="SphereMesh_ogdhh"]
 radius = 100.0

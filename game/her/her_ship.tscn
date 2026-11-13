@@ -155,6 +155,7 @@ transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
 mesh = ExtResource("1_l5m4i")
 
 [node name="Trackable" type="Area3D" parent="." unique_id=720369491]
+visible = false
 collision_layer = 8
 collision_mask = 16
 script = ExtResource("3_fvwiq")
@@ -165,6 +166,7 @@ shape = SubResource("SphereShape3D_g55rb")
 debug_color = Color(1, 0.014136483, 0.037320778, 0.41960785)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=970808592]
+visible = false
 shape = SubResource("SphereShape3D_fhvbv")
 
 [node name="ParticleEmitter" type="Node3D" parent="." unique_id=387415437 node_paths=PackedStringArray("damage_debris_effect", "damage_energy_effect")]

@@ -12,10 +12,6 @@ func pull_speed_to_apply(
 	delta_to_her_ship: Vector2
 ) -> Vector2:
 	var pull_speed := Vector2.ZERO
-	
-#	DEBUG
-	print(delta_to_her_ship)
-	
 	var delta_from_pull_start := delta_to_her_ship.length() - GlobalConsts.ARENA_RADIUS
 	if delta_from_pull_start > 0:
 		return _calculate_pull(delta_from_pull_start, delta_to_her_ship)
