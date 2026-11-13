@@ -25,6 +25,7 @@ PhantomCameraManager="*uid://duq6jhf6unyis"
 TimeScaleManager="*uid://b3kvumfxrgcra"
 GlobalSignals="*uid://cgvattwbkif3t"
 GlobalConsts="*uid://dbdrku67trkuh"
+SceneByKey="*uid://dg4da83mufswh"
 
 [debug]
 
