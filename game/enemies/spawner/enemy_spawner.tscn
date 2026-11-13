@@ -4,6 +4,3 @@
 
 [node name="EnemySpawner" type="Node3D" unique_id=1268639659]
 script = ExtResource("1_cngy6")
-enemies_spawning = Dictionary[int, int]({
-0: 3
-})

@@ -16,16 +16,18 @@ var _albedo_effects: AlbedoEffectMaker = null
 func _init(
 	mesh: MeshInstance3D, 
 	damage_taker: DamageTaker,
-	config: EnemyDamageVisualizerConfig
+	config: EnemyDamageVisualizerConfig,
+	particle_effects: EnemyParticleEffects
 ) -> void:
 	_mesh = mesh
 	_config = config
+	_particle_effects = particle_effects
+	
 	var mesh_material = _mesh.mesh.surface_get_material(0)
 	if mesh_material is StandardMaterial3D:
 		_mesh_color = mesh_material.albedo_color
 	
 	damage_taker.took_damage.connect(_on_damage_taken)
-	Game.active_level_set.connect(_on_level_set)
 	
 	_hurt_sign_manager = HurtSignManager.new(
 		mesh,
@@ -38,10 +40,6 @@ func _init(
 	_ongoing_effects = []
 	_post_death_parent = null
 	
-
-func _on_level_set(level: Level) -> void:
-	if level:
-		_particle_effects = level.enemy_particles
 	
 func _on_damage_taken(
 	damage_taken: int, 

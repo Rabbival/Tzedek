@@ -10,11 +10,12 @@
 [ext_resource type="PackedScene" uid="uid://cj3v8dkommug2" path="res://game/enemies/shooting/test_gun/test_gun.tscn" id="7_egj00"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fhvbv"]
+size = Vector3(3, 3, 3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g55rb"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g55rb"]
-radius = 20.0
+radius = 50.0
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "mesh", "target_tracker", "guns")]
 collision_layer = 4
@@ -31,6 +32,7 @@ guns = [NodePath("Mesh/Gun1"), NodePath("Mesh/Gun2")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556272548]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+visible = false
 shape = SubResource("BoxShape3D_fhvbv")
 
 [node name="TriggerCollider" type="Area3D" parent="." unique_id=233833589]
@@ -39,12 +41,12 @@ collision_layer = 2
 script = ExtResource("3_oqc07")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerCollider" unique_id=1346159001]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
 shape = SubResource("BoxShape3D_g55rb")
 debug_color = Color(0.8682193, 0.35353187, 0, 0.41960785)
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1097265486]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+transform = Transform3D(-1.3113416e-07, 3, 0, -3, -1.3113416e-07, 0, 0, 0, 3, 0, 0, 0)
 mesh = ExtResource("4_j3wix")
 
 [node name="Gun1" parent="Mesh" unique_id=1394652966 instance=ExtResource("7_egj00")]
@@ -54,7 +56,6 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.9
 transform = Transform3D(1.910685e-15, -4.371139e-08, -0.9999998, -0.9999998, -4.371139e-08, 0, -4.371138e-08, 1, -4.371138e-08, 0, 1, 0)
 
 [node name="TargetTracker" type="Area3D" parent="." unique_id=45236537]
-visible = false
 collision_layer = 16
 collision_mask = 8
 script = ExtResource("6_ugb5v")

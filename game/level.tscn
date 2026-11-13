@@ -7,9 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://b7c1vhkwoq3dm" path="res://game/ui/gameplay_ui.tscn" id="7_3gsf4"]
 [ext_resource type="PackedScene" uid="uid://d2pwrkkt6c5l" path="res://game/her/her_ship.tscn" id="7_mgnlv"]
 [ext_resource type="Script" uid="uid://cxj2lg2637wgy" path="res://game/player_energy.gd" id="8_hjv22"]
-[ext_resource type="PackedScene" uid="uid://dg8pk8ly3n2q3" path="res://game/enemies/test_enemy/test_enemy.tscn" id="8_vbfoy"]
 [ext_resource type="PackedScene" uid="uid://bf6ptt634bu73" path="res://game/enemies/visualizers/enemy_particle_effects.tscn" id="9_1565f"]
+[ext_resource type="Script" uid="uid://cwnipwq5cskbq" path="res://game/enemies/spawner/enemy_spawner.gd" id="9_a4abk"]
 [ext_resource type="ArrayMesh" uid="uid://lbui6w80ujfe" path="res://assets/meshes/moon.res" id="9_ogdhh"]
+[ext_resource type="Script" uid="uid://hyfmehwuujqw" path="res://game/enemies/spawner/enemy_spawn_batch.gd" id="10_5c5qw"]
 
 [sub_resource type="Environment" id="Environment_g55rb"]
 glow_enabled = true
@@ -26,9 +27,16 @@ height = 200.0
 transparency = 1
 albedo_color = Color(0.2710274, 0.11313879, 0, 0.2901961)
 
+[sub_resource type="Resource" id="Resource_g55rb"]
+script = ExtResource("10_5c5qw")
+enemies = Dictionary[int, int]({
+0: 3
+})
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
 [node name="Level" type="Node3D" unique_id=776406801 node_paths=PackedStringArray("enemy_particles")]
 script = ExtResource("1_hjv22")
-enemy_particles = NodePath("EnemyParticleEffects")
+enemy_particles = NodePath("enemies/EnemyParticleEffects")
 
 [node name="GamplayCameraAndPlayer" parent="." unique_id=1822991048 instance=ExtResource("2_8vjk3")]
 
@@ -63,16 +71,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.181286, 0)
 
 [node name="enemies" type="Node3D" parent="." unique_id=2135306569]
 
-[node name="TestEnemy3" parent="enemies" unique_id=1273341620 instance=ExtResource("8_vbfoy")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -0.46035767, 40.12616, 0)
+[node name="EnemyParticleEffects" parent="enemies" unique_id=338441815 instance=ExtResource("9_1565f")]
 
-[node name="TestEnemy4" parent="enemies" unique_id=1573389109 instance=ExtResource("8_vbfoy")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 53.886932, 12.890327, 0)
-
-[node name="TestEnemy5" parent="enemies" unique_id=87535466 instance=ExtResource("8_vbfoy")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -54.892914, 12.890327, 0)
-
-[node name="EnemyParticleEffects" parent="." unique_id=338441815 instance=ExtResource("9_1565f")]
+[node name="EnemySpawner" type="Node3D" parent="enemies" unique_id=611984858]
+script = ExtResource("9_a4abk")
+debug_batch = SubResource("Resource_g55rb")
+metadata/_custom_type_script = "uid://cwnipwq5cskbq"
 
 [node name="GameplayUI" parent="." unique_id=1628496286 node_paths=PackedStringArray("bars") instance=ExtResource("7_3gsf4")]
 bars = {
