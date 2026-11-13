@@ -20,7 +20,6 @@ var _enemy_type: EnemyType = null
 
 func configure(
 	type: EnemyType.Type, 
-	particle_effects: EnemyParticleEffects
 ) -> void:
 	trigger_collider.area_entered.connect(_on_trigger_area_entered)
 	trigger_collider.velocity_application_request.connect(_on_velocity_application_request)
@@ -32,8 +31,7 @@ func configure(
 	_damage_manager = EnemyDamageManager.new(
 		self,
 		damage_config,
-		mesh,
-		particle_effects
+		mesh
 	)
 	
 	_shooting_manager = EnemyShootingManager.new(

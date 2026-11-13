@@ -17,11 +17,10 @@ func _init(
 	mesh: MeshInstance3D, 
 	damage_taker: DamageTaker,
 	config: EnemyDamageVisualizerConfig,
-	particle_effects: EnemyParticleEffects
 ) -> void:
 	_mesh = mesh
 	_config = config
-	_particle_effects = particle_effects
+	_particle_effects = Game.get_level().enemy_particles
 	
 	var mesh_material = _mesh.mesh.surface_get_material(0)
 	if mesh_material is StandardMaterial3D:

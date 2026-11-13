@@ -9,7 +9,6 @@ func _init(
 	enemy: Enemy,
 	config: EnemyDamageManagerConfig,
 	mesh: MeshInstance3D,
-	particle_effects: EnemyParticleEffects
 ) -> void:
 	_enemy = enemy
 	_config = config
@@ -23,8 +22,7 @@ func _init(
 	_damage_visualizer = EnemyDamageVisualizer.new(
 		mesh, 
 		_damage_taker, 
-		config.damage_visualizer_config,
-		particle_effects
+		config.damage_visualizer_config
 	)
 	
 func _on_damage_taken(

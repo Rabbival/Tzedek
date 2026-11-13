@@ -7,7 +7,6 @@ const SPAWN_CIRCLE_DIVISIONS: int = 32
 @export var debug_batch: EnemySpawnBatch = null
 
 var _her_ship: HerShip = null
-var _particle_effects: EnemyParticleEffects = null
 var _rng = RandomNumberGenerator.new()
 
 var _available_angle_indexes: Array[int] = []
@@ -18,7 +17,6 @@ func _ready() -> void:
 func _on_level_set(level: Level) -> void:
 	if level:
 		_her_ship = level.get_her_ship()
-		_particle_effects = level.enemy_particles
 		
 #		DEBUG
 		spawn_enemy_batch(debug_batch)
@@ -35,7 +33,7 @@ func _spawn_enemy_of_type(type: EnemyType.Type) -> void:
 	var enemy = enemy_scene.instantiate()
 	if enemy is Enemy:
 		self.add_child(enemy)
-		enemy.configure(type, _particle_effects)
+		enemy.configure(type)
 		enemy.position = _randomize_new_enemy_position()
 
 #		TODO: give them initial speed towards center
