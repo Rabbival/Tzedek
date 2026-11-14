@@ -3,9 +3,13 @@ class_name EnemySpawner
 
 const SPAWN_CIRCLE_DIVISIONS: int = 32
 
+
 @export var intial_speed_range: FloatRange = null
 @export var spawn_distace_from_circle: float = 400.0
 @export var batches: Array[EnemySpawnBatch] = []
+
+@export_group("debug")
+@export var single_batch_override: EnemySpawnBatch = null
 
 var _her_ship: HerShip = null
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -16,6 +20,8 @@ var _batch_spawn_delayer: Timer = null
 
 func _ready() -> void:
 	Game.active_level_set.connect(_on_level_set)
+	if single_batch_override:
+		batches = [single_batch_override]
 	
 func _on_level_set(level: Level) -> void:
 	if level:

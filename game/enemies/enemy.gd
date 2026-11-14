@@ -1,12 +1,12 @@
 extends CharacterBody3D
 class_name Enemy
 
-@export_category("configs")
+@export_group("configs")
 @export var damage_config: EnemyDamageManagerConfig = null 
 @export var shooting_config: EnemyShootingConfig = null
 @export var movement_config: EnemyMovementConfig = null
 
-@export_category("nodes")
+@export_group("nodes")
 @export var trigger_collider: TriggerCollider = null
 @export var mesh: MeshInstance3D = null
 @export var target_tracker: TargetTracker = null

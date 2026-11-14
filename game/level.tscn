@@ -57,6 +57,13 @@ enemies = Dictionary[int, int]({
 })
 metadata/_custom_type_script = "uid://hyfmehwuujqw"
 
+[sub_resource type="Resource" id="Resource_vbfoy"]
+script = ExtResource("10_5c5qw")
+enemies = Dictionary[int, int]({
+0: 1
+})
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
 [node name="Level" type="Node3D" unique_id=776406801 node_paths=PackedStringArray("enemy_particles")]
 script = ExtResource("1_hjv22")
 enemy_particles = NodePath("enemies/EnemyParticleEffects")
@@ -100,6 +107,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.181286, 0)
 script = ExtResource("9_a4abk")
 intial_speed_range = SubResource("Resource_a2xg8")
 batches = Array[ExtResource("10_5c5qw")]([SubResource("Resource_mgnlv"), SubResource("Resource_a4abk"), SubResource("Resource_5c5qw")])
+single_batch_override = SubResource("Resource_vbfoy")
 metadata/_custom_type_script = "uid://cwnipwq5cskbq"
 
 [node name="GameplayUI" parent="." unique_id=1628496286 node_paths=PackedStringArray("bars") instance=ExtResource("7_3gsf4")]

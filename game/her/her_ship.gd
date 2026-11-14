@@ -1,11 +1,11 @@
 extends CharacterBody3D
 class_name HerShip
 
-@export_category("configs")
+@export_group("configs")
 @export var damage_config: HerDamageConfig
 @export var particle_emitter_config: HerShipParticleEmitterConfig
 	
-@export_category("nodes")
+@export_group("nodes")
 @export var mesh: MeshInstance3D = null
 @export var collider: CollisionShape3D = null
 @export var particle_emitter: HerShipParticleEmitter = null

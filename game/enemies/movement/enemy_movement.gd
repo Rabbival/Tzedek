@@ -123,11 +123,22 @@ func _rotate_to_face_target_with_gun(
 	if _ongoing_rotation:
 		_ongoing_rotation.kill()
 
-	var _gun_angle_to_enemy_up := gun.global_shooting_direction().signed_angle_to(
-		_enemy.basis.y, 
-		Vector3.BACK
+	var enemy_basis := _enemy.mesh.global_basis
+	var gun_angle_to_enemy_up := gun.global_shooting_direction().signed_angle_to(
+		enemy_basis.y, 
+		enemy_basis.z
 	)
-	var target_rotation := delta_to_target.rotated(_gun_angle_to_enemy_up)
+	var target_rotation := delta_to_target.rotated(gun_angle_to_enemy_up)
+	
+	
+#DEBUG
+	printt(
+		gun.name, 
+		gun_angle_to_enemy_up, 
+		target_rotation
+	)
+	
+
 	
 	_ongoing_rotation = _rotation_tween_maker.make_main_rotation_tween(
 		target_rotation

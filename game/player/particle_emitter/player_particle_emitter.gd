@@ -1,16 +1,16 @@
 extends Node
 class_name PlayerParticleEmitter
 
-@export_category("movement particle emitters")
+@export_group("movement particle emitters")
 @export var dash_charge_effect: GPUParticles3D = null
 @export var dash_trail_effect: GPUParticles3D = null
 @export var speed_showing_effect: GPUParticles3D = null
 
-@export_category("damage particle emitters")
+@export_group("damage particle emitters")
 @export var damage_debris_effect: GPUParticles3D = null
 @export var damage_energy_effect: GPUParticles3D = null
 
-@export_category("other particle emitters")
+@export_group("other particle emitters")
 @export var player_pull_effect: PlayerCenterPullEffect = null
 
 var _config: PlayerParticleEmitterConfig = null

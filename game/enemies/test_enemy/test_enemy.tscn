@@ -46,16 +46,19 @@ shape = SubResource("BoxShape3D_g55rb")
 debug_color = Color(0.8682193, 0.35353187, 0, 0.41960785)
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1097265486]
-transform = Transform3D(-1.3113416e-07, 3, 0, -3, -1.3113416e-07, 0, 0, 0, 3, 0, 0, 0)
+transform = Transform3D(-1.3113416e-07, 3, 0, 1.3113416e-07, 5.7320566e-15, -3, -3, -1.3113416e-07, -1.3113416e-07, 0, 0, 0)
 mesh = ExtResource("4_j3wix")
 
 [node name="Gun1" parent="Mesh" unique_id=1394652966 instance=ExtResource("7_egj00")]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.92580557, 3.2431409e-09, 0)
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, 0, 0, -0.926)
+local_shot_direction = Vector3(0, 1, 0)
 
 [node name="Gun2" parent="Mesh" unique_id=299462269 instance=ExtResource("7_egj00")]
-transform = Transform3D(1.910685e-15, -4.371139e-08, -0.9999998, -0.9999998, -4.371139e-08, 0, -4.371138e-08, 1, -4.371138e-08, 0, 1, 0)
+transform = Transform3D(-4.371138e-08, 1, 0, -0.9999998, -4.371139e-08, 0, 0, 0, 0.9999998, 0, 1, 0)
+local_shot_direction = Vector3(1, 0, 0)
 
 [node name="TargetTracker" type="Area3D" parent="." unique_id=45236537]
+visible = false
 collision_layer = 16
 collision_mask = 8
 script = ExtResource("6_ugb5v")

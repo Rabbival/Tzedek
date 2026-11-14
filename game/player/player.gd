@@ -1,7 +1,7 @@
 extends CharacterBody3D
 class_name Player
 
-@export_category("configs")
+@export_group("configs")
 @export var movement_config: PlayerMovementConfig = null
 @export var damage_config: PlayerDamageConfig = null
 @export var force_field_config: PlayerForceFieldConfig = null
@@ -9,7 +9,7 @@ class_name Player
 @export var player_stretch_config: PlayerStretchConfig = null
 @export var player_shield_config: PlayerShieldConfig = null
 
-@export_category("nodes")
+@export_group("nodes")
 @export var force_field: PlayerForceField = null
 @export var particle_emitter: PlayerParticleEmitter = null
 @export var shield: PlayerShield = null
