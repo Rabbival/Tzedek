@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b7c1vhkwoq3dm" path="res://game/ui/gameplay_ui.tscn" id="7_3gsf4"]
 [ext_resource type="PackedScene" uid="uid://d2pwrkkt6c5l" path="res://game/her/her_ship.tscn" id="7_mgnlv"]
 [ext_resource type="Script" uid="uid://cxj2lg2637wgy" path="res://game/player_energy.gd" id="8_hjv22"]
+[ext_resource type="Script" uid="uid://bmsqg7cx43jrv" path="res://common_logic/new_types/float_range.gd" id="9_5c5qw"]
 [ext_resource type="PackedScene" uid="uid://bf6ptt634bu73" path="res://game/enemies/visualizers/enemy_particle_effects.tscn" id="9_1565f"]
 [ext_resource type="Script" uid="uid://cwnipwq5cskbq" path="res://game/enemies/spawner/enemy_spawner.gd" id="9_a4abk"]
 [ext_resource type="ArrayMesh" uid="uid://lbui6w80ujfe" path="res://assets/meshes/moon.res" id="9_ogdhh"]
@@ -26,6 +27,12 @@ height = 200.0
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a2xg8"]
 transparency = 1
 albedo_color = Color(0.2710274, 0.11313879, 0, 0.2901961)
+
+[sub_resource type="Resource" id="Resource_a2xg8"]
+script = ExtResource("9_5c5qw")
+range_min = 2.8
+range_max = 3.2
+metadata/_custom_type_script = "uid://bmsqg7cx43jrv"
 
 [sub_resource type="Resource" id="Resource_g55rb"]
 script = ExtResource("10_5c5qw")
@@ -75,6 +82,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.181286, 0)
 
 [node name="EnemySpawner" type="Node3D" parent="enemies" unique_id=611984858]
 script = ExtResource("9_a4abk")
+intial_speed_range = SubResource("Resource_a2xg8")
 debug_batch = SubResource("Resource_g55rb")
 metadata/_custom_type_script = "uid://cwnipwq5cskbq"
 

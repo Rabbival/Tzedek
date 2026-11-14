@@ -20,6 +20,8 @@ func lerp(factor: float) -> float:
 func clamp(value: float) -> float:
 	return clampf(value, range_min, range_max)
 
+func random(rng: RandomNumberGenerator) -> float:
+	return rng.randf_range(range_min, range_max)
 	
 	
 	

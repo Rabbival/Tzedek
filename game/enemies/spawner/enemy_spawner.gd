@@ -1,13 +1,15 @@
 extends Node3D
 class_name EnemySpawner
 
-const SPAWN_DISTANCE_FROM_SHIP: float = GlobalConsts.ARENA_RADIUS + 30.0
 const SPAWN_CIRCLE_DIVISIONS: int = 32
+
+@export var intial_speed_range: FloatRange = null
+@export var spawn_distace_from_circle: float = 400.0
 
 @export var debug_batch: EnemySpawnBatch = null
 
 var _her_ship: HerShip = null
-var _rng = RandomNumberGenerator.new()
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 var _available_angle_indexes: Array[int] = []
 
@@ -32,23 +34,32 @@ func _spawn_enemy_of_type(type: EnemyType.Type) -> void:
 	var enemy_scene: PackedScene = SceneByKey.enemy_by_type.get(type)
 	var enemy = enemy_scene.instantiate()
 	if enemy is Enemy:
-		self.add_child(enemy)
-		enemy.configure(type)
-		enemy.position = _randomize_new_enemy_position()
-
-#		TODO: give them initial speed towards center
+		_configure_new_enemy(enemy, type)
+		
+func _configure_new_enemy(enemy: Enemy, type: EnemyType.Type) -> void:
+	self.add_child(enemy)
+	enemy.configure(type)
+	enemy.position = _randomize_new_enemy_position()
+	var speed_size := intial_speed_range.random(_rng)
+	enemy.velocity = speed_size * (
+			_her_ship.position - enemy.position
+		)
 
 func _randomize_new_enemy_position() -> Vector3:
 	var angle_index := _choose_random_angle_and_remove()
 	var angle := angle_index * (2 * PI) / SPAWN_CIRCLE_DIVISIONS 
-	var offset_vector := Vector3(0.0, SPAWN_DISTANCE_FROM_SHIP, 0.0)
+	var offset_vector := Vector3(
+		0.0, 
+		GlobalConsts.ARENA_RADIUS + spawn_distace_from_circle, 
+		0.0
+	)
 	var rotated_offset := offset_vector.rotated(Vector3.BACK, angle)
 	return _her_ship.position + rotated_offset
 
 func _choose_random_angle_and_remove() -> int:
 	var available_index_count := _available_angle_indexes.size()
 	if available_index_count > 0:
-		var random_index := _rng.randi_range(0, available_index_count)
+		var random_index := _rng.randi_range(0, available_index_count - 1)
 		return _available_angle_indexes.pop_at(random_index)
 	else:
 		return 0
