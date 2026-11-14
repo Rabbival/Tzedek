@@ -50,9 +50,7 @@ func _disable_self() -> void:
 	monitorable = false
 
 func _set_max_alpha(turning_off: bool) -> void:
-	var target_alpha := 1.0
-	if turning_off:
-		target_alpha = 0.0
+	var target_alpha := 0.0 if turning_off else 1.0
 	var current_alpha: float = _mesh_material.get_shader_parameter(MAX_ALPHA_NAME)
 	if target_alpha == current_alpha:
 		return

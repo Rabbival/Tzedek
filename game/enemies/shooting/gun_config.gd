@@ -21,7 +21,8 @@ func warm_up_duration() -> float:
 	return max_duration(true)
 
 func max_duration(warm_up: bool) -> float:
-	var factor = visual_charge_fraction
-	if !warm_up:
-		factor = (1.0 - visual_charge_fraction)
+	var factor := (
+		visual_charge_fraction if warm_up 
+		else (1.0 - visual_charge_fraction)
+	)
 	return shot_charge_duration * factor

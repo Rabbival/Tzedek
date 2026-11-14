@@ -166,11 +166,8 @@ func _toggle_tween_pause_by_state(
 	_previous: EnemyState,
 	state: EnemyState
 ) -> void:
-	var should_pause: bool = false
-	if state == EnemyState.STUNNED:
-		should_pause = true
 	if _ongoing_rotation:
-		if should_pause:
+		if state == EnemyState.STUNNED:
 			_ongoing_rotation.pause()
 		else:
 			_ongoing_rotation.play()

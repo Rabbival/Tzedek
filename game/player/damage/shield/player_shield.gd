@@ -46,9 +46,7 @@ func _on_damage_taker_active_toggle(active: bool) -> void:
 		_spawn_shielded_indicator()
 	
 func _fade_shield(fade_in: bool) -> void:
-	var target_alpha = _config.max_shield_alpha
-	if !fade_in:
-		target_alpha = 0.0
+	var target_alpha := _config.max_shield_alpha if fade_in else 0.0
 	_tween_alpha(
 		target_alpha,
 		_config.shield_fade_duration

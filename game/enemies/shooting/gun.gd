@@ -36,10 +36,7 @@ func fire_shooting_readiness_tween(warm_up: bool) -> void:
 	if _shooting_readiness_tween:
 		_shooting_readiness_tween.kill()
 		
-	var target := 0.0
-	if warm_up:
-		target = 1.0	
-			
+	var target := 1.0 if warm_up else 0.0
 	var delta_to_target := absf(target - _shooting_readiness)
 	if delta_to_target <= 0.0:
 		return
@@ -134,9 +131,7 @@ func preferred_distance() -> FloatRange:
 func toggle_tween_pause_by_state(
 	state: EnemyState
 ) -> void:
-	var should_pause: bool = false
-	if state == EnemyState.STUNNED:
-		should_pause = true
+	var should_pause := state == EnemyState.STUNNED
 	for tween: Tween in [
 		_shooting_readiness_tween,
 		_color_change_tween
