@@ -30,14 +30,30 @@ albedo_color = Color(0.2710274, 0.11313879, 0, 0.2901961)
 
 [sub_resource type="Resource" id="Resource_a2xg8"]
 script = ExtResource("9_5c5qw")
-range_min = 2.8
+range_min = 2.9
 range_max = 3.2
 metadata/_custom_type_script = "uid://bmsqg7cx43jrv"
 
-[sub_resource type="Resource" id="Resource_g55rb"]
+[sub_resource type="Resource" id="Resource_mgnlv"]
 script = ExtResource("10_5c5qw")
 enemies = Dictionary[int, int]({
-0: 3
+0: 1
+})
+delay_until_next_one = 6.0
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_a4abk"]
+script = ExtResource("10_5c5qw")
+enemies = Dictionary[int, int]({
+0: 4
+})
+delay_until_next_one = 40.0
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_5c5qw"]
+script = ExtResource("10_5c5qw")
+enemies = Dictionary[int, int]({
+0: 10
 })
 metadata/_custom_type_script = "uid://hyfmehwuujqw"
 
@@ -83,7 +99,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.181286, 0)
 [node name="EnemySpawner" type="Node3D" parent="enemies" unique_id=611984858]
 script = ExtResource("9_a4abk")
 intial_speed_range = SubResource("Resource_a2xg8")
-debug_batch = SubResource("Resource_g55rb")
+batches = Array[ExtResource("10_5c5qw")]([SubResource("Resource_mgnlv"), SubResource("Resource_a4abk"), SubResource("Resource_5c5qw")])
 metadata/_custom_type_script = "uid://cwnipwq5cskbq"
 
 [node name="GameplayUI" parent="." unique_id=1628496286 node_paths=PackedStringArray("bars") instance=ExtResource("7_3gsf4")]

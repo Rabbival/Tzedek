@@ -5,13 +5,14 @@ const SPAWN_CIRCLE_DIVISIONS: int = 32
 
 @export var intial_speed_range: FloatRange = null
 @export var spawn_distace_from_circle: float = 400.0
-
-@export var debug_batch: EnemySpawnBatch = null
+@export var batches: Array[EnemySpawnBatch] = []
 
 var _her_ship: HerShip = null
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 var _available_angle_indexes: Array[int] = []
+var _next_batch: EnemySpawnBatch = null
+var _batch_spawn_delayer: Timer = null
 
 func _ready() -> void:
 	Game.active_level_set.connect(_on_level_set)
@@ -19,9 +20,18 @@ func _ready() -> void:
 func _on_level_set(level: Level) -> void:
 	if level:
 		_her_ship = level.get_her_ship()
+		_pop_next_batch()
+
+func _pop_next_batch() -> void:
+	_next_batch = batches.pop_front()
+	if _next_batch:	
+		spawn_enemy_batch(_next_batch)
 		
-#		DEBUG
-		spawn_enemy_batch(debug_batch)
+		_batch_spawn_delayer = Timer.new()
+		_batch_spawn_delayer.wait_time = _next_batch.delay_until_next_one
+		_batch_spawn_delayer.timeout.connect(_pop_next_batch)
+		self.add_child(_batch_spawn_delayer)
+		_batch_spawn_delayer.start()
 
 func spawn_enemy_batch(batch: EnemySpawnBatch) -> void:
 	_reset_choice_angles()
