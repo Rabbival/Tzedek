@@ -8,15 +8,14 @@ func _init(effects: Array[GPUParticles3D]) -> void:
 	
 	for effect in effects:
 		effect.reparent(self)
-		effect.finished.connect(_make_effect_finished_callback(effect))
+		effect.finished.connect(_on_effect_finished.bind(effect))
 	
-func _make_effect_finished_callback(effect: GPUParticles3D) -> Callable:
-	return func():
-		_effects = _effects.filter(
-			func(e): return e != effect
-		)
-		if _effects.is_empty():
-			queue_free()
+func _on_effect_finished(effect: GPUParticles3D) -> void:
+	_effects = _effects.filter(
+		func(e): return e != effect
+	)
+	if _effects.is_empty():
+		queue_free()
 	
 func _physics_process(_delta: float) -> void:
 	move_and_slide()

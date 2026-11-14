@@ -37,7 +37,7 @@ func _configure_player_health_bar(player: Player) -> void:
 			player,
 		)
 		player.signals().player_took_damage.connect(
-			_make_health_bar_update_fn(health_bar_tweener)
+			_update_health_bar.bind(health_bar_tweener)
 		)
 		_bar_tweeners[BarType.PLAYER_HEALTH] = health_bar_tweener
 	
@@ -51,7 +51,7 @@ func _configure_player_energy_bar(energy: PlayerEnergyManager) -> void:
 			energy
 		)
 		energy.current_energy_set.connect(
-			_make_energy_update_fn(energy_bar_tweener)
+			_update_energy_bar.bind(energy_bar_tweener)
 		)
 		_bar_tweeners[BarType.PLAYER_ENERGY] = energy_bar_tweener
 
@@ -65,39 +65,35 @@ func _configure_her(her_ship: HerShip) -> void:
 			her_ship,
 		)
 		her_ship.signals().took_damage.connect(
-			_make_health_bar_update_fn(health_bar_tweener)
+			_update_health_bar.bind(health_bar_tweener)
 		)
 		_bar_tweeners[BarType.PLAYER_HEALTH] = health_bar_tweener
 		
-func _make_health_bar_update_fn(
+func _update_health_bar(
+	damage_taken: int, 
+	_from: DamageCauser, 
+	to: DamageTaker,
 	health_bar_tweener: ProgressBarTweener
-) -> Callable:
-	return func(
-		damage_taken: int, 
-		_from: DamageCauser, 
-		to: DamageTaker,
-	):
-		var damage_ratio := float(damage_taken) / float(to.get_max_health())
-		var tween_duration := damage_ratio * full_slide_duration
-		health_bar_tweener.tween_bar_value(
-			to.get_current_health(),
-			tween_duration
-		)
-		health_bar_tweener.flash_bar_color_then_revert(
-			health_bars_hurt_flash_color,
-			tween_duration
-		) 
+) -> void:
+	var damage_ratio := float(damage_taken) / float(to.get_max_health())
+	var tween_duration := damage_ratio * full_slide_duration
+	health_bar_tweener.tween_bar_value(
+		to.get_current_health(),
+		tween_duration
+	)
+	health_bar_tweener.flash_bar_color_then_revert(
+		health_bars_hurt_flash_color,
+		tween_duration
+	) 
 		
-func _make_energy_update_fn(
+func _update_energy_bar(
+	energy: float,
+	energy_delta: float,
 	energy_bar_tweener: ProgressBarTweener
-) -> Callable:
-	return func(
-		energy: float,
-		energy_delta: float
-	):
-		var delta_ratio := energy_delta / energy_bar_tweener.bar_max()
-		var tween_duration := delta_ratio * full_slide_duration
-		energy_bar_tweener.tween_bar_value(
-			energy,
-			tween_duration
-		)
+) -> void:
+	var delta_ratio := energy_delta / energy_bar_tweener.bar_max()
+	var tween_duration := delta_ratio * full_slide_duration
+	energy_bar_tweener.tween_bar_value(
+		energy,
+		tween_duration
+	)

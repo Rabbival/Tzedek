@@ -67,7 +67,7 @@ func _spawn_particles(
 	for effect: GPUParticles3D in [debris, ring]:
 		_mesh.add_child(effect)
 		effect.emitting = true
-		effect.finished.connect(_make_effect_free_callback(effect))
+		effect.finished.connect(_on_effect_finished.bind(effect))
 		_ongoing_effects.push_back(effect)
 
 func _create_debris_instance(damage_ratio: float) -> Node:
@@ -92,14 +92,13 @@ func create_death_energy_instance() -> Node:
 	var energy := _particle_effects.death_energy.duplicate()
 	return energy
 
-func _make_effect_free_callback(effect: GPUParticles3D) -> Callable:
-	return func():
-		_ongoing_effects = _ongoing_effects.filter(
-			func(e): return e != effect
-		)
-		effect.queue_free()
-		if _ongoing_effects.is_empty() and _post_death_parent:
-			_post_death_parent.queue_free()
+func _on_effect_finished(effect: GPUParticles3D) -> void:
+	_ongoing_effects = _ongoing_effects.filter(
+		func(e): return e != effect
+	)
+	effect.queue_free()
+	if _ongoing_effects.is_empty() and _post_death_parent:
+		_post_death_parent.queue_free()
 	
 func _flash_color(color: Color, flash_duration: float) -> void:
 	if _flash_canceler:
