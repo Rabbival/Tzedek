@@ -32,10 +32,11 @@ physics_interpolation_mode = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 120.63206)
 top_level = true
 projection = 1
-size = 100.0
+size = 120.0
 script = ExtResource("2_q7erw")
 player = NodePath("../Player")
 phantom = NodePath("PhantomCamera3D")
+max_zoom = 200.0
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1530957625]
 process_priority = 300
