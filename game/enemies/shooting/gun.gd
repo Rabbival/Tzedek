@@ -3,7 +3,7 @@ class_name Gun
 
 const EnemyState = EnemyStateManager.EnemyState
 
-@export var local_shot_direction: Vector3 = Vector3.ZERO
+@export var shot_direction_when_unrotated: Vector3 = Vector3.ZERO
 @export var ready_color: Color = Color.WHITE
 
 var _config: GunConfig = null
@@ -24,7 +24,7 @@ func _ready() -> void:
 		mesh.surface_set_material(0, _material)
 		_base_color = _material.albedo_color
 	
-	if local_shot_direction.is_zero_approx():
+	if shot_direction_when_unrotated.is_zero_approx():
 		push_warning("Gun ", name, " has no shot direction configured")
 	
 func configure(
@@ -107,7 +107,7 @@ func ready() -> bool:
 	return _shooting_readiness >= 1.0
 	
 func global_shooting_direction() -> Vector3:
-	return global_basis * local_shot_direction
+	return global_basis * shot_direction_when_unrotated
 	
 func shoot_and_reload() -> void:
 	if !ready():

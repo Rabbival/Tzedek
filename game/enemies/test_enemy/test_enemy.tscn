@@ -28,7 +28,7 @@ movement_config = ExtResource("5_mj1cw")
 trigger_collider = NodePath("TriggerCollider")
 mesh = NodePath("Mesh")
 target_tracker = NodePath("TargetTracker")
-guns = [NodePath("Mesh/Gun1"), NodePath("Mesh/Gun2")]
+guns = [NodePath("Mesh/Gun1"), NodePath("Mesh/Gun2"), NodePath("Mesh/Gun3")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556272548]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
@@ -46,16 +46,20 @@ shape = SubResource("BoxShape3D_g55rb")
 debug_color = Color(0.8682193, 0.35353187, 0, 0.41960785)
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1097265486]
-transform = Transform3D(-1.3113416e-07, 3, 0, 1.3113416e-07, 5.7320566e-15, -3, -3, -1.3113416e-07, -1.3113416e-07, 0, 0, 0)
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 mesh = ExtResource("4_j3wix")
 
 [node name="Gun1" parent="Mesh" unique_id=1394652966 instance=ExtResource("7_egj00")]
-transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, 0, 0, -0.926)
-local_shot_direction = Vector3(0, 1, 0)
+transform = Transform3D(-0.74050015, 1.8370553e-08, -0.67205644, -0.67205644, -8.5282714e-08, 0.74050015, -4.371139e-08, 1, 7.5497915e-08, 1.0210578, 0.926, 4.0476746e-08)
+shot_direction_when_unrotated = Vector3(-1, 0, 0)
 
-[node name="Gun2" parent="Mesh" unique_id=299462269 instance=ExtResource("7_egj00")]
-transform = Transform3D(-4.371138e-08, 1, 0, -0.9999998, -4.371139e-08, 0, 0, 0, 0.9999998, 0, 1, 0)
-local_shot_direction = Vector3(1, 0, 0)
+[node name="Gun2" parent="Mesh" unique_id=660345274 instance=ExtResource("7_egj00")]
+transform = Transform3D(0.70710695, -1.2802769e-08, -0.70710695, -0.70710695, -3.090862e-08, -0.70710695, -1.2802771e-08, 1, -3.090863e-08, -1.021, 0.926, 0)
+shot_direction_when_unrotated = Vector3(-1, 0, 0)
+
+[node name="Gun3" parent="Mesh" unique_id=283114960 instance=ExtResource("7_egj00")]
+transform = Transform3D(-0.70710695, 7.4620004e-08, 0.70710695, 0.70710695, -3.090862e-08, 0.70710695, 7.4620026e-08, 1, -3.0908627e-08, 1.021, -0.926, 0)
+shot_direction_when_unrotated = Vector3(-1, 0, 0)
 
 [node name="TargetTracker" type="Area3D" parent="." unique_id=45236537]
 visible = false
