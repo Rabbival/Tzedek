@@ -134,10 +134,19 @@ shader = ExtResource("7_cpb8m")
 shader_parameter/base_color = Color(0, 0.94509804, 0.9137255, 0.03137255)
 shader_parameter/pulse_frequency = 4.000000142499999
 
-[sub_resource type="TorusMesh" id="TorusMesh_bje55"]
+[sub_resource type="TorusMesh" id="TorusMesh_1wmil"]
 material = SubResource("ShaderMaterial_cpb8m")
 inner_radius = 99.6
 outer_radius = 100.0
+rings = 256
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cpb8m"]
+albedo_color = Color(0.37706912, 0.023648301, 0, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_bje55"]
+material = SubResource("StandardMaterial3D_cpb8m")
+inner_radius = 99.0
+outer_radius = 101.0
 rings = 256
 
 [node name="HerShip" type="CharacterBody3D" unique_id=258486236 node_paths=PackedStringArray("mesh", "collider", "particle_emitter")]
@@ -152,6 +161,7 @@ particle_emitter = NodePath("ParticleEmitter")
 
 [node name="HerShip" type="MeshInstance3D" parent="." unique_id=1184351789]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
+layers = 3
 mesh = ExtResource("1_l5m4i")
 
 [node name="Trackable" type="Area3D" parent="." unique_id=720369491]
@@ -196,4 +206,9 @@ draw_pass_1 = SubResource("BoxMesh_xea1j")
 
 [node name="ArenaRing" type="MeshInstance3D" parent="." unique_id=1473821278]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("TorusMesh_1wmil")
+
+[node name="RadarIndicator" type="MeshInstance3D" parent="." unique_id=69175954]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+layers = 2
 mesh = SubResource("TorusMesh_bje55")

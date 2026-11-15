@@ -31,6 +31,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 19.632057)
 physics_interpolation_mode = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.504244, 120.63206)
 top_level = true
+cull_mask = 1
 projection = 1
 size = 120.0
 script = ExtResource("2_q7erw")

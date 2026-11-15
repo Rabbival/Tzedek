@@ -8,12 +8,15 @@
 [ext_resource type="Texture2D" uid="uid://wf8xtpa3e88i" path="res://assets/sprites/ui/bars/tzedek_bar_back _horizontal.png" id="4_y5laj"]
 [ext_resource type="Texture2D" uid="uid://cvgtqdugerslf" path="res://assets/sprites/ui/bars/tzedek_bar_front_horizontal.png" id="5_xr88a"]
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_y5laj"]
+viewport_path = NodePath("RadarViewport")
+
 [node name="GameplayUi" type="CanvasLayer" unique_id=1628496286 node_paths=PackedStringArray("bars")]
 script = ExtResource("1_y5laj")
 bars = {
 0: NodePath("AllScreenBox/HealthBarsContainer/HerHealthBarParent/HerHealthContainer/HerHealthBar"),
 1: NodePath("AllScreenBox/HealthBarsContainer/PlayerHealthBarParent/PlayerHealthContainer/PlayerHealthBar"),
-2: NodePath("AllScreenBox/EnergyContainer/PlayerEnergyContainer/PlayerEnergyBar")
+2: NodePath("AllScreenBox/SecondColumn/EnergyContainer/PlayerEnergyContainer/PlayerEnergyBar")
 }
 health_bars_hurt_flash_color = Color(0.8666667, 0.10980392, 0, 1)
 
@@ -81,17 +84,30 @@ texture_over = ExtResource("2_mn4ca")
 texture_progress = ExtResource("3_3hkg0")
 tint_progress = Color(0.61960787, 0.75686276, 0.6431373, 1)
 
-[node name="EnergyContainer" type="MarginContainer" parent="AllScreenBox" unique_id=344596320]
+[node name="SecondColumn" type="VBoxContainer" parent="AllScreenBox" unique_id=1409664787]
+layout_mode = 2
+
+[node name="Offseter" type="Control" parent="AllScreenBox/SecondColumn" unique_id=810746054]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="Radar" type="TextureRect" parent="AllScreenBox/SecondColumn" unique_id=35703631]
+layout_mode = 2
+texture = SubResource("ViewportTexture_y5laj")
+
+[node name="EnergyContainer" type="MarginContainer" parent="AllScreenBox/SecondColumn" unique_id=344596320]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
 size_flags_stretch_ratio = 4.0
 
-[node name="PlayerEnergyContainer" type="HBoxContainer" parent="AllScreenBox/EnergyContainer" unique_id=2016820186]
+[node name="PlayerEnergyContainer" type="HBoxContainer" parent="AllScreenBox/SecondColumn/EnergyContainer" unique_id=2016820186]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="PlayerEnergyBar" type="TextureProgressBar" parent="AllScreenBox/EnergyContainer/PlayerEnergyContainer" unique_id=337083881]
+[node name="PlayerEnergyBar" type="TextureProgressBar" parent="AllScreenBox/SecondColumn/EnergyContainer/PlayerEnergyContainer" unique_id=337083881]
 custom_minimum_size = Vector2(200, 60)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -102,7 +118,7 @@ texture_over = ExtResource("5_xr88a")
 texture_progress = ExtResource("4_t7yhp")
 tint_progress = Color(0.40392157, 0.7137255, 0.6862745, 1)
 
-[node name="Offseter" type="Control" parent="AllScreenBox/EnergyContainer/PlayerEnergyContainer" unique_id=319226414]
+[node name="Offseter" type="Control" parent="AllScreenBox/SecondColumn/EnergyContainer/PlayerEnergyContainer" unique_id=319226414]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -111,4 +127,15 @@ size_flags_stretch_ratio = 2.0
 [node name="Offseter" type="Control" parent="AllScreenBox" unique_id=841213476]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 5.0
+size_flags_stretch_ratio = 8.0
+
+[node name="RadarViewport" type="SubViewport" parent="." unique_id=766149236]
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(256, 256)
+
+[node name="RadarCamera" type="Camera3D" parent="RadarViewport" unique_id=1641388727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.4010777)
+cull_mask = 2
+projection = 1
+size = 150.0

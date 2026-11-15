@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://ds8smm1ugw2uw" path="res://game/enemies/test_enemy/test_enemy_movement_config.tres" id="5_mj1cw"]
 [ext_resource type="Script" uid="uid://cxjodmqan44ih" path="res://target_tracking/target_tracker.gd" id="6_ugb5v"]
 [ext_resource type="PackedScene" uid="uid://cj3v8dkommug2" path="res://game/enemies/shooting/test_gun/test_gun.tscn" id="7_egj00"]
+[ext_resource type="Script" uid="uid://cf4qwhh4wnwr2" path="res://game/enemies/test_enemy/enemy_radar_indicator.gd" id="9_mj1cw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fhvbv"]
 size = Vector3(3, 3, 3)
@@ -16,6 +17,13 @@ size = Vector3(3, 3, 3)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g55rb"]
 radius = 50.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_egj00"]
+albedo_color = Color(0.8666667, 0.10980392, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g55rb"]
+material = SubResource("StandardMaterial3D_egj00")
+size = Vector2(10, 10)
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "mesh", "target_tracker", "guns")]
 collision_layer = 4
@@ -51,14 +59,17 @@ mesh = ExtResource("4_j3wix")
 
 [node name="Gun1" parent="Mesh" unique_id=1394652966 instance=ExtResource("7_egj00")]
 transform = Transform3D(-0.74050015, 1.8370553e-08, -0.67205644, -0.67205644, -8.5282714e-08, 0.74050015, -4.371139e-08, 1, 7.5497915e-08, 1.0210578, 0.926, 4.0476746e-08)
+layers = 1
 shot_direction_when_unrotated = Vector3(-1, 0, 0)
 
 [node name="Gun2" parent="Mesh" unique_id=660345274 instance=ExtResource("7_egj00")]
 transform = Transform3D(0.70710695, -1.2802769e-08, -0.70710695, -0.70710695, -3.090862e-08, -0.70710695, -1.2802771e-08, 1, -3.090863e-08, -1.021, 0.926, 0)
+layers = 1
 shot_direction_when_unrotated = Vector3(-1, 0, 0)
 
 [node name="Gun3" parent="Mesh" unique_id=283114960 instance=ExtResource("7_egj00")]
 transform = Transform3D(-0.70710695, 7.4620004e-08, 0.70710695, 0.70710695, -3.090862e-08, 0.70710695, 7.4620026e-08, 1, -3.0908627e-08, 1.021, -0.926, 0)
+layers = 1
 shot_direction_when_unrotated = Vector3(-1, 0, 0)
 
 [node name="TargetTracker" type="Area3D" parent="." unique_id=45236537]
@@ -71,3 +82,10 @@ metadata/_custom_type_script = "uid://cxjodmqan44ih"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TargetTracker" unique_id=1774227450]
 shape = SubResource("SphereShape3D_g55rb")
 debug_color = Color(0.86337405, 0.00062377454, 0.8686024, 0.41960785)
+
+[node name="RadarIndicator" type="MeshInstance3D" parent="." unique_id=110610852]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+visible = false
+layers = 2
+mesh = SubResource("PlaneMesh_g55rb")
+script = ExtResource("9_mj1cw")

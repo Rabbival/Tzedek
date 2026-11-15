@@ -57,6 +57,9 @@ enemies = Dictionary[int, int]({
 })
 metadata/_custom_type_script = "uid://hyfmehwuujqw"
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_a4abk"]
+viewport_path = NodePath("RadarViewport")
+
 [node name="Level" type="Node3D" unique_id=776406801 node_paths=PackedStringArray("enemy_particles")]
 script = ExtResource("1_hjv22")
 enemy_particles = NodePath("enemies/EnemyParticleEffects")
@@ -66,6 +69,7 @@ enemy_particles = NodePath("enemies/EnemyParticleEffects")
 [node name="Environment" type="Node3D" parent="." unique_id=2132884949]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=93737750]
+layers = 3
 light_angular_distance = 90.0
 sky_mode = 1
 
@@ -106,9 +110,19 @@ metadata/_custom_type_script = "uid://cwnipwq5cskbq"
 bars = {
 0: NodePath("AllScreenBox/HealthBarsContainer/HerHealthBarParent/HerHealthContainer/HerHealthBar"),
 1: NodePath("AllScreenBox/HealthBarsContainer/PlayerHealthBarParent/PlayerHealthContainer/PlayerHealthBar"),
-2: NodePath("AllScreenBox/EnergyContainer/PlayerEnergyContainer/PlayerEnergyBar")
+2: NodePath("AllScreenBox/SecondColumn/EnergyContainer/PlayerEnergyContainer/PlayerEnergyBar")
 }
 full_slide_duration = 10.0
 
+[node name="Radar" parent="GameplayUI/AllScreenBox/SecondColumn" parent_id_path=PackedInt32Array(1628496286, 1409664787) index="1" unique_id=35703631]
+visibility_layer = 3
+texture = SubResource("ViewportTexture_a4abk")
+
+[node name="RadarCamera" parent="GameplayUI/RadarViewport" parent_id_path=PackedInt32Array(1628496286, 766149236) index="0" unique_id=1641388727]
+transform = Transform3D(1, 0, 0, 0, 0.9238794, -0.38268375, 0, 0.38268375, 0.9238794, 0, -46.703766, 81.99103)
+size = 250.0
+
 [node name="player_energy_amanger" type="Node" parent="." unique_id=692739198]
 script = ExtResource("8_hjv22")
+
+[editable path="GameplayUI"]
