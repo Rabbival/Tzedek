@@ -57,9 +57,6 @@ enemies = Dictionary[int, int]({
 })
 metadata/_custom_type_script = "uid://hyfmehwuujqw"
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_a4abk"]
-viewport_path = NodePath("RadarViewport")
-
 [node name="Level" type="Node3D" unique_id=776406801 node_paths=PackedStringArray("enemy_particles")]
 script = ExtResource("1_hjv22")
 enemy_particles = NodePath("enemies/EnemyParticleEffects")
@@ -114,15 +111,5 @@ bars = {
 }
 full_slide_duration = 10.0
 
-[node name="Radar" parent="GameplayUI/AllScreenBox/SecondColumn" parent_id_path=PackedInt32Array(1628496286, 1409664787) index="1" unique_id=35703631]
-visibility_layer = 3
-texture = SubResource("ViewportTexture_a4abk")
-
-[node name="RadarCamera" parent="GameplayUI/RadarViewport" parent_id_path=PackedInt32Array(1628496286, 766149236) index="0" unique_id=1641388727]
-transform = Transform3D(1, 0, 0, 0, 0.9238794, -0.38268375, 0, 0.38268375, 0.9238794, 0, -46.703766, 81.99103)
-size = 250.0
-
 [node name="player_energy_amanger" type="Node" parent="." unique_id=692739198]
 script = ExtResource("8_hjv22")
-
-[editable path="GameplayUI"]

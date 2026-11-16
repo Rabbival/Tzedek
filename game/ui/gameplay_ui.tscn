@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://sqe30yvmphej" path="res://assets/sprites/ui/bars/tzedek_energy_bar_fill.png" id="4_t7yhp"]
 [ext_resource type="Texture2D" uid="uid://wf8xtpa3e88i" path="res://assets/sprites/ui/bars/tzedek_bar_back _horizontal.png" id="4_y5laj"]
 [ext_resource type="Texture2D" uid="uid://cvgtqdugerslf" path="res://assets/sprites/ui/bars/tzedek_bar_front_horizontal.png" id="5_xr88a"]
+[ext_resource type="Script" uid="uid://si36pq0numml" path="res://game/ui/radar_camera.gd" id="8_xr88a"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_y5laj"]
 viewport_path = NodePath("RadarViewport")
@@ -138,4 +139,5 @@ size = Vector2i(256, 256)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.4010777)
 cull_mask = 2
 projection = 1
-size = 150.0
+size = 250.0
+script = ExtResource("8_xr88a")
