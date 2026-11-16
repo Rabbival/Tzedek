@@ -136,7 +136,7 @@ gui_disable_input = true
 size = Vector2i(256, 256)
 
 [node name="RadarCamera" type="Camera3D" parent="RadarViewport" unique_id=1641388727]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.4010777)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50)
 cull_mask = 2
 projection = 1
 size = 250.0
