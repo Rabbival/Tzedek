@@ -17,6 +17,7 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _available_angle_indexes: Array[int] = []
 var _next_batch: EnemySpawnBatch = null
 var _batch_spawn_delayer: Timer = null
+var _enemies_instantiated: int = 0
 
 func _ready() -> void:
 	Game.active_level_set.connect(_on_level_set)
@@ -49,6 +50,7 @@ func spawn_enemy_batch(batch: EnemySpawnBatch) -> void:
 func _spawn_enemy_of_type(type: EnemyType.Type) -> void:
 	var enemy_scene: PackedScene = SceneByKey.enemy_by_type.get(type)
 	var enemy = enemy_scene.instantiate()
+	_enemies_instantiated += 1
 	if enemy is Enemy:
 		_configure_new_enemy(enemy, type)
 		
@@ -56,6 +58,7 @@ func _configure_new_enemy(enemy: Enemy, type: EnemyType.Type) -> void:
 	self.add_child(enemy)
 	enemy.configure(type)
 	enemy.position = _randomize_new_enemy_position()
+	enemy.name = "Enemy" + str(_enemies_instantiated)
 	var speed_size := intial_speed_range.random(_rng)
 	enemy.velocity = speed_size * (
 			_her_ship.position - enemy.position

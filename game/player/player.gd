@@ -16,6 +16,7 @@ class_name Player
 @export var mesh: MeshInstance3D = null
 @export var collider: CollisionShape3D = null
 @export var energy_indicator: PlayerEnergyIndicator = null
+@export var blast_area: PlayerBlastArea = null
 
 var _movement: PlayerMovement = null
 var _damage: PlayerDamage = null
@@ -47,6 +48,7 @@ func _ready() -> void:
 		_signals,
 		player_shield_config
 	)
+	blast_area.configure(self)
 	
 	Game.active_level_set.connect(_on_active_level_set)
 	
@@ -84,7 +86,6 @@ func _on_active_level_set(level: Level) -> void:
 		level.player_energy_set.connect(_on_energy_manager_set)
 		level.set_player(self)
 
-
 func _on_environment_set(environment: GameplayEnviorment) -> void:
 	if environment:
 		var flash_on_hit_duration := _damage._config.flasher_config.flash_duration
@@ -106,6 +107,7 @@ func _input(event: InputEvent) -> void:
 		return
 		
 	_movement.handle_input(event)
+	blast_area.handle_input(event)
 	
 func _process(delta: float) -> void:
 	_movement.handle_process(delta)
@@ -115,6 +117,7 @@ func _physics_process(delta: float) -> void:
 		return
 		
 	_movement.handle_physics_process(delta)
+	blast_area.handle_physics_process(delta)
 	
 func _on_player_killed(_by: DamageCauser) -> void:
 	dead = true 

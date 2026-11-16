@@ -59,6 +59,4 @@ follow_axis_lock = 3
 dead_zone_width = 0.12
 dead_zone_height = 0.12
 noise = SubResource("Resource_518c5")
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
