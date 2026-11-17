@@ -22,6 +22,8 @@ func _init(player: Player, config: PlayerDashConfig) -> void:
 	_pulse_next_physics_process = false
 	_active_velocity_applier_count = 0
 	_dash_charge_time = 0.0
+	
+	Game.active_level_set.connect(_on_active_level_set)
 
 func handle_process(delta: float) -> void:
 	if _charging_dash:
@@ -106,4 +108,11 @@ func toggle_dash_charge(is_charging: bool) -> void:
 		)
 	else:
 		_pulse_next_physics_process = true
+		
+func _on_active_level_set(level: Level) -> void:
+	if level:
+		level.player_energy_set.connect(
+			func(energy: PlayerEnergyManager): 
+				_energy_manager = energy
+		)
 		

@@ -5,6 +5,8 @@ var _config: EnemyDamageManagerConfig = null
 var _damage_taker: DamageTaker = null
 var _damage_visualizer: EnemyDamageVisualizer = null
 
+var _enemy_death_delay_timer: Timer = null
+
 func _init(
 	enemy: Enemy,
 	config: EnemyDamageManagerConfig,
@@ -36,11 +38,19 @@ func _on_damage_taken(
 	)
 
 func _on_death(by: DamageCauser) -> void:
+	if _enemy_death_delay_timer:
+		return 
+		
 	_enemy.trigger_collider.queue_free()
 	_give_player_more_energy(by)
-	await Game.get_scene_tree().create_timer(
-		_config.damage_visualizer_config.damage_taken_flash_duration
-	).timeout
+	
+	_enemy_death_delay_timer = Timer.new()
+	_enemy_death_delay_timer.wait_time = _config.damage_visualizer_config.damage_taken_flash_duration
+	_enemy.add_child(_enemy_death_delay_timer)
+	_enemy_death_delay_timer.start()
+	_enemy_death_delay_timer.timeout.connect(_on_enemy_death_completed)
+	
+func _on_enemy_death_completed() -> void:
 	_damage_visualizer._disconnect_effects_with_velocity(
 		_enemy.velocity
 	)

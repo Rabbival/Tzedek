@@ -10,15 +10,16 @@
 [ext_resource type="Script" uid="uid://bgp5bdktr07sj" path="res://game/player/particle_emitter/player_particle_emitter.gd" id="6_epvkq"]
 [ext_resource type="Resource" uid="uid://iv1wrmwbbynj" path="res://game/player/movement/stretching/player_stretch_config.tres" id="6_j0mij"]
 [ext_resource type="Resource" uid="uid://cmndl26mhsjeg" path="res://game/player/damage/shield/player_shield_config.tres" id="7_3ep63"]
+[ext_resource type="Resource" uid="uid://c4yx4qx0vdjb6" path="res://game/player/blast/player_blast_config.tres" id="8_eeltd"]
 [ext_resource type="Script" uid="uid://cc51c1io60jr3" path="res://game/player/movement/pull_to_center/player_pull_particles_effect.gd" id="10_gh012"]
 [ext_resource type="Material" uid="uid://c1wiej71qa3uk" path="res://assets/materials/player/player_force_field_material.tres" id="11_3ep63"]
 [ext_resource type="Script" uid="uid://ygrcw22vpxli" path="res://target_tracking/trackable.gd" id="11_gb4gm"]
-[ext_resource type="Shader" uid="uid://caf7r3jaws4a0" path="res://assets/shaders/player_shield_shader.gdshader" id="13_3ep63"]
+[ext_resource type="Shader" uid="uid://caf7r3jaws4a0" path="res://assets/shaders/player/player_shield_shader.gdshader" id="13_3ep63"]
 [ext_resource type="Script" uid="uid://boplb4ay8yo66" path="res://game/player/damage/shield/player_shield.gd" id="13_n270p"]
-[ext_resource type="Shader" uid="uid://qtsyg446kfok" path="res://assets/shaders/energy_indicator_on_player.gdshader" id="15_rqcxa"]
+[ext_resource type="Shader" uid="uid://qtsyg446kfok" path="res://assets/shaders/player/energy_indicator_on_player.gdshader" id="15_rqcxa"]
 [ext_resource type="Script" uid="uid://dsofl4mprimf6" path="res://game/player/player_energy_indicator.gd" id="16_2mv0n"]
-[ext_resource type="Script" uid="uid://q8a5fky8rapq" path="res://game/player/player_blast_area.gd" id="18_usp30"]
-[ext_resource type="Shader" uid="uid://dpiwh07nxj02h" path="res://game/player/player_blast_visualizer.gdshader" id="19_0e4oy"]
+[ext_resource type="Script" uid="uid://q8a5fky8rapq" path="res://game/player/blast/player_blast_area.gd" id="18_usp30"]
+[ext_resource type="Shader" uid="uid://dpiwh07nxj02h" path="res://assets/shaders/player/player_blast_visualizer.gdshader" id="19_0e4oy"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
 points = PackedVector3Array(0, 2, -40, 1.2, -2.5, -40, 0, -3.5, -40, -1.2, -2.5, -40, 0, 2, 1, 1.2, -2.5, 1, 0, -3.5, 1, -1.2, -2.5, 1)
@@ -367,10 +368,10 @@ radius = 25.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_usp30"]
 render_priority = 0
 shader = ExtResource("19_0e4oy")
-shader_parameter/base_color = Color(0, 0.89411765, 0.8666667, 0.8666667)
-shader_parameter/pulse_frequency = 0.0
+shader_parameter/base_color = Color(0, 0.89411765, 0.8666667, 0.36862746)
+shader_parameter/pulse_frequency = 20.0
 shader_parameter/outer_radius = 1.0
-shader_parameter/inner_radius = 0.8
+shader_parameter/inner_radius = 0.800000038
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_g55rb"]
 material = SubResource("ShaderMaterial_usp30")
@@ -389,6 +390,7 @@ force_field_config = ExtResource("4_anr75")
 particle_emitter_config = ExtResource("5_5ghna")
 player_stretch_config = ExtResource("6_j0mij")
 player_shield_config = ExtResource("7_3ep63")
+blast_config = ExtResource("8_eeltd")
 force_field = NodePath("ForceField")
 particle_emitter = NodePath("ParticleEmitter")
 shield = NodePath("ShieldMesh")
@@ -515,11 +517,12 @@ visible = false
 mesh = SubResource("PlaneMesh_rqcxa")
 script = ExtResource("16_2mv0n")
 
-[node name="BlastArea" type="Area3D" parent="." unique_id=777422546]
+[node name="BlastArea" type="Area3D" parent="." unique_id=777422546 node_paths=PackedStringArray("mesh")]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
 top_level = true
 collision_mask = 4
 script = ExtResource("18_usp30")
+mesh = NodePath("Visualizer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BlastArea" unique_id=2074314983]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -20)

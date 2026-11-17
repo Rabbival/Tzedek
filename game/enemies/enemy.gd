@@ -60,7 +60,10 @@ func _on_trigger_area_entered(area: Area3D) -> void:
 	if area is PlayerForceField:
 		var player: Player = area.player
 		velocity += player.velocity
-		_damage_manager._damage_taker.take_damage(player.damage_causer())
+		take_damage(player.damage_causer())
+		
+func take_damage(from: DamageCauser) -> void:
+	_damage_manager._damage_taker.take_damage(from)
 
 func _on_velocity_application_request(velocity_to_apply: Vector3) -> void:
 	velocity += velocity_to_apply

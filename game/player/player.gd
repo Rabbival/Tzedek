@@ -8,6 +8,7 @@ class_name Player
 @export var particle_emitter_config: PlayerParticleEmitterConfig = null
 @export var player_stretch_config: PlayerStretchConfig = null
 @export var player_shield_config: PlayerShieldConfig = null
+@export var blast_config: PlayerBlastAreaConfig = null
 
 @export_group("nodes")
 @export var force_field: PlayerForceField = null
@@ -48,7 +49,10 @@ func _ready() -> void:
 		_signals,
 		player_shield_config
 	)
-	blast_area.configure(self)
+	blast_area.configure(
+		self,
+		blast_config
+	)
 	
 	Game.active_level_set.connect(_on_active_level_set)
 	
@@ -99,7 +103,6 @@ func _on_environment_set(environment: GameplayEnviorment) -> void:
 		_signals.player_took_damage.connect(black_and_white_requester)
 		
 func _on_energy_manager_set(energy: PlayerEnergyManager) -> void:
-	_movement._dash_manager._energy_manager = energy
 	energy_indicator.configure(self, energy)
 
 func _input(event: InputEvent) -> void:

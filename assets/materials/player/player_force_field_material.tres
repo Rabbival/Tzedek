@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://c1wiej71qa3uk"]
 
-[ext_resource type="Shader" uid="uid://dtgx0ukgfphv6" path="res://assets/shaders/player_force_field.gdshader" id="1_cov77"]
+[ext_resource type="Shader" uid="uid://dtgx0ukgfphv6" path="res://assets/shaders/player/player_force_field.gdshader" id="1_cov77"]
 
 [resource]
 render_priority = 0

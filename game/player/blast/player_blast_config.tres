@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PlayerBlastAreaConfig" format=3 uid="uid://c4yx4qx0vdjb6"]
+
+[ext_resource type="Script" uid="uid://cnxnxxw7yohtn" path="res://game/player/blast/player_blast_area_config.gd" id="1_4cw7a"]
+[ext_resource type="Script" uid="uid://virpbi5obo17" path="res://game/health/damage_causer_config.gd" id="1_jcg7k"]
+
+[sub_resource type="Resource" id="Resource_eeltd"]
+script = ExtResource("1_jcg7k")
+damage = 20
+causes_damage_to = Array[int]([2])
+metadata/_custom_type_script = "uid://virpbi5obo17"
+
+[resource]
+script = ExtResource("1_4cw7a")
+required_energy_for_full_attack = 40.0
+blast_damage_causer = SubResource("Resource_eeltd")
+metadata/_custom_type_script = "uid://cnxnxxw7yohtn"
