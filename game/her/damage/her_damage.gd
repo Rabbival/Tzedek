@@ -38,6 +38,7 @@ func _init(ship: HerShip, config: HerDamageConfig) -> void:
 	)
 
 	GlobalSignals.bullet_hit.connect(_on_bullet_hit)
+	GlobalSignals.an_enemy_died.connect(_on_enemy_death)
 	_damage_taker.took_damage.connect(_on_damage_taken)
 	_damage_taker.killed.connect(_on_her_ship_death)
 
@@ -48,6 +49,9 @@ func _on_bullet_hit(bullet: Bullet, hit: Node3D) -> void:
 		and hit == _ship
 	):
 		_damage_taker.take_damage(bullet.get_damage_causer())
+
+func _on_enemy_death(enemy: Enemy) -> void:
+	_damage_taker.heal(enemy.health_on_death())
 
 func _on_damage_taken(
 	_damage_taken: int, 

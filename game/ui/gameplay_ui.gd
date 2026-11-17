@@ -9,6 +9,7 @@ enum BarType{
 
 @export var bars: Dictionary[BarType, TextureProgressBar] = {}
 @export var health_bars_hurt_flash_color: Color = Color.TRANSPARENT
+@export var health_bars_healed_flash_color: Color = Color.TRANSPARENT
 @export var full_slide_duration: float = 8.0
 
 var _bar_tweeners: Dictionary[BarType, ProgressBarTweener] = {}
@@ -37,7 +38,10 @@ func _configure_player_health_bar(player: Player) -> void:
 			player,
 		)
 		player.signals().player_took_damage.connect(
-			_update_health_bar.bind(health_bar_tweener)
+			_on_damage_taker_damaged.bind(health_bar_tweener)
+		)
+		player.signals().player_healed.connect(
+			_on_damage_taker_healed.bind(health_bar_tweener)
 		)
 		_bar_tweeners[BarType.PLAYER_HEALTH] = health_bar_tweener
 	
@@ -65,11 +69,14 @@ func _configure_her(her_ship: HerShip) -> void:
 			her_ship,
 		)
 		her_ship.signals().took_damage.connect(
-			_update_health_bar.bind(health_bar_tweener)
+			_on_damage_taker_damaged.bind(health_bar_tweener)
+		)
+		her_ship.signals().healed.connect(
+			_on_damage_taker_healed.bind(health_bar_tweener)
 		)
 		_bar_tweeners[BarType.PLAYER_HEALTH] = health_bar_tweener
 		
-func _update_health_bar(
+func _on_damage_taker_damaged(
 	damage_taken: int, 
 	_from: DamageCauser, 
 	to: DamageTaker,
@@ -83,6 +90,22 @@ func _update_health_bar(
 	)
 	health_bar_tweener.flash_bar_color_then_revert(
 		health_bars_hurt_flash_color,
+		tween_duration
+	) 
+	
+func _on_damage_taker_healed(
+	healed: int,
+	damage_taker: DamageTaker,
+	health_bar_tweener: ProgressBarTweener
+) -> void:
+	var heal_ratio := float(healed) / float(damage_taker.get_max_health())
+	var tween_duration := heal_ratio * full_slide_duration
+	health_bar_tweener.tween_bar_value(
+		damage_taker.get_current_health(),
+		tween_duration
+	)
+	health_bar_tweener.flash_bar_color_then_revert(
+		health_bars_healed_flash_color,
 		tween_duration
 	) 
 		

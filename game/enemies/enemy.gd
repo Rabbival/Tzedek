@@ -70,3 +70,9 @@ func _on_velocity_application_request(velocity_to_apply: Vector3) -> void:
 
 func state_is(state: EnemyStateManager.EnemyState) -> bool:
 	return _state_manager._current_state == state
+
+func energy_on_death() -> float:
+	return _enemy_type.energy_on_death()
+
+func health_on_death() -> int:
+	return _enemy_type.health_on_death()

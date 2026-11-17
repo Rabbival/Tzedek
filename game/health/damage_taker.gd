@@ -5,6 +5,10 @@ signal took_damage(
 	from: DamageCauser, 
 	to: DamageTaker,
 )
+signal healed(
+	by: int,
+	damage_taker: DamageTaker
+)
 signal killed(killed_by: DamageCauser)
 signal toggled_active(active: bool)
 
@@ -57,6 +61,16 @@ func take_damage(
 
 func _damagable_by(from: DamageCauser) -> bool:
 	return _damage_layers && from._causes_damage_to != 0
+	
+func heal(health: int) -> int:
+	if _current_health >= _max_health:
+		return 0
+	else:
+		var previous_health := _current_health
+		_current_health = mini(_current_health + health, _max_health)
+		var health_healed := _current_health - previous_health
+		healed.emit(health_healed, self)
+		return health_healed
 
 func dead() -> bool:
 	return _current_health <= 0

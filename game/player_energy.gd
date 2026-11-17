@@ -14,15 +14,19 @@ var _current_energy: float = 0
 func _ready() -> void:
 	_current_energy = max_energy
 	Game.active_level_set.connect(_on_active_level_set)
+	GlobalSignals.an_enemy_died.connect(_on_enemy_death)
 
 func _on_active_level_set(level: Level) -> void:
 	if level:
 		level.set_player_energy(self)
 		
-func _process(delta: float) -> void:
-	add_energy(delta * fill_per_second)
+func _on_enemy_death(enemy: Enemy) -> void:
+	_add_energy(enemy.energy_on_death())
 		
-func add_energy(requested_energy: float) -> float:
+func _process(delta: float) -> void:
+	_add_energy(delta * fill_per_second)
+		
+func _add_energy(requested_energy: float) -> float:
 	var previous_energy := _current_energy
 	var unclamped := previous_energy + requested_energy
 	_current_energy = clampf(unclamped, 0.0, max_energy)

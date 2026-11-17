@@ -16,3 +16,11 @@ func energy_on_death() -> float:
 		_: 
 			push_error("unimpl enemy type energy_on_death")
 			return 0.0
+
+func health_on_death() -> int:
+	match _type:
+		Type.TEST:
+			return 5
+		_: 
+			push_error("unimpl enemy type energy_on_death")
+			return 0

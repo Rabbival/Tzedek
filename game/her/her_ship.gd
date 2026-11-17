@@ -21,6 +21,7 @@ func _ready() -> void:
 		damage_config
 	)
 	_signals.took_damage = _damage._damage_taker.took_damage
+	_signals.healed = _damage._damage_taker.healed
 	_damage._grace_period_maker.grace_period_toggled.connect(_on_grace_period_toggle)
 	
 	particle_emitter.configure(

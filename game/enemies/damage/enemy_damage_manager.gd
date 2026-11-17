@@ -57,10 +57,9 @@ func _on_enemy_death_completed() -> void:
 	_enemy.queue_free()
 
 func _give_player_more_energy(killer: DamageCauser) -> void:
-	var energy := _enemy._enemy_type.energy_on_death()
-	Game.get_level().get_player_energy().add_energy(energy)
 	var debris_instance := _damage_visualizer.create_death_energy_instance()
 	debris_instance.emitting = true
 	debris_instance.finished.connect(func(): debris_instance.queue_free())
 	killer.get_owner().add_child(debris_instance)
+	GlobalSignals.an_enemy_died.emit(_enemy)
 	

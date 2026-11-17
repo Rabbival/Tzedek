@@ -77,6 +77,7 @@ func _spawn_damage_and_connect_signals() -> void:
 	
 	var taker := _damage._damage_taker
 	_signals.player_took_damage = taker.took_damage
+	_signals.player_healed = taker.healed
 	_signals.player_killed = taker.killed
 	_signals.toggled_damage_taker_active = taker.toggled_active
 	_signals.player_grace_period_toggled = _damage._grace_period_maker.grace_period_toggled

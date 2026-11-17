@@ -109,6 +109,7 @@ bars = {
 1: NodePath("AllScreenBox/HealthBarsContainer/PlayerHealthBarParent/PlayerHealthContainer/PlayerHealthBar"),
 2: NodePath("AllScreenBox/SecondColumn/EnergyContainer/PlayerEnergyContainer/PlayerEnergyBar")
 }
+health_bars_healed_flash_color = Color(0, 0.95886177, 0.57278275, 1)
 full_slide_duration = 10.0
 
 [node name="player_energy_amanger" type="Node" parent="." unique_id=692739198]

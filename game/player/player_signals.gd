@@ -6,6 +6,7 @@ var player_done_dashing: Signal = Signal()
 var center_pull_applied: Signal = Signal()
 
 var player_took_damage: Signal = Signal()
+var player_healed: Signal = Signal()
 var toggled_damage_taker_active: Signal = Signal()
 var player_killed: Signal = Signal()
 var player_grace_period_toggled: Signal = Signal()

@@ -42,6 +42,7 @@ func _init(player: Player, config: PlayerDamageConfig) -> void:
 	)
 
 	GlobalSignals.bullet_hit.connect(_on_bullet_hit)
+	GlobalSignals.an_enemy_died.connect(_on_enemy_death)
 	player.signals().player_dashing.connect(_on_player_dash)
 	player.signals().charge_fraction_updated.connect(_on_charge_fraction_update)
 	_damage_taker.took_damage.connect(_on_player_took_damage)
@@ -54,6 +55,9 @@ func _on_bullet_hit(bullet: Bullet, hit: Node3D) -> void:
 		and hit == _player
 	):
 		_damage_taker.take_damage(bullet.get_damage_causer())
+		
+func _on_enemy_death(enemy: Enemy) -> void:
+	_damage_taker.heal(enemy.health_on_death())
 
 func _on_player_dash(fraction: float) -> void:
 	_damage_causer._damage = int(float(_config.max_damage) * fraction)
