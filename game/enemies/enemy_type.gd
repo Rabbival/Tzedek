@@ -22,5 +22,5 @@ func health_on_death() -> int:
 		Type.TEST:
 			return 5
 		_: 
-			push_error("unimpl enemy type energy_on_death")
+			push_error("unimpl enemy type health_on_death")
 			return 0
