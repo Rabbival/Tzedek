@@ -59,6 +59,10 @@ func _apply_damage_in_area(full_blast_percentage: float) -> void:
 	for body in overlapping_bodies:
 		if body is Enemy:
 			body.take_damage(_damage_causer)
+	var overlapping_areas := get_overlapping_areas()
+	for area in overlapping_areas:
+		if area is Bullet:
+			area.dissolve()
 	
 func _visualize_blast(full_blast_percentage: float) -> void:
 	var min_min_radius := MAX_VISUALIZER_INNER_RADIUS * (1.0 - full_blast_percentage)

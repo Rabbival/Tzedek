@@ -28,13 +28,13 @@ func _physics_process(time_delta: float) -> void:
 	position += step_delta_size * transform.basis.y 
 	_distance_covered += step_delta_size
 	if monitoring and _distance_covered > max_distance_coverage:
-		_dissolve_self()
+		dissolve()
 
 func _on_body_entered(body: Node3D) -> void:
 	GlobalSignals.bullet_hit.emit(self, body)
-	_dissolve_self.call_deferred()
+	dissolve.call_deferred()
 	
-func _dissolve_self() -> void:
+func dissolve() -> void:
 	monitoring = false
 	monitorable = false
 
