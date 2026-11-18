@@ -53,3 +53,6 @@ func _set_alpha(value: float) -> void:
 
 func get_damage_causer() -> DamageCauser:
 	return _damage_causer
+
+func directed_velocity() -> Vector3:
+	return speed * transform.basis.y 

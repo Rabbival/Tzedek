@@ -1,5 +1,7 @@
 class_name HerShipDamage
 
+const SPEED_FROM_BULLET_HIT_MULTIPLIER: float = 10.0
+
 var _ship: HerShip = null
 var _config: HerDamageConfig = HerDamageConfig.new()
 
@@ -49,6 +51,7 @@ func _on_bullet_hit(bullet: Bullet, hit: Node3D) -> void:
 		and hit == _ship
 	):
 		_damage_taker.take_damage(bullet.get_damage_causer())
+		_ship.velocity += bullet.directed_velocity() * SPEED_FROM_BULLET_HIT_MULTIPLIER
 
 func _on_enemy_death(enemy: Enemy) -> void:
 	_damage_taker.heal(enemy.health_on_death())

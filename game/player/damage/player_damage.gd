@@ -1,5 +1,7 @@
 class_name PlayerDamage
 
+const SPEED_FROM_BULLET_HIT_MULTIPLIER: float = 40.0
+
 var _player: Player = null
 var _config: PlayerDamageConfig = PlayerDamageConfig.new()
 
@@ -55,6 +57,7 @@ func _on_bullet_hit(bullet: Bullet, hit: Node3D) -> void:
 		and hit == _player
 	):
 		_damage_taker.take_damage(bullet.get_damage_causer())
+		_player.velocity += bullet.directed_velocity() * SPEED_FROM_BULLET_HIT_MULTIPLIER
 		
 func _on_enemy_death(enemy: Enemy) -> void:
 	_damage_taker.heal(enemy.health_on_death())
