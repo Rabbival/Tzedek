@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_amhoc")
 glow_intensity = 1.0
-glow_strength = 0.6
+glow_strength = 1.5
 glow_bloom = 0.3
-adjustment_brightness = 0.95
+adjustment_brightness = 0.9
 adjustment_contrast = 1.2
 metadata/_custom_type_script = "uid://cctptn38ldtip"

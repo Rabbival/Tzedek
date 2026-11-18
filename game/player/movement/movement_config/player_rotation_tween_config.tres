@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_oaeiy")
-time_to_rotate_pi = 0.02
+time_to_rotate_pi = 0.08
 metadata/_custom_type_script = "uid://bia7dkq85ade1"
