@@ -109,7 +109,7 @@ func _toggle_dash_charge(is_charging: bool) -> void:
 	toggled_charging_dash.emit(is_charging)
 
 func _request_time_scaling_on_charge() -> void:
-	var in_mid_movement := _has_dash_velocity()
+	var in_mid_movement := has_dash_velocity()
 	var target_scale := (
 		_config.time_scale_on_charge_mid_movement if in_mid_movement
 		else _config.time_scale_on_charge
@@ -131,5 +131,5 @@ func _on_active_level_set(level: Level) -> void:
 				_energy_manager = energy
 		)
 		
-func _has_dash_velocity() -> bool:
+func has_dash_velocity() -> bool:
 	return _active_velocity_applier_count != 0

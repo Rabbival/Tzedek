@@ -94,14 +94,20 @@ func _on_active_level_set(level: Level) -> void:
 func _on_environment_set(environment: GameplayEnviorment) -> void:
 	if environment:
 		var flash_on_hit_duration := _damage._config.flasher_config.flash_duration
-		var black_and_white_requester := func(
+		var request_environment_flash := func(
 			_damage_taken: int,
 			_damage_causer: DamageCauser,
 			_damage_taker: DamageTaker
 		):
-			environment.flash_black_and_white.emit(flash_on_hit_duration)
+			environment.flash_black_and_white(flash_on_hit_duration)
+		var toggle_environment_bloom := func(charging: bool):
+			if charging and _movement._dash_manager.has_dash_velocity():
+				environment.toggle_player_focus(true)
+			else:
+				environment.toggle_player_focus(false)
 			
-		_signals.player_took_damage.connect(black_and_white_requester)
+		_signals.player_took_damage.connect(request_environment_flash)
+		_movement._dash_manager.toggled_charging_dash.connect(toggle_environment_bloom)
 		
 func _on_energy_manager_set(energy: PlayerEnergyManager) -> void:
 	energy_indicator.configure(self, energy)

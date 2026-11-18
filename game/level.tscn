@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://f1ythki50b7o" path="res://game/level.gd" id="1_hjv22"]
 [ext_resource type="PackedScene" uid="uid://diw812o5i3phe" path="res://game/gamplay_camera_and_player.tscn" id="2_8vjk3"]
-[ext_resource type="Script" uid="uid://b4dpwb863tc3b" path="res://game/gameplay_enviroment.gd" id="3_nspj4"]
+[ext_resource type="Script" uid="uid://b4dpwb863tc3b" path="res://game/environment/gameplay_enviroment.gd" id="3_nspj4"]
+[ext_resource type="Resource" uid="uid://dpwbqr6gnnv2j" path="res://game/environment/player_focus_gameplay_env.tres" id="4_5c5qw"]
 [ext_resource type="Script" uid="uid://b8q40804ju1uw" path="res://game/moon.gd" id="5_ogdhh"]
 [ext_resource type="PackedScene" uid="uid://b7c1vhkwoq3dm" path="res://game/ui/gameplay_ui.tscn" id="7_3gsf4"]
 [ext_resource type="PackedScene" uid="uid://d2pwrkkt6c5l" path="res://game/her/her_ship.tscn" id="7_mgnlv"]
@@ -16,8 +17,7 @@
 [sub_resource type="Environment" id="Environment_g55rb"]
 glow_enabled = true
 glow_normalized = true
-glow_intensity = 0.5
-glow_bloom = 0.2
+glow_bloom = 0.1
 adjustment_enabled = true
 
 [sub_resource type="SphereMesh" id="SphereMesh_ogdhh"]
@@ -73,6 +73,7 @@ sky_mode = 1
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=935399213]
 environment = SubResource("Environment_g55rb")
 script = ExtResource("3_nspj4")
+player_focus_preset = ExtResource("4_5c5qw")
 
 [node name="Moon" type="MeshInstance3D" parent="Environment" unique_id=1872379458]
 transform = Transform3D(16.501871, 7.189456, 0, -7.189456, 16.501871, 0, 0, 0, 18, 0, -66.4238, -400)

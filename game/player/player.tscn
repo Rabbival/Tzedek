@@ -520,6 +520,7 @@ script = ExtResource("16_2mv0n")
 [node name="BlastArea" type="Area3D" parent="." unique_id=777422546 node_paths=PackedStringArray("mesh")]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
 top_level = true
+visible = false
 collision_mask = 4
 script = ExtResource("18_usp30")
 mesh = NodePath("Visualizer")

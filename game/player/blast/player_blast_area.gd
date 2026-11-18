@@ -17,6 +17,8 @@ var _damage_causer: DamageCauser = null
 var _ongoing_blast_visualizer: Tween = null
 	
 func _ready() -> void:
+	visible = true
+	
 	var material = mesh.mesh.surface_get_material(0)
 	if material is ShaderMaterial:
 		_material = material
