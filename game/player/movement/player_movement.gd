@@ -5,6 +5,7 @@ var _config: PlayerMovementConfig = null
 var _dash_manager: PlayerDashManager = null
 var _center_pull_manager: PlayerPullToCenterManager = null
 var _mouse_follow_manager: PlayerMouseFollowManager = null
+var _velocity_damper: VelocityDamper = null
 
 func _init(
 	player: Player, 
@@ -17,8 +18,10 @@ func _init(
 	_center_pull_manager = PlayerPullToCenterManager.new(player, config.pull_to_center_config)
 	_mouse_follow_manager = PlayerMouseFollowManager.new(player, config.rotation_tween_maker_config)
 	
-	var velocity_damper := VelocityDamper.new(_player, config.velocity_damp_factor)
-	_player.add_child(velocity_damper)
+	_velocity_damper = VelocityDamper.new(_player, config.velocity_damp_factor)
+	_player.add_child(_velocity_damper)
+	
+	_dash_manager.toggled_charging_dash.connect(_on_charge_toggle)
 	
 func handle_process(delta: float) -> void:
 	_dash_manager.handle_process(delta)
@@ -32,3 +35,9 @@ func handle_physics_process(delta: float) -> void:
 
 func handle_input(event: InputEvent) -> void:
 	_dash_manager.handle_input(event)
+
+func _on_charge_toggle(charging: bool) -> void:
+	var damp_factor := _config.velocity_damp_factor
+	if charging:
+		damp_factor *= 0.8
+	_velocity_damper.set_damping(damp_factor)

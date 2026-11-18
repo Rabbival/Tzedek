@@ -5,6 +5,7 @@ var _player: Player = null
 signal charge_fraction_updated(fraction: float)
 signal player_dashing(charge_fraction: float)
 signal player_done_dashing
+signal toggled_charging_dash(charging: bool)
 
 var _config: PlayerDashConfig = PlayerDashConfig.new()
 
@@ -40,7 +41,7 @@ func _handle_dash_charging(delta: float) -> void:
 		_config.time_to_full_charge
 	)
 	var new_fraction := _dash_charge_time / _config.time_to_full_charge
-	charge_fraction_updated.emit(new_fraction)
+	charge_fraction_updated.emit(sqrt(new_fraction))
 	
 func handle_physics_process(_delta: float) -> void:
 	if _pulse_next_physics_process: 
@@ -95,19 +96,29 @@ func handle_input(event: InputEvent) -> void:
 		push_error("Player tried to toggle dash but no energy manager was set")
 		return
 	if event.is_action_pressed("DASH") and _energy_manager.available():
-		toggle_dash_charge(true)
+		_toggle_dash_charge(true)
 	elif event.is_action_released("DASH"):
-		toggle_dash_charge(false)
+		_toggle_dash_charge(false)
 	
-func toggle_dash_charge(is_charging: bool) -> void:
+func _toggle_dash_charge(is_charging: bool) -> void:
 	_charging_dash = is_charging
 	if is_charging:
-		TimeScaleManager.time_scale_request.emit(
-			_config.time_scale_on_charge,
-			_config.time_scaling_on_charge_duration
-		)
+		_request_time_scaling_on_charge()
 	else:
 		_pulse_next_physics_process = true
+	toggled_charging_dash.emit(is_charging)
+
+func _request_time_scaling_on_charge() -> void:
+	var target_scale := _config.time_scale_on_charge
+	var change_duration := _config.time_scaling_on_charge_duration
+	if _has_dash_velocity():
+		target_scale *= 0.4
+		change_duration *= 0.5
+		
+	TimeScaleManager.time_scale_request.emit(
+		target_scale,
+		change_duration
+	)
 		
 func _on_active_level_set(level: Level) -> void:
 	if level:
@@ -116,3 +127,5 @@ func _on_active_level_set(level: Level) -> void:
 				_energy_manager = energy
 		)
 		
+func _has_dash_velocity() -> bool:
+	return _active_velocity_applier_count != 0

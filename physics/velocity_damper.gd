@@ -39,3 +39,6 @@ func _changed_direction(previous_velocity: Vector3, updated_velocity: Vector3) -
 	var angle := previous_velocity.angle_to(updated_velocity)
 	var angle_size = absf(angle)
 	return angle_size > PI / 2
+
+func set_damping(damping: float) -> void:
+	_damping = damping

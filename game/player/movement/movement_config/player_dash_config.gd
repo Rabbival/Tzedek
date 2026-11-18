@@ -1,26 +1,26 @@
 extends Resource
 class_name PlayerDashConfig
 
-@export var time_to_full_charge: float = 0.7
-@export var full_dash_velocity: float = 160.0
+@export var time_to_full_charge: float = 1.0
+@export var full_dash_velocity: float = 180.0
 @export var dash_duration: float = 0.3
 @export var time_scale_on_charge: float = 0.32
-@export var time_scaling_on_charge_duration: float = 0.4
-@export var time_scaling_on_dash_duration: float = 0.2
+@export var time_scaling_on_charge_duration: float = 0.2
+@export var time_scaling_on_dash_duration: float = 0.1
 @export var dash_start_push_back_multiplier: float = 4.0
 @export var dash_slope_power: float = 3.0
-@export var energy_required_per_charge_second: float = 24.0
+@export var energy_required_per_charge_second: float = 30.0
 
 func _init(
-	provided_time_to_full_charge: float = 0.7,
-	provided_full_dash_velocity: float = 160.0,
+	provided_time_to_full_charge: float = 1.0,
+	provided_full_dash_velocity: float = 180.0,
 	provided_dash_duration: float = 0.3,
 	provided_time_scale_on_charge: float = 0.32,
-	provided_time_scaling_on_charge_duration: float = 0.4,
-	provided_time_scaling_on_dash_duration: float = 0.2,
+	provided_time_scaling_on_charge_duration: float = 0.2,
+	provided_time_scaling_on_dash_duration: float = 0.1,
 	provided_dash_start_push_back_multiplier: float = 4.0,
 	provided_dash_slope_power: float = 3.0,
-	provided_energy_required_per_charge_second: float = 24.0
+	provided_energy_required_per_charge_second: float = 30.0
 ) -> void:
 	time_to_full_charge = provided_time_to_full_charge
 	full_dash_velocity = provided_full_dash_velocity
