@@ -36,7 +36,7 @@ func _pop_next_batch() -> void:
 		_batch_spawn_delayer.wait_time = _next_batch.delay_until_next_one
 		_batch_spawn_delayer.timeout.connect(_pop_next_batch)
 		_enemy_manager.add_child(_batch_spawn_delayer)
-		_batch_spawn_delayer.autostart = true
+		_batch_spawn_delayer.start()
 
 func spawn_enemy_batch(batch: EnemySpawnBatch) -> void:
 	_reset_choice_angles()

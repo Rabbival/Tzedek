@@ -17,6 +17,11 @@ func in_range(number: float) -> bool:
 func lerp(factor: float) -> float:
 	return range_min + (range_max-range_min) * factor
 	
+func progress(value: float) -> float:
+	var clamped := self.clamp(value)
+	var from_min := clamped - range_min
+	return from_min / range_max-range_min
+	
 func clamp(value: float) -> float:
 	return clampf(value, range_min, range_max)
 

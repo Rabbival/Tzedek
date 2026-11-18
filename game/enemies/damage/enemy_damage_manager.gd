@@ -47,7 +47,7 @@ func _on_death(by: DamageCauser) -> void:
 	_enemy_death_delay_timer = Timer.new()
 	_enemy_death_delay_timer.wait_time = _config.damage_visualizer_config.damage_taken_flash_duration
 	_enemy.add_child(_enemy_death_delay_timer)
-	_enemy_death_delay_timer.autostart = true
+	_enemy_death_delay_timer.start()
 	_enemy_death_delay_timer.timeout.connect(_on_enemy_death_completed)
 	
 func _on_enemy_death_completed() -> void:
