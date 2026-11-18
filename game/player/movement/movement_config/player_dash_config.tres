@@ -4,8 +4,5 @@
 
 [resource]
 script = ExtResource("1_psbwq")
-time_to_full_charge = 1.0
-time_scaling_on_charge_duration = 0.2
-time_scaling_on_dash_duration = 0.1
-energy_required_per_charge_second = 30.0
+energy_required_per_charge_second = 40.0
 metadata/_custom_type_script = "uid://7wkt8j8lohwd"

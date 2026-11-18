@@ -11,7 +11,7 @@ class_name PlayerDashConfig
 @export var time_scaling_on_dash_duration: float = 0.2
 @export var dash_start_push_back_multiplier: float = 4.0
 @export var dash_slope_power: float = 3.0
-@export var energy_required_per_charge_second: float = 30.0
+@export var energy_required_per_charge_second: float = 40.0
 
 func _init(
 	provided_time_to_full_charge: float = 1.0,
@@ -24,7 +24,7 @@ func _init(
 	provided_time_scaling_on_dash_duration: float = 0.2,
 	provided_dash_start_push_back_multiplier: float = 4.0,
 	provided_dash_slope_power: float = 3.0,
-	provided_energy_required_per_charge_second: float = 30.0
+	provided_energy_required_per_charge_second: float = 40.0
 ) -> void:
 	time_to_full_charge = provided_time_to_full_charge
 	full_dash_velocity = provided_full_dash_velocity
