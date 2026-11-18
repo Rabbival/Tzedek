@@ -31,7 +31,7 @@ func _init(target_tracker: TargetTracker, spawn_duration: float) -> void:
 	)
 	finish_acting_if_no_target.connect(_on_done_acting)
 	
-	_spawn_state_reverter(spawn_duration)
+	_target_tracker.tree_entered.connect(func(): _spawn_state_reverter(spawn_duration))
 	
 func set_state_for_a_time(
 	new_state: EnemyState,

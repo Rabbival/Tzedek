@@ -50,17 +50,17 @@ func _spawn_enemy_of_type(type: EnemyType.Type) -> void:
 	var enemy = enemy_scene.instantiate()
 	_enemies_instantiated += 1
 	if enemy is Enemy:
-		_configure_new_enemy(enemy, type)
+		enemy.configure(type)
+		enemy.name = "Enemy" + str(_enemies_instantiated)
 		_enemy_manager.add_new_enemy(enemy)
+		_randomize_position_and_speed(enemy)
 		
-func _configure_new_enemy(enemy: Enemy, type: EnemyType.Type) -> void:
-	enemy.configure(type)
+func _randomize_position_and_speed(enemy: Enemy) -> void:
 	enemy.position = _randomize_new_enemy_position()
-	enemy.name = "Enemy" + str(_enemies_instantiated)
 	var speed_size := _config.intial_speed_range.random(_rng)
 	enemy.velocity = speed_size * (
-			_her_ship.position - enemy.position
-		)
+		_her_ship.position - enemy.position
+	)
 
 func _randomize_new_enemy_position() -> Vector3:
 	var angle_index := _choose_random_angle_and_remove()
