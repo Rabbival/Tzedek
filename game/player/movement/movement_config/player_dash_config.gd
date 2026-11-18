@@ -2,9 +2,9 @@ extends Resource
 class_name PlayerDashConfig
 
 @export var time_to_full_charge: float = 0.7
-@export var full_dash_velocity: float = 150.0
-@export var dash_duration: float = 0.28
-@export var time_scale_on_charge: float = 0.38
+@export var full_dash_velocity: float = 160.0
+@export var dash_duration: float = 0.3
+@export var time_scale_on_charge: float = 0.32
 @export var time_scaling_on_charge_duration: float = 0.4
 @export var time_scaling_on_dash_duration: float = 0.2
 @export var dash_start_push_back_multiplier: float = 4.0
@@ -13,9 +13,9 @@ class_name PlayerDashConfig
 
 func _init(
 	provided_time_to_full_charge: float = 0.7,
-	provided_full_dash_velocity: float = 150.0,
-	provided_dash_duration: float = 0.28,
-	provided_time_scale_on_charge: float = 0.4,
+	provided_full_dash_velocity: float = 160.0,
+	provided_dash_duration: float = 0.3,
+	provided_time_scale_on_charge: float = 0.32,
 	provided_time_scaling_on_charge_duration: float = 0.4,
 	provided_time_scaling_on_dash_duration: float = 0.2,
 	provided_dash_start_push_back_multiplier: float = 4.0,
