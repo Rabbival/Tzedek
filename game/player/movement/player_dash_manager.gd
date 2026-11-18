@@ -109,11 +109,15 @@ func _toggle_dash_charge(is_charging: bool) -> void:
 	toggled_charging_dash.emit(is_charging)
 
 func _request_time_scaling_on_charge() -> void:
-	var target_scale := _config.time_scale_on_charge
-	var change_duration := _config.time_scaling_on_charge_duration
-	if _has_dash_velocity():
-		target_scale *= 0.4
-		change_duration *= 0.5
+	var in_mid_movement := _has_dash_velocity()
+	var target_scale := (
+		_config.time_scale_on_charge_mid_movement if in_mid_movement
+		else _config.time_scale_on_charge
+	)
+	var change_duration := (
+		_config.time_scaling_on_charge_duration_mid_movement if in_mid_movement
+		else _config.time_scaling_on_charge_duration
+	)
 		
 	TimeScaleManager.time_scale_request.emit(
 		target_scale,

@@ -37,7 +37,8 @@ func handle_input(event: InputEvent) -> void:
 	_dash_manager.handle_input(event)
 
 func _on_charge_toggle(charging: bool) -> void:
-	var damp_factor := _config.velocity_damp_factor
-	if charging:
-		damp_factor *= 0.8
+	var damp_factor := (
+		_config.velocity_damp_factor_when_charging if charging 
+		else _config.velocity_damp_factor
+	)
 	_velocity_damper.set_damping(damp_factor)

@@ -60,7 +60,7 @@ func _on_enemy_death(enemy: Enemy) -> void:
 	_damage_taker.heal(enemy.health_on_death())
 
 func _on_player_dash(fraction: float) -> void:
-	_damage_causer._damage = int(float(_config.max_damage) * fraction)
+	_damage_causer._damage = int(float(_config.max_damage) * sqrt(fraction))
 	_damage_taker.set_active(false)
 
 func _on_charge_fraction_update(fraction: float) -> void:
