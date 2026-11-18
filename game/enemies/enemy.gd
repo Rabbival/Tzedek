@@ -17,10 +17,13 @@ var _state_manager: EnemyStateManager = null
 var _shooting_manager: EnemyShootingManager = null
 var _movement: EnemyMovement = null
 var _enemy_type: EnemyType = null
+var _signals: EnemySignals = null
 
 func configure(
 	type: EnemyType.Type, 
 ) -> void:
+	_signals = EnemySignals.new()
+	
 	trigger_collider.area_entered.connect(_on_trigger_area_entered)
 	trigger_collider.velocity_application_request.connect(_on_velocity_application_request)
 
@@ -33,6 +36,7 @@ func configure(
 		damage_config,
 		mesh
 	)
+	_signals.took_damage = _damage_manager._damage_taker.took_damage
 	
 	_shooting_manager = EnemyShootingManager.new(
 		self,
@@ -76,3 +80,6 @@ func energy_on_death() -> float:
 
 func health_on_death() -> int:
 	return _enemy_type.health_on_death()
+
+func signals() -> EnemySignals:
+	return _signals

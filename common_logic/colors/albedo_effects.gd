@@ -26,7 +26,7 @@ func flash_color(
 	_mesh.add_child(flash_canceler)
 	flash_canceler.wait_time = flash_duration
 	flash_canceler.one_shot = true
-	flash_canceler.start()
+	flash_canceler.autostart = true
 	
 	if revert_once_done:
 		flash_canceler.timeout.connect(_revert_color_to_default)
@@ -50,7 +50,7 @@ func flash_continuously(
 	
 	var flasher := CounterLoopsTimer.new(loop_duration, loop_count)
 	_mesh.add_child(flasher)
-	flasher.start()
+	flasher.autostart = true
 	flasher.loop_finished.connect(set_color_by_flash)
 	flasher.finished.connect(_revert_color_to_default)
 	

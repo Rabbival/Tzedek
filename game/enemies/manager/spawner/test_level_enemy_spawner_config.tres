@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EnemySpawnerConfig" format=3 uid="uid://mjkaxt187wwb"]
+
+[ext_resource type="Script" uid="uid://hyfmehwuujqw" path="res://game/enemies/manager/spawner/enemy_spawn_batch.gd" id="1_fcbcb"]
+[ext_resource type="Script" uid="uid://b4v13fav3dnb7" path="res://game/enemies/manager/spawner/enemy_spawner_config.gd" id="2_5x74b"]
+[ext_resource type="Script" uid="uid://bmsqg7cx43jrv" path="res://common_logic/new_types/float_range.gd" id="2_2116w"]
+
+[sub_resource type="Resource" id="Resource_mgnlv"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
+0: 1
+})
+delay_until_next_one = 6.0
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_a4abk"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
+0: 4
+})
+delay_until_next_one = 40.0
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_5c5qw"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
+0: 10
+})
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_a2xg8"]
+script = ExtResource("2_2116w")
+range_min = 2.9
+range_max = 3.2
+metadata/_custom_type_script = "uid://bmsqg7cx43jrv"
+
+[resource]
+script = ExtResource("2_5x74b")
+intial_speed_range = SubResource("Resource_a2xg8")
+batches = Array[ExtResource("1_fcbcb")]([SubResource("Resource_mgnlv"), SubResource("Resource_a4abk"), SubResource("Resource_5c5qw")])
+metadata/_custom_type_script = "uid://b4v13fav3dnb7"

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyDamageTrackerConfig" format=3 uid="uid://cmlbx7b82x7cl"]
+
+[ext_resource type="Script" uid="uid://d4i8mq11sd0d7" path="res://game/enemies/manager/damage_tracker/enemy_damage_tracker_config.gd" id="1_qjnno"]
+[ext_resource type="Script" uid="uid://bmsqg7cx43jrv" path="res://common_logic/new_types/float_range.gd" id="1_sfhy0"]
+[ext_resource type="Script" uid="uid://bcwsaiqc3lrjt" path="res://game/camera/screen_shake_config.gd" id="2_ha3wv"]
+
+[sub_resource type="Resource" id="Resource_sfhy0"]
+script = ExtResource("1_sfhy0")
+range_min = 30.0
+range_max = 100.0
+metadata/_custom_type_script = "uid://bmsqg7cx43jrv"
+
+[sub_resource type="Resource" id="Resource_k53e2"]
+script = ExtResource("2_ha3wv")
+metadata/_custom_type_script = "uid://bcwsaiqc3lrjt"
+
+[resource]
+script = ExtResource("1_qjnno")
+max_shake = SubResource("Resource_k53e2")
+damage_taken_responded_with_screen_shake = SubResource("Resource_sfhy0")
+metadata/_custom_type_script = "uid://d4i8mq11sd0d7"

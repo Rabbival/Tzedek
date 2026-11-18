@@ -1,16 +1,7 @@
-extends Node3D
 class_name EnemySpawner
 
-const SPAWN_CIRCLE_DIVISIONS: int = 32
-
-
-@export var intial_speed_range: FloatRange = null
-@export var spawn_distace_from_circle: float = 400.0
-@export var batches: Array[EnemySpawnBatch] = []
-
-@export_group("debug")
-@export var single_batch_override: EnemySpawnBatch = null
-
+var _enemy_manager: EnemyManager = null
+var _config: EnemySpawnerConfig = null
 var _her_ship: HerShip = null
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -18,11 +9,18 @@ var _available_angle_indexes: Array[int] = []
 var _next_batch: EnemySpawnBatch = null
 var _batch_spawn_delayer: Timer = null
 var _enemies_instantiated: int = 0
-
-func _ready() -> void:
+	
+func _init(
+	enemy_manager: EnemyManager,
+	config: EnemySpawnerConfig
+) -> void:
+	_enemy_manager = enemy_manager
+	_config = config
+	
+	if _config.single_batch_override:
+		_config.batches = [_config.single_batch_override]
+		
 	Game.active_level_set.connect(_on_level_set)
-	if single_batch_override:
-		batches = [single_batch_override]
 	
 func _on_level_set(level: Level) -> void:
 	if level:
@@ -30,15 +28,15 @@ func _on_level_set(level: Level) -> void:
 		_pop_next_batch()
 
 func _pop_next_batch() -> void:
-	_next_batch = batches.pop_front()
+	_next_batch = _config.batches.pop_front()
 	if _next_batch:	
 		spawn_enemy_batch(_next_batch)
 		
 		_batch_spawn_delayer = Timer.new()
 		_batch_spawn_delayer.wait_time = _next_batch.delay_until_next_one
 		_batch_spawn_delayer.timeout.connect(_pop_next_batch)
-		self.add_child(_batch_spawn_delayer)
-		_batch_spawn_delayer.start()
+		_enemy_manager.add_child(_batch_spawn_delayer)
+		_batch_spawn_delayer.autostart = true
 
 func spawn_enemy_batch(batch: EnemySpawnBatch) -> void:
 	_reset_choice_angles()
@@ -53,23 +51,23 @@ func _spawn_enemy_of_type(type: EnemyType.Type) -> void:
 	_enemies_instantiated += 1
 	if enemy is Enemy:
 		_configure_new_enemy(enemy, type)
+		_enemy_manager.add_new_enemy(enemy)
 		
 func _configure_new_enemy(enemy: Enemy, type: EnemyType.Type) -> void:
-	self.add_child(enemy)
 	enemy.configure(type)
 	enemy.position = _randomize_new_enemy_position()
 	enemy.name = "Enemy" + str(_enemies_instantiated)
-	var speed_size := intial_speed_range.random(_rng)
+	var speed_size := _config.intial_speed_range.random(_rng)
 	enemy.velocity = speed_size * (
 			_her_ship.position - enemy.position
 		)
 
 func _randomize_new_enemy_position() -> Vector3:
 	var angle_index := _choose_random_angle_and_remove()
-	var angle := angle_index * (2 * PI) / SPAWN_CIRCLE_DIVISIONS 
+	var angle := angle_index * (2 * PI) / _config.spawn_circle_divisions 
 	var offset_vector := Vector3(
 		0.0, 
-		GlobalConsts.ARENA_RADIUS + spawn_distace_from_circle, 
+		GlobalConsts.ARENA_RADIUS + _config.spawn_distace_from_circle, 
 		0.0
 	)
 	var rotated_offset := offset_vector.rotated(Vector3.BACK, angle)
@@ -85,5 +83,5 @@ func _choose_random_angle_and_remove() -> int:
 
 func _reset_choice_angles() -> void:
 	_available_angle_indexes = []
-	for index in range(0, SPAWN_CIRCLE_DIVISIONS):
+	for index in range(0, _config.spawn_circle_divisions ):
 		_available_angle_indexes.push_back(index)
