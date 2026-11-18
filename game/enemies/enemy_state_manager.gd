@@ -48,9 +48,9 @@ func _spawn_state_reverter(duration: float) -> void:
 	
 	_ongoing_state_reverter = Timer.new()
 	_target_tracker.add_child(_ongoing_state_reverter)
+	_ongoing_state_reverter.start()
 	_ongoing_state_reverter.wait_time = duration
 	_ongoing_state_reverter.one_shot = true
-	_ongoing_state_reverter.start()
 	_ongoing_state_reverter.timeout.connect(_revert_state)
 	
 func _revert_state() -> void:

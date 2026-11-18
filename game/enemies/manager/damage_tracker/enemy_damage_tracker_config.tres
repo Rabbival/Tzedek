@@ -7,11 +7,13 @@
 [sub_resource type="Resource" id="Resource_sfhy0"]
 script = ExtResource("1_sfhy0")
 range_min = 30.0
-range_max = 100.0
+range_max = 80.0
 metadata/_custom_type_script = "uid://bmsqg7cx43jrv"
 
 [sub_resource type="Resource" id="Resource_k53e2"]
 script = ExtResource("2_ha3wv")
+amplitude = 120.0
+frequency = 20.0
 metadata/_custom_type_script = "uid://bcwsaiqc3lrjt"
 
 [resource]

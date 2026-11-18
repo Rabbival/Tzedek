@@ -33,11 +33,12 @@ func _on_enemy_took_damage(
 	_enemy_damage_taken_this_update += damage_taken
 
 func handle_physics_process(_delta: float) -> void:
-	var delta_from_threshold := (
-		_enemy_damage_taken_this_update - 
-		_config.damage_taken_responded_with_screen_shake.range_min
+	var progress_in_shake_values := _config.damage_taken_responded_with_screen_shake.progress(
+		_enemy_damage_taken_this_update
 	)
-	if delta_from_threshold > 0:
-		_camera.request_shake.emit()
+	if progress_in_shake_values > 0.0:
+		_camera.request_shake.emit(
+			_config.max_shake.reduced_by_factor(progress_in_shake_values)
+		)
 	_enemy_damage_taken_this_update = 0
 	

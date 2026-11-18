@@ -16,6 +16,8 @@ func _ready() -> void:
 		damage_tracker_config
 	)
 	
+func _physics_process(delta: float) -> void:
+	_damage_tracker.handle_physics_process(delta)
 	
 func add_new_enemy(enemy: Enemy) -> void:
 	add_child(enemy)

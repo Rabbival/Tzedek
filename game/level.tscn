@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://daclynsppwf0n" path="res://game/enemies/manager/enemy_manager.gd" id="9_a4abk"]
 [ext_resource type="ArrayMesh" uid="uid://lbui6w80ujfe" path="res://assets/meshes/moon.res" id="9_ogdhh"]
 [ext_resource type="Resource" uid="uid://mjkaxt187wwb" path="res://game/enemies/manager/spawner/test_level_enemy_spawner_config.tres" id="10_5c5qw"]
+[ext_resource type="Resource" uid="uid://cmlbx7b82x7cl" path="res://game/enemies/manager/damage_tracker/enemy_damage_tracker_config.tres" id="11_5c5qw"]
 
 [sub_resource type="Environment" id="Environment_g55rb"]
 glow_enabled = true
@@ -71,6 +72,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.181286, 0)
 [node name="EnemyManager" type="Node3D" parent="enemies" unique_id=611984858]
 script = ExtResource("9_a4abk")
 enemy_spawer_config = ExtResource("10_5c5qw")
+damage_tracker_config = ExtResource("11_5c5qw")
 
 [node name="GameplayUI" parent="." unique_id=1628496286 node_paths=PackedStringArray("bars") instance=ExtResource("7_3gsf4")]
 bars = {

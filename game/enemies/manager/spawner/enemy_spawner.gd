@@ -30,7 +30,7 @@ func _on_level_set(level: Level) -> void:
 func _pop_next_batch() -> void:
 	_next_batch = _config.batches.pop_front()
 	if _next_batch:	
-		spawn_enemy_batch(_next_batch)
+		_spawn_enemy_batch(_next_batch)
 		
 		_batch_spawn_delayer = Timer.new()
 		_batch_spawn_delayer.wait_time = _next_batch.delay_until_next_one
@@ -38,7 +38,7 @@ func _pop_next_batch() -> void:
 		_enemy_manager.add_child(_batch_spawn_delayer)
 		_batch_spawn_delayer.start()
 
-func spawn_enemy_batch(batch: EnemySpawnBatch) -> void:
+func _spawn_enemy_batch(batch: EnemySpawnBatch) -> void:
 	_reset_choice_angles()
 	for enemy_type in batch.enemies:
 		var enemy_count = batch.enemies[enemy_type]
