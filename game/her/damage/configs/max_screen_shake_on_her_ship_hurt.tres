@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_6w21l")
-amplitude = 180.0
+amplitude = 120.0
 frequency = 20.0
-duration = 5.0
+duration = 3.0
 metadata/_custom_type_script = "uid://bcwsaiqc3lrjt"

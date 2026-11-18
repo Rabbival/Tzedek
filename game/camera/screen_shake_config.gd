@@ -15,8 +15,9 @@ func _init(
 	duration = provided_duration
 
 func reduced_by_factor(factor: float) -> ScreenShakeConfig:
+	var factor_squared := pow(factor, 2)
 	return ScreenShakeConfig.new(
-		self.amplitude * factor,
-		self.frequency * factor,
-		self.duration * factor
+		self.amplitude * factor_squared,
+		self.frequency * factor_squared,
+		self.duration * factor_squared
 	)
