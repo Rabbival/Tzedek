@@ -54,7 +54,7 @@ func _on_blast_used(full_blast_percentage: float) -> void:
 	
 		
 func _play_sound(id: SoundId) -> AudioStreamPlayer3D:
-	var sound: AudioStreamOggVorbis = sound_by_id.get(id)
+	var sound: AudioStream = sound_by_id.get(id)
 	if sound:
 		var stream_player := AudioStreamPlayer3D.new()
 		self.add_child(stream_player)
