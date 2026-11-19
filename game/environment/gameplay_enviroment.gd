@@ -16,7 +16,7 @@ func _ready() -> void:
 	
 	Game.game_about_to_restart.connect(func():
 		_apply_preset(_default_preset)
-		_revert_color_to_default
+		_revert_color_to_default()
 	)
 	
 func _on_level_set(level: Level) -> void:
