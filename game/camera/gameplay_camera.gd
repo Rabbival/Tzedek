@@ -23,9 +23,17 @@ func _ready() -> void:
 	
 	phantom.noise = null
 	
+	Game.game_pause_toggled.connect(_on_pause_toggle)
 	player.signals().charge_fraction_updated.connect(_on_player_dash_charge)
 	player.signals().player_dashing.connect(_on_player_dashing)
 	request_shake.connect(_on_shake_request)
+
+func _on_pause_toggle(paused: bool) -> void:
+	if _ongoing_shake_reducer:
+		if paused:
+			_ongoing_shake_reducer.pause()
+		else:
+			_ongoing_shake_reducer.play()
 
 func _on_player_dash_charge(charge: float) -> void:
 	var normalized_charge := _relevant_charge_normalized(charge)
@@ -92,6 +100,7 @@ func _shake_then_calm(
 	phantom.noise = shake
 	
 	_ongoing_shake_reducer = create_tween()
+	_ongoing_shake_reducer.set_ignore_time_scale(true)
 	_ongoing_shake_reducer.set_ease(Tween.EASE_IN)
 	_ongoing_shake_reducer.tween_method(
 		_set_shake_amplitude,
