@@ -26,6 +26,7 @@
 [ext_resource type="AudioStream" uid="uid://bol22ehf64f2m" path="res://assets/sounds/sfx/player/tzedek_dash.ogg" id="24_brh81"]
 [ext_resource type="AudioStream" uid="uid://d0dlwf561n7am" path="res://assets/sounds/sfx/player/tzedek_player_hurt.ogg" id="25_ib3u0"]
 [ext_resource type="AudioStream" uid="uid://brkxtbhvajegn" path="res://assets/sounds/sfx/player/tzedek_player_blasting.ogg" id="26_bp242"]
+[ext_resource type="AudioStream" uid="uid://dlkwblv2sb1m2" path="res://assets/sounds/sfx/player/tzedek_player_shield_up.ogg" id="27_cgi3i"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
 points = PackedVector3Array(0, 2, -40, 1.2, -2.5, -40, 0, -3.5, -40, -1.2, -2.5, -40, 0, 2, 1, 1.2, -2.5, 1, 0, -3.5, 1, -1.2, -2.5, 1)
@@ -551,7 +552,8 @@ sound_by_id = Dictionary[int, AudioStream]({
 0: ExtResource("23_bp242"),
 1: ExtResource("24_brh81"),
 2: ExtResource("25_ib3u0"),
-3: ExtResource("26_bp242")
+3: ExtResource("26_bp242"),
+4: ExtResource("27_cgi3i")
 })
 
 [node name="Listener" type="AudioListener3D" parent="Sounds" unique_id=46015584]

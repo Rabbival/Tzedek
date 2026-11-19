@@ -5,19 +5,24 @@ enum SoundId{
 	DASH_CHARGE = 0,
 	DASH = 1,
 	TOOK_DAMAGE = 2,
-	BLAST = 3
+	BLAST = 3,
+	SHIELD_UP = 4
 }
 
-@export var sound_by_id: Dictionary[SoundId, AudioStream]
+@export var sound_by_id: Dictionary[SoundId, AudioStream] = {}
 
 var _config: PlayerSoundsConfig = null
-var _active_charge_sound_player: AudioStreamPlayer3D
+var _player: Player = null
+var _active_charge_sound_player: AudioStreamPlayer3D = null
+var _ongoing_shield_up_sound: AudioStreamPlayer3D = null
 var _fading_out_charge: bool = false
 		
 func configure(
+	player: Player,
 	signals: PlayerSignals,
 	config: PlayerSoundsConfig
 ) -> void:
+	_player = player
 	_config = config
 	
 	signals.toggled_charging_dash.connect(_on_dash_charge_toggle)
@@ -25,6 +30,7 @@ func configure(
 	signals.player_dashing.connect(_on_dash)
 	signals.player_took_damage.connect(_on_took_damage)
 	signals.blast_used.connect(_on_blast_used)
+	signals.toggled_damage_taker_active.connect(_on_damage_taker_toggle)
 	
 	_fading_out_charge = false
 		
@@ -51,6 +57,8 @@ func _fade_out_charge() -> void:
 func _on_dash(charge_fraction: float) -> void:
 	var sound := _play_sound(SoundId.DASH)
 	sound.volume_linear = AudioManager.power_linear_volume(charge_fraction * _config.max_dash_sound_volume) 
+	if _ongoing_shield_up_sound:
+		AudioManager.fade_out_and_destroy(_ongoing_shield_up_sound, _config.shield_sound_fade_out_duration)
 	
 func _on_took_damage(
 	_damage_taken: int, 
@@ -61,8 +69,12 @@ func _on_took_damage(
 	
 func _on_blast_used(full_blast_percentage: float) -> void:
 	var sound := _play_sound(SoundId.BLAST)
-	sound.volume_linear = AudioManager.power_linear_volume(pow(full_blast_percentage, 2))
+	sound.volume_linear = AudioManager.power_linear_volume(full_blast_percentage)
 	
+func _on_damage_taker_toggle(active: bool) -> void:
+	if !active and !_player.has_dash_velocity():
+		_ongoing_shield_up_sound = _play_sound(SoundId.SHIELD_UP)
+		_ongoing_shield_up_sound.finished.connect(func(): _ongoing_shield_up_sound = null)
 		
 func _play_sound(id: SoundId) -> AudioStreamPlayer3D:
 	var sound: AudioStream = sound_by_id.get(id)

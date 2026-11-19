@@ -58,6 +58,7 @@ func _ready() -> void:
 	_signals.blast_used = blast_area.blast_used
 	
 	sounds_manager.configure(
+		self,
 		_signals,
 		sounds_config
 	)
@@ -110,7 +111,7 @@ func _on_environment_set(environment: GameplayEnviorment) -> void:
 		):
 			environment.flash_black_and_white(flash_on_hit_duration)
 		var toggle_environment_bloom := func(charging: bool):
-			if charging and _movement._dash_manager.has_dash_velocity():
+			if charging and has_dash_velocity():
 				environment.toggle_player_focus(true)
 			else:
 				environment.toggle_player_focus(false)
@@ -160,3 +161,6 @@ func signals() -> PlayerSignals:
 
 func dying_duration() -> float:
 	return damage_config.player_death_duration
+
+func has_dash_velocity() -> bool:
+	return _movement._dash_manager.has_dash_velocity()
