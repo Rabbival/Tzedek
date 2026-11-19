@@ -11,6 +11,5 @@ metadata/_custom_type_script = "uid://virpbi5obo17"
 
 [resource]
 script = ExtResource("1_4cw7a")
-required_energy_for_full_attack = 50.0
 blast_damage_causer = SubResource("Resource_eeltd")
 metadata/_custom_type_script = "uid://cnxnxxw7yohtn"

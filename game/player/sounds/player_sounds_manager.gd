@@ -10,7 +10,7 @@ enum SoundId{
 	BLAST = 3
 }
 
-@export var sound_by_id: Dictionary[SoundId, AudioStreamOggVorbis]
+@export var sound_by_id: Dictionary[SoundId, AudioStream]
 
 var _config: PlayerSoundsConfig = null
 var _active_charge_sound_player: AudioStreamPlayer3D

@@ -383,7 +383,7 @@ shader_parameter/inner_radius = 0.800000038
 material = SubResource("ShaderMaterial_usp30")
 size = Vector2(50, 50)
 
-[node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "particle_emitter", "shield", "mesh", "collider", "energy_indicator", "blast_area", "sounds_manager") groups=["ignores_time_scale_but_not_pause"]]
+[node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "particle_emitter", "shield", "mesh", "collider", "energy_indicator", "blast_area", "sounds_manager")]
 collision_mask = 2
 axis_lock_angular_x = true
 axis_lock_angular_y = true
