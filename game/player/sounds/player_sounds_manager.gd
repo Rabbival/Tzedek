@@ -7,9 +7,15 @@ enum SoundId{
 
 @export var sound_by_id: Dictionary[SoundId, AudioStreamOggVorbis]
 
+var _config: PlayerSoundsConfig = null
 var _active_charge_sound_player: AudioStreamPlayer3D
 		
-func configure(signals: PlayerSignals) -> void:
+func configure(
+	signals: PlayerSignals,
+	config: PlayerSoundsConfig
+) -> void:
+	_config = config
+	
 	signals.toggled_charging_dash.connect(_on_dash_charge_toggle)
 		
 func _on_dash_charge_toggle(charging: bool) -> void:
@@ -18,8 +24,10 @@ func _on_dash_charge_toggle(charging: bool) -> void:
 		if _active_charge_sound_player:
 			_active_charge_sound_player.finished.connect(func(): _active_charge_sound_player = null)
 	elif _active_charge_sound_player:
-#		TODO: use audio tweener to fade out
-		return
+		AudioTweenMaker.fade_out_and_destroy(
+			_active_charge_sound_player,
+			_config.cut_charge_fade_out_duration
+		)
 		
 func _play_sound(id: SoundId) -> AudioStreamPlayer3D:
 	var sound: AudioStreamOggVorbis = sound_by_id.get(id)

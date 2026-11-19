@@ -9,6 +9,7 @@ class_name Player
 @export var player_stretch_config: PlayerStretchConfig = null
 @export var player_shield_config: PlayerShieldConfig = null
 @export var blast_config: PlayerBlastAreaConfig = null
+@export var sounds_config: PlayerSoundsConfig = null
 
 @export_group("nodes")
 @export var force_field: PlayerForceField = null
@@ -54,7 +55,10 @@ func _ready() -> void:
 		self,
 		blast_config
 	)
-	sounds_manager.configure(_signals)
+	sounds_manager.configure(
+		_signals,
+		sounds_config
+	)
 	
 	Game.active_level_set.connect(_on_active_level_set)
 	

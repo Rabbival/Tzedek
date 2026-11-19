@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PlayerSoundsConfig" format=3 uid="uid://dqg776yuqo3e2"]
+
+[ext_resource type="Script" uid="uid://b7qhe5bp3oh66" path="res://game/player/sounds/player_sounds_config.gd" id="1_uwgr4"]
+
+[resource]
+script = ExtResource("1_uwgr4")
+metadata/_custom_type_script = "uid://b7qhe5bp3oh66"

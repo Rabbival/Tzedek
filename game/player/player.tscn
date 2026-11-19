@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://iv1wrmwbbynj" path="res://game/player/movement/stretching/player_stretch_config.tres" id="6_j0mij"]
 [ext_resource type="Resource" uid="uid://cmndl26mhsjeg" path="res://game/player/damage/shield/player_shield_config.tres" id="7_3ep63"]
 [ext_resource type="Resource" uid="uid://c4yx4qx0vdjb6" path="res://game/player/blast/player_blast_config.tres" id="8_eeltd"]
+[ext_resource type="Resource" uid="uid://dqg776yuqo3e2" path="res://game/player/sounds/player_sounds_config.tres" id="9_kjljb"]
 [ext_resource type="Script" uid="uid://cc51c1io60jr3" path="res://game/player/movement/pull_to_center/player_pull_particles_effect.gd" id="10_gh012"]
 [ext_resource type="Material" uid="uid://c1wiej71qa3uk" path="res://assets/materials/player/player_force_field_material.tres" id="11_3ep63"]
 [ext_resource type="Script" uid="uid://ygrcw22vpxli" path="res://target_tracking/trackable.gd" id="11_gb4gm"]
@@ -20,7 +21,7 @@
 [ext_resource type="Script" uid="uid://dsofl4mprimf6" path="res://game/player/player_energy_indicator.gd" id="16_2mv0n"]
 [ext_resource type="Script" uid="uid://q8a5fky8rapq" path="res://game/player/blast/player_blast_area.gd" id="18_usp30"]
 [ext_resource type="Shader" uid="uid://dpiwh07nxj02h" path="res://assets/shaders/player/player_blast_visualizer.gdshader" id="19_0e4oy"]
-[ext_resource type="Script" uid="uid://dqexltauix88d" path="res://game/player/player_sounds_manager.gd" id="21_088ty"]
+[ext_resource type="Script" uid="uid://dqexltauix88d" path="res://game/player/sounds/player_sounds_manager.gd" id="21_088ty"]
 [ext_resource type="AudioStream" uid="uid://lh33e3iijbqk" path="res://assets/sounds/sfx/tzedek_dash_charge.ogg" id="21_epc1c"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
@@ -393,6 +394,7 @@ particle_emitter_config = ExtResource("5_5ghna")
 player_stretch_config = ExtResource("6_j0mij")
 player_shield_config = ExtResource("7_3ep63")
 blast_config = ExtResource("8_eeltd")
+sounds_config = ExtResource("9_kjljb")
 force_field = NodePath("ForceField")
 particle_emitter = NodePath("ParticleEmitter")
 shield = NodePath("ShieldMesh")
