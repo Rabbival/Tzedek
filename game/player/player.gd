@@ -55,6 +55,8 @@ func _ready() -> void:
 		self,
 		blast_config
 	)
+	_signals.blast_used = blast_area.blast_used
+	
 	sounds_manager.configure(
 		_signals,
 		sounds_config
@@ -120,7 +122,7 @@ func _on_energy_manager_set(energy: PlayerEnergyManager) -> void:
 	energy_indicator.configure(self, energy)
 
 func _input(event: InputEvent) -> void:
-	if dead or get_viewport().is_input_handled():
+	if dead or Game._paused or get_viewport().is_input_handled():
 		return
 		
 	_movement.handle_input(event)

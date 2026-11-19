@@ -1,9 +1,13 @@
 extends Node3D
 class_name PlayerSoundsManager
 
+const FRACTION_POWER_TO_ACCOUNT_FOR_DECIBEL_CONVERTION: float = 10.0
+
 enum SoundId{
 	DASH_CHARGE = 0,
 	DASH = 1,
+	TOOK_DAMAGE = 2,
+	BLAST = 3
 }
 
 @export var sound_by_id: Dictionary[SoundId, AudioStreamOggVorbis]
@@ -19,6 +23,8 @@ func configure(
 	
 	signals.toggled_charging_dash.connect(_on_dash_charge_toggle)
 	signals.player_dashing.connect(_on_dash)
+	signals.player_took_damage.connect(_on_took_damage)
+	signals.blast_used.connect(_on_blast_used)
 		
 func _on_dash_charge_toggle(charging: bool) -> void:
 	if charging:
@@ -33,7 +39,19 @@ func _on_dash_charge_toggle(charging: bool) -> void:
 		
 func _on_dash(charge_fraction: float) -> void:
 	var sound := _play_sound(SoundId.DASH)
-	sound.volume_linear = charge_fraction
+	sound.volume_linear = pow(charge_fraction, FRACTION_POWER_TO_ACCOUNT_FOR_DECIBEL_CONVERTION) * _config.max_dash_sound_volume
+	
+func _on_took_damage(
+	_damage_taken: int, 
+	_from: DamageCauser, 
+	_to: DamageTaker,
+) -> void:
+	_play_sound(SoundId.TOOK_DAMAGE)
+	
+func _on_blast_used(full_blast_percentage: float) -> void:
+	var sound := _play_sound(SoundId.BLAST)
+	sound.volume_linear = pow(full_blast_percentage, FRACTION_POWER_TO_ACCOUNT_FOR_DECIBEL_CONVERTION * 2)
+	
 		
 func _play_sound(id: SoundId) -> AudioStreamPlayer3D:
 	var sound: AudioStreamOggVorbis = sound_by_id.get(id)

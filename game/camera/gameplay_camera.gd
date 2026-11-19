@@ -92,7 +92,6 @@ func _shake_then_calm(
 	phantom.noise = shake
 	
 	_ongoing_shake_reducer = create_tween()
-	_ongoing_shake_reducer.set_ignore_time_scale(true)
 	_ongoing_shake_reducer.set_ease(Tween.EASE_IN)
 	_ongoing_shake_reducer.tween_method(
 		_set_shake_amplitude,

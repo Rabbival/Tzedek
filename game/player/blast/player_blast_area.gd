@@ -6,6 +6,8 @@ const PULSE_FREQUENCY_WHEN_ACTIVE: float = 20.0
 const PULSE_FREQUENCY_NAME: String = "pulse_frequency"
 const INNER_RADIUS_NAME: String = "inner_radius"
 
+signal blast_used(full_blast_percentage: float)
+
 @export var mesh: MeshInstance3D = null
 
 var _config: PlayerBlastAreaConfig = null
@@ -52,6 +54,7 @@ func _blast() -> void:
 	var full_blast_percentage := energy_taken / _config.required_energy_for_full_attack
 	_apply_damage_in_area(full_blast_percentage)
 	_visualize_blast(full_blast_percentage)
+	blast_used.emit(full_blast_percentage)
 	
 func _apply_damage_in_area(full_blast_percentage: float) -> void:
 	_damage_causer._damage = int(_config.blast_damage_causer.damage * full_blast_percentage)
@@ -59,13 +62,17 @@ func _apply_damage_in_area(full_blast_percentage: float) -> void:
 	for body in overlapping_bodies:
 		if body is Enemy:
 			body.take_damage(_damage_causer)
+	
+	if full_blast_percentage < _config.required_blast_fraction_for_bullet_dissolve:
+		return
+	
 	var overlapping_areas := get_overlapping_areas()
 	for area in overlapping_areas:
 		if area is Bullet:
 			area.dissolve()
 	
 func _visualize_blast(full_blast_percentage: float) -> void:
-	var min_min_radius := MAX_VISUALIZER_INNER_RADIUS * (1.0 - full_blast_percentage)
+	var min_min_radius := MAX_VISUALIZER_INNER_RADIUS * (1.0 - pow(full_blast_percentage, 2))
 	
 	_material.set_shader_parameter(PULSE_FREQUENCY_NAME, PULSE_FREQUENCY_WHEN_ACTIVE)
 	_material.set_shader_parameter(INNER_RADIUS_NAME, min_min_radius)

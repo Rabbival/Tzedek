@@ -11,3 +11,5 @@ var player_healed: Signal = Signal()
 var toggled_damage_taker_active: Signal = Signal()
 var player_killed: Signal = Signal()
 var player_grace_period_toggled: Signal = Signal()
+
+var blast_used: Signal = Signal()

@@ -84,8 +84,9 @@ func _on_time_freeze_request(duration: float) -> void:
 		_ongoing_unfreeze_timer.start()
 
 func _unfreeze_game() -> void:
-	_ongoing_unfreeze_timer.queue_free()
-	_ongoing_unfreeze_timer = null
+	if _ongoing_unfreeze_timer:
+		_ongoing_unfreeze_timer.queue_free()
+		_ongoing_unfreeze_timer = null
 	
 	if !Game._paused:
 		_set_time_scale(_time_scale_when_ongoing, true)

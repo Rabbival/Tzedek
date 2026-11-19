@@ -24,6 +24,8 @@
 [ext_resource type="Script" uid="uid://dqexltauix88d" path="res://game/player/sounds/player_sounds_manager.gd" id="21_088ty"]
 [ext_resource type="AudioStream" uid="uid://lh33e3iijbqk" path="res://assets/sounds/sfx/player/tzedek_dash_charge.ogg" id="23_brh81"]
 [ext_resource type="AudioStream" uid="uid://bol22ehf64f2m" path="res://assets/sounds/sfx/player/tzedek_dash.ogg" id="24_brh81"]
+[ext_resource type="AudioStream" uid="uid://d0dlwf561n7am" path="res://assets/sounds/sfx/player/tzedek_player_hurt.ogg" id="25_ib3u0"]
+[ext_resource type="AudioStream" uid="uid://brkxtbhvajegn" path="res://assets/sounds/sfx/player/tzedek_player_blasting.ogg" id="26_bp242"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
 points = PackedVector3Array(0, 2, -40, 1.2, -2.5, -40, 0, -3.5, -40, -1.2, -2.5, -40, 0, 2, 1, 1.2, -2.5, 1, 0, -3.5, 1, -1.2, -2.5, 1)
@@ -381,7 +383,7 @@ shader_parameter/inner_radius = 0.800000038
 material = SubResource("ShaderMaterial_usp30")
 size = Vector2(50, 50)
 
-[node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "particle_emitter", "shield", "mesh", "collider", "energy_indicator", "blast_area", "sounds_manager") groups=["gameplay_audio"]]
+[node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "particle_emitter", "shield", "mesh", "collider", "energy_indicator", "blast_area", "sounds_manager") groups=["ignores_time_scale_but_not_pause"]]
 collision_mask = 2
 axis_lock_angular_x = true
 axis_lock_angular_y = true
@@ -547,7 +549,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
 script = ExtResource("21_088ty")
 sound_by_id = Dictionary[int, AudioStreamOggVorbis]({
 0: ExtResource("23_brh81"),
-1: ExtResource("24_brh81")
+1: ExtResource("24_brh81"),
+2: ExtResource("25_ib3u0"),
+3: ExtResource("26_bp242")
 })
 
 [node name="Listener" type="AudioListener3D" parent="Sounds" unique_id=46015584]
