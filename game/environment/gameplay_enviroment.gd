@@ -14,7 +14,8 @@ func _ready() -> void:
 	_default_saturation = environment.adjustment_saturation
 	_default_preset = GameplayEnvironmentPreset.from_environment(self)
 	
-	Game.game_about_to_restart.connect(
+	Game.game_about_to_restart.connect(func():
+		_apply_preset(_default_preset)
 		_revert_color_to_default
 	)
 	
