@@ -18,6 +18,7 @@ class_name Player
 @export var collider: CollisionShape3D = null
 @export var energy_indicator: PlayerEnergyIndicator = null
 @export var blast_area: PlayerBlastArea = null
+@export var sounds_manager: PlayerSoundsManager = null
 
 var _movement: PlayerMovement = null
 var _damage: PlayerDamage = null
@@ -53,6 +54,7 @@ func _ready() -> void:
 		self,
 		blast_config
 	)
+	sounds_manager.configure(_signals)
 	
 	Game.active_level_set.connect(_on_active_level_set)
 	
@@ -68,6 +70,7 @@ func _spawn_movement_and_connect_signals() -> void:
 	_signals.player_dashing = dash_manager.player_dashing
 	_signals.player_done_dashing = dash_manager.player_done_dashing
 	_signals.center_pull_applied = _movement._center_pull_manager.applying_center_pull
+	_signals.toggled_charging_dash = _movement._dash_manager.toggled_charging_dash
 
 func _spawn_damage_and_connect_signals() -> void:
 	_damage = PlayerDamage.new(
@@ -107,7 +110,7 @@ func _on_environment_set(environment: GameplayEnviorment) -> void:
 				environment.toggle_player_focus(false)
 			
 		_signals.player_took_damage.connect(request_environment_flash)
-		_movement._dash_manager.toggled_charging_dash.connect(toggle_environment_bloom)
+		_signals.toggled_charging_dash.connect(toggle_environment_bloom)
 		
 func _on_energy_manager_set(energy: PlayerEnergyManager) -> void:
 	energy_indicator.configure(self, energy)

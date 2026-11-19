@@ -4,6 +4,7 @@ var charge_fraction_updated: Signal = Signal()
 var player_dashing: Signal = Signal()
 var player_done_dashing: Signal = Signal()
 var center_pull_applied: Signal = Signal()
+var toggled_charging_dash: Signal = Signal()
 
 var player_took_damage: Signal = Signal()
 var player_healed: Signal = Signal()

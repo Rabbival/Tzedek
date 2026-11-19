@@ -27,7 +27,7 @@ func _on_pause_toggle(paused: bool) -> void:
 		_unpause_time()
 
 func _pause_time() -> void:
-	Engine.time_scale = 0.0
+	_set_time_scale(0.0)
 	if _ongoing_time_scaler:
 		_ongoing_time_scaler.pause()
 	if _ongoing_unfreeze_timer:
@@ -40,12 +40,9 @@ func _unpause_time() -> void:
 		_ongoing_unfreeze_timer.paused = false
 		_ongoing_unfreeze_timer.start(_ongoing_unfreeze_timer.time_left)
 	else:
-		Engine.time_scale = _time_scale_when_ongoing
+		_set_time_scale(_time_scale_when_ongoing)
 			
 func _on_time_scale_request(target: float, duration: float) -> void:
-	if Game._paused:
-		return
-	
 	if _ongoing_time_scaler:
 		_ongoing_time_scaler.kill()
 	
@@ -58,13 +55,16 @@ func _on_time_scale_request(target: float, duration: float) -> void:
 		duration
 	)
 	_ongoing_time_scaler.tween_callback(_on_time_scaler_done)
+	
+	if Game._paused:
+		_ongoing_time_scaler.stop()
 
 func _on_time_scaler_done() -> void:
 	_ongoing_time_scaler = null
 
 func _set_scale_when_ongoing(value: float) -> void:
 	_time_scale_when_ongoing = value
-	Engine.time_scale = value
+	_set_time_scale(value)
 
 func _on_time_freeze_request(duration: float) -> void:
 	if _ongoing_unfreeze_timer:
@@ -80,7 +80,7 @@ func _on_time_freeze_request(duration: float) -> void:
 	_ongoing_unfreeze_timer.timeout.connect(_unfreeze_game)
 	
 	if !Game._paused:
-		Engine.time_scale = GAME_FREEZE_TIME_SCALE
+		_set_time_scale(GAME_FREEZE_TIME_SCALE)
 		_ongoing_unfreeze_timer.start()
 
 func _unfreeze_game() -> void:
@@ -88,6 +88,20 @@ func _unfreeze_game() -> void:
 	_ongoing_unfreeze_timer = null
 	
 	if !Game._paused:
-		Engine.time_scale = _time_scale_when_ongoing
+		_set_time_scale(_time_scale_when_ongoing)
 	if _ongoing_time_scaler:
 		_ongoing_time_scaler.play()
+
+func _set_time_scale(scale: float) -> void:
+	Engine.time_scale = scale
+	
+	var gameplay_audio: Array[Node] = Game.get_scene_tree().get_nodes_in_group(
+		GlobalConsts.GAMEPLAY_AUDIO_GROUP_NAME
+	)
+	for node in gameplay_audio:
+		if node is AudioStreamPlayer3D:
+			if scale > 0.0:
+				node.stream_paused = false
+				node.pitch_scale = scale
+			else:
+				node.stream_paused = true

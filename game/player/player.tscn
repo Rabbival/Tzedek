@@ -20,6 +20,8 @@
 [ext_resource type="Script" uid="uid://dsofl4mprimf6" path="res://game/player/player_energy_indicator.gd" id="16_2mv0n"]
 [ext_resource type="Script" uid="uid://q8a5fky8rapq" path="res://game/player/blast/player_blast_area.gd" id="18_usp30"]
 [ext_resource type="Shader" uid="uid://dpiwh07nxj02h" path="res://assets/shaders/player/player_blast_visualizer.gdshader" id="19_0e4oy"]
+[ext_resource type="Script" uid="uid://dqexltauix88d" path="res://game/player/player_sounds_manager.gd" id="21_088ty"]
+[ext_resource type="AudioStream" uid="uid://lh33e3iijbqk" path="res://assets/sounds/sfx/tzedek_dash_charge.ogg" id="21_epc1c"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
 points = PackedVector3Array(0, 2, -40, 1.2, -2.5, -40, 0, -3.5, -40, -1.2, -2.5, -40, 0, 2, 1, 1.2, -2.5, 1, 0, -3.5, 1, -1.2, -2.5, 1)
@@ -377,7 +379,7 @@ shader_parameter/inner_radius = 0.800000038
 material = SubResource("ShaderMaterial_usp30")
 size = Vector2(50, 50)
 
-[node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "particle_emitter", "shield", "mesh", "collider", "energy_indicator", "blast_area")]
+[node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "particle_emitter", "shield", "mesh", "collider", "energy_indicator", "blast_area", "sounds_manager") groups=["gameplay_audio"]]
 collision_mask = 2
 axis_lock_angular_x = true
 axis_lock_angular_y = true
@@ -398,6 +400,7 @@ mesh = NodePath("PlayerMesh")
 collider = NodePath("CollisionShape3D")
 energy_indicator = NodePath("EnergyIndicator")
 blast_area = NodePath("BlastArea")
+sounds_manager = NodePath("Sounds")
 
 [node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=822946573]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.50164366, 0)
@@ -535,3 +538,14 @@ debug_color = Color(0.7529412, 1, 0, 0.41960785)
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -9.85186)
 layers = 3
 mesh = SubResource("PlaneMesh_g55rb")
+
+[node name="Sounds" type="Node3D" parent="." unique_id=1373061899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
+script = ExtResource("21_088ty")
+sound_by_id = Dictionary[int, AudioStreamOggVorbis]({
+0: ExtResource("21_epc1c")
+})
+
+[node name="Listener" type="AudioListener3D" parent="Sounds" unique_id=46015584]
+doppler_tracking = 2
+current = true

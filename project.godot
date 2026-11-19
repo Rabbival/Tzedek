@@ -46,6 +46,10 @@ project/assembly_name="Tzedek"
 
 enabled=PackedStringArray("res://addons/phantom_camera/plugin.cfg")
 
+[global_group]
+
+gameplay_audio=""
+
 [input]
 
 DASH={
