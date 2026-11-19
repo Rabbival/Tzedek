@@ -22,7 +22,8 @@
 [ext_resource type="Script" uid="uid://q8a5fky8rapq" path="res://game/player/blast/player_blast_area.gd" id="18_usp30"]
 [ext_resource type="Shader" uid="uid://dpiwh07nxj02h" path="res://assets/shaders/player/player_blast_visualizer.gdshader" id="19_0e4oy"]
 [ext_resource type="Script" uid="uid://dqexltauix88d" path="res://game/player/sounds/player_sounds_manager.gd" id="21_088ty"]
-[ext_resource type="AudioStream" uid="uid://lh33e3iijbqk" path="res://assets/sounds/sfx/tzedek_dash_charge.ogg" id="21_epc1c"]
+[ext_resource type="AudioStream" uid="uid://lh33e3iijbqk" path="res://assets/sounds/sfx/player/tzedek_dash_charge.ogg" id="23_brh81"]
+[ext_resource type="AudioStream" uid="uid://bol22ehf64f2m" path="res://assets/sounds/sfx/player/tzedek_dash.ogg" id="24_brh81"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
 points = PackedVector3Array(0, 2, -40, 1.2, -2.5, -40, 0, -3.5, -40, -1.2, -2.5, -40, 0, 2, 1, 1.2, -2.5, 1, 0, -3.5, 1, -1.2, -2.5, 1)
@@ -545,7 +546,8 @@ mesh = SubResource("PlaneMesh_g55rb")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
 script = ExtResource("21_088ty")
 sound_by_id = Dictionary[int, AudioStreamOggVorbis]({
-0: ExtResource("21_epc1c")
+0: ExtResource("23_brh81"),
+1: ExtResource("24_brh81")
 })
 
 [node name="Listener" type="AudioListener3D" parent="Sounds" unique_id=46015584]
