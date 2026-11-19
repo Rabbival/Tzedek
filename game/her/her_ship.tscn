@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://ygrcw22vpxli" path="res://target_tracking/trackable.gd" id="3_fvwiq"]
 [ext_resource type="Script" uid="uid://c03krb80qdx7p" path="res://game/her/particle_emitter/her_ship_particle_emitter.gd" id="5_e3wtt"]
 [ext_resource type="Shader" uid="uid://dqtju00u06u3y" path="res://assets/shaders/arena_ring_shader.gdshader" id="7_cpb8m"]
+[ext_resource type="Script" uid="uid://df4n0m3er7aqa" path="res://game/her/her_ship_sounds_manager.gd" id="8_1wmil"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g55rb"]
 radius = 20.0
@@ -149,7 +150,7 @@ inner_radius = 99.0
 outer_radius = 101.0
 rings = 256
 
-[node name="HerShip" type="CharacterBody3D" unique_id=258486236 node_paths=PackedStringArray("mesh", "collider", "particle_emitter")]
+[node name="HerShip" type="CharacterBody3D" unique_id=258486236 node_paths=PackedStringArray("mesh", "collider", "particle_emitter", "sounds_manager")]
 collision_mask = 2
 motion_mode = 1
 script = ExtResource("1_gf23u")
@@ -158,6 +159,7 @@ particle_emitter_config = ExtResource("3_bje55")
 mesh = NodePath("HerShip")
 collider = NodePath("CollisionShape3D")
 particle_emitter = NodePath("ParticleEmitter")
+sounds_manager = NodePath("Sounds")
 
 [node name="HerShip" type="MeshInstance3D" parent="." unique_id=1184351789]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
@@ -212,3 +214,6 @@ mesh = SubResource("TorusMesh_1wmil")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 layers = 2
 mesh = SubResource("TorusMesh_bje55")
+
+[node name="Sounds" type="Node3D" parent="." unique_id=544440266]
+script = ExtResource("8_1wmil")

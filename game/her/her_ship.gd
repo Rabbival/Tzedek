@@ -9,6 +9,7 @@ class_name HerShip
 @export var mesh: MeshInstance3D = null
 @export var collider: CollisionShape3D = null
 @export var particle_emitter: HerShipParticleEmitter = null
+@export var sounds_manager: HerShipSoundsManager = null
 
 var _damage: HerShipDamage = null
 var _signals: HerShipSignals = null

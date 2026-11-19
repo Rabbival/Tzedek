@@ -26,6 +26,7 @@ TimeScaleManager="*uid://b3kvumfxrgcra"
 GlobalSignals="*uid://cgvattwbkif3t"
 GlobalConsts="*uid://dbdrku67trkuh"
 SceneByKey="*uid://dg4da83mufswh"
+AudioManager="*uid://briuh00fx6r54"
 
 [debug]
 
@@ -45,10 +46,6 @@ project/assembly_name="Tzedek"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/phantom_camera/plugin.cfg")
-
-[global_group]
-
-gameplay_audio=""
 
 [input]
 

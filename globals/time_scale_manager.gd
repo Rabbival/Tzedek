@@ -96,16 +96,5 @@ func _unfreeze_game() -> void:
 func _set_time_scale(scale: float, skip_audio: bool) -> void:
 	Engine.time_scale = scale
 	
-	if skip_audio:
-		return 
-		
-	var gameplay_audio: Array[Node] = Game.get_scene_tree().get_nodes_in_group(
-		GlobalConsts.GAMEPLAY_AUDIO_GROUP_NAME
-	)
-	for node in gameplay_audio:
-		if node is AudioStreamPlayer3D:
-			if scale > 0.0:
-				node.stream_paused = false
-				node.pitch_scale = scale
-			else:
-				node.stream_paused = true
+	if !skip_audio and scale > 0.0:
+		AudioServer.playback_speed_scale = scale

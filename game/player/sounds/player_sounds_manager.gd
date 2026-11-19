@@ -1,8 +1,6 @@
 extends Node3D
 class_name PlayerSoundsManager
 
-const FRACTION_POWER_TO_ACCOUNT_FOR_DECIBEL_CONVERTION: float = 10.0
-
 enum SoundId{
 	DASH_CHARGE = 0,
 	DASH = 1,
@@ -32,14 +30,14 @@ func _on_dash_charge_toggle(charging: bool) -> void:
 		if _active_charge_sound_player:
 			_active_charge_sound_player.finished.connect(func(): _active_charge_sound_player = null)
 	elif _active_charge_sound_player:
-		AudioTweenMaker.fade_out_and_destroy(
+		AudioManager.fade_out_and_destroy(
 			_active_charge_sound_player,
 			_config.cut_charge_fade_out_duration
 		)
 		
 func _on_dash(charge_fraction: float) -> void:
 	var sound := _play_sound(SoundId.DASH)
-	sound.volume_linear = pow(charge_fraction, FRACTION_POWER_TO_ACCOUNT_FOR_DECIBEL_CONVERTION) * _config.max_dash_sound_volume
+	sound.volume_linear = AudioManager.power_linear_volume(charge_fraction * _config.max_dash_sound_volume) 
 	
 func _on_took_damage(
 	_damage_taken: int, 
@@ -50,18 +48,12 @@ func _on_took_damage(
 	
 func _on_blast_used(full_blast_percentage: float) -> void:
 	var sound := _play_sound(SoundId.BLAST)
-	sound.volume_linear = pow(full_blast_percentage, FRACTION_POWER_TO_ACCOUNT_FOR_DECIBEL_CONVERTION * 2)
+	sound.volume_linear = AudioManager.power_linear_volume(pow(full_blast_percentage, 2))
 	
 		
 func _play_sound(id: SoundId) -> AudioStreamPlayer3D:
 	var sound: AudioStream = sound_by_id.get(id)
 	if sound:
-		var stream_player := AudioStreamPlayer3D.new()
-		self.add_child(stream_player)
-		stream_player.stream = sound
-		stream_player.finished.connect(func(): stream_player.queue_free())
-		stream_player.add_to_group(GlobalConsts.GAMEPLAY_AUDIO_GROUP_NAME)
-		stream_player.play()
-		return stream_player
+		return AudioManager.spawn_follower_stream_player(sound, self)
 	else:
 		return null
