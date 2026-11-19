@@ -52,8 +52,8 @@ func _spawn_enemy_of_type(type: EnemyType.Type) -> void:
 	if enemy is Enemy:
 		enemy.configure(type)
 		enemy.name = "Enemy" + str(_enemies_instantiated)
-		_enemy_manager.add_new_enemy(enemy)
 		_randomize_position_and_speed(enemy)
+		_enemy_manager.add_new_enemy(enemy)
 		
 func _randomize_position_and_speed(enemy: Enemy) -> void:
 	enemy.position = _randomize_new_enemy_position()
