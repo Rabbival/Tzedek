@@ -6,7 +6,8 @@ enum SoundId{
 	DASH = 1,
 	TOOK_DAMAGE = 2,
 	BLAST = 3,
-	SHIELD_UP = 4
+	SHIELD_UP = 4,
+	HEALED = 5
 }
 
 @export var sound_by_id: Dictionary[SoundId, AudioStream] = {}
@@ -31,6 +32,7 @@ func configure(
 	signals.player_took_damage.connect(_on_took_damage)
 	signals.blast_used.connect(_on_blast_used)
 	signals.toggled_damage_taker_active.connect(_on_damage_taker_toggle)
+	signals.player_healed.connect(_on_player_healed)
 	
 	_fading_out_charge = false
 		
@@ -75,6 +77,13 @@ func _on_damage_taker_toggle(active: bool) -> void:
 	if !active and !_player.has_dash_velocity():
 		_ongoing_shield_up_sound = _play_sound(SoundId.SHIELD_UP)
 		_ongoing_shield_up_sound.finished.connect(func(): _ongoing_shield_up_sound = null)
+		
+func _on_player_healed(
+	_by: int,
+	_damage_taker: DamageTaker
+) -> void:
+	var sound := _play_sound(SoundId.HEALED)
+	sound.volume_linear = AudioManager.power_linear_volume(_config.healed_sound_volume)
 		
 func _play_sound(id: SoundId) -> AudioStreamPlayer3D:
 	var sound: AudioStream = sound_by_id.get(id)
