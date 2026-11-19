@@ -58,6 +58,9 @@ static func fade_to_volume(
 	target_volume: float,
 	duration: float
 ) -> Tween:
+	if !stream_player:
+		return Tween.new()
+		
 	var tween := stream_player.create_tween()
 	tween.tween_method(
 		func(value: float): stream_player.volume_linear = power_linear_volume(value), 

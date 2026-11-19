@@ -12,6 +12,7 @@ enum SoundId{
 
 var _config: PlayerSoundsConfig = null
 var _active_charge_sound_player: AudioStreamPlayer3D
+var _fading_out_charge: bool = false
 		
 func configure(
 	signals: PlayerSignals,
@@ -20,20 +21,32 @@ func configure(
 	_config = config
 	
 	signals.toggled_charging_dash.connect(_on_dash_charge_toggle)
+	signals.charge_fraction_updated.connect(_on_charge_fraction_update)
 	signals.player_dashing.connect(_on_dash)
 	signals.player_took_damage.connect(_on_took_damage)
 	signals.blast_used.connect(_on_blast_used)
+	
+	_fading_out_charge = false
 		
 func _on_dash_charge_toggle(charging: bool) -> void:
 	if charging:
+		_fading_out_charge = false
 		_active_charge_sound_player = _play_sound(SoundId.DASH_CHARGE)
 		if _active_charge_sound_player:
 			_active_charge_sound_player.finished.connect(func(): _active_charge_sound_player = null)
-	elif _active_charge_sound_player:
-		AudioManager.fade_out_and_destroy(
-			_active_charge_sound_player,
-			_config.cut_charge_fade_out_duration
-		)
+	elif _active_charge_sound_player and !_fading_out_charge:
+		_fade_out_charge()
+		
+func _on_charge_fraction_update(fraction: float) -> void:
+	if fraction >= 1.0 and !_fading_out_charge:
+		_fade_out_charge()
+
+func _fade_out_charge() -> void:
+	_fading_out_charge = true
+	AudioManager.fade_out_and_destroy(
+		_active_charge_sound_player,
+		_config.cut_charge_fade_out_duration
+	)
 		
 func _on_dash(charge_fraction: float) -> void:
 	var sound := _play_sound(SoundId.DASH)

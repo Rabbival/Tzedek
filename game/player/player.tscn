@@ -22,7 +22,7 @@
 [ext_resource type="Script" uid="uid://q8a5fky8rapq" path="res://game/player/blast/player_blast_area.gd" id="18_usp30"]
 [ext_resource type="Shader" uid="uid://dpiwh07nxj02h" path="res://assets/shaders/player/player_blast_visualizer.gdshader" id="19_0e4oy"]
 [ext_resource type="Script" uid="uid://dqexltauix88d" path="res://game/player/sounds/player_sounds_manager.gd" id="21_088ty"]
-[ext_resource type="AudioStream" uid="uid://lh33e3iijbqk" path="res://assets/sounds/sfx/player/tzedek_dash_charge.ogg" id="23_brh81"]
+[ext_resource type="AudioStream" uid="uid://darqaavxnypc8" path="res://assets/sounds/sfx/player/tzedek_dash_charging.ogg" id="23_bp242"]
 [ext_resource type="AudioStream" uid="uid://bol22ehf64f2m" path="res://assets/sounds/sfx/player/tzedek_dash.ogg" id="24_brh81"]
 [ext_resource type="AudioStream" uid="uid://d0dlwf561n7am" path="res://assets/sounds/sfx/player/tzedek_player_hurt.ogg" id="25_ib3u0"]
 [ext_resource type="AudioStream" uid="uid://brkxtbhvajegn" path="res://assets/sounds/sfx/player/tzedek_player_blasting.ogg" id="26_bp242"]
@@ -547,8 +547,8 @@ mesh = SubResource("PlaneMesh_g55rb")
 [node name="Sounds" type="Node3D" parent="." unique_id=1373061899]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
 script = ExtResource("21_088ty")
-sound_by_id = Dictionary[int, AudioStreamOggVorbis]({
-0: ExtResource("23_brh81"),
+sound_by_id = Dictionary[int, AudioStream]({
+0: ExtResource("23_bp242"),
 1: ExtResource("24_brh81"),
 2: ExtResource("25_ib3u0"),
 3: ExtResource("26_bp242")
