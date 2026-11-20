@@ -1,4 +1,4 @@
-class_name PlayerMouseFollowManager
+class_name PlayerRotationManager
 
 var _player: Player = null
 
@@ -17,12 +17,13 @@ func _init(
 		tween_maker_config
 	)
 
-	CustomCursor.mouse_position_updated.connect(_rotate_to_look_at_mouse)
+	if !Game.running_on_steam_deck():
+		CustomCursor.mouse_position_updated.connect(_rotate_to_look_at_mouse)
 	
 func handle_physics_process(_delta: float) -> void:
 	if _player.velocity != Vector3.ZERO:
 		_rotate_to_look_at_mouse(Vec3.truncate(CustomCursor.global_position))
-
+		
 func _rotate_to_look_at_mouse(mouse_position: Vector2):
 	if !_player or _player.dead:
 		return
@@ -31,6 +32,17 @@ func _rotate_to_look_at_mouse(mouse_position: Vector2):
 	
 	if not target_direction.is_zero_approx():
 		_fire_rotation_tween(target_direction.normalized())
+
+		
+func handle_input(_event: InputEvent) -> void:
+	var input_vector := Input.get_vector(
+		"STEAM_DECK_LEFT", 
+		"STEAM_DECK_RIGHT", 
+		"STEAM_DECK_UP", 
+		"STEAM_DECK_DOWN"
+	)
+	_fire_rotation_tween(input_vector)
+	
 
 func _fire_rotation_tween(normalized_direction: Vector2) -> void:
 	if _ongoing_rotation:
