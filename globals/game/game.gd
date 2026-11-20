@@ -62,6 +62,3 @@ func make_child_of_root(node: Node) -> void:
 
 func reparent_to_root(node: Node) -> void:
 	node.reparent(_active_scene_tree.root)
-
-func running_on_steam_deck() -> bool:
-	return OS.get_distribution_name().contains("SteamOS")
