@@ -12,6 +12,10 @@ var _constraints: Constraints2D = Constraints2D.new()
 var _camera_default_zoom: float = 1.0
 
 func _ready() -> void:
+	if Game.running_on_steam_deck():
+		queue_free()
+		return
+	
 	Game.game_camera_set.connect(_on_game_camera_set)
 	
 	Game.game_about_to_restart.connect(_on_game_about_to_restart)
