@@ -4,6 +4,7 @@ var _player: Player = null
 
 var _ongoing_rotation: Tween = null
 var _rotation_tween_maker: RotationTweenMaker = null
+var _last_stick_direction: Vector2 = Vector2.ZERO
 
 func _init(
 	player: Player, 
@@ -41,7 +42,9 @@ func handle_input(_event: InputEvent) -> void:
 		"STEAM_DECK_UP", 
 		"STEAM_DECK_DOWN"
 	)
-	_fire_rotation_tween(input_vector)
+	if input_vector.length() > 0.0 and !input_vector.is_equal_approx(_last_stick_direction):
+		_last_stick_direction = input_vector
+		_fire_rotation_tween(input_vector)
 	
 
 func _fire_rotation_tween(normalized_direction: Vector2) -> void:
