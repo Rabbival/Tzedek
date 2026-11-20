@@ -67,6 +67,7 @@ func _fire_max_alpha_tween(
 		
 	_ongoing_alpha_tween = create_tween()
 	_ongoing_alpha_tween.set_ease(Tween.EASE_OUT)
+	_ongoing_alpha_tween.set_trans(Tween.TRANS_QUAD)
 	_ongoing_alpha_tween.tween_method(
 		_on_shader_tween_value_update.bind(MAX_ALPHA_NAME), 
 		current_alpha,

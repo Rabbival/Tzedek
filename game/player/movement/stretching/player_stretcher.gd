@@ -58,6 +58,7 @@ func _fire_stretch_tween(
 	_ongoing_stretch_tween = _player.create_tween()
 	_ongoing_stretch_tween.set_process_mode(Tween.TweenProcessMode.TWEEN_PROCESS_PHYSICS)
 	_ongoing_stretch_tween.set_ease(ease_type)
+	_ongoing_stretch_tween.set_trans(Tween.TRANS_QUAD)
 	_ongoing_stretch_tween.tween_method(
 		_set_player_stretch,
 		Vec3.truncate(_player.scale),

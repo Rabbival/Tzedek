@@ -27,6 +27,7 @@ func make_main_rotation_tween(
 	var tween := _entity_to_rotate.create_tween()
 	tween.set_process_mode(Tween.TweenProcessMode.TWEEN_PROCESS_PHYSICS)
 	tween.set_ease(Tween.EASE_OUT)
+	tween.set_trans(Tween.TRANS_CUBIC)
 	tween.tween_method(
 		_set_entity_rotation, 
 		current_rotation, 
@@ -44,6 +45,7 @@ func make_main_rotation_tween(
 func make_roll_back_tween() -> Tween:
 	var tween := _mesh_to_roll.create_tween()
 	tween.set_ease(Tween.EASE_OUT)
+	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_process_mode(Tween.TweenProcessMode.TWEEN_PROCESS_PHYSICS)
 	tween.tween_method(
 		_set_mesh_rotation, 

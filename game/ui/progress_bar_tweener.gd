@@ -30,6 +30,7 @@ func tween_bar_value(
 		
 	_ongoing_value_tween = _tween_parent_node.create_tween()
 	_ongoing_value_tween.set_ease(Tween.EASE_OUT)
+	_ongoing_value_tween.set_trans(Tween.TRANS_CIRC)
 	_ongoing_value_tween.tween_method(
 		_set_bar_value, 
 		current_value, 
@@ -57,6 +58,7 @@ func flash_bar_color_then_revert(
 		
 	_ongoing_color_tween = _tween_parent_node.create_tween()
 	_ongoing_color_tween.set_ease(Tween.EASE_IN)
+	_ongoing_color_tween.set_trans(Tween.TRANS_CIRC)
 	_ongoing_color_tween.tween_method(
 		_set_bar_color, 
 		flash_color, 

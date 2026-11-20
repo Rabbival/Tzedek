@@ -82,6 +82,7 @@ func _visualize_blast(full_blast_percentage: float) -> void:
 		
 	_ongoing_blast_visualizer = create_tween()
 	_ongoing_blast_visualizer.set_ease(Tween.EASE_IN)
+	_ongoing_blast_visualizer.set_trans(Tween.TRANS_EXPO)
 	_ongoing_blast_visualizer.tween_method(
 		_tween_blast_back_to_idle.bind(min_min_radius),
 		0.0,

@@ -52,6 +52,7 @@ func toggle_player_focus(focusing: bool) -> void:
 		
 	_preset_tween = create_tween()
 	_preset_tween.set_ease(Tween.EASE_IN)
+	_preset_tween.set_trans(Tween.TRANS_QUAD)
 	_preset_tween.tween_method(
 		_apply_transitioned_environment_preset.bind(
 			GameplayEnvironmentPreset.from_environment(self),

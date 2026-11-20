@@ -61,6 +61,7 @@ func _tween_alpha(
 
 	_ongoing_fade_tween = create_tween()
 	_ongoing_fade_tween.set_ease(Tween.EASE_OUT)
+	_ongoing_fade_tween.set_trans(Tween.TRANS_SINE) 
 	_ongoing_fade_tween.tween_method(
 		_set_shader_alpha, 
 		_material.get_shader_parameter(ALPHA_PARAMETER_NAME), 
@@ -89,6 +90,7 @@ func _spawn_shielded_indicator() -> void:
 func _scale_up_and_destroy() -> void:
 	var scale_tween := create_tween()
 	scale_tween.set_ease(Tween.EASE_IN)
+	scale_tween.set_trans(Tween.TRANS_QUINT)
 	scale_tween.tween_method(
 		func(value: Vector3): scale = value, 
 		scale, 

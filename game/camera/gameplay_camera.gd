@@ -67,6 +67,7 @@ func _tween_camera_zoom(
 		
 	_ongoing_zoomer = create_tween()
 	_ongoing_zoomer.set_ease(Tween.EASE_OUT)
+	_ongoing_zoomer.set_trans(Tween.TRANS_SINE)
 	_ongoing_zoomer.tween_method(
 		_set_camera_zoom,
 		size,
@@ -102,6 +103,7 @@ func _shake_then_calm(
 	_ongoing_shake_reducer = create_tween()
 	_ongoing_shake_reducer.set_ignore_time_scale(true)
 	_ongoing_shake_reducer.set_ease(Tween.EASE_IN)
+	_ongoing_shake_reducer.set_trans(Tween.TRANS_SINE)
 	_ongoing_shake_reducer.tween_method(
 		_set_shake_amplitude,
 		shake.amplitude,

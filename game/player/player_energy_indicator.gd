@@ -42,6 +42,7 @@ func _on_energy_set(
 		
 	_ongoing_tween = create_tween()
 	_ongoing_tween.set_ease(Tween.EASE_OUT)
+	_ongoing_tween.set_trans(Tween.TRANS_QUAD)
 	_ongoing_tween.tween_method(
 		_set_fill_ratio, 
 		_mesh_material.get_shader_parameter(FILL_RATIO_NAME),

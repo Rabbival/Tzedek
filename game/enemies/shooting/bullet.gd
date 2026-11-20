@@ -40,6 +40,7 @@ func dissolve() -> void:
 
 	var dissolve_tween = create_tween()
 	dissolve_tween.set_ease(Tween.EASE_OUT)
+	dissolve_tween.set_trans(Tween.TRANS_CUBIC)
 	dissolve_tween.tween_method(
 		_set_alpha, 
 		_mesh_material.albedo_color.a, 
