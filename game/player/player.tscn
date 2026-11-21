@@ -20,7 +20,6 @@
 [ext_resource type="Shader" uid="uid://qtsyg446kfok" path="res://assets/shaders/player/energy_indicator_on_player.gdshader" id="15_rqcxa"]
 [ext_resource type="Script" uid="uid://dsofl4mprimf6" path="res://game/player/player_energy_indicator.gd" id="16_2mv0n"]
 [ext_resource type="Script" uid="uid://q8a5fky8rapq" path="res://game/player/blast/player_blast_area.gd" id="18_usp30"]
-[ext_resource type="Shader" uid="uid://dpiwh07nxj02h" path="res://assets/shaders/player/player_blast_visualizer.gdshader" id="19_0e4oy"]
 [ext_resource type="Script" uid="uid://dqexltauix88d" path="res://game/player/sounds/player_sounds_manager.gd" id="21_088ty"]
 [ext_resource type="AudioStream" uid="uid://darqaavxnypc8" path="res://assets/sounds/sfx/player/tzedek_dash_charging.ogg" id="23_bp242"]
 [ext_resource type="AudioStream" uid="uid://bol22ehf64f2m" path="res://assets/sounds/sfx/player/tzedek_dash.ogg" id="24_brh81"]
@@ -373,16 +372,51 @@ size = Vector2(10, 10)
 height = 40.0
 radius = 25.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_usp30"]
+[sub_resource type="Shader" id="Shader_cgi3i"]
+code = "shader_type spatial;
+
+uniform vec4 base_color : source_color = vec4(0.0, 0.75, 0.72, 1.0);
+uniform float pulse_frequency : hint_range(0.0, 20.0) = 0.0;
+uniform float outer_radius :hint_range(0., 1.) = 1.0;
+uniform float inner_radius :hint_range(0., 1.) = 0.8;
+
+float circle(vec2 uv){   
+	float d = length(uv);
+	if (d < outer_radius && d > inner_radius){
+		float radius_delta = outer_radius - inner_radius;
+		float distance_from_inner = d - inner_radius;
+		float progress_in_radiuses = distance_from_inner / radius_delta;
+		return progress_in_radiuses;
+	}else{
+		return 0.0;
+	}
+}
+
+void fragment() {
+	vec2 uv = (UV * 2.0) - 1.0;
+	float pulse_progress = 0.48;
+	if (pulse_frequency > 0.0){
+		pulse_progress = cos(TIME * pulse_frequency) / pulse_frequency;
+	}
+	float alpha_by_pulse_progress = abs(pulse_progress - 0.5);
+	float circle = circle(uv);
+	vec4 final_color = circle * base_color;
+	
+	ALPHA = final_color.w * alpha_by_pulse_progress;
+	ALBEDO = final_color.xyz;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y6drd"]
 render_priority = 0
-shader = ExtResource("19_0e4oy")
+shader = SubResource("Shader_cgi3i")
 shader_parameter/base_color = Color(0, 0.89411765, 0.8666667, 0.36862746)
 shader_parameter/pulse_frequency = 20.0
 shader_parameter/outer_radius = 1.0
 shader_parameter/inner_radius = 0.800000038
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_g55rb"]
-material = SubResource("ShaderMaterial_usp30")
+[sub_resource type="PlaneMesh" id="PlaneMesh_w24bm"]
+material = SubResource("ShaderMaterial_y6drd")
 size = Vector2(50, 50)
 
 [node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "particle_emitter", "shield", "mesh", "collider", "energy_indicator", "blast_area", "sounds_manager")]
@@ -544,7 +578,7 @@ debug_color = Color(0.7529412, 1, 0, 0.41960785)
 [node name="Visualizer" type="MeshInstance3D" parent="BlastArea" unique_id=1803193391]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -9.85186)
 layers = 3
-mesh = SubResource("PlaneMesh_g55rb")
+mesh = SubResource("PlaneMesh_w24bm")
 
 [node name="Sounds" type="Node3D" parent="." unique_id=1373061899]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)

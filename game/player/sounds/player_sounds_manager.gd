@@ -69,9 +69,8 @@ func _on_took_damage(
 ) -> void:
 	_play_sound(SoundId.TOOK_DAMAGE)
 	
-func _on_blast_used(full_blast_percentage: float) -> void:
-	var sound := _play_sound(SoundId.BLAST)
-	sound.volume_linear = AudioManager.power_linear_volume(full_blast_percentage)
+func _on_blast_used() -> void:
+	_play_sound(SoundId.BLAST)
 	
 func _on_damage_taker_toggle(active: bool) -> void:
 	if !active and !_player.has_dash_velocity():

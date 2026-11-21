@@ -47,3 +47,9 @@ func take_energy(requested_energy: float) -> float:
 			-energy_taken
 		)
 	return energy_taken
+
+func has_energy(energy: float) -> bool:
+	return _current_energy >= energy
+	
+	
+	

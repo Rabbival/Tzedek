@@ -12,4 +12,5 @@ metadata/_custom_type_script = "uid://virpbi5obo17"
 [resource]
 script = ExtResource("1_4cw7a")
 blast_damage_causer = SubResource("Resource_eeltd")
+color_when_blast_unavailable = Color(0.84705883, 0, 0.105882354, 1)
 metadata/_custom_type_script = "uid://cnxnxxw7yohtn"
