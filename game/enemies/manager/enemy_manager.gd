@@ -16,6 +16,9 @@ func _ready() -> void:
 		damage_tracker_config
 	)
 	
+func _process(delta: float) -> void:
+	_spawner.handle_process(delta)
+	
 func _physics_process(delta: float) -> void:
 	_damage_tracker.handle_physics_process(delta)
 	

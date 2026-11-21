@@ -24,3 +24,6 @@ func health_on_death() -> int:
 		_: 
 			push_error("unimpl enemy type health_on_death")
 			return 0
+
+func get_type() -> Type:
+	return _type

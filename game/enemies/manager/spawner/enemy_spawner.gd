@@ -9,6 +9,7 @@ var _available_angle_indexes: Array[int] = []
 var _next_batch: EnemySpawnBatch = null
 var _batch_spawn_delayer: Timer = null
 var _enemies_instantiated: int = 0
+var _enemy_spawn_queue: Array[EnemyType] = []
 	
 func _init(
 	enemy_manager: EnemyManager,
@@ -16,6 +17,7 @@ func _init(
 ) -> void:
 	_enemy_manager = enemy_manager
 	_config = config
+	_enemy_spawn_queue = []
 	
 	if _config.single_batch_override:
 		_config.batches = [_config.single_batch_override]
@@ -42,8 +44,15 @@ func _spawn_enemy_batch(batch: EnemySpawnBatch) -> void:
 	_reset_choice_angles()
 	for enemy_type in batch.enemies:
 		var enemy_count = batch.enemies[enemy_type]
-		for _index in range(0, enemy_count):
-			_spawn_enemy_of_type(enemy_type)
+		var enemies_to_birth: Array = []
+		enemies_to_birth.resize(enemy_count)
+		enemies_to_birth.fill(EnemyType.new(enemy_type))
+		_enemy_spawn_queue.append_array(enemies_to_birth)
+		
+func handle_process(_delta: float) -> void:
+	var next_enemy_to_spawn: EnemyType = _enemy_spawn_queue.pop_front()
+	if next_enemy_to_spawn:
+		_spawn_enemy_of_type(next_enemy_to_spawn.get_type())
 
 func _spawn_enemy_of_type(type: EnemyType.Type) -> void:
 	var enemy_scene: PackedScene = SceneByKey.enemy_by_type.get(type)
@@ -83,5 +92,5 @@ func _choose_random_angle_and_remove() -> int:
 
 func _reset_choice_angles() -> void:
 	_available_angle_indexes = []
-	for index in range(0, _config.spawn_circle_divisions ):
+	for index in range(0, _config.spawn_circle_divisions):
 		_available_angle_indexes.push_back(index)
