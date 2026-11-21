@@ -8,7 +8,7 @@
 [ext_resource type="Resource" uid="uid://ds8smm1ugw2uw" path="res://game/enemies/test_enemy/test_enemy_movement_config.tres" id="5_mj1cw"]
 [ext_resource type="Script" uid="uid://cxjodmqan44ih" path="res://target_tracking/target_tracker.gd" id="6_ugb5v"]
 [ext_resource type="PackedScene" uid="uid://cj3v8dkommug2" path="res://game/enemies/shooting/test_gun/test_gun.tscn" id="7_egj00"]
-[ext_resource type="Script" uid="uid://cf4qwhh4wnwr2" path="res://game/enemies/test_enemy/enemy_radar_indicator.gd" id="9_mj1cw"]
+[ext_resource type="Script" uid="uid://cf4qwhh4wnwr2" path="res://game/ui/radar_indicator.gd" id="9_mj1cw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fhvbv"]
 size = Vector3(3, 3, 3)
@@ -114,11 +114,11 @@ shadow_mesh = SubResource("ArrayMesh_iq368")
 [sub_resource type="SphereShape3D" id="SphereShape3D_g55rb"]
 radius = 80.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_egj00"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mj1cw"]
 albedo_color = Color(0.8666667, 0.10980392, 0, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_g55rb"]
-material = SubResource("StandardMaterial3D_egj00")
+material = SubResource("StandardMaterial3D_mj1cw")
 size = Vector2(10, 10)
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "mesh", "target_tracker", "guns")]

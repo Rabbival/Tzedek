@@ -37,7 +37,7 @@ size = 120.0
 script = ExtResource("2_q7erw")
 player = NodePath("../Player")
 phantom = NodePath("PhantomCamera3D")
-max_zoom = 220.0
+max_zoom = 280.0
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1530957625]
 process_priority = 300

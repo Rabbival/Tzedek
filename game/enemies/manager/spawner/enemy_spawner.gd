@@ -47,13 +47,13 @@ func _spawn_enemy_batch(batch: EnemySpawnBatch) -> void:
 
 func _spawn_enemy_of_type(type: EnemyType.Type) -> void:
 	var enemy_scene: PackedScene = SceneByKey.enemy_by_type.get(type)
-	var enemy = enemy_scene.instantiate()
+	var enemy: Enemy = enemy_scene.instantiate()
+	assert(enemy)
 	_enemies_instantiated += 1
-	if enemy is Enemy:
-		enemy.configure(type)
-		enemy.name = "Enemy" + str(_enemies_instantiated)
-		_randomize_position_and_speed(enemy)
-		_enemy_manager.add_new_enemy(enemy)
+	enemy.configure(type)
+	enemy.name = "Enemy" + str(_enemies_instantiated)
+	_randomize_position_and_speed(enemy)
+	_enemy_manager.add_new_enemy(enemy)
 		
 func _randomize_position_and_speed(enemy: Enemy) -> void:
 	enemy.position = _randomize_new_enemy_position()
