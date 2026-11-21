@@ -376,35 +376,66 @@ radius = 25.0
 [sub_resource type="Shader" id="Shader_cgi3i"]
 code = "shader_type spatial;
 
-uniform vec4 base_color : source_color = vec4(0.0, 0.75, 0.72, 1.0);
+uniform vec4 base_color : source_color = vec4(0.0, 0.776, 0.723, 0.37);
 uniform float pulse_frequency : hint_range(0.0, 20.0) = 0.0;
 uniform float outer_radius :hint_range(0., 1.) = 1.0;
 uniform float inner_radius :hint_range(0., 1.) = 0.8;
 
-float circle(vec2 uv){   
-	float d = length(uv);
-	if (d < outer_radius && d > inner_radius){
-		float radius_delta = outer_radius - inner_radius;
-		float distance_from_inner = d - inner_radius;
-		float progress_in_radiuses = distance_from_inner / radius_delta;
-		return progress_in_radiuses;
-	}else{
-		return 0.0;
+
+float circle(vec2 uv) {
+	float distance_from_center = length(uv);
+
+	if (distance_from_center < outer_radius && distance_from_center > inner_radius) {
+		return (distance_from_center - inner_radius) / (outer_radius - inner_radius);
 	}
+
+	return 0.0;
+}
+
+float hash(float p) {
+	return fract(sin(p * 127.1) * 43758.5453);
+}
+
+float noise(float p) {
+	float i = floor(p);
+	float f = fract(p);
+	float u = f * f * (3.0 - 2.0 * f);
+	return mix(hash(i), hash(i + 1.0), u);
+}
+
+float blast_pattern(vec2 uv) {
+	float angle = atan(uv.y, uv.x);
+	float radius = length(uv);
+
+	float angular_noise = noise(angle * 35.0 + TIME * 1.5);
+	float fine_noise = noise(angle * 90.0 - TIME * 2.5);
+
+	float streaks = angular_noise * 0.7 + fine_noise * 0.3;
+
+	float radial_noise = noise(radius * 18.0 - TIME * 3.0 + streaks * 4.0);
+
+	return streaks * 0.75 + radial_noise * 0.25;
 }
 
 void fragment() {
-	vec2 uv = (UV * 2.0) - 1.0;
+	vec2 uv = UV * 2.0 - 1.0;
+
 	float pulse_progress = 0.48;
-	if (pulse_frequency > 0.0){
+	if (pulse_frequency > 0.0) {
 		pulse_progress = cos(TIME * pulse_frequency) / pulse_frequency;
 	}
+
 	float alpha_by_pulse_progress = abs(pulse_progress - 0.5);
-	float circle = circle(uv);
-	vec4 final_color = circle * base_color;
-	
-	ALPHA = final_color.w * alpha_by_pulse_progress;
-	ALBEDO = final_color.xyz;
+
+	float ring = circle(uv);
+
+	float blast = blast_pattern(uv);
+	float intensity = smoothstep(0.25, 0.85, blast);
+
+	vec4 final_color = ring * base_color * (0.25 + intensity * 1.5);
+
+	ALPHA = final_color.a * alpha_by_pulse_progress;
+	ALBEDO = final_color.rgb;
 }
 "
 
