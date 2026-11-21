@@ -26,6 +26,7 @@
 [ext_resource type="AudioStream" uid="uid://d0dlwf561n7am" path="res://assets/sounds/sfx/player/tzedek_player_hurt.ogg" id="25_ib3u0"]
 [ext_resource type="AudioStream" uid="uid://brkxtbhvajegn" path="res://assets/sounds/sfx/player/tzedek_player_blasting.ogg" id="26_bp242"]
 [ext_resource type="AudioStream" uid="uid://dlkwblv2sb1m2" path="res://assets/sounds/sfx/player/tzedek_player_shield_up.ogg" id="27_cgi3i"]
+[ext_resource type="AudioStream" uid="uid://h58i4v2hdmg1" path="res://assets/sounds/sfx/player/cant_blast.ogg" id="28_w24bm"]
 [ext_resource type="AudioStream" uid="uid://bmfvqin0crdsn" path="res://assets/sounds/sfx/player/tzedek_player_healed.ogg" id="28_y6drd"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4u27x"]
@@ -589,7 +590,8 @@ sound_by_id = Dictionary[int, AudioStream]({
 2: ExtResource("25_ib3u0"),
 3: ExtResource("26_bp242"),
 4: ExtResource("27_cgi3i"),
-5: ExtResource("28_y6drd")
+5: ExtResource("28_y6drd"),
+6: ExtResource("28_w24bm")
 })
 
 [node name="Listener" type="AudioListener3D" parent="Sounds" unique_id=46015584]

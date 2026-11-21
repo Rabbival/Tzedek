@@ -7,7 +7,8 @@ enum SoundId{
 	TOOK_DAMAGE = 2,
 	BLAST = 3,
 	SHIELD_UP = 4,
-	HEALED = 5
+	HEALED = 5,
+	CANT_BLAST = 6
 }
 
 @export var sound_by_id: Dictionary[SoundId, AudioStream] = {}
@@ -33,6 +34,7 @@ func configure(
 	signals.blast_used.connect(_on_blast_used)
 	signals.toggled_damage_taker_active.connect(_on_damage_taker_toggle)
 	signals.player_healed.connect(_on_player_healed)
+	signals.cant_blast.connect(_on_cant_blast)
 	
 	_fading_out_charge = false
 		
@@ -83,6 +85,9 @@ func _on_player_healed(
 ) -> void:
 	var sound := _play_sound(SoundId.HEALED)
 	sound.volume_linear = AudioManager.power_linear_volume(_config.healed_sound_volume)
+		
+func _on_cant_blast() -> void:
+	_play_sound(SoundId.CANT_BLAST)
 		
 func _play_sound(id: SoundId) -> AudioStreamPlayer3D:
 	var sound: AudioStream = sound_by_id.get(id)

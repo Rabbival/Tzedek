@@ -56,6 +56,7 @@ func _ready() -> void:
 		blast_config
 	)
 	_signals.blast_used = blast_area.blast_used
+	_signals.cant_blast = blast_area.cant_blast
 	
 	sounds_manager.configure(
 		self,

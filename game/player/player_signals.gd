@@ -13,3 +13,4 @@ var player_killed: Signal = Signal()
 var player_grace_period_toggled: Signal = Signal()
 
 var blast_used: Signal = Signal()
+var cant_blast: Signal = Signal()
