@@ -112,7 +112,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_iq368")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g55rb"]
-radius = 50.0
+radius = 80.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_egj00"]
 albedo_color = Color(0.8666667, 0.10980392, 0, 1)
@@ -172,7 +172,6 @@ mesh = SubResource("ArrayMesh_6ig5i")
 shot_direction_when_unrotated = Vector3(-1, 0, 0)
 
 [node name="TargetTracker" type="Area3D" parent="." unique_id=45236537]
-visible = false
 collision_layer = 16
 collision_mask = 8
 script = ExtResource("6_ugb5v")
