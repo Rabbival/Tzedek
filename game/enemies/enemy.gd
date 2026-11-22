@@ -10,6 +10,7 @@ class_name Enemy
 @export var trigger_collider: TriggerCollider = null
 @export var mesh: MeshInstance3D = null
 @export var target_tracker: TargetTracker = null
+@export var sounds: EnemySounds = null
 @export var guns: Array[Gun] = []
 
 var _damage_manager: EnemyDamageManager = null
@@ -23,6 +24,7 @@ func configure(
 	type: EnemyType.Type, 
 ) -> void:
 	_signals = EnemySignals.new()
+	_signals.tracked_target_changed = target_tracker.tracked_target_changed
 	
 	trigger_collider.area_entered.connect(_on_trigger_area_entered)
 	trigger_collider.velocity_application_request.connect(_on_velocity_application_request)
@@ -37,6 +39,7 @@ func configure(
 		mesh
 	)
 	_signals.took_damage = _damage_manager._damage_taker.took_damage
+	_signals.killed = _damage_manager._damage_taker.killed
 	
 	_shooting_manager = EnemyShootingManager.new(
 		self,
@@ -52,6 +55,7 @@ func configure(
 		_shooting_manager,
 		_state_manager
 	)
+	sounds.configure(_signals)
 
 	_enemy_type = EnemyType.new(type)
 

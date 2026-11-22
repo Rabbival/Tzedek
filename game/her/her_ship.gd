@@ -29,10 +29,7 @@ func _ready() -> void:
 		self,
 		particle_emitter_config
 	)
-	sounds_manager.configure(
-		self,
-		_signals
-	)
+	sounds_manager.configure(_signals)
 	
 	Game.active_level_set.connect(_on_active_level_set)
 

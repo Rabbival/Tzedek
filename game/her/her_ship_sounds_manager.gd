@@ -7,14 +7,9 @@ enum SoundId{
 
 @export var sound_by_id: Dictionary[SoundId, AudioStream] = {}
 
-var _her_ship: HerShip = null
-		
 func configure(
-	her_ship: HerShip,
 	signals: HerShipSignals
 ) -> void:
-	_her_ship = her_ship
-	
 	signals.took_damage.connect(_on_took_damage)
 	
 func _on_took_damage(

@@ -18,8 +18,8 @@ func _on_pause_toggle(paused: bool) -> void:
 
 func _physics_process(_delta: float) -> void:
 	for stream_player in followed_by_stream:
-		var followed: Node3D = followed_by_stream.get(stream_player)
-		if followed.is_inside_tree():
+		var followed = followed_by_stream.get(stream_player)
+		if followed:
 			stream_player.position = followed.global_position
 		else:
 			fade_out_and_destroy(stream_player, fade_out_and_destroy_duration_on_tree_exit)
