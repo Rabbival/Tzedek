@@ -628,7 +628,6 @@ sound_by_id = Dictionary[int, AudioStream]({
 })
 
 [node name="Listener" type="AudioListener3D" parent="Sounds" unique_id=46015584]
-doppler_tracking = 2
 current = true
 
 [node name="RadarIndicator" type="MeshInstance3D" parent="." unique_id=1449543450]
