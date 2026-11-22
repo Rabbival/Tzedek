@@ -62,6 +62,9 @@ func _on_game_pause_toggle(paused: bool) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _input(event: InputEvent) -> void:
+	if Game.is_paused():
+		return
+	
 	if event is InputEventMouseMotion:
 		var delta: Vector2 = _mouse_sensitivity * event.screen_relative
 		delta.y *= -1.0

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://diw812o5i3phe"]
 
 [ext_resource type="PackedScene" uid="uid://cfs5f6dexr1xl" path="res://game/player/player.tscn" id="1_wh66o"]
+[ext_resource type="Script" uid="uid://bumqtjcrm8n5q" path="res://game/camera_target.gd" id="2_chw4o"]
 [ext_resource type="Script" uid="uid://bssorx11pqp81" path="res://game/camera/gameplay_camera.gd" id="2_q7erw"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_chw4o"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_rtfos"]
@@ -50,15 +51,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 141)
 top_level = true
 script = ExtResource("4_rtfos")
 follow_mode = 5
-follow_target = NodePath("../../Player")
+follow_target = NodePath("../../CameraTarget")
 tween_resource = SubResource("Resource_wc4sl")
 follow_offset = Vector3(0, 0, 100)
 follow_damping = true
-follow_damping_value = Vector3(0.12, 0.12, 0.12)
 follow_axis_lock = 3
 dead_zone_width = 0.12
 dead_zone_height = 0.12
 noise = SubResource("Resource_518c5")
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="CameraTarget" type="Node3D" parent="." unique_id=1135756797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 40)
+script = ExtResource("2_chw4o")

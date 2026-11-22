@@ -65,3 +65,6 @@ func reparent_to_root(node: Node) -> void:
 
 func running_on_steam_deck() -> bool:
 	return OS.get_distribution_name().contains("SteamOS")
+
+func is_paused() -> bool:
+	return _paused
