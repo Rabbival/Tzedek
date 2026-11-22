@@ -10,11 +10,19 @@ func _ready() -> void:
 	followed_by_stream = {}
 	
 	Game.game_pause_toggled.connect(_on_pause_toggle)
-	Game.game_about_to_restart.connect(func(): followed_by_stream = {})
+	Game.game_about_to_restart.connect(_drop_all_audio)
 	
 func _on_pause_toggle(paused: bool) -> void:
 	for stream_player in followed_by_stream:
 		stream_player.stream_paused = paused
+		
+func _drop_all_audio() -> void:
+	for stream_player in followed_by_stream:
+		fade_out_and_destroy(
+			stream_player, 
+			fade_out_and_destroy_duration_on_tree_exit
+		)
+	followed_by_stream = {}
 
 func _physics_process(_delta: float) -> void:
 	for stream_player in followed_by_stream:
