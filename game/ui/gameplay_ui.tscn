@@ -2,11 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://mjvjkt4ooyko" path="res://assets/sprites/ui/bars/tzedek_bar_back.png" id="1_1p2rs"]
 [ext_resource type="Script" uid="uid://bjsx4hs5twjmh" path="res://game/ui/gameplay_ui.gd" id="1_y5laj"]
+[ext_resource type="Texture2D" uid="uid://sbv5e237h3s7" path="res://assets/sprites/ui/icons/her_ship_icon.png" id="2_4bqwn"]
 [ext_resource type="Texture2D" uid="uid://cxgcsjnhlgyvn" path="res://assets/sprites/ui/bars/tzedek_bar_front.png" id="2_mn4ca"]
 [ext_resource type="Texture2D" uid="uid://dcw1sqnoh4qqc" path="res://assets/sprites/ui/bars/tzedek_health_bar_fill.png" id="3_3hkg0"]
 [ext_resource type="Texture2D" uid="uid://sqe30yvmphej" path="res://assets/sprites/ui/bars/tzedek_energy_bar_fill.png" id="4_t7yhp"]
 [ext_resource type="Texture2D" uid="uid://wf8xtpa3e88i" path="res://assets/sprites/ui/bars/tzedek_bar_back _horizontal.png" id="4_y5laj"]
 [ext_resource type="Texture2D" uid="uid://cvgtqdugerslf" path="res://assets/sprites/ui/bars/tzedek_bar_front_horizontal.png" id="5_xr88a"]
+[ext_resource type="Texture2D" uid="uid://bf6o4nehxvv1g" path="res://assets/sprites/ui/icons/player_icon.png" id="6_sdw3p"]
 [ext_resource type="Script" uid="uid://si36pq0numml" path="res://game/ui/radar_camera.gd" id="8_xr88a"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_y5laj"]
@@ -22,6 +24,7 @@ bars = {
 health_bars_hurt_flash_color = Color(0.8666667, 0.10980392, 0, 1)
 
 [node name="AllScreenBox" type="HBoxContainer" parent="." unique_id=2001936470]
+modulate = Color(1, 1, 1, 0.739)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -43,10 +46,15 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.8
 
+[node name="BarIcon" type="TextureRect" parent="AllScreenBox/HealthBarsContainer/HerHealthBarParent" unique_id=1035389220]
+modulate = Color(0.47427702, 0.85105014, 0.7528677, 0.57100004)
+layout_mode = 2
+texture = ExtResource("2_4bqwn")
+expand_mode = 4
+
 [node name="HerHealthContainer" type="CenterContainer" parent="AllScreenBox/HealthBarsContainer/HerHealthBarParent" unique_id=758331199]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
 
 [node name="HerHealthBar" type="TextureProgressBar" parent="AllScreenBox/HealthBarsContainer/HerHealthBarParent/HerHealthContainer" unique_id=759234839]
 custom_minimum_size = Vector2(60, 240)
@@ -69,10 +77,15 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 1.6
 
+[node name="BarIcon" type="TextureRect" parent="AllScreenBox/HealthBarsContainer/PlayerHealthBarParent" unique_id=746096120]
+modulate = Color(0.40443814, 0.71387357, 0.6864975, 0.697)
+layout_mode = 2
+texture = ExtResource("6_sdw3p")
+expand_mode = 4
+
 [node name="PlayerHealthContainer" type="CenterContainer" parent="AllScreenBox/HealthBarsContainer/PlayerHealthBarParent" unique_id=1222461870]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
 
 [node name="PlayerHealthBar" type="TextureProgressBar" parent="AllScreenBox/HealthBarsContainer/PlayerHealthBarParent/PlayerHealthContainer" unique_id=2091053690]
 custom_minimum_size = Vector2(60, 180)
