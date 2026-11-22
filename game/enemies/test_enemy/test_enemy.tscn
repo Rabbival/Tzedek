@@ -10,9 +10,13 @@
 [ext_resource type="PackedScene" uid="uid://cj3v8dkommug2" path="res://game/enemies/shooting/test_gun/test_gun.tscn" id="7_egj00"]
 [ext_resource type="Script" uid="uid://cf4qwhh4wnwr2" path="res://game/ui/radar_indicator.gd" id="9_mj1cw"]
 [ext_resource type="Script" uid="uid://da7smjlea33cf" path="res://game/enemies/sounds/enemy_sounds.gd" id="10_aq8kb"]
-[ext_resource type="AudioStream" uid="uid://dootk1i5lwqbl" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_aware.ogg" id="11_iq368"]
-[ext_resource type="AudioStream" uid="uid://de6puo7y1hkp1" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_hurt.ogg" id="12_6ig5i"]
+[ext_resource type="AudioStream" uid="uid://cr0mf7ji6nspo" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_aware_1.ogg" id="12_ddm4p"]
+[ext_resource type="AudioStream" uid="uid://coabwqnb03a8y" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_aware_2.ogg" id="13_ofu0v"]
 [ext_resource type="AudioStream" uid="uid://5n4j8k8n2jir" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_killed.ogg" id="13_wjayv"]
+[ext_resource type="AudioStream" uid="uid://cgfidab65of5k" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_aware_3.ogg" id="14_dkhky"]
+[ext_resource type="AudioStream" uid="uid://ddpcqy3l5xsc6" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_hurt_1.ogg" id="15_1iytf"]
+[ext_resource type="AudioStream" uid="uid://bpv25ac1b1j57" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_hurt_2.ogg" id="16_0sp3i"]
+[ext_resource type="AudioStream" uid="uid://gl00kjmkloo7" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_hurt_3.ogg" id="17_05a2f"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fhvbv"]
 size = Vector3(3, 3, 3)
@@ -158,6 +162,18 @@ emission = Color(0.12156863, 0.05490196, 0.19215687, 1)
 material = SubResource("StandardMaterial3D_63s42")
 orientation = 2
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_22cju"]
+streams_count = 3
+stream_0/stream = ExtResource("12_ddm4p")
+stream_1/stream = ExtResource("13_ofu0v")
+stream_2/stream = ExtResource("14_dkhky")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wrff0"]
+streams_count = 3
+stream_0/stream = ExtResource("15_1iytf")
+stream_1/stream = ExtResource("16_0sp3i")
+stream_2/stream = ExtResource("17_05a2f")
+
 [node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "mesh", "target_tracker", "sounds", "guns")]
 collision_layer = 4
 collision_mask = 4
@@ -237,7 +253,7 @@ draw_pass_1 = SubResource("PlaneMesh_doi5e")
 [node name="Sounds" type="Node3D" parent="." unique_id=1968141572]
 script = ExtResource("10_aq8kb")
 sound_by_id = Dictionary[int, AudioStream]({
-0: ExtResource("11_iq368"),
-1: ExtResource("12_6ig5i"),
+0: SubResource("AudioStreamRandomizer_22cju"),
+1: SubResource("AudioStreamRandomizer_wrff0"),
 2: ExtResource("13_wjayv")
 })
