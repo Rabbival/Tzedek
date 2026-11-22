@@ -121,32 +121,32 @@ interpolation_mode = 2
 offsets = PackedFloat32Array(0, 0.059808612, 0.098086126, 0.7033493)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.4627451, 1, 1, 1, 0.3529412, 1, 1, 1, 0.07058824)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_5ghna"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_22cju"]
 gradient = SubResource("Gradient_5ghna")
 
 [sub_resource type="Curve" id="Curve_5ghna"]
 _data = [Vector2(0, 0.875), 0.0, 0.8372581, 0, 0, Vector2(0.6353591, 0.4237805), -1.9701853, -1.9701853, 0, 0, Vector2(1, 0.1258741), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_m3lsa"]
+[sub_resource type="CurveTexture" id="CurveTexture_wrff0"]
 curve = SubResource("Curve_5ghna")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fhvbv"]
 gravity = Vector3(0, 0, 0)
 scale_min = 1.1999999
 scale_max = 1.1999999
-scale_curve = SubResource("CurveTexture_m3lsa")
+scale_curve = SubResource("CurveTexture_wrff0")
 color = Color(0.13725491, 0.22352941, 0.22352941, 1)
-color_ramp = SubResource("GradientTexture1D_5ghna")
+color_ramp = SubResource("GradientTexture1D_22cju")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_63s42"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n0jev"]
 transparency = 1
 vertex_color_use_as_albedo = true
 emission_enabled = true
 emission = Color(0.21960784, 0.38039216, 0.37254903, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_aklpw"]
-material = SubResource("StandardMaterial3D_63s42")
+material = SubResource("StandardMaterial3D_n0jev")
 size = Vector2(1.6, 1.6)
 orientation = 2
 

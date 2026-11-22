@@ -121,6 +121,39 @@ albedo_color = Color(0.8666667, 0.10980392, 0, 1)
 material = SubResource("StandardMaterial3D_mj1cw")
 size = Vector2(10, 10)
 
+[sub_resource type="Gradient" id="Gradient_mj1cw"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.059808612, 0.098086126, 0.7033493)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.4627451, 1, 1, 1, 0.3529412, 1, 1, 1, 0.07058824)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5ghna"]
+gradient = SubResource("Gradient_mj1cw")
+
+[sub_resource type="Curve" id="Curve_aq8kb"]
+_data = [Vector2(0, 0.875), 0.0, 0.8372581, 0, 0, Vector2(0.6353591, 0.4237805), -1.9701853, -1.9701853, 0, 0, Vector2(1, 0.1258741), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_m3lsa"]
+curve = SubResource("Curve_aq8kb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d2rij"]
+gravity = Vector3(0, 0, 0)
+scale_min = 2.0
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_m3lsa")
+color = Color(0.17254902, 0.07450981, 0.29411766, 1)
+color_ramp = SubResource("GradientTexture1D_5ghna")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_63s42"]
+transparency = 1
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(0.12156863, 0.05490196, 0.19215687, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_doi5e"]
+material = SubResource("StandardMaterial3D_63s42")
+orientation = 2
+
 [node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "mesh", "target_tracker", "guns")]
 collision_layer = 4
 collision_mask = 4
@@ -172,6 +205,7 @@ mesh = SubResource("ArrayMesh_6ig5i")
 shot_direction_when_unrotated = Vector3(-1, 0, 0)
 
 [node name="TargetTracker" type="Area3D" parent="." unique_id=45236537]
+visible = false
 collision_layer = 16
 collision_mask = 8
 script = ExtResource("6_ugb5v")
@@ -187,3 +221,10 @@ visible = false
 layers = 2
 mesh = SubResource("PlaneMesh_g55rb")
 script = ExtResource("9_mj1cw")
+
+[node name="DashTrailEffect" type="GPUParticles3D" parent="." unique_id=211761171]
+amount = 30
+lifetime = 0.2
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_d2rij")
+draw_pass_1 = SubResource("PlaneMesh_doi5e")

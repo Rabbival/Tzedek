@@ -7,8 +7,7 @@ const MAX_ALPHA_NAME: String = "max_alpha"
 
 @export var mesh: MeshInstance3D = null
 
-var player: Player = null
-
+var _player: Player = null
 var _config: PlayerForceFieldConfig = PlayerForceFieldConfig.new()
 var _mesh_material: ShaderMaterial = null
 var _ongoing_alpha_tween: Tween = null
@@ -20,10 +19,10 @@ func _ready() -> void:
 			_mesh_material = material
 
 func configure(
-	provided_player: Player,
+	player: Player,
 	config: PlayerForceFieldConfig
 ) -> void:
-	player = provided_player
+	_player = player
 	_config = config
 	
 	player.signals().charge_fraction_updated.connect(_on_charge_fraction_update)
@@ -41,7 +40,7 @@ func _on_charge_fraction_update(factor: float) -> void:
 	_mesh_material.set_shader_parameter(ENERGY_FACTOR_NAME, factor)
 
 func _on_player_killed(_damage_causer: DamageCauser) -> void:
-	player.signals().charge_fraction_updated.disconnect(_on_charge_fraction_update)
+	_player.signals().charge_fraction_updated.disconnect(_on_charge_fraction_update)
 	_disable_self.call_deferred()
 	_set_max_alpha(true)
 
@@ -83,3 +82,9 @@ func _on_alpha_tween_done(turning_off: bool) -> void:
 	
 func _on_shader_tween_value_update(value: float, parameter_name: String) -> void:
 	_mesh_material.set_shader_parameter(parameter_name, value)
+
+func velocity_to_apply_on_intersection() -> Vector3:
+	return _player.velocity * _config.velocity_applied_to_enemies_multiplier
+
+func get_player() -> Player:
+	return _player

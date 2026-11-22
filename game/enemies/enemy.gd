@@ -62,9 +62,8 @@ func _physics_process(delta: float) -> void:
 
 func _on_trigger_area_entered(area: Area3D) -> void:
 	if area is PlayerForceField:
-		var player: Player = area.player
-		velocity += player.velocity
-		take_damage(player.damage_causer())
+		velocity += area.velocity_to_apply_on_intersection()
+		take_damage(area.get_player().damage_causer())
 		
 func take_damage(from: DamageCauser) -> void:
 	_damage_manager._damage_taker.take_damage(from)
