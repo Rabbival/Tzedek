@@ -13,6 +13,10 @@
 [ext_resource type="ArrayMesh" uid="uid://lbui6w80ujfe" path="res://assets/meshes/moon.res" id="9_ogdhh"]
 [ext_resource type="Resource" uid="uid://mjkaxt187wwb" path="res://game/enemies/manager/spawner/test_level_enemy_spawner_config.tres" id="10_5c5qw"]
 [ext_resource type="Resource" uid="uid://cmlbx7b82x7cl" path="res://game/enemies/manager/damage_tracker/enemy_damage_tracker_config.tres" id="11_5c5qw"]
+[ext_resource type="Script" uid="uid://da7smjlea33cf" path="res://game/enemy_sounds.gd" id="12_mgnlv"]
+[ext_resource type="AudioStream" uid="uid://dootk1i5lwqbl" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_aware.ogg" id="13_50vgw"]
+[ext_resource type="AudioStream" uid="uid://de6puo7y1hkp1" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_hurt.ogg" id="14_0w1ik"]
+[ext_resource type="AudioStream" uid="uid://5n4j8k8n2jir" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_killed.ogg" id="15_s5juq"]
 
 [sub_resource type="Environment" id="Environment_g55rb"]
 glow_enabled = true
@@ -73,6 +77,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.181286, 0)
 script = ExtResource("9_a4abk")
 enemy_spawer_config = ExtResource("10_5c5qw")
 damage_tracker_config = ExtResource("11_5c5qw")
+
+[node name="EnemySounds" type="Node3D" parent="enemies" unique_id=662630246]
+script = ExtResource("12_mgnlv")
+aware_sounds = Dictionary[int, AudioStream]({
+0: ExtResource("13_50vgw")
+})
+hurt_sounds = Dictionary[int, AudioStream]({
+0: ExtResource("14_0w1ik")
+})
+death_sounds = Dictionary[int, AudioStream]({
+0: ExtResource("15_s5juq")
+})
 
 [node name="GameplayUI" parent="." unique_id=1628496286 node_paths=PackedStringArray("bars") instance=ExtResource("7_3gsf4")]
 bars = {

@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://c03krb80qdx7p" path="res://game/her/particle_emitter/her_ship_particle_emitter.gd" id="5_e3wtt"]
 [ext_resource type="Shader" uid="uid://dqtju00u06u3y" path="res://assets/shaders/arena_ring_shader.gdshader" id="7_cpb8m"]
 [ext_resource type="Script" uid="uid://df4n0m3er7aqa" path="res://game/her/her_ship_sounds_manager.gd" id="8_1wmil"]
+[ext_resource type="AudioStream" uid="uid://dqr5vwce76stv" path="res://assets/sounds/sfx/her_ship/her_ship_hurt.ogg" id="9_pg48e"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g55rb"]
 radius = 20.0
@@ -217,3 +218,6 @@ mesh = SubResource("TorusMesh_bje55")
 
 [node name="Sounds" type="Node3D" parent="." unique_id=544440266]
 script = ExtResource("8_1wmil")
+sound_by_id = Dictionary[int, AudioStream]({
+0: ExtResource("9_pg48e")
+})
