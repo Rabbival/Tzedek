@@ -1,6 +1,9 @@
 [gd_scene format=4 uid="uid://cj3v8dkommug2"]
 
 [ext_resource type="Script" uid="uid://b1mi575ino2tl" path="res://game/enemies/shooting/gun.gd" id="2_1r4lk"]
+[ext_resource type="AudioStream" uid="uid://ooe7bvfabcyc" path="res://assets/sounds/sfx/guns/tzedek_test_bullet_shot_1.ogg" id="2_sqvrr"]
+[ext_resource type="AudioStream" uid="uid://dj4j4p6hsknc" path="res://assets/sounds/sfx/guns/tzedek_test_bullet_shot_2.ogg" id="3_qt0q3"]
+[ext_resource type="AudioStream" uid="uid://dk0qgaldmvutg" path="res://assets/sounds/sfx/guns/tzedek_test_bullet_shot_3.ogg" id="4_tlc1c"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3agy0"]
 albedo_color = Color(0.50980395, 0.23529412, 0.57254905, 1)
@@ -35,10 +38,16 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_82kdl")
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_82kdl"]
+streams_count = 3
+stream_0/stream = ExtResource("2_sqvrr")
+stream_1/stream = ExtResource("3_qt0q3")
+stream_2/stream = ExtResource("4_tlc1c")
+
 [node name="Gun1" type="MeshInstance3D" unique_id=1394652966]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 layers = 33
 mesh = SubResource("ArrayMesh_707np")
 script = ExtResource("2_1r4lk")
-local_shot_direction = Vector3(-1, 0, 0)
 ready_color = Color(0.91764706, 0.8392157, 0.95686275, 1)
+shot_sounds = SubResource("AudioStreamRandomizer_82kdl")

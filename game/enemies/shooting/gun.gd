@@ -5,6 +5,7 @@ const EnemyState = EnemyStateManager.EnemyState
 
 @export var shot_direction_when_unrotated: Vector3 = Vector3.ZERO
 @export var ready_color: Color = Color.WHITE
+@export var shot_sounds: AudioStream = null
 
 var _config: GunConfig = null
 
@@ -117,6 +118,10 @@ func shoot_and_reload() -> void:
 	fire_shooting_readiness_tween(true)
 	
 	_spawn_bullet(global_shooting_direction())
+	AudioManager.spawn_follower_stream_player(
+		shot_sounds,
+		self
+	)
 
 func _spawn_bullet(shot_direction: Vector3) -> void:
 	var bullet: Bullet = _config.bullet_scene.instantiate()
