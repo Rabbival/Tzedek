@@ -32,6 +32,21 @@ func _physics_process(_delta: float) -> void:
 		else:
 			fade_out_and_destroy(stream_player, fade_out_and_destroy_duration_on_tree_exit)
 
+func spawn_follower_stream_and_fade_in(
+	stream: AudioStream,
+	follow: Node3D,
+	target_volume: float,
+	fade_in_duration: float,
+) -> AudioStreamPlayer3D:
+	var newborn_stream := spawn_follower_stream_player(stream, follow)
+	newborn_stream.volume_linear = 0.0
+	fade_to_volume(
+		newborn_stream,
+		target_volume,
+		fade_in_duration
+	)
+	return newborn_stream
+	
 func spawn_follower_stream_player(
 	stream: AudioStream,
 	follow: Node3D
