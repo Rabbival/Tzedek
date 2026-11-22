@@ -29,7 +29,6 @@ metadata/_custom_type_script = "uid://cuffvge5ad4aa"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 40)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=349673357 node_paths=PackedStringArray("player", "phantom")]
-physics_interpolation_mode = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 141)
 top_level = true
 cull_mask = 1
@@ -59,6 +58,8 @@ follow_axis_lock = 3
 dead_zone_width = 0.12
 dead_zone_height = 0.12
 noise = SubResource("Resource_518c5")
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="CameraTarget" type="Node3D" parent="." unique_id=1135756797]

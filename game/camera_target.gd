@@ -24,6 +24,15 @@ func _on_cursor_position_set(cursor_position: Vector2) -> void:
 	if !_player:
 		return
 	
+	_recalculate_position(cursor_position)
+
+func _physics_process(_delta: float) -> void:
+	if _player.velocity.is_zero_approx():
+		return
+	
+	_recalculate_position(Vec3.truncate(CustomCursor.position))
+	
+func _recalculate_position(cursor_position: Vector2) -> void:
 	var cursor_player_delta := cursor_position - Vec3.truncate(_player.position)
 	var cursor_distance_from_dead_zone_edge := maxf(cursor_player_delta.length() - dead_zone_radius, 0.0)
 	var target_delta_2d = (
