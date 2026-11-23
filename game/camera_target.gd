@@ -8,11 +8,7 @@ class_name CameraTarget
 var _player: Player = null
 
 func _ready() -> void:
-	if Game.running_on_steam_deck():
-		return
-		
 	Game.active_level_set.connect(_on_level_set)
-	CustomCursor.mouse_position_updated.connect(_on_cursor_position_set)
 	
 func _on_level_set(level: Level) -> void:
 	if level:
@@ -21,16 +17,10 @@ func _on_level_set(level: Level) -> void:
 		else:
 			level.player_set.connect(func(player: Player): _player = player)
 
-func _on_cursor_position_set(cursor_position: Vector2) -> void:
-	if !_player:
+func _process(_delta: float) -> void:
+	if Game.running_on_steam_deck() or !_player:
 		return
-	
-	_recalculate_position(cursor_position)
-
-func _physics_process(_delta: float) -> void:
-	if _player.velocity.is_zero_approx():
-		return
-	
+		
 	_recalculate_position(Vec3.truncate(CustomCursor.position))
 	
 func _recalculate_position(cursor_position: Vector2) -> void:
