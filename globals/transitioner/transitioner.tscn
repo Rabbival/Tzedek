@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://duxmq706qhceq"]
+
+[ext_resource type="Shader" uid="uid://btffbhugalmfu" path="res://assets/shaders/ui/transition_shader.gdshader" id="1_d5l6c"]
+[ext_resource type="Script" uid="uid://utcs1spo82yv" path="res://globals/transitioner/transitioner.gd" id="1_etsqw"]
+[ext_resource type="Script" uid="uid://cd7gcfyo7s534" path="res://globals/transitioner/transitioner_color_rect.gd" id="2_oa6qb"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_etsqw"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_oa6qb"]
+noise = SubResource("FastNoiseLite_etsqw")
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_d5l6c"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rtoqi"]
+shader = ExtResource("1_d5l6c")
+shader_parameter/base_color = Color(0, 0, 0, 1)
+shader_parameter/node_resolution = Vector2(0, 0)
+shader_parameter/factor = 0.0
+shader_parameter/width = 1.0
+shader_parameter/gradient_texture = SubResource("NoiseTexture2D_oa6qb")
+shader_parameter/gradient_fixed = false
+shader_parameter/shape_texture = SubResource("NoiseTexture2D_d5l6c")
+shader_parameter/shape_tiling = 1.0
+shader_parameter/shape_rotation = 0.0
+shader_parameter/shape_scroll = Vector2(0, 0)
+shader_parameter/shape_feathering = 0.45999998971808
+shader_parameter/shape_treshold = 1.0
+
+[node name="Transitioner" type="CanvasLayer" unique_id=229172142 node_paths=PackedStringArray("rect")]
+layer = 100
+script = ExtResource("1_etsqw")
+rect = NodePath("ColorRect")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=104838410]
+material = SubResource("ShaderMaterial_rtoqi")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+color = Color(1, 1, 1, 0)
+script = ExtResource("2_oa6qb")
