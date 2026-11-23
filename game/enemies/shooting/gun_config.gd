@@ -3,13 +3,13 @@ class_name GunConfig
 
 @export var bullet_scene: PackedScene = null
 @export var preferred_distance: FloatRange = FloatRange.new()
-@export var shot_charge_duration: float = 1.0
+@export var shot_charge_duration: float = 2.0
 @export var visual_charge_fraction: float = 0.8
 
 func _init(
 	provided_bullet_scene: PackedScene = null,
 	provided_preferred_distance: FloatRange = FloatRange.new(),
-	provided_shot_charge_duration: float = 1.0,
+	provided_shot_charge_duration: float = 2.0,
 	provided_visual_charge_fraction: float = 0.8
 ) -> void:
 	bullet_scene = provided_bullet_scene
