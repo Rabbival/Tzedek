@@ -23,6 +23,7 @@ func _init(
 	
 	damage_taker.took_damage.connect(_on_damage_taken)
 	damage_taker.healed.connect(_on_healed)
+	damage_taker.killed.connect(_on_killed)
 	
 	_set_cracks_intensity(1.0 - damage_taker.remaining_health_ratio())
 
@@ -31,20 +32,18 @@ func _on_damage_taken(
 	_from: DamageCauser,
 	to: DamageTaker
 ) -> void:
-	_fade_signs_by_current_health(to)
+	_fade_signs(1.0 - to.remaining_health_ratio())
 	
 func _on_healed(
 	_by: int,
 	damage_taker: DamageTaker
 ) -> void:
-	_fade_signs_by_current_health(damage_taker)
+	_fade_signs(1.0 - damage_taker.remaining_health_ratio())
 	
-func _fade_signs_by_current_health(damage_taker: DamageTaker) -> void:
+func _fade_signs(target_intensity: float) -> void:
 	if _ongoing_fade:
 		_ongoing_fade.kill()
 		
-	var target_intensity = 1.0 - damage_taker.remaining_health_ratio()
-
 	_ongoing_fade = _mesh.create_tween()
 	_ongoing_fade.tween_method(
 		_set_cracks_intensity,
@@ -56,3 +55,7 @@ func _fade_signs_by_current_health(damage_taker: DamageTaker) -> void:
 	
 func _set_cracks_intensity(value: float):
 	_cracks_material.set_shader_parameter(INTENSITY_PARAMETER_NAME, value)
+	
+func _on_killed(_by: DamageCauser) -> void:
+	_fade_signs(0.0)
+	

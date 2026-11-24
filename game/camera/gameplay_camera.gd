@@ -3,6 +3,7 @@ class_name GameplayCamera
 
 signal camera_zoom_changed(zoom: float)
 signal request_shake(shake_config: ScreenShakeConfig)
+signal request_new_target(target: Node3D)
 
 @export var player: Player = null
 @export var phantom: PhantomCamera3D = null
@@ -27,6 +28,7 @@ func _ready() -> void:
 	player.signals().charge_fraction_updated.connect(_on_player_dash_charge)
 	player.signals().player_dashing.connect(_on_player_dashing)
 	request_shake.connect(_on_shake_request)
+	request_new_target.connect(func(target: Node3D): phantom.follow_target = target)
 
 func _on_pause_toggle(paused: bool) -> void:
 	if _ongoing_shake_reducer:

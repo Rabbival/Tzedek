@@ -20,6 +20,7 @@ func _init(
 	_grace_period_duration = grace_period_config.duration
 	
 	damage_taker.took_damage.connect(_on_damage_taken)
+	damage_taker.killed.connect(_on_killed)
 	
 	_flash_canceller = null
 	_blink_timer = null
@@ -57,3 +58,8 @@ func _on_flash_done() -> void:
 	
 func _grace_period_visualization_duration() -> float:
 	return _grace_period_duration - _config.flash_duration
+	
+func _on_killed(_by: DamageCauser) -> void:
+	_albedo_effects.fade_out_and_destroy(_config.fade_out_and_destroy_duration)
+	
+	

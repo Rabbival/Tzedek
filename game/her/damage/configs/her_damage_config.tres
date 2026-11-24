@@ -17,4 +17,5 @@ grace_period_config = ExtResource("3_u2dvj")
 max_shake_on_hit = ExtResource("5_t4f3u")
 max_health_reduction_factor_for_shake = 0.1
 time_freeze_when_taking_hit = 0.05
+death_duration = 3.0
 metadata/_custom_type_script = "uid://bvik6i7t4f6i4"
