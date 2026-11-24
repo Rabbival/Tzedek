@@ -7,6 +7,9 @@ signal active_level_set(level: Level)
 signal game_about_to_restart
 signal game_pause_toggled(paused: bool)
 
+@export var fade_in_duration_on_game_start: float = 0.8
+@export var fade_out_duration_on_manual_reset: float = 0.4
+
 var _camera: GameplayCamera = null
 var _active_scene_tree: SceneTree = null
 var _active_level: Level = null
@@ -15,17 +18,23 @@ var _paused: bool = false
 
 func _ready() -> void:
 	GlobalSignals.game_reset_request.connect(_reset_game)
+	Transitioner.ready.connect(_fade_into_game)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("RESTART"):
-		_reset_game()
+		var fader: Tween = Transitioner.perform_transition(true, fade_out_duration_on_manual_reset)
+		fader.tween_callback(_reset_game)
 	elif event.is_action_pressed("TOGGLE_PAUSE"):
 		_paused = !_paused
 		game_pause_toggled.emit(_paused)
 		
-func _reset_game() -> void:
+func _reset_game()-> void:
+	_fade_into_game()
 	game_about_to_restart.emit()
 	get_tree().reload_current_scene()
+	
+func _fade_into_game() -> void:
+	Transitioner.perform_transition(false, fade_in_duration_on_game_start)
 
 func set_camera(camera: Camera3D) -> void:
 	_camera = camera

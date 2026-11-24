@@ -27,7 +27,12 @@ func _init(
 func _on_level_set(level: Level) -> void:
 	if level:
 		_her_ship = level.get_her_ship()
-		_pop_next_batch()
+		var initial_spawn_delayer := Timer.new()
+		_enemy_manager.add_child(initial_spawn_delayer)
+		initial_spawn_delayer.wait_time = Game.fade_in_duration_on_game_start
+		initial_spawn_delayer.one_shot = true
+		initial_spawn_delayer.start()
+		initial_spawn_delayer.timeout.connect(_pop_next_batch)
 
 func _pop_next_batch() -> void:
 	_next_batch = _config.batches.pop_front()

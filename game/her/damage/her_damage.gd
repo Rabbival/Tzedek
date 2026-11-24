@@ -70,6 +70,7 @@ func _on_her_ship_death(_killed_by: DamageCauser) -> void:
 	var camera = Game.get_camera()
 	if camera is GameplayCamera:
 		camera.request_new_target.emit(_ship)
+	Transitioner.perform_transition(true, _config.death_duration)
 	
 func _declare_death_after_delay() -> void:
 	var delay_timer := Timer.new()

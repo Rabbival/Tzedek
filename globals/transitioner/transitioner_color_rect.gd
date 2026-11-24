@@ -10,13 +10,13 @@ func _ready() -> void:
 	if material is ShaderMaterial:
 		_shader = material
 		
-func fade_to_black(duration: float) -> void:
-	_perform_transition(1.0, duration)
+func fade_to_black(duration: float) -> Tween:
+	return _perform_transition(1.0, duration)
 	
-func fade_from_black(duration: float) -> void:
-	_perform_transition(0.0, duration)
+func fade_from_black(duration: float) -> Tween:
+	return _perform_transition(0.0, duration)
 	
-func _perform_transition(target: float, duration: float) -> void:
+func _perform_transition(target: float, duration: float) -> Tween:
 	if _ongoing_transition:
 		_ongoing_transition.kill()
 		
@@ -29,6 +29,7 @@ func _perform_transition(target: float, duration: float) -> void:
 		duration
 	)
 	_ongoing_transition.tween_callback(func(): _ongoing_transition = null)
+	return _ongoing_transition
 	
 func _set_progress(value: float) -> void:
 	_shader.set_shader_parameter(PROGRESS_NAME, value)

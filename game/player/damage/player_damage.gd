@@ -86,6 +86,10 @@ func _on_player_took_damage(
 	)
 	
 func _on_player_death(_killed_by: DamageCauser) -> void:
+	_request_reset_after_delay()
+	Transitioner.perform_transition(true, _config.player_death_duration)
+	
+func _request_reset_after_delay() -> void:
 	var delay_timer = Timer.new()
 	Game.get_level().add_child(delay_timer)
 	delay_timer.one_shot = true
