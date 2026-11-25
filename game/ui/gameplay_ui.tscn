@@ -11,6 +11,28 @@
 [ext_resource type="Texture2D" uid="uid://bf6o4nehxvv1g" path="res://assets/sprites/ui/icons/player_icon.png" id="6_sdw3p"]
 [ext_resource type="Script" uid="uid://si36pq0numml" path="res://game/ui/radar_camera.gd" id="8_xr88a"]
 
+[sub_resource type="Gradient" id="Gradient_4bqwn"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.64598167, 1)
+colors = PackedColorArray(0, 0, 0, 0.18, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sdw3p"]
+gradient = SubResource("Gradient_4bqwn")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_sdw3p"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.85452694, 0.9928789)
+colors = PackedColorArray(0, 0, 0, 0.105000004, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0jrkl"]
+gradient = SubResource("Gradient_sdw3p")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [sub_resource type="ViewportTexture" id="ViewportTexture_y5laj"]
 viewport_path = NodePath("RadarViewport")
 
@@ -148,11 +170,25 @@ size_flags_stretch_ratio = 3.0
 [node name="Control" type="Control" parent="AllScreenBox/VBoxContainer" unique_id=337236141]
 layout_mode = 2
 size_flags_vertical = 3
-size_flags_stretch_ratio = 0.5
 
-[node name="Radar" type="TextureRect" parent="AllScreenBox/VBoxContainer" unique_id=35703631]
+[node name="RadarContainer" type="MarginContainer" parent="AllScreenBox/VBoxContainer" unique_id=1893049554]
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 10
+
+[node name="TextureRect" type="TextureRect" parent="AllScreenBox/VBoxContainer/RadarContainer" unique_id=769781904]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_sdw3p")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TextureRect2" type="TextureRect" parent="AllScreenBox/VBoxContainer/RadarContainer" unique_id=1323412346]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_0jrkl")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Radar" type="TextureRect" parent="AllScreenBox/VBoxContainer/RadarContainer" unique_id=35703631]
+layout_mode = 2
 texture = SubResource("ViewportTexture_y5laj")
 
 [node name="RadarViewport" type="SubViewport" parent="." unique_id=766149236]
