@@ -99,6 +99,7 @@ texture_progress = ExtResource("3_3hkg0")
 tint_progress = Color(0.61960787, 0.75686276, 0.6431373, 1)
 
 [node name="SecondColumn" type="VBoxContainer" parent="AllScreenBox" unique_id=1409664787]
+visible = false
 layout_mode = 2
 
 [node name="Offseter" type="Control" parent="AllScreenBox/SecondColumn" unique_id=810746054]
@@ -106,10 +107,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 3.0
-
-[node name="Radar" type="TextureRect" parent="AllScreenBox/SecondColumn" unique_id=35703631]
-layout_mode = 2
-texture = SubResource("ViewportTexture_y5laj")
 
 [node name="EnergyContainer" type="MarginContainer" parent="AllScreenBox/SecondColumn" unique_id=344596320]
 layout_mode = 2
@@ -142,6 +139,21 @@ size_flags_stretch_ratio = 2.0
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 8.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AllScreenBox" unique_id=202418458]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="Control" type="Control" parent="AllScreenBox/VBoxContainer" unique_id=337236141]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="Radar" type="TextureRect" parent="AllScreenBox/VBoxContainer" unique_id=35703631]
+layout_mode = 2
+size_flags_horizontal = 8
+texture = SubResource("ViewportTexture_y5laj")
 
 [node name="RadarViewport" type="SubViewport" parent="." unique_id=766149236]
 transparent_bg = true
