@@ -10,7 +10,7 @@ signal toggled_charging_dash(charging: bool)
 var _config: PlayerDashConfig = PlayerDashConfig.new()
 
 var _energy_manager: PlayerEnergyManager = null
-var _dash_charge_time: float = 0.0
+var _dash_charged_fraction: float = 0.0
 var _charging_dash: bool = false
 var _pulse_next_physics_process: bool = false
 var _active_velocity_applier_count: int = 0
@@ -22,7 +22,7 @@ func _init(player: Player, config: PlayerDashConfig) -> void:
 	_charging_dash = false
 	_pulse_next_physics_process = false
 	_active_velocity_applier_count = 0
-	_dash_charge_time = 0.0
+	_dash_charged_fraction = 0.0
 	
 	Game.active_level_set.connect(_on_active_level_set)
 
@@ -31,28 +31,28 @@ func handle_process(delta: float) -> void:
 		_handle_dash_charging(delta)
 
 func _handle_dash_charging(delta: float) -> void:
-	var energy_taken := _energy_manager.take_energy(delta * _config.energy_required_per_charge_second)
+	var energy_taken := _energy_manager.take_energy(
+		_config.energy_required_for_tick(delta, has_dash_velocity()),
+	)
 	if energy_taken <= 0:
 		return
-	var fraction_of_required_energy := energy_taken / (_config.energy_required_per_charge_second * delta)
-	_dash_charge_time = clampf(
-		_dash_charge_time + (delta * fraction_of_required_energy), 
+	var fraction_of_required_energy := energy_taken / _config.energy_required_for_full_charge
+	_dash_charged_fraction = clampf(
+		_dash_charged_fraction + fraction_of_required_energy,
 		0.0, 
 		_config.time_to_full_charge
 	)
-	var new_fraction := _dash_charge_time / _config.time_to_full_charge
-	charge_fraction_updated.emit(sqrt(new_fraction))
+	charge_fraction_updated.emit(sqrt(_dash_charged_fraction))
 	
 func handle_physics_process(_delta: float) -> void:
 	if _pulse_next_physics_process: 
 		_dash_forward()
 		_pulse_next_physics_process = false
-		_dash_charge_time = 0.0
+		_dash_charged_fraction = 0.0
 		
 func _dash_forward() -> void:
-	var charge_fraction := _dash_charge_time / _config.time_to_full_charge
-	_apply_velocities(charge_fraction)
-	player_dashing.emit(charge_fraction)
+	_apply_velocities(_dash_charged_fraction)
+	player_dashing.emit(_dash_charged_fraction)
 	TimeScaleManager.time_scale_request.emit(
 		TimeScaleManager.DEFAULT_TIME_SCALE, 
 		_config.time_scaling_on_dash_duration
