@@ -8,7 +8,7 @@ signal request_new_target(target: Node3D)
 @export var player: Player = null
 @export var phantom: PhantomCamera3D = null
 @export var max_zoom: float = 180.0
-@export var min_dash_to_react: float = 0.5
+@export var min_dash_to_react: float = 0.4
 @export var zoom_out_tween_duration: float = 0.8
 @export var zoom_in_tween_duration: float = 1.4
 
@@ -46,12 +46,12 @@ func _on_player_dash_charge(charge: float) -> void:
 	_tween_camera_zoom(target_zoom, zoom_out_tween_duration)
 	
 func _on_player_dashing(charge: float) -> void:
-	if size > default_size:
-		_tween_camera_zoom(default_size, zoom_in_tween_duration)
-	
 	var normalized_charge = _relevant_charge_normalized(charge)
 	if normalized_charge <= 0.0:
 		return
+		
+	if size > default_size:
+		_tween_camera_zoom(default_size, zoom_in_tween_duration)
 	
 func _relevant_charge_normalized(charge: float) -> float:
 	if min_dash_to_react < 1.0 and min_dash_to_react >= 0.0:

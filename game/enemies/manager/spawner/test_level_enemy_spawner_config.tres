@@ -33,9 +33,14 @@ range_min = 2.9
 range_max = 3.2
 metadata/_custom_type_script = "uid://bmsqg7cx43jrv"
 
+[sub_resource type="Resource" id="Resource_22cju"]
+script = ExtResource("1_fcbcb")
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_5x74b")
 intial_speed_range = SubResource("Resource_a2xg8")
 batches = Array[ExtResource("1_fcbcb")]([SubResource("Resource_mgnlv"), SubResource("Resource_a4abk"), SubResource("Resource_5c5qw")])
+single_batch_override = SubResource("Resource_22cju")
 metadata/_custom_type_script = "uid://b4v13fav3dnb7"
