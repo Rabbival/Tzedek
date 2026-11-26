@@ -6,7 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://dk0qgaldmvutg" path="res://assets/sounds/sfx/guns/tzedek_test_bullet_shot_3.ogg" id="4_tlc1c"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3agy0"]
-albedo_color = Color(0.50980395, 0.23529412, 0.57254905, 1)
+albedo_color = Color(0.19294482, 0.07017171, 0.22362316, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_82kdl"]
 _surfaces = [{
@@ -49,5 +49,5 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 layers = 33
 mesh = SubResource("ArrayMesh_707np")
 script = ExtResource("2_1r4lk")
-ready_color = Color(0.91764706, 0.8392157, 0.95686275, 1)
+ready_color = Color(0.67639214, 0.41710562, 0.79531926, 1)
 shot_sounds = SubResource("AudioStreamRandomizer_82kdl")

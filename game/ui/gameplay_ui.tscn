@@ -54,6 +54,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="HealthBarsContainer" type="HBoxContainer" parent="AllScreenBox" unique_id=2107366266]
+modulate = Color(1, 1, 1, 0.84400004)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -163,6 +164,7 @@ size_flags_horizontal = 3
 size_flags_stretch_ratio = 8.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="AllScreenBox" unique_id=202418458]
+modulate = Color(1, 1, 1, 0.81100005)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 3.0

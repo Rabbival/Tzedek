@@ -156,6 +156,7 @@ turbulence_influence_max = 1.0
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_em813"]
 transparency = 1
 vertex_color_use_as_albedo = true
+albedo_color = Color(0.40161076, 1, 0.8921665, 0.36900002)
 
 [sub_resource type="BoxMesh" id="BoxMesh_3fg1c"]
 material = SubResource("StandardMaterial3D_em813")

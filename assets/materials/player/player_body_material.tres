@@ -7,5 +7,6 @@ resource_name = "Material"
 next_pass = ExtResource("1_844op")
 transparency = 1
 cull_mode = 2
-albedo_color = Color(0.50980395, 0.7921569, 0.7176471, 1)
+albedo_color = Color(0.7457984, 0.9265614, 0.87403184, 0.84400004)
 roughness = 0.5
+emission = Color(0.51997274, 0.6408682, 0.66621983, 1)
