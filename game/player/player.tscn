@@ -101,7 +101,7 @@ tangential_accel_min = 9.999997
 tangential_accel_max = 19.999998
 scale_min = 2.0
 scale_max = 8.0
-color = Color(0.40392157, 0.7137255, 0.6862745, 1)
+color = Color(0, 0.5811619, 0.886004, 1)
 color_ramp = SubResource("GradientTexture1D_anr75")
 hue_variation_min = -2.2351742e-08
 hue_variation_max = -2.2351742e-08
@@ -136,7 +136,7 @@ gravity = Vector3(0, 0, 0)
 scale_min = 1.1999999
 scale_max = 1.1999999
 scale_curve = SubResource("CurveTexture_wrff0")
-color = Color(0.13725491, 0.22352941, 0.22352941, 1)
+color = Color(3.946722e-06, 0.4764527, 0.73249716, 0.5529412)
 color_ramp = SubResource("GradientTexture1D_22cju")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n0jev"]
@@ -332,8 +332,8 @@ size = Vector3(10, 10, 40)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3ep63"]
 render_priority = 0
 shader = ExtResource("13_3ep63")
-shader_parameter/base_color = Color(0, 0.75, 0.72, 1)
-shader_parameter/secondary_color = Color(0.15, 1, 0.9, 1)
+shader_parameter/base_color = Color(0, 0.4541716, 0.69929045, 1)
+shader_parameter/secondary_color = Color(0.45321733, 0.7625457, 1, 0.53333336)
 shader_parameter/alpha = 0.30000001425
 shader_parameter/outline_strength = 1.0
 shader_parameter/line_speed = 1.4000000665
@@ -360,7 +360,7 @@ blend_shape_mode = 0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rqcxa"]
 render_priority = 0
 shader = ExtResource("15_rqcxa")
-shader_parameter/color = Color(0.40392157, 0.7137255, 0.6862745, 0.58431375)
+shader_parameter/color = Color(0, 0.5811619, 0.886004, 0.24300002)
 shader_parameter/outer_radius = 0.9210000437475
 shader_parameter/inner_radius = 0.8070000383325
 shader_parameter/turn = 0.0
@@ -444,7 +444,7 @@ void fragment() {
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y6drd"]
 render_priority = 0
 shader = SubResource("Shader_cgi3i")
-shader_parameter/base_color = Color(0, 0.89411765, 0.8666667, 0.36862746)
+shader_parameter/base_color = Color(0, 0.5811619, 0.886004, 0.27)
 shader_parameter/pulse_frequency = 20.0
 shader_parameter/outer_radius = 1.0
 shader_parameter/inner_radius = 0.800000038
@@ -568,7 +568,7 @@ draw_pass_1 = SubResource("BoxMesh_3bm3n")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8704822, -6.4621553)
 emitting = false
 amount = 300
-lifetime = 0.1
+lifetime = 0.18000000000000002
 fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_fhvbv")
 draw_pass_1 = SubResource("PlaneMesh_aklpw")

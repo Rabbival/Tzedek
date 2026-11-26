@@ -40,8 +40,7 @@ viewport_path = NodePath("RadarViewport")
 script = ExtResource("1_y5laj")
 bars = {
 0: NodePath("AllScreenBox/HealthBarsContainer/HerHealthBarParent/HerHealthContainer/HerHealthBar"),
-1: NodePath("AllScreenBox/HealthBarsContainer/PlayerHealthBarParent/PlayerHealthContainer/PlayerHealthBar"),
-2: NodePath("AllScreenBox/SecondColumn/EnergyContainer/PlayerEnergyContainer/PlayerEnergyBar")
+1: NodePath("AllScreenBox/HealthBarsContainer/PlayerHealthBarParent/PlayerHealthContainer/PlayerHealthBar")
 }
 health_bars_hurt_flash_color = Color(0.8666667, 0.10980392, 0, 1)
 
