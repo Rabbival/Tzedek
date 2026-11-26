@@ -1,7 +1,6 @@
 extends Node3D
 class_name DeathEnergyParent
 
-const LENGTH_OF_JOURENY_MULTIPLIER: float = 0.92
 
 var _start_position: Vector3 = Vector3.ZERO
 var _time_existing: float = 0.0
@@ -22,8 +21,7 @@ func _process(delta: float) -> void:
 	_time_existing += delta
 	var progress := _time_existing / _existence_time
 	position = _start_position + (
-		LENGTH_OF_JOURENY_MULTIPLIER 
-		* progress 
+		progress 
 		* (_her_ship.position - _start_position)
 	)
 	

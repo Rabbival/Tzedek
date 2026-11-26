@@ -107,7 +107,7 @@ ring_segments = 3
 [sub_resource type="Gradient" id="Gradient_dgyhu"]
 interpolation_mode = 2
 offsets = PackedFloat32Array(0, 0.0032733225, 0.24720357, 0.59284115, 0.844519)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0.61600006, 1, 1, 1, 0.29700002, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_vudmh"]
 gradient = SubResource("Gradient_dgyhu")
@@ -190,7 +190,6 @@ draw_pass_1 = SubResource("TorusMesh_dgyhu")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016324997, 0.016325593, 0)
 emitting = false
 amount = 42
-lifetime = 2.0
 one_shot = true
 explosiveness = 0.6
 process_material = SubResource("ParticleProcessMaterial_yeifa")

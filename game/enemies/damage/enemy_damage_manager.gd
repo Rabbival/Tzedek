@@ -66,7 +66,7 @@ func _visualize_ship_health_collection() -> void:
 	Game.get_level().add_child(parent)
 	var debris_instance := _damage_visualizer.create_death_energy_instance(true)
 	debris_instance.emitting = true
-	debris_instance.finished.connect(func(): debris_instance.queue_free())
+	debris_instance.finished.connect(func(): parent.queue_free())
 	parent.add_child(debris_instance)
 	
 func _visualize_player_energy_collection(killer: DamageCauser) -> void:
