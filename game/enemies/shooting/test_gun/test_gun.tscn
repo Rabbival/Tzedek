@@ -49,5 +49,5 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 layers = 33
 mesh = SubResource("ArrayMesh_707np")
 script = ExtResource("2_1r4lk")
-ready_color = Color(0.67639214, 0.41710562, 0.79531926, 1)
+ready_color = Color(0.71288, 0.46867752, 0.82960236, 1)
 shot_sounds = SubResource("AudioStreamRandomizer_82kdl")
