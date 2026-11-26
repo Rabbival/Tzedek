@@ -453,6 +453,53 @@ shader_parameter/inner_radius = 0.800000038
 material = SubResource("ShaderMaterial_y6drd")
 size = Vector2(50, 50)
 
+[sub_resource type="Gradient" id="Gradient_22cju"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.0032733225, 0.04091653, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.96862745, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dt8g2"]
+gradient = SubResource("Gradient_22cju")
+
+[sub_resource type="Curve" id="Curve_wrff0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_dt8g2"]
+curve = SubResource("Curve_wrff0")
+
+[sub_resource type="Curve" id="Curve_n0jev"]
+_data = [Vector2(0, 0.14444447), 0.0, 1.7416466, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_c3mr2"]
+curve = SubResource("Curve_n0jev")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uv21l"]
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -16.000002
+radial_accel_max = -8.000002
+scale_min = 12.0
+scale_max = 12.0
+scale_curve = SubResource("CurveTexture_c3mr2")
+color = Color(0.8039216, 0.6313726, 0.8745098, 1)
+color_ramp = SubResource("GradientTexture1D_dt8g2")
+emission_curve = SubResource("CurveTexture_dt8g2")
+turbulence_noise_strength = 10.0
+turbulence_influence_min = 1.0
+turbulence_influence_max = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vudmh"]
+transparency = 1
+vertex_color_use_as_albedo = true
+emission = Color(0.82809025, 0, 0.24889144, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_qxyrc"]
+material = SubResource("StandardMaterial3D_vudmh")
+inner_radius = 1.0
+outer_radius = 1.02
+ring_segments = 3
+
 [node name="Player" type="CharacterBody3D" unique_id=1696386641 node_paths=PackedStringArray("force_field", "particle_emitter", "shield", "mesh", "collider", "energy_indicator", "blast_area", "sounds_manager")]
 collision_mask = 2
 axis_lock_angular_x = true
@@ -636,3 +683,12 @@ visible = false
 layers = 2
 mesh = ExtResource("29_22cju")
 script = ExtResource("30_wrff0")
+
+[node name="Ring" type="GPUParticles3D" parent="." unique_id=997796541]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+emitting = false
+amount = 1
+lifetime = 0.3
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_uv21l")
+draw_pass_1 = SubResource("TorusMesh_qxyrc")

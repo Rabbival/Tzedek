@@ -6,5 +6,5 @@
 script = ExtResource("1_re8w7")
 flash_color_on_hurt = Color(0.8412824, 0.9461302, 0.90106666, 1)
 color_when_blinking = Color(0.84313726, 0.94509804, 0.9019608, 0.03529412)
-flickers_after_hurt_flash = 8
+flickers_after_hurt_flash = 9
 metadata/_custom_type_script = "uid://bbcwd531auggg"
