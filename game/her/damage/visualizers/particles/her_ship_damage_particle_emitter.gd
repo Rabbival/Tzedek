@@ -2,6 +2,7 @@ class_name HerShipDamageParticleEmitter
 
 var _debris_effect: GPUParticles3D = null
 var _energy_effect: GPUParticles3D = null
+var _ring_effect: GPUParticles3D = null
 
 var _ship: HerShip = null
 var _config: HerShipDamageParticlesConfig = null
@@ -11,16 +12,19 @@ func _init(
 	config: HerShipDamageParticlesConfig,
 	debris_effect: GPUParticles3D,
 	energy_effect: GPUParticles3D,
+	ring_effect: GPUParticles3D
 ) -> void:
 	_ship = ship
 	_config = config
 	_debris_effect = debris_effect
 	_energy_effect = energy_effect
+	_ring_effect = ring_effect
 	
 	ship.signals().took_damage.connect(_on_ship_took_damage)
 	
 	_debris_effect.emitting = false
 	_energy_effect.emitting = false
+	_ring_effect.emitting = false
 	
 func _on_ship_took_damage(
 	damage_taken: int, 
@@ -43,6 +47,10 @@ func _on_ship_took_damage(
 	instantiate_effect(
 		_energy_effect,
 		damage_ratio
+	)
+	instantiate_effect(
+		_ring_effect,
+		1.0
 	)
 
 func instantiate_effect(

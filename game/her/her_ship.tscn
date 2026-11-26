@@ -130,6 +130,53 @@ emission = Color(1, 1, 1, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_xea1j"]
 material = SubResource("StandardMaterial3D_gh012")
 
+[sub_resource type="Gradient" id="Gradient_pg48e"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.0121748755, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dt8g2"]
+gradient = SubResource("Gradient_pg48e")
+
+[sub_resource type="Curve" id="Curve_cfk4g"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_dt8g2"]
+curve = SubResource("Curve_cfk4g")
+
+[sub_resource type="Curve" id="Curve_k38o2"]
+_data = [Vector2(0, 0.14444447), 0.0, 1.7416466, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_c3mr2"]
+curve = SubResource("Curve_k38o2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xea1j"]
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -16.000002
+radial_accel_max = -8.000002
+scale_min = 36.0
+scale_max = 36.0
+scale_curve = SubResource("CurveTexture_c3mr2")
+color = Color(1, 1, 1, 0.14400001)
+color_ramp = SubResource("GradientTexture1D_dt8g2")
+emission_curve = SubResource("CurveTexture_dt8g2")
+turbulence_noise_strength = 10.0
+turbulence_influence_min = 1.0
+turbulence_influence_max = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vudmh"]
+transparency = 1
+vertex_color_use_as_albedo = true
+emission = Color(0.82809025, 0, 0.24889144, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_paisq"]
+material = SubResource("StandardMaterial3D_vudmh")
+inner_radius = 1.0
+outer_radius = 1.04
+ring_segments = 3
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cpb8m"]
 render_priority = 0
 shader = ExtResource("7_cpb8m")
@@ -182,10 +229,11 @@ debug_color = Color(1, 0.014136483, 0.037320778, 0.41960785)
 visible = false
 shape = SubResource("SphereShape3D_fhvbv")
 
-[node name="ParticleEmitter" type="Node3D" parent="." unique_id=387415437 node_paths=PackedStringArray("damage_debris_effect", "damage_energy_effect")]
+[node name="ParticleEmitter" type="Node3D" parent="." unique_id=387415437 node_paths=PackedStringArray("damage_debris_effect", "damage_energy_effect", "ring_effect")]
 script = ExtResource("5_e3wtt")
 damage_debris_effect = NodePath("DamageParticles/Debris")
 damage_energy_effect = NodePath("DamageParticles/Energy")
+ring_effect = NodePath("DamageParticles/Ring")
 
 [node name="DamageParticles" type="Node3D" parent="ParticleEmitter" unique_id=1804047406]
 
@@ -206,6 +254,15 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_j1rwc")
 draw_pass_1 = SubResource("BoxMesh_xea1j")
+
+[node name="Ring" type="GPUParticles3D" parent="ParticleEmitter/DamageParticles" unique_id=1040310311]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+layers = 3
+emitting = false
+amount = 1
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_xea1j")
+draw_pass_1 = SubResource("TorusMesh_paisq")
 
 [node name="ArenaRing" type="MeshInstance3D" parent="." unique_id=1473821278]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
