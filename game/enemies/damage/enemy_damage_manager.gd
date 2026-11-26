@@ -42,7 +42,9 @@ func _on_death(by: DamageCauser) -> void:
 		return 
 		
 	_enemy.trigger_collider.queue_free()
-	_give_player_more_energy(by)
+	GlobalSignals.an_enemy_died.emit(_enemy)
+	_visualize_ship_health_collection()
+	_visualize_player_energy_collection(by)
 	
 	_enemy_death_delay_timer = Timer.new()
 	_enemy_death_delay_timer.wait_time = _config.damage_visualizer_config.damage_taken_flash_duration
@@ -56,10 +58,22 @@ func _on_enemy_death_completed() -> void:
 	)
 	_enemy.queue_free()
 
-func _give_player_more_energy(killer: DamageCauser) -> void:
-	var debris_instance := _damage_visualizer.create_death_energy_instance()
+func _visualize_ship_health_collection() -> void:
+	var parent = DeathEnergyParent.new(
+		_enemy.position,
+		_damage_visualizer.death_energy_duration()
+	)
+	Game.get_level().add_child(parent)
+	var debris_instance := _damage_visualizer.create_death_energy_instance(true)
+	debris_instance.emitting = true
+	debris_instance.finished.connect(func(): debris_instance.queue_free())
+	parent.add_child(debris_instance)
+	
+func _visualize_player_energy_collection(killer: DamageCauser) -> void:
+	var debris_instance := _damage_visualizer.create_death_energy_instance(false)
 	debris_instance.emitting = true
 	debris_instance.finished.connect(func(): debris_instance.queue_free())
 	killer.get_owner().add_child(debris_instance)
-	GlobalSignals.an_enemy_died.emit(_enemy)
+	
+	
 	

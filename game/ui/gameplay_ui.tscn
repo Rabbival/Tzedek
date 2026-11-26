@@ -88,7 +88,7 @@ nine_patch_stretch = true
 texture_under = ExtResource("1_1p2rs")
 texture_over = ExtResource("2_mn4ca")
 texture_progress = ExtResource("3_3hkg0")
-tint_progress = Color(0.61960787, 0.75686276, 0.6431373, 1)
+tint_progress = Color(0, 0.7748048, 0.53611076, 1)
 
 [node name="PlayerHealthBarParent" type="VBoxContainer" parent="AllScreenBox/HealthBarsContainer" unique_id=1171260504]
 layout_mode = 2
@@ -119,7 +119,7 @@ nine_patch_stretch = true
 texture_under = ExtResource("1_1p2rs")
 texture_over = ExtResource("2_mn4ca")
 texture_progress = ExtResource("3_3hkg0")
-tint_progress = Color(0.61960787, 0.75686276, 0.6431373, 1)
+tint_progress = Color(0, 0.7748048, 0.53611076, 1)
 
 [node name="SecondColumn" type="VBoxContainer" parent="AllScreenBox" unique_id=1409664787]
 visible = false

@@ -106,7 +106,7 @@ ring_segments = 3
 
 [sub_resource type="Gradient" id="Gradient_dgyhu"]
 interpolation_mode = 2
-offsets = PackedFloat32Array(0, 0.0032733225, 0.3984064, 0.87649405, 1)
+offsets = PackedFloat32Array(0, 0.0032733225, 0.24720357, 0.59284115, 0.844519)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_vudmh"]
@@ -120,7 +120,7 @@ point_count = 2
 curve = SubResource("Curve_lmcmd")
 
 [sub_resource type="Curve" id="Curve_bdvk2"]
-_data = [Vector2(0.008992806, 0.4102564), 0.0, 1.7416466, 0, 0, Vector2(0.47841728, 0.7973733), -0.73926973, -0.73926973, 0, 0, Vector2(1, 0.26641643), 0.0, 0.0, 0, 0]
+_data = [Vector2(0.011603374, 0.6168009), 0.0, 1.7416466, 0, 0, Vector2(0.47841728, 0.7973733), -0.73926973, -0.73926973, 0, 0, Vector2(0.9968354, 0.44879174), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_ng53v"]
@@ -146,7 +146,6 @@ radial_accel_min = -24.000002
 radial_accel_max = -20.000002
 scale_min = 0.59999996
 scale_curve = SubResource("CurveTexture_ng53v")
-color = Color(1, 1, 1, 0.4745098)
 color_ramp = SubResource("GradientTexture1D_vudmh")
 emission_curve = SubResource("CurveTexture_rvwk1")
 turbulence_noise_strength = 10.0
@@ -156,13 +155,14 @@ turbulence_influence_max = 1.0
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_em813"]
 transparency = 1
 vertex_color_use_as_albedo = true
-albedo_color = Color(0.40161076, 1, 0.8921665, 0.36900002)
 
 [sub_resource type="BoxMesh" id="BoxMesh_3fg1c"]
 material = SubResource("StandardMaterial3D_em813")
 
 [node name="EnemyParticleEffects" type="Node3D" unique_id=338441815 node_paths=PackedStringArray("debris", "ring", "death_energy")]
 script = ExtResource("1_c3mr2")
+ship_health_enemy_death_particle_color = Color(0, 0.7748048, 0.53611076, 0.22500001)
+player_energy_enemy_death_particle_color = Color(1.92523e-07, 0.74506015, 0.79881656, 0.22352941)
 debris = NodePath("Debris")
 ring = NodePath("Ring")
 death_energy = NodePath("DeathEnergy")
@@ -190,6 +190,7 @@ draw_pass_1 = SubResource("TorusMesh_dgyhu")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016324997, 0.016325593, 0)
 emitting = false
 amount = 42
+lifetime = 2.0
 one_shot = true
 explosiveness = 0.6
 process_material = SubResource("ParticleProcessMaterial_yeifa")

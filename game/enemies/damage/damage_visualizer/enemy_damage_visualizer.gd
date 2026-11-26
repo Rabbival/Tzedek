@@ -88,9 +88,8 @@ func _create_ring_instance(damage_ratio: float) -> Node:
 		ring_material.color.a = damage_ratio
 	return ring
 	
-func create_death_energy_instance() -> Node:
-	var energy := _particle_effects.death_energy.duplicate()
-	return energy
+func create_death_energy_instance(ship_health: bool) -> Node:
+	return _particle_effects.get_death_particles(ship_health)
 
 func _on_effect_finished(effect: GPUParticles3D) -> void:
 	_ongoing_effects = _ongoing_effects.filter(
@@ -114,3 +113,6 @@ func _disconnect_effects_with_velocity(velocity: Vector3) -> void:
 	_post_death_parent = ParticlesPostDeathParent.new(_ongoing_effects)
 	_post_death_parent.velocity = velocity
 	Game.get_level().add_child(_post_death_parent)
+
+func death_energy_duration() -> float:
+	return _particle_effects.death_energy.lifetime

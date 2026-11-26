@@ -1,6 +1,6 @@
 class_name DamageCauser
 
-var _owner: Node = null
+var _owner: Node3D = null
 var _causes_damage_to: int = 0
 var _damage: int = 0
 
@@ -18,5 +18,5 @@ static func from_config(owner: Node, config: DamageCauserConfig) -> DamageCauser
 func get_damage() -> int:
 	return _damage
 
-func get_owner() -> Node:
+func get_owner() -> Node3D:
 	return _owner
