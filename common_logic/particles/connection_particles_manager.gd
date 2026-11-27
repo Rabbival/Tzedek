@@ -24,8 +24,8 @@ func _init(
 			* pow(_effect.lifetime, 2)
 		)
 		
-	location_node.tree_exited.connect(_handle_tree_exit)
-	connected_node.tree_exited.connect(_handle_tree_exit)
+	location_node.tree_exited.connect(_on_location_tree_exit)
+	connected_node.tree_exited.connect(_on_connected_tree_exit)
 		
 	_should_run = true
 	_effect.emitting = true
@@ -46,7 +46,7 @@ func handle_physics_process(_delta: float) -> void:
 	var relative_scale := delta_on_plane.length() / _distance_for_default_scale
 	_effect.scale.z = relative_scale
 	
-func _handle_tree_exit() -> void:
+func _on_connected_tree_exit() -> void:
 	if !_should_run:
 		return
 		
@@ -60,3 +60,5 @@ func _handle_tree_exit() -> void:
 	effect_killer.start()
 	effect_killer.timeout.connect(func(): _effect.queue_free())
 	
+func _on_location_tree_exit() -> void:
+	_should_run = false

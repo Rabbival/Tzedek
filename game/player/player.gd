@@ -165,3 +165,6 @@ func dying_duration() -> float:
 
 func has_dash_velocity() -> bool:
 	return _movement._dash_manager.has_dash_velocity()
+
+func kill() -> void:
+	_damage.kill()

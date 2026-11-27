@@ -66,19 +66,9 @@ func _on_damage_taken(
 	)
 	
 func _on_her_ship_death(_killed_by: DamageCauser) -> void:
-	_declare_death_after_delay()
+	var player = Game.get_level().get_player()
+	if player is Player:
+		player.kill()
 	var camera = Game.get_camera()
 	if camera is GameplayCamera:
 		camera.request_new_target.emit(_ship)
-	Transitioner.perform_transition(true, _config.death_duration)
-	
-func _declare_death_after_delay() -> void:
-	var delay_timer := Timer.new()
-	Game.get_level().add_child(delay_timer)
-	delay_timer.one_shot = true
-	delay_timer.wait_time = _config.death_duration
-	delay_timer.start()
-	delay_timer.timeout.connect(_declare_player_done_dying)
-	
-func _declare_player_done_dying() -> void:
-	GlobalSignals.game_reset_request.emit()

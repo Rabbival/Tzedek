@@ -9,7 +9,6 @@ class_name HerDamageConfig
 @export var max_shake_on_hit: ScreenShakeConfig = ScreenShakeConfig.new()
 @export var max_health_reduction_factor_for_shake: float = 0.2
 @export var time_freeze_when_taking_hit: float = 0.3
-@export var death_duration: float = 0.8
 
 
 func _init(
@@ -20,8 +19,7 @@ func _init(
 	provided_grace_period_config: GracePeriodConfig = GracePeriodConfig.new(),
 	provided_max_shake_on_hit: ScreenShakeConfig = ScreenShakeConfig.new(),
 	provided_max_health_reduction_factor_for_shake: float = 0.2,
-	provided_time_freeze_when_taking_hit: float = 0.3,
-	provided_death_duration: float = 0.8
+	provided_time_freeze_when_taking_hit: float = 0.3
 ) -> void:
 	flasher_config.flash_duration = min(flasher_config.flash_duration, grace_period_config.duration)
 	
@@ -35,4 +33,3 @@ func _init(
 	
 	max_health_reduction_factor_for_shake = provided_max_health_reduction_factor_for_shake
 	time_freeze_when_taking_hit = provided_time_freeze_when_taking_hit
-	death_duration = provided_death_duration

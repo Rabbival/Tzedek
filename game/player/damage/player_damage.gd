@@ -86,6 +86,11 @@ func _on_player_took_damage(
 	)
 	
 func _on_player_death(_killed_by: DamageCauser) -> void:
+	kill()
+	
+func kill() -> void:
+	if _damage_taker.killed.is_connected(_on_player_death):
+		_damage_taker.killed.disconnect(_on_player_death)
 	_request_reset_after_delay()
 	Transitioner.perform_transition(true, _config.player_death_duration)
 	
