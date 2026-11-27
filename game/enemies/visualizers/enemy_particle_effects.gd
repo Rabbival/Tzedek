@@ -16,7 +16,7 @@ func get_death_particles(ship_health: bool) -> GPUParticles3D:
 		else player_energy_enemy_death_particle_color
 	)
 	var death_energy_clone := death_energy.duplicate()
-	var material = death_energy.process_material.duplicate(true)
+	var material = death_energy.process_material.duplicate_deep()
 	if material is ParticleProcessMaterial:
 		material.color = color_override
 		death_energy_clone.process_material = material

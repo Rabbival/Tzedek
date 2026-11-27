@@ -76,16 +76,18 @@ func _create_debris_instance(damage_ratio: float) -> Node:
 		damage_ratio, 
 		_config.hurt_particle_amount_factor_power
 	)
-	var debris_material := debris.process_material
+	var debris_material := debris.process_material.duplicate_deep()
 	if debris_material is ParticleProcessMaterial:
 		debris_material.color = _mesh_color
+		debris.process_material = debris_material
 	return debris
 
 func _create_ring_instance(damage_ratio: float) -> Node:
 	var ring := _particle_effects.ring.duplicate()
-	var ring_material: Material = ring.process_material
+	var ring_material: Material = ring.process_material.duplicate_deep()
 	if ring_material is ParticleProcessMaterial:
 		ring_material.color.a = damage_ratio
+		ring.process_material = ring_material
 	return ring
 	
 func create_death_energy_instance(ship_health: bool) -> Node:
@@ -96,8 +98,6 @@ func _on_effect_finished(effect: GPUParticles3D) -> void:
 		func(e): return e != effect
 	)
 	effect.queue_free()
-	if _ongoing_effects.is_empty() and _post_death_parent:
-		_post_death_parent.queue_free()
 	
 func _flash_color(color: Color, flash_duration: float) -> void:
 	if _flash_canceler:
@@ -113,6 +113,7 @@ func _disconnect_effects_with_velocity(velocity: Vector3) -> void:
 	_post_death_parent = ParticlesPostDeathParent.new(_ongoing_effects)
 	_post_death_parent.velocity = velocity
 	Game.get_level().add_child(_post_death_parent)
+	_ongoing_effects = []
 
 func death_energy_duration() -> float:
 	return _particle_effects.death_energy.lifetime

@@ -4,8 +4,8 @@
 
 [sub_resource type="Gradient" id="Gradient_dt8g2"]
 interpolation_mode = 2
-offsets = PackedFloat32Array(0, 0.0032733225, 0.06873614, 0.60088694, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+offsets = PackedFloat32Array(0, 0.06873614, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.81100005, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_dgyhu"]
 gradient = SubResource("Gradient_dt8g2")
@@ -33,16 +33,17 @@ rotation_3d_max = Vector3(720, 720, 720)
 angular_velocity_min = 179.99998
 angular_velocity_max = 179.99998
 orbit_velocity_min = 30.000002
-orbit_velocity_max = 30.000002
-radial_velocity_min = 23.999977
-radial_velocity_max = 31.999977
+orbit_velocity_max = 60.000004
+radial_velocity_min = 63.999977
+radial_velocity_max = 127.99998
 use_rotation_velocity_3d = true
 rotation_velocity_3d_min = Vector3(-720, -720, -720)
 rotation_velocity_3d_max = Vector3(720, 720, 720)
 gravity = Vector3(0, 0, 0)
-radial_accel_min = -42.0
-radial_accel_max = -24.000002
-scale_min = 0.59999996
+radial_accel_min = -32.0
+radial_accel_max = -16.000002
+scale_min = 0.79999995
+scale_max = 2.3999999
 scale_curve = SubResource("CurveTexture_bdvk2")
 color_ramp = SubResource("GradientTexture1D_dgyhu")
 emission_curve = SubResource("CurveTexture_lmcmd")
@@ -174,7 +175,7 @@ death_energy = NodePath("DeathEnergy")
 [node name="Debris" type="GPUParticles3D" parent="." unique_id=727136069]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016324997, 0.016325593, 0)
 emitting = false
-amount = 100
+amount = 128
 lifetime = 0.4
 one_shot = true
 explosiveness = 0.6

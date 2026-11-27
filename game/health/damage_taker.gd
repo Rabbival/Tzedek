@@ -41,6 +41,9 @@ static func from_config(config: DamageTakerConfig) -> DamageTaker:
 func take_damage(
 	from: DamageCauser
 ) -> bool:
+	if !_should_run():
+		return false
+		
 	var damagable := _damagable_by(from)
 	if damagable:
 		var new_health: int = max(0, _current_health - from._damage)
@@ -63,14 +66,14 @@ func _damagable_by(from: DamageCauser) -> bool:
 	return _damage_layers && from._causes_damage_to != 0
 	
 func heal(health: int) -> int:
-	if _current_health >= _max_health:
+	if _current_health >= _max_health or !_should_run():
 		return 0
-	else:
-		var previous_health := _current_health
-		_current_health = mini(_current_health + health, _max_health)
-		var health_healed := _current_health - previous_health
-		healed.emit(health_healed, self)
-		return health_healed
+		
+	var previous_health := _current_health
+	_current_health = mini(_current_health + health, _max_health)
+	var health_healed := _current_health - previous_health
+	healed.emit(health_healed, self)
+	return health_healed
 
 func dead() -> bool:
 	return _current_health <= 0
@@ -91,3 +94,6 @@ func set_active(new_active: bool) -> void:
 
 func remaining_health_ratio() -> float:
 	return float(_current_health)/float(_max_health)
+
+func _should_run() -> bool:
+	return _active and !dead()

@@ -41,6 +41,8 @@ func _on_death(by: DamageCauser) -> void:
 	if _enemy_death_delay_timer:
 		return 
 		
+	_damage_taker.took_damage.disconnect(_on_damage_taken)
+		
 	_enemy.trigger_collider.queue_free()
 	GlobalSignals.an_enemy_died.emit(_enemy)
 	_visualize_ship_health_collection()
