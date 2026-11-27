@@ -218,7 +218,7 @@ shader_parameter/pulse_frequency = 4.000000142499999
 [sub_resource type="TorusMesh" id="TorusMesh_1wmil"]
 material = SubResource("ShaderMaterial_cpb8m")
 inner_radius = 99.6
-outer_radius = 100.0
+outer_radius = 100.4
 rings = 256
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cpb8m"]
@@ -301,7 +301,7 @@ draw_pass_1 = SubResource("TorusMesh_paisq")
 top_level = true
 layers = 5
 amount = 32
-lifetime = 1.4000000000000001
+lifetime = 1.4
 preprocess = 1.4
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_g55rb")

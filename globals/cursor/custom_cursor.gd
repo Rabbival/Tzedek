@@ -1,7 +1,7 @@
 extends Node3D
 
 const DEPTH_OFFSET_FROM_CAMERA: float = -1.0
-const MAGIC_CONSTRAINT_NUMBER: float = 0.15
+const MAGIC_CONSTRAINT_NUMBER: float = 0.3
 
 signal mouse_position_updated(new_position: Vector2)
 

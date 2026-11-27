@@ -4,7 +4,7 @@ class_name GameplayUi
 enum BarType{
 	HER_HEALTH = 0,
 	PLAYER_HEALTH = 1,
-	PLAYER_ENERGY = 2,
+	#PLAYER_ENERGY = 2,
 }
 
 @export var bars: Dictionary[BarType, TextureProgressBar] = {}
@@ -16,7 +16,8 @@ var _bar_tweeners: Dictionary[BarType, ProgressBarTweener] = {}
 
 func _ready() -> void:
 	for bar: TextureProgressBar in bars.values():
-		bar.value = 0.0
+		if bar:
+			bar.value = 0.0
 		
 	Game.active_level_set.connect(
 		_on_level_set
@@ -26,7 +27,7 @@ func _on_level_set(level: Level) -> void:
 	if level:
 		_configure_player_health_bar(level.get_player())
 		_configure_her(level.get_her_ship())
-		level.player_energy_set.connect(_configure_player_energy_bar)
+		#level.player_energy_set.connect(_configure_player_energy_bar)
 
 func _configure_player_health_bar(player: Player) -> void:
 	var player_health_bar := bars[BarType.PLAYER_HEALTH]
@@ -45,19 +46,19 @@ func _configure_player_health_bar(player: Player) -> void:
 		)
 		_bar_tweeners[BarType.PLAYER_HEALTH] = health_bar_tweener
 	
-func _configure_player_energy_bar(energy: PlayerEnergyManager) -> void:
-	var energy_bar := bars[BarType.PLAYER_ENERGY]
-	if energy_bar:
-		energy_bar.max_value = energy.max_energy
-		energy_bar.value = energy_bar.max_value
-		var energy_bar_tweener := ProgressBarTweener.new(
-			energy_bar,
-			energy
-		)
-		energy.current_energy_set.connect(
-			_update_energy_bar.bind(energy_bar_tweener)
-		)
-		_bar_tweeners[BarType.PLAYER_ENERGY] = energy_bar_tweener
+#func _configure_player_energy_bar(energy: PlayerEnergyManager) -> void:
+	#var energy_bar := bars[BarType.PLAYER_ENERGY]
+	#if energy_bar:
+		#energy_bar.max_value = energy.max_energy
+		#energy_bar.value = energy_bar.max_value
+		#var energy_bar_tweener := ProgressBarTweener.new(
+			#energy_bar,
+			#energy
+		#)
+		#energy.current_energy_set.connect(
+			#_update_energy_bar.bind(energy_bar_tweener)
+		#)
+		#_bar_tweeners[BarType.PLAYER_ENERGY] = energy_bar_tweener
 
 func _configure_her(her_ship: HerShip) -> void:
 	var her_health_bar := bars[BarType.HER_HEALTH]
@@ -109,14 +110,14 @@ func _on_damage_taker_healed(
 		tween_duration
 	) 
 		
-func _update_energy_bar(
-	energy: float,
-	energy_delta: float,
-	energy_bar_tweener: ProgressBarTweener
-) -> void:
-	var delta_ratio := energy_delta / energy_bar_tweener.bar_max()
-	var tween_duration := delta_ratio * full_slide_duration
-	energy_bar_tweener.tween_bar_value(
-		energy,
-		tween_duration
-	)
+#func _update_energy_bar(
+	#energy: float,
+	#energy_delta: float,
+	#energy_bar_tweener: ProgressBarTweener
+#) -> void:
+	#var delta_ratio := energy_delta / energy_bar_tweener.bar_max()
+	#var tween_duration := delta_ratio * full_slide_duration
+	#energy_bar_tweener.tween_bar_value(
+		#energy,
+		#tween_duration
+	#)

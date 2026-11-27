@@ -5,9 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://sbv5e237h3s7" path="res://assets/sprites/ui/icons/her_ship_icon.png" id="2_4bqwn"]
 [ext_resource type="Texture2D" uid="uid://cxgcsjnhlgyvn" path="res://assets/sprites/ui/bars/tzedek_bar_front.png" id="2_mn4ca"]
 [ext_resource type="Texture2D" uid="uid://dcw1sqnoh4qqc" path="res://assets/sprites/ui/bars/tzedek_health_bar_fill.png" id="3_3hkg0"]
-[ext_resource type="Texture2D" uid="uid://sqe30yvmphej" path="res://assets/sprites/ui/bars/tzedek_energy_bar_fill.png" id="4_t7yhp"]
-[ext_resource type="Texture2D" uid="uid://wf8xtpa3e88i" path="res://assets/sprites/ui/bars/tzedek_bar_back _horizontal.png" id="4_y5laj"]
-[ext_resource type="Texture2D" uid="uid://cvgtqdugerslf" path="res://assets/sprites/ui/bars/tzedek_bar_front_horizontal.png" id="5_xr88a"]
 [ext_resource type="Texture2D" uid="uid://bf6o4nehxvv1g" path="res://assets/sprites/ui/icons/player_icon.png" id="6_sdw3p"]
 [ext_resource type="Script" uid="uid://si36pq0numml" path="res://game/ui/radar_camera.gd" id="8_xr88a"]
 
@@ -59,6 +56,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="HerHealthBarParent" type="VBoxContainer" parent="AllScreenBox/HealthBarsContainer" unique_id=1232188162]
+custom_maximum_size = Vector2(32, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -66,7 +64,6 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-size_flags_stretch_ratio = 0.8
 
 [node name="BarIcon" type="TextureRect" parent="AllScreenBox/HealthBarsContainer/HerHealthBarParent" unique_id=1035389220]
 modulate = Color(0.47427702, 0.85105014, 0.7528677, 0.57100004)
@@ -76,7 +73,6 @@ expand_mode = 4
 
 [node name="HerHealthContainer" type="CenterContainer" parent="AllScreenBox/HealthBarsContainer/HerHealthBarParent" unique_id=758331199]
 layout_mode = 2
-size_flags_horizontal = 3
 
 [node name="HerHealthBar" type="TextureProgressBar" parent="AllScreenBox/HealthBarsContainer/HerHealthBarParent/HerHealthContainer" unique_id=759234839]
 custom_minimum_size = Vector2(60, 240)
@@ -90,6 +86,7 @@ texture_progress = ExtResource("3_3hkg0")
 tint_progress = Color(0, 0.7748048, 0.53611076, 1)
 
 [node name="PlayerHealthBarParent" type="VBoxContainer" parent="AllScreenBox/HealthBarsContainer" unique_id=1171260504]
+custom_maximum_size = Vector2(32, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -120,47 +117,10 @@ texture_over = ExtResource("2_mn4ca")
 texture_progress = ExtResource("3_3hkg0")
 tint_progress = Color(0, 0.7748048, 0.53611076, 1)
 
-[node name="SecondColumn" type="VBoxContainer" parent="AllScreenBox" unique_id=1409664787]
-visible = false
-layout_mode = 2
-
-[node name="Offseter" type="Control" parent="AllScreenBox/SecondColumn" unique_id=810746054]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-size_flags_stretch_ratio = 3.0
-
-[node name="EnergyContainer" type="MarginContainer" parent="AllScreenBox/SecondColumn" unique_id=344596320]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 8
-size_flags_stretch_ratio = 4.0
-
-[node name="PlayerEnergyContainer" type="HBoxContainer" parent="AllScreenBox/SecondColumn/EnergyContainer" unique_id=2016820186]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="PlayerEnergyBar" type="TextureProgressBar" parent="AllScreenBox/SecondColumn/EnergyContainer/PlayerEnergyContainer" unique_id=337083881]
-custom_minimum_size = Vector2(200, 60)
-layout_mode = 2
-size_flags_horizontal = 3
-value = 42.0
-nine_patch_stretch = true
-texture_under = ExtResource("4_y5laj")
-texture_over = ExtResource("5_xr88a")
-texture_progress = ExtResource("4_t7yhp")
-tint_progress = Color(0.40392157, 0.7137255, 0.6862745, 1)
-
-[node name="Offseter" type="Control" parent="AllScreenBox/SecondColumn/EnergyContainer/PlayerEnergyContainer" unique_id=319226414]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-size_flags_stretch_ratio = 2.0
-
 [node name="Offseter" type="Control" parent="AllScreenBox" unique_id=841213476]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 8.0
+size_flags_stretch_ratio = 20.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="AllScreenBox" unique_id=202418458]
 modulate = Color(1, 1, 1, 0.81100005)
@@ -195,7 +155,7 @@ texture = SubResource("ViewportTexture_y5laj")
 [node name="RadarViewport" type="SubViewport" parent="." unique_id=766149236]
 transparent_bg = true
 gui_disable_input = true
-size = Vector2i(256, 256)
+size = Vector2i(128, 128)
 
 [node name="RadarCamera" type="Camera3D" parent="RadarViewport" unique_id=1641388727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50)

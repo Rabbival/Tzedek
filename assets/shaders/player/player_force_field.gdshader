@@ -6,7 +6,7 @@ const float COLOR_INTENSIFIER = 2.0;
 
 uniform vec4 lit_color : source_color = vec4(1.0);
 uniform float energy_factor : hint_range(0.0, 1.0) = 0.0;
-uniform float max_alpha : hint_range(0.0, 0.6) = 0.0;
+uniform float max_alpha : hint_range(0.0, 1.0) = 0.0;
 
 
 void fragment() {

@@ -334,8 +334,8 @@ render_priority = 0
 shader = ExtResource("13_3ep63")
 shader_parameter/base_color = Color(0, 0.4541716, 0.69929045, 1)
 shader_parameter/secondary_color = Color(0.45321733, 0.7625457, 1, 0.53333336)
-shader_parameter/alpha = 0.30000001425
-shader_parameter/outline_strength = 1.0
+shader_parameter/alpha = 1.0
+shader_parameter/outline_strength = 0.10000000149012
 shader_parameter/line_speed = 1.4000000665
 shader_parameter/line_width = 0.10000000149012
 shader_parameter/noise_strength = 0.10000000149012
@@ -444,7 +444,7 @@ void fragment() {
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y6drd"]
 render_priority = 0
 shader = SubResource("Shader_cgi3i")
-shader_parameter/base_color = Color(0, 0.5811619, 0.886004, 0.27)
+shader_parameter/base_color = Color(0, 0.5811619, 0.886004, 0.36900002)
 shader_parameter/pulse_frequency = 20.0
 shader_parameter/outer_radius = 1.0
 shader_parameter/inner_radius = 0.800000038
@@ -633,6 +633,7 @@ current = true
 
 [node name="RadarIndicator" type="MeshInstance3D" parent="." unique_id=1449543450]
 transform = Transform3D(2, 0, 0, 0, -8.742278e-08, -2, 0, 2, -8.742278e-08, 0, 0, 0)
+visible = false
 layers = 2
 mesh = ExtResource("29_22cju")
 script = ExtResource("30_wrff0")

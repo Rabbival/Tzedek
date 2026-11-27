@@ -7,4 +7,4 @@ render_priority = 0
 shader = ExtResource("1_cov77")
 shader_parameter/lit_color = Color(1, 1, 1, 1)
 shader_parameter/energy_factor = 1.0
-shader_parameter/max_alpha = 0.60000002384186
+shader_parameter/max_alpha = 1.0

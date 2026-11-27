@@ -80,7 +80,7 @@ damage_tracker_config = ExtResource("11_5c5qw")
 bars = {
 0: NodePath("AllScreenBox/HealthBarsContainer/HerHealthBarParent/HerHealthContainer/HerHealthBar"),
 1: NodePath("AllScreenBox/HealthBarsContainer/PlayerHealthBarParent/PlayerHealthContainer/PlayerHealthBar"),
-2: NodePath("AllScreenBox/SecondColumn/EnergyContainer/PlayerEnergyContainer/PlayerEnergyBar")
+2: null
 }
 health_bars_healed_flash_color = Color(0, 0.95886177, 0.57278275, 1)
 full_slide_duration = 10.0
