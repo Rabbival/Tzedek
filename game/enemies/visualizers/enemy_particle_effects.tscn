@@ -59,8 +59,8 @@ material = SubResource("StandardMaterial3D_c3mr2")
 
 [sub_resource type="Gradient" id="Gradient_c3mr2"]
 interpolation_mode = 2
-offsets = PackedFloat32Array(0, 0.0032733225, 0.04091653, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.96862745, 1, 1, 1, 0)
+offsets = PackedFloat32Array(0, 0.0032733225, 0.051775146, 0.5502958, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0.96862745, 1, 1, 1, 0.69100004, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_dt8g2"]
 gradient = SubResource("Gradient_c3mr2")
@@ -80,13 +80,16 @@ point_count = 2
 curve = SubResource("Curve_c3mr2")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c3mr2"]
+use_rotation_velocity_3d = true
+rotation_velocity_3d_min = Vector3(0, -720, 0)
+rotation_velocity_3d_max = Vector3(0, -720, 0)
 gravity = Vector3(0, 0, 0)
 radial_accel_min = -16.000002
 radial_accel_max = -8.000002
-scale_min = 12.0
-scale_max = 12.0
+scale_min = 14.0
+scale_max = 14.0
 scale_curve = SubResource("CurveTexture_c3mr2")
-color = Color(0.8039216, 0.6313726, 0.8745098, 1)
+color = Color(0.80363095, 0.63105136, 0.87455684, 0.72400004)
 color_ramp = SubResource("GradientTexture1D_dt8g2")
 emission_curve = SubResource("CurveTexture_dt8g2")
 turbulence_noise_strength = 10.0
@@ -101,7 +104,8 @@ emission = Color(0.82809025, 0, 0.24889144, 1)
 [sub_resource type="TorusMesh" id="TorusMesh_dgyhu"]
 material = SubResource("StandardMaterial3D_vudmh")
 inner_radius = 1.0
-outer_radius = 1.02
+outer_radius = 1.04
+rings = 16
 ring_segments = 3
 
 [sub_resource type="Gradient" id="Gradient_dgyhu"]
@@ -183,6 +187,7 @@ emitting = false
 amount = 1
 lifetime = 0.3
 one_shot = true
+fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_c3mr2")
 draw_pass_1 = SubResource("TorusMesh_dgyhu")
 
