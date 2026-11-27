@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_srjjh")
-max_health = 10
+max_health = 80
 damage_layers = Array[int]([1])
 metadata/_custom_type_script = "uid://cjhghhhx2krpq"
