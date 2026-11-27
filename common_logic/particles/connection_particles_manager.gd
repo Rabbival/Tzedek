@@ -18,7 +18,11 @@ func _init(
 	var material = _effect.process_material
 	if material is ParticleProcessMaterial:
 #		delta_x = (v0 * t) + (0.5 * a * t^2)
-		_distance_for_default_scale = 0.5 * material.gravity.y * pow(_effect.lifetime, 2)
+		_distance_for_default_scale = (
+			0.5 
+			* absf(material.gravity.z) 
+			* pow(_effect.lifetime, 2)
+		)
 		
 	location_node.tree_exited.connect(_handle_tree_exit)
 	connected_node.tree_exited.connect(_handle_tree_exit)
@@ -34,7 +38,13 @@ func handle_physics_process(_delta: float) -> void:
 		return 
 
 	var at_your_z := Vec3.with_depth(_connected_node.global_position, _effect.position.z)
-	_effect.look_at(at_your_z, Vector3.UP)
+	if at_your_z == _effect.position:
+		return
+		
+	_effect.look_at(at_your_z, Vector3.FORWARD)
+	var delta_on_plane := at_your_z - _effect.position
+	var relative_scale := delta_on_plane.length() / _distance_for_default_scale
+	_effect.scale.z = relative_scale
 	
 func _handle_tree_exit() -> void:
 	if !_should_run:

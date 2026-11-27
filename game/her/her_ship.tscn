@@ -179,15 +179,13 @@ ring_segments = 3
 
 [sub_resource type="Gradient" id="Gradient_cfk4g"]
 interpolation_mode = 2
-offsets = PackedFloat32Array(0.01183432, 0.15828402, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.56200004, 1, 1, 1, 0)
+offsets = PackedFloat32Array(0.01183432, 0.06508876, 0.5251479, 0.96153843, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.2, 1, 1, 1, 0.05, 1, 1, 1, 0.2, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_4ykpm"]
 gradient = SubResource("Gradient_cfk4g")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g55rb"]
-emission_shape = 2
-emission_sphere_radius = 6.8
 orbit_velocity_min = 2.0000002
 orbit_velocity_max = 2.0000002
 radial_velocity_min = -14.000022
@@ -200,8 +198,9 @@ damping_min = 10.0
 damping_max = 10.0
 scale_min = 0.79999995
 scale_max = 1.5999999
-color = Color(0, 0.7748048, 0.53611076, 1)
+color = Color(1, 1, 1, 0.033)
 color_ramp = SubResource("GradientTexture1D_4ykpm")
+collision_mode = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hvoqj"]
 transparency = 1
@@ -300,7 +299,8 @@ draw_pass_1 = SubResource("TorusMesh_paisq")
 
 [node name="Connection" type="GPUParticles3D" parent="ParticleEmitter" unique_id=1574396784]
 top_level = true
-amount = 64
+layers = 5
+amount = 32
 lifetime = 1.4000000000000001
 preprocess = 1.4
 local_coords = true
