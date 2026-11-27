@@ -26,7 +26,7 @@ curve = SubResource("Curve_rvwk1")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ng53v"]
 emission_shape = 1
-emission_sphere_radius = 1.0
+emission_sphere_radius = 3.0
 use_rotation_3d = true
 rotation_3d_min = Vector3(-720, -720, -720)
 rotation_3d_max = Vector3(720, 720, 720)
@@ -176,9 +176,9 @@ death_energy = NodePath("DeathEnergy")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016324997, 0.016325593, 0)
 emitting = false
 amount = 128
-lifetime = 0.4
+lifetime = 0.5
 one_shot = true
-explosiveness = 0.6
+explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_ng53v")
 draw_pass_1 = SubResource("BoxMesh_dt8g2")
 
