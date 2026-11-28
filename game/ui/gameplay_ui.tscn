@@ -56,7 +56,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="HerHealthBarParent" type="VBoxContainer" parent="AllScreenBox/HealthBarsContainer" unique_id=1232188162]
-custom_maximum_size = Vector2(32, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -86,7 +85,6 @@ texture_progress = ExtResource("3_3hkg0")
 tint_progress = Color(0, 0.7748048, 0.53611076, 1)
 
 [node name="PlayerHealthBarParent" type="VBoxContainer" parent="AllScreenBox/HealthBarsContainer" unique_id=1171260504]
-custom_maximum_size = Vector2(32, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -155,7 +153,7 @@ texture = SubResource("ViewportTexture_y5laj")
 [node name="RadarViewport" type="SubViewport" parent="." unique_id=766149236]
 transparent_bg = true
 gui_disable_input = true
-size = Vector2i(128, 128)
+size = Vector2i(256, 256)
 
 [node name="RadarCamera" type="Camera3D" parent="RadarViewport" unique_id=1641388727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50)

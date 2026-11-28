@@ -360,7 +360,7 @@ blend_shape_mode = 0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rqcxa"]
 render_priority = 0
 shader = ExtResource("15_rqcxa")
-shader_parameter/color = Color(0, 0.5811619, 0.886004, 0.24300002)
+shader_parameter/color = Color(0, 0.5811619, 0.886004, 0.65500003)
 shader_parameter/outer_radius = 0.9210000437475
 shader_parameter/inner_radius = 0.8070000383325
 shader_parameter/turn = 0.0
@@ -518,8 +518,7 @@ process_material = SubResource("ParticleProcessMaterial_g55rb")
 draw_pass_1 = SubResource("BoxMesh_3bm3n")
 
 [node name="DashTrailEffect" type="GPUParticles3D" parent="ParticleEmitter/MovementParticles" unique_id=594009486]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8704822, -6.4621553)
-emitting = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5255926, -6.4621553)
 amount = 300
 lifetime = 0.18000000000000002
 fixed_fps = 60

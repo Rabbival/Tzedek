@@ -31,6 +31,8 @@ func configure(
 	_mesh_material.set_shader_parameter(LIT_COLOR_NAME, _config.lit_color)
 	_mesh_material.set_shader_parameter(MAX_ALPHA_NAME, 0.0)
 	
+	visible = true
+	
 
 func _on_charge_fraction_update(factor: float) -> void:
 	var turning_off := factor <= 0.0
