@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dqk63nxqqya3d"]
+
+[ext_resource type="Script" uid="uid://cccpn3wc12qty" path="res://globals/visual_effect_spawner/global_visual_effect_spawner.gd" id="1_riyaa"]
+[ext_resource type="Texture2D" uid="uid://wyud8vitthse" path="res://assets/sprites/hurt_impact/hurt_impact0000.png" id="1_vx5q1"]
+[ext_resource type="Texture2D" uid="uid://cdthdu2ohmdog" path="res://assets/sprites/hurt_impact/hurt_impact0001.png" id="2_riyaa"]
+[ext_resource type="Texture2D" uid="uid://64y0gtx7dcxs" path="res://assets/sprites/hurt_impact/hurt_impact0002.png" id="3_xij57"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g55rb"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("1_vx5q1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_riyaa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xij57")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 24.0
+}]
+
+[node name="GlobalVisualEffectSpawner" type="Node3D" unique_id=2036911510 node_paths=PackedStringArray("damage_impact")]
+script = ExtResource("1_riyaa")
+damage_impact = NodePath("AnimatedSprite3D")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1265132430]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+visible = false
+sprite_frames = SubResource("SpriteFrames_g55rb")

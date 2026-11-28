@@ -5,6 +5,7 @@ const GAME_FREEZE_TIME_SCALE: float = 0.01
 
 signal time_scale_request(target: float, duration: float)
 signal time_freeze_request(duration: float)
+signal time_scale_set(new_time_scale: float)
 
 var _time_scale_when_ongoing: float = DEFAULT_TIME_SCALE
 var _ongoing_time_scaler: Tween = null
@@ -95,6 +96,7 @@ func _unfreeze_game() -> void:
 
 func _set_time_scale(scale: float, skip_audio: bool) -> void:
 	Engine.time_scale = scale
+	time_scale_set.emit(scale)
 	
 	if !skip_audio and scale > 0.0:
 		AudioServer.playback_speed_scale = scale

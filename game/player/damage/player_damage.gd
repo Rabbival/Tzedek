@@ -15,7 +15,7 @@ var _screen_shaker: ScreenShakerOnHurt = null
 
 func _init(player: Player, config: PlayerDamageConfig) -> void:
 	_player = player
-	_damage_taker = DamageTaker.from_config(config.damage_taker)
+	_damage_taker = DamageTaker.from_config(config.damage_taker, _player)
 	_config = config
 	
 	var damage_causer_config := DamageCauserConfig.new(0, config.damage_layers)

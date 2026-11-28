@@ -14,7 +14,7 @@ var _screen_shaker: ScreenShakerOnHurt = null
 
 func _init(ship: HerShip, config: HerDamageConfig) -> void:
 	_ship = ship
-	_damage_taker = DamageTaker.from_config(config.damage_taker)
+	_damage_taker = DamageTaker.from_config(config.damage_taker, _ship)
 	_config = config
 	
 	_grace_period_maker = GracePeriodMaker.new(

@@ -16,7 +16,8 @@ func _init(
 	_config = config
 	
 	_damage_taker = DamageTaker.from_config(
-		config.damage_taker_config
+		config.damage_taker_config,
+		_enemy
 	)
 	_damage_taker.killed.connect(_on_death)
 	_damage_taker.took_damage.connect(_on_damage_taken)

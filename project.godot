@@ -28,6 +28,7 @@ GlobalConsts="*uid://dbdrku67trkuh"
 SceneByKey="*uid://dg4da83mufswh"
 AudioManager="*uid://briuh00fx6r54"
 Transitioner="*uid://duxmq706qhceq"
+GlobalVisualEffectSpawner="*uid://dqk63nxqqya3d"
 
 [debug]
 

@@ -14,6 +14,7 @@ signal toggled_active(active: bool)
 
 var _max_health: int = 0
 var _current_health: int = 0
+var _owner: Node3D = null
 
 var _damage_layers: int = 0
 var _active: bool = true
@@ -21,21 +22,24 @@ var _active: bool = true
 func _init(
 	max_health: int, 
 	damage_layers: int,
-	starts_active: bool
+	starts_active: bool,
+	owner: Node3D
 ) -> void:
 	_max_health = max(0, max_health)
 	_current_health = _max_health
 	_active = starts_active
 	_damage_layers = damage_layers
+	_owner = owner
 	
-static func from_config(config: DamageTakerConfig) -> DamageTaker:
+static func from_config(config: DamageTakerConfig, owner: Node3D) -> DamageTaker:
 	var summed_layers := 0
 	for layer in config.damage_layers:
 		summed_layers += layer
 	return DamageTaker.new(
 		config.max_health, 
 		summed_layers,
-		config.starts_active
+		config.starts_active,
+		owner
 	)
 
 func take_damage(
@@ -53,17 +57,24 @@ func take_damage(
 		if _current_health <= 0:
 			killed.emit(from)
 		if damage_taken > 0:
-			took_damage.emit(
-				damage_taken, 
-				from, 
-				self
-			)
+			_report_taken_damage(damage_taken, from)
 			return true
 			
 	return false
 
 func _damagable_by(from: DamageCauser) -> bool:
 	return _damage_layers && from._causes_damage_to != 0
+	
+func _report_taken_damage(damage_taken: int, from: DamageCauser) -> void:
+	took_damage.emit(
+		damage_taken, 
+		from, 
+		self
+	)
+	GlobalSignals.a_damage_taker_took_damage.emit(
+		self,
+		from
+	)
 	
 func heal(health: int) -> int:
 	if _current_health >= _max_health or !_should_run():
@@ -97,3 +108,6 @@ func remaining_health_ratio() -> float:
 
 func _should_run() -> bool:
 	return _active and !dead()
+
+func get_owner() -> Node3D:
+	return _owner
