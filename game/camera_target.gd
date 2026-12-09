@@ -18,10 +18,13 @@ func _on_level_set(level: Level) -> void:
 			level.player_set.connect(func(player: Player): _player = player)
 
 func _process(_delta: float) -> void:
-	if Game.running_on_steam_deck() or !_player:
+	if !_player:
 		return
 		
-	_recalculate_position(Vec3.truncate(CustomCursor.position))
+	if Game.controller_connected():
+		position = _player.position
+	else:
+		_recalculate_position(Vec3.truncate(CustomCursor.position))
 	
 func _recalculate_position(cursor_position: Vector2) -> void:
 	var cursor_player_delta := cursor_position - Vec3.truncate(_player.position)

@@ -96,17 +96,17 @@ func handle_input(event: InputEvent) -> void:
 		push_error("Player tried to toggle dash but no energy manager was set")
 		return
 		
-	if Game.running_on_steam_deck():
-		_handle_input_steam_deck(event)
+	if Game.controller_connected():
+		_handle_input_controller(event)
 	else:
-		_handle_input_pc(event)
+		_handle_input_mouse(event)
 		
-func _handle_input_steam_deck(_event: InputEvent) -> void:
+func _handle_input_controller(_event: InputEvent) -> void:
 	var input_vector := Input.get_vector(
-		"STEAM_DECK_LEFT", 
-		"STEAM_DECK_RIGHT", 
-		"STEAM_DECK_UP", 
-		"STEAM_DECK_DOWN"
+		"CONTROLLER_LEFT", 
+		"CONTROLLER_RIGHT", 
+		"CONTROLLER_DOWN",
+		"CONTROLLER_UP", 
 	)
 	var pressing_strong_enough := input_vector.length() > _config.vector_threshold_for_charge_on_controller
 	if pressing_strong_enough:
@@ -114,7 +114,7 @@ func _handle_input_steam_deck(_event: InputEvent) -> void:
 	else:
 		_toggle_dash_charge(false)
 		
-func _handle_input_pc(event: InputEvent) -> void:
+func _handle_input_mouse(event: InputEvent) -> void:
 	if event.is_action_pressed("DASH"):
 		_toggle_dash_charge(true)
 	elif event.is_action_released("DASH"):

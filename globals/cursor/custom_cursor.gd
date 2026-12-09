@@ -10,12 +10,30 @@ signal mouse_position_updated(new_position: Vector2)
 var _camera: GameplayCamera = null
 var _constraints: Constraints2D = Constraints2D.new()
 var _camera_default_zoom: float = 1.0
+var _active: bool = false
 
 func _ready() -> void:
-	if Game.running_on_steam_deck():
-		queue_free()
-		return
+	Game.controller_connected_toggled.connect(_on_controller_connected_toggle)
+	_activate()
 	
+func _on_controller_connected_toggle(connected: bool) -> void:
+	if connected and _active:
+		_deactivate()
+	elif !connected and !_active: 
+		_activate()
+		
+func _deactivate() -> void:
+	_active = false
+	Input.mouse_mode =  Input.MOUSE_MODE_VISIBLE
+	
+	Game.game_camera_set.disconnect(_on_game_camera_set)
+	
+	Game.game_about_to_restart.disconnect(_on_game_about_to_restart)
+	Game.game_pause_toggled.disconnect(_on_game_pause_toggle)
+	get_viewport().size_changed.disconnect(_on_viewport_size_change)
+	
+func _activate() -> void:
+	_active = true
 	Game.game_camera_set.connect(_on_game_camera_set)
 	
 	Game.game_about_to_restart.connect(_on_game_about_to_restart)
@@ -25,7 +43,6 @@ func _ready() -> void:
 	_disable_system_cursor()
 #	In case you missed the first one
 	_on_viewport_size_change()
-	
 
 func _on_game_camera_set(camera: GameplayCamera) -> void:
 	_camera = camera
@@ -62,7 +79,7 @@ func _on_game_pause_toggle(paused: bool) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _input(event: InputEvent) -> void:
-	if Game.is_paused():
+	if Game.is_paused() or !_active:
 		return
 	
 	if event is InputEventMouseMotion:

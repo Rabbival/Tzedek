@@ -30,7 +30,7 @@ func handle_physics_process(delta: float) -> void:
 	_dash_manager.handle_physics_process(delta)
 	_center_pull_manager.handle_physics_process(delta)
 	
-	if !Game.running_on_steam_deck():
+	if !Game.controller_connected():
 		_rotation_manager.handle_physics_process(delta)
 	
 	_player.move_and_slide()
@@ -38,7 +38,7 @@ func handle_physics_process(delta: float) -> void:
 func handle_input(event: InputEvent) -> void:
 	_dash_manager.handle_input(event)
 	
-	if Game.running_on_steam_deck():
+	if Game.controller_connected():
 		_rotation_manager.handle_input(event)
 
 func _on_charge_toggle(charging: bool) -> void:

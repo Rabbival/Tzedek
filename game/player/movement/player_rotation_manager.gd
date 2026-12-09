@@ -17,8 +17,14 @@ func _init(
 		_player.mesh,
 		tween_maker_config
 	)
-
-	if !Game.running_on_steam_deck():
+	
+	Game.controller_connected_toggled.connect(_register_mouse_systems_on_controller_toggle)
+	
+func _register_mouse_systems_on_controller_toggle(controller_connected: bool) -> void:
+	var signal_connected = CustomCursor.mouse_position_updated.is_connected(_rotate_to_look_at_mouse)
+	if controller_connected and signal_connected:
+		CustomCursor.mouse_position_updated.disconnect(_rotate_to_look_at_mouse)
+	elif !controller_connected and !signal_connected:
 		CustomCursor.mouse_position_updated.connect(_rotate_to_look_at_mouse)
 	
 func handle_physics_process(_delta: float) -> void:
@@ -37,10 +43,10 @@ func _rotate_to_look_at_mouse(mouse_position: Vector2):
 		
 func handle_input(_event: InputEvent) -> void:
 	var input_vector := Input.get_vector(
-		"STEAM_DECK_LEFT", 
-		"STEAM_DECK_RIGHT", 
-		"STEAM_DECK_UP", 
-		"STEAM_DECK_DOWN"
+		"CONTROLLER_LEFT", 
+		"CONTROLLER_RIGHT", 
+		"CONTROLLER_DOWN",
+		"CONTROLLER_UP", 
 	)
 	if input_vector.length() > 0.0 and !input_vector.is_equal_approx(_last_stick_direction):
 		_last_stick_direction = input_vector
