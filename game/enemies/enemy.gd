@@ -23,7 +23,7 @@ var _movement: EnemyMovement = null
 var _enemy_type: EnemyType = null
 var _signals: EnemySignals = null
 
-var _active: bool = false
+var _active: bool = true # to trigger the initial turning-false
 	
 func configure(type: EnemyType.Type) -> void:
 	_signals = EnemySignals.new()

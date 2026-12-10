@@ -12,7 +12,9 @@ enum SoundId{
 func configure(
 	signals: EnemySignals
 ) -> void:
-	signals.tracked_target_changed.connect(_on_tracked_target_changed)
+	if !signals.tracked_target_changed.is_connected(_on_tracked_target_changed):
+		signals.tracked_target_changed.connect(_on_tracked_target_changed)
+	
 	signals.took_damage.connect(_on_took_damage)
 	signals.killed.connect(_on_death)
 

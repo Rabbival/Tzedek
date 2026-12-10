@@ -9,9 +9,7 @@ var _available_angle_indexes: Array[int] = []
 var _next_batch: EnemySpawnBatch = null
 var _batch_spawn_delayer: Timer = null
 var _inactive_enemies_by_type: Dictionary[EnemyType.Type, EnemyArray] = {}
-
-#TODO: think if I still want to use that
-var _enemy_spawn_queue: Array[EnemyType] = []
+var _enemy_activation_queue: Array[EnemyType] = []
 	
 func _init(
 	enemy_manager: EnemyManager,
@@ -19,7 +17,7 @@ func _init(
 ) -> void:
 	_enemy_manager = enemy_manager
 	_config = config
-	_enemy_spawn_queue = []
+	_enemy_activation_queue = []
 	
 	if _config.single_batch_override:
 		_config.batches = [_config.single_batch_override]
@@ -54,7 +52,7 @@ func _spawn_inactive_enemy(type: EnemyType.Type, enemy_index: int) -> Enemy:
 	var enemy: Enemy = enemy_scene.instantiate()
 	assert(enemy)
 	enemy.configure(type)
-	enemy.name = str(type) + str(enemy_index)
+	enemy.name = str(EnemyType.Type.keys()[type]) + " enemy "+ str(enemy_index)
 	_enemy_manager.add_new_enemy(enemy)
 	return enemy
 	
@@ -80,10 +78,10 @@ func _spawn_enemy_batch(batch: EnemySpawnBatch) -> void:
 		var enemies_to_birth: Array = []
 		enemies_to_birth.resize(enemy_count)
 		enemies_to_birth.fill(EnemyType.new(enemy_type))
-		_enemy_spawn_queue.append_array(enemies_to_birth)
+		_enemy_activation_queue.append_array(enemies_to_birth)
 		
 func handle_process(_delta: float) -> void:
-	var next_enemy_to_spawn: EnemyType = _enemy_spawn_queue.pop_front()
+	var next_enemy_to_spawn: EnemyType = _enemy_activation_queue.pop_front()
 	if next_enemy_to_spawn:
 		_activate_enemy(next_enemy_to_spawn.get_type())
 	
@@ -91,6 +89,7 @@ func _activate_enemy(type: EnemyType.Type) -> void:
 	var array_of_type = _inactive_enemies_by_type[type].array
 	var enemy = array_of_type.pop_front()
 	_randomize_position_and_speed(enemy)
+	enemy.set_active(true)
 		
 func _randomize_position_and_speed(enemy: Enemy) -> void:
 	enemy.position = _randomize_new_enemy_position()

@@ -79,5 +79,3 @@ func _visualize_player_energy_collection(killer: DamageCauser) -> void:
 	debris_instance.finished.connect(func(): debris_instance.queue_free())
 	killer.get_owner().add_child(debris_instance)
 	
-	
-	
