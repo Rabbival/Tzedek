@@ -44,7 +44,6 @@ func _on_death(by: DamageCauser) -> void:
 		
 	_damage_taker.took_damage.disconnect(_on_damage_taken)
 		
-	_enemy.trigger_collider.queue_free()
 	GlobalSignals.an_enemy_died.emit(_enemy)
 	_visualize_ship_health_collection()
 	_visualize_player_energy_collection(by)
@@ -55,11 +54,13 @@ func _on_death(by: DamageCauser) -> void:
 	_enemy_death_delay_timer.start()
 	_enemy_death_delay_timer.timeout.connect(_on_enemy_death_completed)
 	
+	_enemy.trigger_collider.set_active.call_deferred(false)
+	
 func _on_enemy_death_completed() -> void:
 	_damage_visualizer._disconnect_effects_with_velocity(
 		_enemy.velocity
 	)
-	_enemy.queue_free()
+	_enemy.set_active(false)
 
 func _visualize_ship_health_collection() -> void:
 	var parent = DeathEnergyParent.new(

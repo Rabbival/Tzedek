@@ -8,7 +8,9 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _available_angle_indexes: Array[int] = []
 var _next_batch: EnemySpawnBatch = null
 var _batch_spawn_delayer: Timer = null
-var _enemies_instantiated: int = 0
+var _inactive_enemies_by_type: Dictionary[EnemyType.Type, EnemyArray] = {}
+
+#TODO: think if I still want to use that
 var _enemy_spawn_queue: Array[EnemyType] = []
 	
 func _init(
@@ -23,6 +25,7 @@ func _init(
 		_config.batches = [_config.single_batch_override]
 		
 	Game.active_level_set.connect(_on_level_set)
+	GlobalSignals.an_enemy_died.connect(_add_enemy_to_inactives_on_death)
 	
 func _on_level_set(level: Level) -> void:
 	if level:
@@ -33,6 +36,31 @@ func _on_level_set(level: Level) -> void:
 		initial_spawn_delayer.one_shot = true
 		initial_spawn_delayer.start()
 		initial_spawn_delayer.timeout.connect(_pop_next_batch)
+		
+		_spawn_inactive_enemies()
+		
+func _spawn_inactive_enemies() -> void:
+	var counted_enemies := {}
+	counted_enemies.assign(_config.max_enemy_count())
+	for enemy_type in counted_enemies:
+		var enemies_of_type: Array[Enemy] = []
+		for enemy_index in counted_enemies[enemy_type]:
+			var enemy = _spawn_inactive_enemy(enemy_type, enemy_index)
+			enemies_of_type.push_front(enemy)
+		_inactive_enemies_by_type[enemy_type] = EnemyArray.new(enemies_of_type)
+
+func _spawn_inactive_enemy(type: EnemyType.Type, enemy_index: int) -> Enemy:
+	var enemy_scene: PackedScene = SceneByKey.enemy_by_type.get(type)
+	var enemy: Enemy = enemy_scene.instantiate()
+	assert(enemy)
+	enemy.configure(type)
+	enemy.name = str(type) + str(enemy_index)
+	_enemy_manager.add_new_enemy(enemy)
+	return enemy
+	
+func _add_enemy_to_inactives_on_death(enemy: Enemy) -> void:
+	var enemy_type = enemy.get_type().get_type()
+	_inactive_enemies_by_type[enemy_type].array.push_front(enemy)
 
 func _pop_next_batch() -> void:
 	_next_batch = _config.batches.pop_front()
@@ -57,17 +85,12 @@ func _spawn_enemy_batch(batch: EnemySpawnBatch) -> void:
 func handle_process(_delta: float) -> void:
 	var next_enemy_to_spawn: EnemyType = _enemy_spawn_queue.pop_front()
 	if next_enemy_to_spawn:
-		_spawn_enemy_of_type(next_enemy_to_spawn.get_type())
-
-func _spawn_enemy_of_type(type: EnemyType.Type) -> void:
-	var enemy_scene: PackedScene = SceneByKey.enemy_by_type.get(type)
-	var enemy: Enemy = enemy_scene.instantiate()
-	assert(enemy)
-	_enemies_instantiated += 1
-	enemy.configure(type)
-	enemy.name = "Enemy" + str(_enemies_instantiated)
+		_activate_enemy(next_enemy_to_spawn.get_type())
+	
+func _activate_enemy(type: EnemyType.Type) -> void:
+	var array_of_type = _inactive_enemies_by_type[type].array
+	var enemy = array_of_type.pop_front()
 	_randomize_position_and_speed(enemy)
-	_enemy_manager.add_new_enemy(enemy)
 		
 func _randomize_position_and_speed(enemy: Enemy) -> void:
 	enemy.position = _randomize_new_enemy_position()

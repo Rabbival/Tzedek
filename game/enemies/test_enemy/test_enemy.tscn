@@ -174,7 +174,7 @@ stream_0/stream = ExtResource("15_1iytf")
 stream_1/stream = ExtResource("16_0sp3i")
 stream_2/stream = ExtResource("17_05a2f")
 
-[node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "mesh", "target_tracker", "sounds", "guns")]
+[node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "mesh", "target_tracker", "radar_indicator", "sounds", "guns")]
 collision_layer = 4
 collision_mask = 4
 motion_mode = 1
@@ -185,6 +185,7 @@ movement_config = ExtResource("5_mj1cw")
 trigger_collider = NodePath("TriggerCollider")
 mesh = NodePath("Mesh")
 target_tracker = NodePath("TargetTracker")
+radar_indicator = NodePath("RadarIndicator")
 sounds = NodePath("Sounds")
 guns = [NodePath("Mesh/Gun1"), NodePath("Mesh/Gun2"), NodePath("Mesh/Gun3")]
 

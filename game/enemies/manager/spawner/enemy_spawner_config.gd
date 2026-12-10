@@ -19,3 +19,12 @@ func _init(
 	intial_speed_range = provided_intial_speed_range
 	spawn_distace_from_circle = provided_spawn_distace_from_circle
 	batches = provided_batches
+
+func max_enemy_count() -> Dictionary[EnemyType.Type, int]:
+	var count := {}
+	for type in EnemyType.Type.values():
+		count[type] = 0
+	for batch in batches:
+		for enemy_type in batch.enemies:
+			count[enemy_type] += batch.enemies[enemy_type]
+	return count

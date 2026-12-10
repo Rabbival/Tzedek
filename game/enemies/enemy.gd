@@ -1,6 +1,8 @@
 extends CharacterBody3D
 class_name Enemy
 
+const ENEMY_SPAWN_DURATION: float = 2.0
+
 @export_group("configs")
 @export var damage_config: EnemyDamageManagerConfig = null 
 @export var shooting_config: EnemyShootingConfig = null
@@ -10,6 +12,7 @@ class_name Enemy
 @export var trigger_collider: TriggerCollider = null
 @export var mesh: MeshInstance3D = null
 @export var target_tracker: TargetTracker = null
+@export var radar_indicator: RadarIndicator = null
 @export var sounds: EnemySounds = null
 @export var guns: Array[Gun] = []
 
@@ -20,9 +23,9 @@ var _movement: EnemyMovement = null
 var _enemy_type: EnemyType = null
 var _signals: EnemySignals = null
 
-func configure(
-	type: EnemyType.Type, 
-) -> void:
+var _active: bool = false
+	
+func configure(type: EnemyType.Type) -> void:
 	_signals = EnemySignals.new()
 	_signals.tracked_target_changed = target_tracker.tracked_target_changed
 	
@@ -30,9 +33,27 @@ func configure(
 	trigger_collider.velocity_application_request.connect(_on_velocity_application_request)
 
 	_state_manager = EnemyStateManager.new(
-		target_tracker, 2.0
+		target_tracker, ENEMY_SPAWN_DURATION
 	)
 	
+	_enemy_type = EnemyType.new(type)
+	
+	set_active(false)
+	reset()
+
+func set_active(active: bool) -> void:
+	if active == _active:
+		return
+	
+	visible = active
+	_active = active
+	target_tracker.set_active(active)
+	trigger_collider.set_active(active)
+	radar_indicator.set_active(active)
+	if active:
+		reset()
+	
+func reset() -> void:
 	_damage_manager = EnemyDamageManager.new(
 		self,
 		damage_config,
@@ -56,10 +77,12 @@ func configure(
 		_state_manager
 	)
 	sounds.configure(_signals)
-
-	_enemy_type = EnemyType.new(type)
+	
 
 func _physics_process(delta: float) -> void:
+	if !_active:
+		return 
+		
 	_shooting_manager.handle_physics_process(delta)
 	_movement.handle_physics_process(delta)
 	move_and_slide()
@@ -75,6 +98,7 @@ func take_damage(from: DamageCauser) -> void:
 func _on_velocity_application_request(velocity_to_apply: Vector3) -> void:
 	velocity += velocity_to_apply
 
+
 func state_is(state: EnemyStateManager.EnemyState) -> bool:
 	return _state_manager._current_state == state
 
@@ -86,3 +110,6 @@ func health_on_death() -> int:
 
 func signals() -> EnemySignals:
 	return _signals
+	
+func get_type() -> EnemyType:
+	return _enemy_type

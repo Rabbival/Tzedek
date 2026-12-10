@@ -13,6 +13,7 @@ signal tracked_target_changed(
 var _tracked_target: Trackable = null
 var _last_track_location: HeapedVector3 = null
 var _policy: TargetTrackerPolicy = null
+var _active: bool = true
 
 func _ready() -> void:
 	_tracked_target = null
@@ -22,6 +23,9 @@ func _ready() -> void:
 	)
 	
 func _physics_process(_delta: float) -> void:
+	if !_active:
+		return 
+		
 	if _tracked_target:
 		_last_track_location = HeapedVector3.new(
 			_tracked_target.global_position
@@ -47,3 +51,8 @@ func take_last_track_location() -> HeapedVector3:
 
 func has_target() -> bool:
 	return _tracked_target != null
+	
+func set_active(active: bool) -> void:
+	monitoring = active
+	monitorable = active
+	_active = active
