@@ -66,12 +66,14 @@ func dissolve() -> void:
 		0.0,
 		dissolve_duration
 	)
-	dissolve_tween.tween_callback(func(): 
-		Game.get_level().bullet_manager.register_bullet_inactive(self)
-	)
+	dissolve_tween.tween_callback(_on_bullet_done_dissolving)
 	
 func _set_alpha(value: float) -> void:
 	_mesh_material.albedo_color.a = value
+	
+func _on_bullet_done_dissolving() -> void:
+	deactivate()
+	Game.get_level().bullet_manager.register_bullet_inactive(self)
 
 func get_damage_causer() -> DamageCauser:
 	return _damage_causer
