@@ -3,7 +3,7 @@ class_name EnemySpawnerConfig
 
 @export var spawn_circle_divisions: int = 32
 @export var intial_speed_range: FloatRange = null
-@export var spawn_distace_from_circle: float = 400.0
+@export var spawn_distace_from_circle: float = 300.0
 @export var batches: Array[EnemySpawnBatch] = []
 
 @export_group("debug")
@@ -12,7 +12,7 @@ class_name EnemySpawnerConfig
 func _init(
 	provided_spawn_circle_divisions: int = 32,
 	provided_intial_speed_range: FloatRange = null,
-	provided_spawn_distace_from_circle: float = 400.0,
+	provided_spawn_distace_from_circle: float = 300.0,
 	provided_batches: Array[EnemySpawnBatch] = []
 ) -> void:
 	spawn_circle_divisions = provided_spawn_circle_divisions

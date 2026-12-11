@@ -29,8 +29,8 @@ metadata/_custom_type_script = "uid://hyfmehwuujqw"
 
 [sub_resource type="Resource" id="Resource_a2xg8"]
 script = ExtResource("2_2116w")
-range_min = 2.9
-range_max = 3.2
+range_min = 5.6
+range_max = 5.8
 metadata/_custom_type_script = "uid://bmsqg7cx43jrv"
 
 [resource]
