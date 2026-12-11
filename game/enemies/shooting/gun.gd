@@ -117,18 +117,15 @@ func shoot_and_reload() -> void:
 	_shooting_readiness = 0.0
 	fire_shooting_readiness_tween(true)
 	
-	_spawn_bullet(global_shooting_direction())
+	Game.get_level().bullet_manager.activate_bullet(
+		_config.bullet_type, 
+		global_shooting_direction(), 
+		global_position
+	)
 	AudioManager.spawn_follower_stream_player(
 		shot_sounds,
 		self
 	)
-
-func _spawn_bullet(shot_direction: Vector3) -> void:
-	var bullet: Bullet = _config.bullet_scene.instantiate()
-	bullet.position = global_position
-	var angle_from_y := Vector3.UP.signed_angle_to(shot_direction, Vector3.BACK)
-	bullet.rotate_z(angle_from_y)
-	Game.get_level().add_child(bullet)
 
 func preferred_distance() -> FloatRange:
 	return _config.preferred_distance

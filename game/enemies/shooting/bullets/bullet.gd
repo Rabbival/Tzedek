@@ -13,15 +13,34 @@ const SPEED_MULTIPLIER: float = 60.0
 var _distance_covered: float = 0.0
 var _mesh_material: StandardMaterial3D = null
 var _damage_causer: DamageCauser = null
+
+var _type: BulletType = null
 	
 func _ready() -> void:
-	_distance_covered = 0.0
 	var mesh_material = mesh.mesh.surface_get_material(0)
 	if mesh_material is StandardMaterial3D:
 		_mesh_material = mesh_material
-	_damage_causer = DamageCauser.from_config(self, damage_causer_config)
 	
 	body_entered.connect(_on_body_entered)
+	
+	reset()
+	
+func reset() -> void:
+	process_mode = Node.PROCESS_MODE_INHERIT
+	_distance_covered = 0.0
+	_damage_causer = DamageCauser.from_config(self, damage_causer_config)
+	monitoring = true
+	monitorable = true
+	_set_alpha(1.0)
+	
+func deactivate() -> void:
+	process_mode = Node.PROCESS_MODE_DISABLED
+	monitoring = false
+	monitorable = false
+	_set_alpha(0.0)
+	
+func set_type(type: BulletType) -> void:
+	_type = type
 
 func _physics_process(time_delta: float) -> void:
 	var step_delta_size := speed * time_delta * SPEED_MULTIPLIER
@@ -47,7 +66,9 @@ func dissolve() -> void:
 		0.0,
 		dissolve_duration
 	)
-	dissolve_tween.tween_callback(func(): queue_free())
+	dissolve_tween.tween_callback(func(): 
+		Game.get_level().bullet_manager.register_bullet_inactive(self)
+	)
 	
 func _set_alpha(value: float) -> void:
 	_mesh_material.albedo_color.a = value
@@ -57,3 +78,6 @@ func get_damage_causer() -> DamageCauser:
 
 func directed_velocity() -> Vector3:
 	return speed * transform.basis.y 
+
+func get_type() -> BulletType:
+	return _type

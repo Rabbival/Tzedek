@@ -47,9 +47,16 @@ func set_active(active: bool) -> void:
 	
 	visible = active
 	_active = active
+	
 	target_tracker.set_active(active)
 	trigger_collider.set_active(active)
 	radar_indicator.set_active(active)
+	
+	process_mode = (
+		Node.PROCESS_MODE_INHERIT if active
+		else Node.PROCESS_MODE_DISABLED
+	)
+	
 	if active:
 		reset()
 	

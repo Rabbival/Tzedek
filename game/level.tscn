@@ -13,6 +13,7 @@
 [ext_resource type="ArrayMesh" uid="uid://lbui6w80ujfe" path="res://assets/meshes/moon.res" id="9_ogdhh"]
 [ext_resource type="Resource" uid="uid://mjkaxt187wwb" path="res://game/enemies/manager/spawner/test_level_enemy_spawner_config.tres" id="10_5c5qw"]
 [ext_resource type="Resource" uid="uid://cmlbx7b82x7cl" path="res://game/enemies/manager/damage_tracker/enemy_damage_tracker_config.tres" id="11_5c5qw"]
+[ext_resource type="Script" uid="uid://c4vyvev0cbtu1" path="res://game/bullet_manager.gd" id="14_mgnlv"]
 
 [sub_resource type="Environment" id="Environment_g55rb"]
 glow_enabled = true
@@ -30,9 +31,10 @@ height = 200.0
 transparency = 1
 albedo_color = Color(0.2710274, 0.11313879, 0, 0.2901961)
 
-[node name="Level" type="Node3D" unique_id=776406801 node_paths=PackedStringArray("enemy_particles")]
+[node name="Level" type="Node3D" unique_id=776406801 node_paths=PackedStringArray("enemy_particles", "bullet_manager")]
 script = ExtResource("1_hjv22")
 enemy_particles = NodePath("enemies/EnemyParticleEffects")
+bullet_manager = NodePath("bullet_manager")
 
 [node name="GamplayCameraAndPlayer" parent="." unique_id=1822991048 instance=ExtResource("2_8vjk3")]
 
@@ -88,3 +90,6 @@ full_slide_duration = 10.0
 [node name="player_energy_amanger" type="Node" parent="." unique_id=692739198]
 script = ExtResource("8_hjv22")
 max_energy = 120.0
+
+[node name="bullet_manager" type="Node3D" parent="." unique_id=949254336]
+script = ExtResource("14_mgnlv")

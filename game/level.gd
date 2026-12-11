@@ -7,6 +7,7 @@ signal her_ship_set(her_ship: HerShip)
 signal player_set(player: Player)
 
 @export var enemy_particles: EnemyParticleEffects = null
+@export var bullet_manager: BulletManager = null
 
 var _player: Player = null
 var _her_ship: HerShip = null
