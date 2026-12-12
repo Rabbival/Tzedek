@@ -14,7 +14,7 @@ var _active: bool = false
 
 func _ready() -> void:
 	Game.controller_connected_toggled.connect(_on_controller_connected_toggle)
-	_activate()
+	_on_controller_connected_toggle(Game.controller_connected())
 	
 func _on_controller_connected_toggle(connected: bool) -> void:
 	if connected and _active:
