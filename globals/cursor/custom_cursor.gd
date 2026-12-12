@@ -81,7 +81,7 @@ func _on_game_pause_toggle(paused: bool) -> void:
 func _input(event: InputEvent) -> void:
 	if Game.is_paused() or !_active:
 		return
-	
+
 	if event is InputEventMouseMotion:
 		var delta: Vector2 = _mouse_sensitivity * event.screen_relative
 		delta.y *= -1.0

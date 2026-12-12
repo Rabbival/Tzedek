@@ -19,6 +19,7 @@ func _init(
 	)
 	
 	Game.controller_connected_toggled.connect(_register_mouse_systems_on_controller_toggle)
+	_register_mouse_systems_on_controller_toggle(Game.controller_connected())
 	
 func _register_mouse_systems_on_controller_toggle(controller_connected: bool) -> void:
 	var signal_connected = CustomCursor.mouse_position_updated.is_connected(_rotate_to_look_at_mouse)
@@ -34,7 +35,7 @@ func handle_physics_process(_delta: float) -> void:
 func _rotate_to_look_at_mouse(mouse_position: Vector2):
 	if !_player or _player.dead or !_player.is_inside_tree():
 		return
-	
+		
 	var target_direction := mouse_position - Vec3.truncate(_player.global_position)
 	
 	if not target_direction.is_zero_approx():
