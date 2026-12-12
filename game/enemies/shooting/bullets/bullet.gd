@@ -10,6 +10,7 @@ const SPEED_MULTIPLIER: float = 60.0
 @export var dissolve_duration: float = 0.1
 @export var damage_causer_config: DamageCauserConfig = DamageCauserConfig.new()
 
+var _original_rotation: Vector3 = Vector3.ZERO
 var _distance_covered: float = 0.0
 var _mesh_material: StandardMaterial3D = null
 var _damage_causer: DamageCauser = null
@@ -20,6 +21,8 @@ func _ready() -> void:
 	var mesh_material = mesh.mesh.surface_get_material(0)
 	if mesh_material is StandardMaterial3D:
 		_mesh_material = mesh_material
+		
+	_original_rotation = rotation
 	
 	body_entered.connect(_on_body_entered)
 	
@@ -31,6 +34,7 @@ func reset() -> void:
 	_damage_causer = DamageCauser.from_config(self, damage_causer_config)
 	monitoring = true
 	monitorable = true
+	rotation = _original_rotation
 	_set_alpha(1.0)
 	
 func deactivate() -> void:

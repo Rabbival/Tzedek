@@ -15,10 +15,10 @@ func activate_bullet(
 	var bullet = _inactive_bullets[bullet_type].array.pop_front()
 	if !bullet:
 		bullet = _spawn_inactive_bullet(bullet_type)
+	bullet.reset()
 	bullet.position = shot_location
 	var angle_from_y := Vector3.UP.signed_angle_to(shot_direction, Vector3.BACK)
 	bullet.rotate_z(angle_from_y)
-	bullet.reset()
 	
 func _spawn_inactive_bullet(type: BulletType.Type) -> Bullet:
 	var bullet_scene: PackedScene = SceneByKey.bullet_by_type.get(type)
