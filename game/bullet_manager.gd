@@ -1,8 +1,6 @@
 extends Node3D
 class_name BulletManager
 
-@export var max_bullets_of_type: int = 300
-
 var _inactive_bullets: Dictionary[BulletType.Type, BulletArray] = {}
 
 func _ready() -> void:
