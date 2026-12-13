@@ -1,8 +1,12 @@
 extends Camera3D
 class_name BackgroundCamera
 
+const TRANSITION_DURATION: float = 2.0
+
 var _next_point_index: int = 0
 var _path_vertexes: Array[Node3D] = []
+var _position_tween: Tween = null
+var _rotation_tween: Tween = null
 
 func _ready() -> void:
 	Game.active_level_set.connect(_on_level_set)
@@ -13,6 +17,7 @@ func _on_level_set(level: Level) -> void:
 		
 	_path_vertexes = level.background_camera_path
 	level.level_complete.connect(_advance)
+	_advance()
 
 func _advance() -> void:
 	var next_point: Node3D = _path_vertexes.get(_next_point_index)
@@ -24,18 +29,35 @@ func _go_to_point(next_point: Node3D) -> void:
 	var target_position := next_point.position
 	var target_rotation := next_point.rotation
 	
-	#if _ongoing_time_scaler:
-		#_ongoing_time_scaler.kill()
-	#
-	#_ongoing_time_scaler = Game.get_scene_tree().create_tween()
-	#_ongoing_time_scaler.set_ignore_time_scale(true)
-	#_ongoing_time_scaler.tween_method(
-		#_set_scale_when_ongoing, 
-		#_time_scale_when_ongoing, 
-		#clampf(target, 0.0, 1.0),
-		#duration
-	#)
-	#_ongoing_time_scaler.tween_callback(_on_time_scaler_done)
+	if _position_tween:
+		_position_tween.kill()
+	if _rotation_tween:
+		_rotation_tween.kill()
 	
+	_position_tween = create_tween()
+	_rotation_tween = create_tween()
+	_position_tween.tween_method(
+		_set_position, 
+		position, 
+		target_position,
+		TRANSITION_DURATION
+	)
+	_rotation_tween.tween_method(
+		_set_rotation, 
+		rotation, 
+		target_rotation,
+		TRANSITION_DURATION
+	)
+	_position_tween.tween_callback(_on_tweens_done)
+	
+func _set_position(updated_position: Vector3) -> void:
+	global_position = updated_position
+	
+func _set_rotation(updated_rotation: Vector3) -> void:
+	global_rotation = updated_rotation
+	
+func _on_tweens_done() -> void:
+	_position_tween = null
+	_rotation_tween = null
 	
 	
