@@ -38,7 +38,7 @@ func configure(type: EnemyType.Type) -> void:
 	
 	_enemy_type = EnemyType.new(type)
 	
-	set_active(false)
+	set_active.call_deferred(false)
 	reset()
 
 func set_active(active: bool) -> void:

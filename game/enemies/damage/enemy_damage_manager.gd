@@ -44,7 +44,7 @@ func _on_death(by: DamageCauser) -> void:
 		
 	_damage_taker.took_damage.disconnect(_on_damage_taken)
 		
-	_enemy.set_active(false)
+	_enemy.set_active.call_deferred(false)
 	GlobalSignals.an_enemy_died.emit(_enemy)
 	_visualize_ship_health_collection()
 	_visualize_player_energy_collection(by)

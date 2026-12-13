@@ -102,7 +102,7 @@ func handle_process(_delta: float) -> void:
 func _activate_an_enemy(type: EnemyType.Type) -> void:
 	var array_of_type = _inactive_enemies_by_type[type].array
 	var enemy = array_of_type.pop_front()
-	enemy.set_active(true)
+	enemy.set_active.call_deferred(true)
 	_randomize_position_and_speed(enemy)
 		
 func _randomize_position_and_speed(enemy: Enemy) -> void:
