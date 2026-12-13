@@ -106,6 +106,7 @@ DEBUG={
 3d_render/layer_1="main"
 3d_render/layer_2="Radar"
 3d_render/layer_3="player_connection_particles"
+3d_render/layer_4="background"
 3d_physics/layer_1="player_friendly"
 3d_physics/layer_2="hostile_trigger"
 3d_physics/layer_3="hostile_physical"

@@ -23,12 +23,21 @@ rotational_multiplier_y = 0.0
 rotational_multiplier_z = 0.0
 metadata/_custom_type_script = "uid://cuffvge5ad4aa"
 
-[node name="GamplayCameraAndPlayer" type="Node3D" unique_id=1822991048]
+[sub_resource type="Environment" id="Environment_chw4o"]
+adjustment_enabled = true
+adjustment_brightness = 1.2
+adjustment_contrast = 1.1
+adjustment_saturation = 1.1
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_g55rb"]
+viewport_path = NodePath("GameplayCamera/BackgroundCamera/BackgroundCameraViewport")
+
+[node name="GameCamerasAndPlayer" type="Node3D" unique_id=1822991048]
 
 [node name="Player" parent="." unique_id=1696386641 instance=ExtResource("1_wh66o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 40)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=349673357 node_paths=PackedStringArray("player", "phantom")]
+[node name="GameplayCamera" type="Camera3D" parent="." unique_id=349673357 node_paths=PackedStringArray("player", "phantom")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 141)
 top_level = true
 cull_mask = 1
@@ -39,18 +48,18 @@ player = NodePath("../Player")
 phantom = NodePath("PhantomCamera3D")
 max_zoom = 260.0
 
-[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1530957625]
+[node name="PhantomCameraHost" type="Node" parent="GameplayCamera" unique_id=1530957625]
 process_priority = 300
 process_physics_priority = 300
 script = ExtResource("3_chw4o")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
-[node name="PhantomCamera3D" type="Node3D" parent="Camera3D" unique_id=1739848076 node_paths=PackedStringArray("follow_target")]
+[node name="PhantomCamera3D" type="Node3D" parent="GameplayCamera" unique_id=1739848076 node_paths=PackedStringArray("follow_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 141)
 top_level = true
 script = ExtResource("4_rtfos")
 follow_mode = 5
-follow_target = NodePath("../../CameraTarget")
+follow_target = NodePath("../../GameplayCameraTarget")
 tween_resource = SubResource("Resource_wc4sl")
 follow_offset = Vector3(0, 0, 100)
 follow_damping = true
@@ -63,6 +72,29 @@ align_transform_with_view = Callable()
 align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
-[node name="CameraTarget" type="Node3D" parent="." unique_id=1135756797]
+[node name="BackgroundCamera" type="Node3D" parent="GameplayCamera" unique_id=1850446663]
+
+[node name="BackgroundCameraViewport" type="SubViewport" parent="GameplayCamera/BackgroundCamera" unique_id=427484115]
+canvas_cull_mask = 4293918721
+size = Vector2i(1280, 800)
+
+[node name="Camera" type="Camera3D" parent="GameplayCamera/BackgroundCamera/BackgroundCameraViewport" unique_id=1855202415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 141)
+cull_mask = 8
+environment = SubResource("Environment_chw4o")
+
+[node name="BackgroundRenderTarget" type="Sprite3D" parent="GameplayCamera/BackgroundCamera" unique_id=1848834072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -654.09875)
+pixel_size = 0.5
+double_sided = false
+render_priority = -1
+texture = SubResource("ViewportTexture_g55rb")
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="GameplayCamera/BackgroundCamera" unique_id=2137522272]
+remote_path = NodePath("../BackgroundCameraViewport/Camera")
+update_rotation = false
+update_scale = false
+
+[node name="GameplayCameraTarget" type="Node3D" parent="." unique_id=1135756797]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 40)
 script = ExtResource("2_chw4o")

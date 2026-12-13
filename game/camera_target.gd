@@ -1,5 +1,5 @@
 extends Node3D
-class_name CameraTarget
+class_name GameplayCameraTarget
 
 @export var dead_zone_radius: float = 50.0
 @export var distance_from_dead_zone_multiplier: float = 0.4

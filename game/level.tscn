@@ -24,8 +24,8 @@ adjustment_brightness = 0.9
 adjustment_contrast = 1.1
 
 [sub_resource type="SphereMesh" id="SphereMesh_ogdhh"]
-radius = 100.0
-height = 200.0
+radius = 200.0
+height = 400.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a2xg8"]
 transparency = 1
@@ -36,12 +36,12 @@ script = ExtResource("1_hjv22")
 enemy_particles = NodePath("enemies/EnemyParticleEffects")
 bullet_manager = NodePath("bullet_manager")
 
-[node name="GamplayCameraAndPlayer" parent="." unique_id=1822991048 instance=ExtResource("2_8vjk3")]
+[node name="GameCamerasAndPlayer" parent="." unique_id=1822991048 instance=ExtResource("2_8vjk3")]
 
 [node name="Environment" type="Node3D" parent="." unique_id=2132884949]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=93737750]
-layers = 3
+layers = 11
 light_angular_distance = 90.0
 sky_mode = 1
 
@@ -51,7 +51,8 @@ script = ExtResource("3_nspj4")
 player_focus_preset = ExtResource("4_5c5qw")
 
 [node name="Moon" type="MeshInstance3D" parent="Environment" unique_id=1872379458]
-transform = Transform3D(16.501871, 7.189456, 0, -7.189456, 16.501871, 0, 0, 0, 18, 0, -66.4238, -400)
+transform = Transform3D(16.501871, 7.189456, 0, -7.189456, 16.501871, 0, 0, 0, 18, 0, -66.4238, -239.51123)
+layers = 8
 mesh = ExtResource("9_ogdhh")
 script = ExtResource("5_ogdhh")
 rotation_speed = 0.01
@@ -62,7 +63,8 @@ light_energy = 10.0
 spot_range = 200.0
 
 [node name="Jupiter" type="MeshInstance3D" parent="Environment" unique_id=32321494]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190.97504, 117.551636, -834.49817)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -316.0647, 205.81833, -834.49817)
+layers = 8
 mesh = SubResource("SphereMesh_ogdhh")
 surface_material_override/0 = SubResource("StandardMaterial3D_a2xg8")
 
