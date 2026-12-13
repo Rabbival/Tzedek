@@ -138,6 +138,7 @@ func _physics_process(delta: float) -> void:
 		return
 		
 	_movement.handle_physics_process(delta)
+	blast_area.handle_physics_process(delta)
 	
 func _on_player_killed(_by: DamageCauser) -> void:
 	dead = true 
