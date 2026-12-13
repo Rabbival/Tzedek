@@ -90,11 +90,6 @@ double_sided = false
 render_priority = -1
 texture = SubResource("ViewportTexture_g55rb")
 
-[node name="RemoteTransform3D" type="RemoteTransform3D" parent="GameplayCamera/BackgroundCamera" unique_id=2137522272]
-remote_path = NodePath("../BackgroundCameraViewport/Camera")
-update_rotation = false
-update_scale = false
-
 [node name="GameplayCameraTarget" type="Node3D" parent="." unique_id=1135756797]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 40)
 script = ExtResource("2_chw4o")

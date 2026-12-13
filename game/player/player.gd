@@ -121,7 +121,7 @@ func _on_environment_set(environment: GameplayEnviorment) -> void:
 		_signals.toggled_charging_dash.connect(toggle_environment_bloom)
 		
 func _on_energy_manager_set(energy: PlayerEnergyManager) -> void:
-	energy_indicator.configure(self, energy)
+	energy_indicator.configure(energy)
 
 func _input(event: InputEvent) -> void:
 	if dead or Game._paused or get_viewport().is_input_handled():
@@ -138,7 +138,6 @@ func _physics_process(delta: float) -> void:
 		return
 		
 	_movement.handle_physics_process(delta)
-	blast_area.handle_physics_process(delta)
 	
 func _on_player_killed(_by: DamageCauser) -> void:
 	dead = true 
