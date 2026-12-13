@@ -100,7 +100,7 @@ script = ExtResource("14_mgnlv")
 [node name="BackgroundCameraPath" type="Node3D" parent="." unique_id=1522254955]
 
 [node name="1" type="Node3D" parent="BackgroundCameraPath" unique_id=1006492970]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 140)
+transform = Transform3D(1, 0, 0, 0, 0.9741657, -0.22583462, 0, 0.22583462, 0.9741657, 0, -191.41357, 623.374)
 
 [node name="2" type="Node3D" parent="BackgroundCameraPath" unique_id=798045233]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.9059607, 0.42336154, 0, -0.42336142, 0.9059608, -60.692688, 142.39769, -15.963867)
+transform = Transform3D(0.9999999, 0, 0, 0, 0.50638556, 0.8623072, 0, -0.86230695, 0.50638556, -60.692688, 351.09518, 115.24926)

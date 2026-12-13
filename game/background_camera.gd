@@ -36,6 +36,10 @@ func _go_to_point(next_point: Node3D) -> void:
 	
 	_position_tween = create_tween()
 	_rotation_tween = create_tween()
+	_position_tween.set_ease(Tween.EASE_OUT)
+	_position_tween.set_trans(Tween.TRANS_QUAD)
+	_rotation_tween.set_ease(Tween.EASE_OUT)
+	_rotation_tween.set_trans(Tween.TRANS_QUAD)
 	_position_tween.tween_method(
 		_set_position, 
 		position, 
