@@ -16,6 +16,7 @@ func _physics_process(_delta: float) -> void:
 	if !_her_ship:
 		return
 		
+	position = _player.position
 	var delta_from_ship := _player.position - _her_ship.position 
 	rotation.z = delta_from_ship.signed_angle_to(
 		Vector3.UP, 

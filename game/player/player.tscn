@@ -597,7 +597,7 @@ mesh = SubResource("PlaneMesh_rqcxa")
 script = ExtResource("16_2mv0n")
 
 [node name="BlastArea" type="Area3D" parent="." unique_id=777422546 node_paths=PackedStringArray("mesh")]
-transform = Transform3D(1.6, 0, 0, 0, -6.9938224e-08, -1.6, 0, 1.6, -6.9938224e-08, 0, 0, 0)
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
 top_level = true
 visible = false
 collision_mask = 4
@@ -637,17 +637,3 @@ visible = false
 layers = 2
 mesh = ExtResource("29_22cju")
 script = ExtResource("30_wrff0")
-
-[node name="RemoteTransforms" type="Node3D" parent="." unique_id=520923855]
-
-[node name="PullParticles" type="RemoteTransform3D" parent="RemoteTransforms" unique_id=1813200934]
-transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, -1.4070663, 0)
-remote_path = NodePath("../../ParticleEmitter/PlayerPullParticles")
-update_rotation = false
-update_scale = false
-
-[node name="EnergyIndicator" type="RemoteTransform3D" parent="RemoteTransforms" unique_id=479964054]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
-remote_path = NodePath("../../EnergyIndicator")
-update_rotation = false
-update_scale = false
