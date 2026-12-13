@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_rtfos"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_8gp2q"]
 [ext_resource type="Script" uid="uid://cuffvge5ad4aa" path="res://addons/phantom_camera/scripts/resources/phantom_camera_noise_3d.gd" id="6_q7erw"]
+[ext_resource type="Script" uid="uid://bgs6yk07x0201" path="res://game/background_camera.gd" id="8_rtfos"]
 
 [sub_resource type="Resource" id="Resource_wc4sl"]
 script = ExtResource("5_8gp2q")
@@ -30,7 +31,7 @@ adjustment_contrast = 1.1
 adjustment_saturation = 1.1
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_g55rb"]
-viewport_path = NodePath("GameplayCamera/BackgroundCamera/BackgroundCameraViewport")
+viewport_path = NodePath("BackgroundCamera/BackgroundCameraViewport")
 
 [node name="GameCamerasAndPlayer" type="Node3D" unique_id=1822991048]
 
@@ -72,24 +73,26 @@ align_transform_with_view = Callable()
 align_position_with_view = Callable()
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
-[node name="BackgroundCamera" type="Node3D" parent="GameplayCamera" unique_id=1850446663]
+[node name="GameplayCameraTarget" type="Node3D" parent="." unique_id=1135756797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 40)
+script = ExtResource("2_chw4o")
 
-[node name="BackgroundCameraViewport" type="SubViewport" parent="GameplayCamera/BackgroundCamera" unique_id=427484115]
+[node name="BackgroundCamera" type="Node3D" parent="." unique_id=1850446663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 141)
+
+[node name="BackgroundCameraViewport" type="SubViewport" parent="BackgroundCamera" unique_id=427484115]
 canvas_cull_mask = 4293918721
 size = Vector2i(1280, 800)
 
-[node name="Camera" type="Camera3D" parent="GameplayCamera/BackgroundCamera/BackgroundCameraViewport" unique_id=1855202415]
+[node name="Camera" type="Camera3D" parent="BackgroundCamera/BackgroundCameraViewport" unique_id=1855202415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 141)
 cull_mask = 8
 environment = SubResource("Environment_chw4o")
+script = ExtResource("8_rtfos")
 
-[node name="BackgroundRenderTarget" type="Sprite3D" parent="GameplayCamera/BackgroundCamera" unique_id=1848834072]
+[node name="BackgroundRenderTarget" type="Sprite3D" parent="BackgroundCamera" unique_id=1848834072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -654.09875)
 pixel_size = 0.5
 double_sided = false
 render_priority = -1
 texture = SubResource("ViewportTexture_g55rb")
-
-[node name="GameplayCameraTarget" type="Node3D" parent="." unique_id=1135756797]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 40)
-script = ExtResource("2_chw4o")

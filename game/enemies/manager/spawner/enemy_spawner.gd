@@ -1,5 +1,7 @@
 class_name EnemySpawner
 
+signal enemy_waves_done
+
 var _enemy_manager: EnemyManager = null
 var _config: EnemySpawnerConfig = null
 var _her_ship: HerShip = null
@@ -28,12 +30,16 @@ func _init(
 func _on_level_set(level: Level) -> void:
 	if level:
 		_her_ship = level.get_her_ship()
+		
 		var initial_spawn_delayer := Timer.new()
 		_enemy_manager.add_child(initial_spawn_delayer)
 		initial_spawn_delayer.wait_time = Game.fade_in_duration_on_game_start
 		initial_spawn_delayer.one_shot = true
 		initial_spawn_delayer.start()
-		initial_spawn_delayer.timeout.connect(_pop_next_batch)
+		initial_spawn_delayer.timeout.connect(func():
+			initial_spawn_delayer.queue_free()
+			_pop_next_batch()
+		)
 		
 		_spawn_inactive_enemies()
 		
@@ -62,6 +68,9 @@ func _add_enemy_to_inactives_on_death(enemy: Enemy) -> void:
 
 func _pop_next_batch() -> void:
 	_next_batch = _config.batches.pop_front()
+	if _config.batches.is_empty():
+		enemy_waves_done.emit()
+		
 	if _next_batch:	
 		_spawn_enemy_batch(_next_batch)
 		
@@ -70,6 +79,7 @@ func _pop_next_batch() -> void:
 		_batch_spawn_delayer.timeout.connect(_pop_next_batch)
 		_enemy_manager.add_child(_batch_spawn_delayer)
 		_batch_spawn_delayer.start()
+		
 
 func _spawn_enemy_batch(batch: EnemySpawnBatch) -> void:
 	_reset_choice_angles()
@@ -121,3 +131,11 @@ func _reset_choice_angles() -> void:
 	_available_angle_indexes = []
 	for index in range(0, _config.spawn_circle_divisions):
 		_available_angle_indexes.push_back(index)
+
+func all_enemies_are_dead() -> bool:
+	for enemy_type in _inactive_enemies_by_type:
+		var enemies_of_type := _inactive_enemies_by_type[enemy_type]
+		for enemy in enemies_of_type.array:
+			if enemy.get_active():
+				return false
+	return true

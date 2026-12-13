@@ -6,6 +6,8 @@ class_name EnemyManager
 
 var _spawner: EnemySpawner = null
 var _damage_tracker: EnemyDamageTracker = null
+var _enemy_waves_done: bool = false
+var _level: Level = null
 
 func _ready() -> void:
 	_spawner = EnemySpawner.new(
@@ -15,6 +17,12 @@ func _ready() -> void:
 	_damage_tracker = EnemyDamageTracker.new(
 		damage_tracker_config
 	)
+	GlobalSignals.an_enemy_died.connect(_on_enemy_death)
+	Game.active_level_set.connect(_on_level_set)
+	_spawner.enemy_waves_done.connect(_on_enemy_waves_done)
+	
+func _on_level_set(level: Level) -> void:
+	_level = level
 	
 func _process(delta: float) -> void:
 	_spawner.handle_process(delta)
@@ -25,3 +33,14 @@ func _physics_process(delta: float) -> void:
 func add_new_enemy(enemy: Enemy) -> void:
 	add_child(enemy)
 	_damage_tracker.connect_to_enemy(enemy.signals())
+	
+func _on_enemy_waves_done() -> void:
+	_enemy_waves_done = true
+	
+func _on_enemy_death(_enemy: Enemy) -> void:
+	if _enemy_waves_done and _spawner.all_enemies_are_dead() and _level:
+		_level.declare_complete()
+	
+	
+	
+	

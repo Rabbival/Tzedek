@@ -31,10 +31,11 @@ height = 400.0
 transparency = 1
 albedo_color = Color(0.2710274, 0.11313879, 0, 0.2901961)
 
-[node name="Level" type="Node3D" unique_id=776406801 node_paths=PackedStringArray("enemy_particles", "bullet_manager")]
+[node name="Level" type="Node3D" unique_id=776406801 node_paths=PackedStringArray("enemy_particles", "bullet_manager", "background_camera_path")]
 script = ExtResource("1_hjv22")
 enemy_particles = NodePath("enemies/EnemyParticleEffects")
 bullet_manager = NodePath("bullet_manager")
+background_camera_path = [NodePath("BackgroundCameraPath/1"), NodePath("BackgroundCameraPath/2")]
 
 [node name="GameCamerasAndPlayer" parent="." unique_id=1822991048 instance=ExtResource("2_8vjk3")]
 
@@ -95,3 +96,11 @@ max_energy = 120.0
 
 [node name="bullet_manager" type="Node3D" parent="." unique_id=949254336]
 script = ExtResource("14_mgnlv")
+
+[node name="BackgroundCameraPath" type="Node3D" parent="." unique_id=1522254955]
+
+[node name="1" type="Node3D" parent="BackgroundCameraPath" unique_id=1006492970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 140)
+
+[node name="2" type="Node3D" parent="BackgroundCameraPath" unique_id=798045233]
+transform = Transform3D(0.82125604, -0.25379047, -0.5110077, 0.5705598, 0.36530256, 0.7355376, 0, -0.8956252, 0.4448096, 0, 130.3346, -229.65921)

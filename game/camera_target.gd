@@ -26,6 +26,7 @@ func _process(_delta: float) -> void:
 	else:
 		_recalculate_position(Vec3.truncate(CustomCursor.position))
 	
+	
 func _recalculate_position(cursor_position: Vector2) -> void:
 	var cursor_player_delta := cursor_position - Vec3.truncate(_player.position)
 	var cursor_distance_from_dead_zone_edge := maxf(cursor_player_delta.length() - dead_zone_radius, 0.0)

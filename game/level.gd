@@ -5,9 +5,11 @@ signal environment_set(environment: GameplayEnviorment)
 signal player_energy_set(energy: PlayerEnergyManager)
 signal her_ship_set(her_ship: HerShip)
 signal player_set(player: Player)
+signal level_complete
 
 @export var enemy_particles: EnemyParticleEffects = null
 @export var bullet_manager: BulletManager = null
+@export var background_camera_path: Array[Node3D] = []
 
 var _player: Player = null
 var _her_ship: HerShip = null
@@ -49,3 +51,9 @@ func get_environment() -> GameplayEnviorment:
 func set_environment(environment: GameplayEnviorment) -> void:
 	_environment = environment
 	environment_set.emit(environment)
+
+func declare_complete() -> void:
+	level_complete.emit()
+	
+	
+	

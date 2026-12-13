@@ -121,3 +121,6 @@ func signals() -> EnemySignals:
 	
 func get_type() -> EnemyType:
 	return _enemy_type
+	
+func get_active() -> bool:
+	return _active
