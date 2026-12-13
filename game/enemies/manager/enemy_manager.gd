@@ -20,6 +20,7 @@ func _ready() -> void:
 	GlobalSignals.an_enemy_died.connect(_on_enemy_death)
 	Game.active_level_set.connect(_on_level_set)
 	_spawner.enemy_waves_done.connect(_on_enemy_waves_done)
+	_spawner.background_progress_requested.connect(_on_background_progress_request)
 	
 func _on_level_set(level: Level) -> void:
 	_level = level
@@ -40,6 +41,10 @@ func _on_enemy_waves_done() -> void:
 func _on_enemy_death(_enemy: Enemy) -> void:
 	if _enemy_waves_done and _spawner.all_enemies_are_dead() and _level:
 		_level.declare_complete()
+		
+func _on_background_progress_request() -> void:
+	if _level:
+		_level.request_background_camera_advancement()
 	
 	
 	

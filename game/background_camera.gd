@@ -16,7 +16,7 @@ func _on_level_set(level: Level) -> void:
 		return
 		
 	_path_vertexes = level.background_camera_path
-	level.level_complete.connect(_advance)
+	level.background_camera_advance_requested.connect(_advance)
 	_advance()
 
 func _advance() -> void:

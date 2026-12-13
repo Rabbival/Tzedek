@@ -6,6 +6,7 @@ signal player_energy_set(energy: PlayerEnergyManager)
 signal her_ship_set(her_ship: HerShip)
 signal player_set(player: Player)
 signal level_complete
+signal background_camera_advance_requested
 
 @export var enemy_particles: EnemyParticleEffects = null
 @export var bullet_manager: BulletManager = null
@@ -55,5 +56,6 @@ func set_environment(environment: GameplayEnviorment) -> void:
 func declare_complete() -> void:
 	level_complete.emit()
 	
-	
+func request_background_camera_advancement() -> void:
+	background_camera_advance_requested.emit()
 	

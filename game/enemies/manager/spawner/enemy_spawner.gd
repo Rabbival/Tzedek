@@ -1,6 +1,7 @@
 class_name EnemySpawner
 
 signal enemy_waves_done
+signal background_progress_requested
 
 var _enemy_manager: EnemyManager = null
 var _config: EnemySpawnerConfig = null
@@ -83,6 +84,9 @@ func _pop_next_batch() -> void:
 
 func _spawn_enemy_batch(batch: EnemySpawnBatch) -> void:
 	_reset_choice_angles()
+	if batch.progress_camera_on_spawn:
+		background_progress_requested.emit()
+		
 	for enemy_type in batch.enemies:
 		var enemy_count = batch.enemies[enemy_type]
 		var enemies_to_birth: Array = []

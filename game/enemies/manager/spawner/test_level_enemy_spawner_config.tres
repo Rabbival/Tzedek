@@ -16,6 +16,7 @@ script = ExtResource("1_fcbcb")
 enemies = Dictionary[int, int]({
 0: 10
 })
+progress_camera_on_spawn = true
 metadata/_custom_type_script = "uid://hyfmehwuujqw"
 
 [sub_resource type="Resource" id="Resource_i0emn"]
@@ -31,17 +32,9 @@ range_min = 2100.0
 range_max = 2200.0
 metadata/_custom_type_script = "uid://bmsqg7cx43jrv"
 
-[sub_resource type="Resource" id="Resource_50vgw"]
-script = ExtResource("1_fcbcb")
-enemies = Dictionary[int, int]({
-0: 1
-})
-metadata/_custom_type_script = "uid://hyfmehwuujqw"
-
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_5x74b")
 intial_speed_range = SubResource("Resource_a2xg8")
 batches = Array[ExtResource("1_fcbcb")]([SubResource("Resource_mgnlv"), SubResource("Resource_vbfoy"), SubResource("Resource_i0emn")])
-single_batch_override = SubResource("Resource_50vgw")
 metadata/_custom_type_script = "uid://b4v13fav3dnb7"
