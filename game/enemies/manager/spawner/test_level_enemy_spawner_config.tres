@@ -7,35 +7,33 @@
 [sub_resource type="Resource" id="Resource_mgnlv"]
 script = ExtResource("1_fcbcb")
 enemies = Dictionary[int, int]({
-0: 4
+0: 10
 })
-delay_until_next_one = 6.0
 metadata/_custom_type_script = "uid://hyfmehwuujqw"
 
-[sub_resource type="Resource" id="Resource_a4abk"]
+[sub_resource type="Resource" id="Resource_vbfoy"]
 script = ExtResource("1_fcbcb")
 enemies = Dictionary[int, int]({
-0: 4
+0: 10
 })
-delay_until_next_one = 6.0
 metadata/_custom_type_script = "uid://hyfmehwuujqw"
 
-[sub_resource type="Resource" id="Resource_5x74b"]
+[sub_resource type="Resource" id="Resource_i0emn"]
 script = ExtResource("1_fcbcb")
 enemies = Dictionary[int, int]({
-0: 4
+0: 10
 })
 metadata/_custom_type_script = "uid://hyfmehwuujqw"
 
 [sub_resource type="Resource" id="Resource_a2xg8"]
 script = ExtResource("2_2116w")
-range_min = 5.6
-range_max = 5.8
+range_min = 2100.0
+range_max = 2200.0
 metadata/_custom_type_script = "uid://bmsqg7cx43jrv"
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_5x74b")
 intial_speed_range = SubResource("Resource_a2xg8")
-batches = Array[ExtResource("1_fcbcb")]([SubResource("Resource_mgnlv"), SubResource("Resource_a4abk"), SubResource("Resource_5x74b")])
+batches = Array[ExtResource("1_fcbcb")]([SubResource("Resource_mgnlv"), SubResource("Resource_vbfoy"), SubResource("Resource_i0emn")])
 metadata/_custom_type_script = "uid://b4v13fav3dnb7"

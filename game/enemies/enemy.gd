@@ -81,7 +81,8 @@ func reset() -> void:
 		self,
 		movement_config,
 		_shooting_manager,
-		_state_manager
+		_state_manager,
+		_damage_manager
 	)
 	sounds.configure(_signals)
 	

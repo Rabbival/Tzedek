@@ -83,19 +83,19 @@ func _spawn_enemy_batch(batch: EnemySpawnBatch) -> void:
 func handle_process(_delta: float) -> void:
 	var next_enemy_to_spawn: EnemyType = _enemy_activation_queue.pop_front()
 	if next_enemy_to_spawn:
-		_activate_enemy(next_enemy_to_spawn.get_type())
+		_activate_an_enemy(next_enemy_to_spawn.get_type())
 	
-func _activate_enemy(type: EnemyType.Type) -> void:
+func _activate_an_enemy(type: EnemyType.Type) -> void:
 	var array_of_type = _inactive_enemies_by_type[type].array
 	var enemy = array_of_type.pop_front()
-	_randomize_position_and_speed(enemy)
 	enemy.set_active(true)
+	_randomize_position_and_speed(enemy)
 		
 func _randomize_position_and_speed(enemy: Enemy) -> void:
 	enemy.position = _randomize_new_enemy_position()
 	var speed_size := _config.intial_speed_range.random(_rng)
 	enemy.velocity = speed_size * (
-		_her_ship.position - enemy.position
+		(_her_ship.position - enemy.position).normalized()
 	)
 
 func _randomize_new_enemy_position() -> Vector3:

@@ -17,7 +17,8 @@ func _init(
 	enemy: Enemy,
 	config: EnemyMovementConfig,
 	shooting_manager: EnemyShootingManager,
-	state_manager: EnemyStateManager
+	state_manager: EnemyStateManager,
+	damage_manager: EnemyDamageManager
 ) -> void:
 	_enemy = enemy
 	_config = config
@@ -43,6 +44,11 @@ func _init(
 		_config.velocity_damp_factor
 	)
 	_enemy.add_child(_velocity_damper)
+	damage_manager._damage_taker.killed.connect(_on_enemy_killed)
+	
+func _on_enemy_killed(_by: DamageCauser) -> void:
+	_velocity_damper.queue_free()
+	_velocity_damper = null
 	
 func handle_physics_process(delta: float) -> void:
 	_damp_accumulated_velocity(delta)
@@ -50,7 +56,7 @@ func handle_physics_process(delta: float) -> void:
 	#_show_movement_target()
 
 func _damp_accumulated_velocity(time_delta: float) -> void:
-	if _movement_target_accumulated_velocity:
+	if _movement_target_accumulated_velocity and _velocity_damper:
 		var tracked_velocity := _movement_target_accumulated_velocity.vec
 		var damped_velocity := _velocity_damper.damped_velocity(
 			tracked_velocity,
