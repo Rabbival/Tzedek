@@ -25,7 +25,7 @@ func _init(
 	damage_taker.healed.connect(_on_healed)
 	damage_taker.killed.connect(_on_killed)
 	
-	_set_cracks_intensity(1.0 - damage_taker.remaining_health_ratio())
+	_fade_signs(1.0 - damage_taker.remaining_health_ratio())
 
 func _on_damage_taken(
 	_damage_taken: int, 
