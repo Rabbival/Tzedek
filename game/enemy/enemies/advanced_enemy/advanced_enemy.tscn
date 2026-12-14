@@ -242,7 +242,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_mj1cw")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g55rb"]
-radius = 200.0
+radius = 100.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mj1cw"]
 albedo_color = Color(0.8666667, 0.10980392, 0, 1)

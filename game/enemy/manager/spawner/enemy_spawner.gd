@@ -1,6 +1,6 @@
 class_name EnemySpawner
 
-const ACCOUNTING_FOR_SAMPING_POWER: int = 8
+const ACCOUNTING_FOR_SAMPING_POWER: int = 9
 
 signal enemy_waves_done
 signal background_progress_requested
@@ -44,24 +44,18 @@ func _on_level_set(level: Level) -> void:
 			_pop_next_batch()
 		)
 		
-		_spawn_inactive_enemies()
+		_initialize_inactive_enemies_store()
 		
-func _spawn_inactive_enemies() -> void:
-	var counted_enemies := {}
-	counted_enemies.assign(_config.max_enemy_count())
-	for enemy_type in counted_enemies:
-		var enemies_of_type: Array[Enemy] = []
-		for enemy_index in counted_enemies[enemy_type]:
-			var enemy = _spawn_inactive_enemy(enemy_type, enemy_index)
-			enemies_of_type.push_front(enemy)
-		_inactive_enemies_by_type[enemy_type] = EnemyArray.new(enemies_of_type)
+func _initialize_inactive_enemies_store() -> void:
+	for enemy_type in EnemyType.Type.values():
+		_inactive_enemies_by_type[enemy_type] = EnemyArray.new([])
 
-func _spawn_inactive_enemy(type: EnemyType.Type, enemy_index: int) -> Enemy:
+func _spawn_inactive_enemy(type: EnemyType.Type) -> Enemy:
 	var enemy_scene: PackedScene = SceneByKey.enemy_by_type.get(type)
 	var enemy: Enemy = enemy_scene.instantiate()
 	assert(enemy)
 	enemy.configure(type)
-	enemy.name = str(EnemyType.Type.keys()[type]) + " enemy "+ str(enemy_index)
+	enemy.name = str(EnemyType.Type.keys()[type]) + " enemy "
 	_enemy_manager.add_new_enemy(enemy)
 	return enemy
 	
@@ -107,6 +101,8 @@ func handle_process(_delta: float) -> void:
 func _activate_an_enemy(type: EnemyType.Type) -> void:
 	var array_of_type = _inactive_enemies_by_type[type].array
 	var enemy = array_of_type.pop_front()
+	if !enemy:
+		enemy = _spawn_inactive_enemy(type)
 	enemy.set_active.call_deferred(true)
 	_randomize_position_and_speed(enemy)
 		

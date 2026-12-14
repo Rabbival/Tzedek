@@ -7,10 +7,122 @@
 [sub_resource type="Resource" id="Resource_xtg00"]
 script = ExtResource("1_fcbcb")
 enemies = Dictionary[int, int]({
+1: 3
+})
+delay_until_next_one = 8.0
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_wpxoi"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
 0: 1,
-1: 1,
+1: 3
+})
+delay_until_next_one = 8.0
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_lk11v"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
+0: 3,
+1: 5
+})
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_sqacj"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
+0: 8
+})
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_5nif7"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
+0: 6,
+1: 12
+})
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_sylxj"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
 2: 1
 })
+delay_until_next_one = 14.0
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_gt3gf"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
+0: 8
+})
+delay_until_next_one = 6.0
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_arg3b"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
+2: 1
+})
+delay_until_next_one = 6.0
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_odud6"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
+0: 12,
+1: 14
+})
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_cye58"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
+0: 10,
+2: 2
+})
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_lqnsv"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
+0: 2,
+2: 4
+})
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_irlfs"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
+0: 8,
+1: 4,
+2: 4
+})
+delay_until_next_one = 16.0
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_o1o0n"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
+0: 4,
+2: 8
+})
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_hjtjq"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
+0: 32
+})
+progress_camera_on_spawn = true
 metadata/_custom_type_script = "uid://hyfmehwuujqw"
 
 [sub_resource type="Resource" id="Resource_a2xg8"]
@@ -19,9 +131,17 @@ range_min = 1400.0
 range_max = 1450.0
 metadata/_custom_type_script = "uid://bmsqg7cx43jrv"
 
+[sub_resource type="Resource" id="Resource_1gx85"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
+2: 1
+})
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_5x74b")
 intial_speed_range = SubResource("Resource_a2xg8")
-batches = Array[ExtResource("1_fcbcb")]([SubResource("Resource_xtg00")])
+batches = Array[ExtResource("1_fcbcb")]([SubResource("Resource_xtg00"), SubResource("Resource_wpxoi"), SubResource("Resource_lk11v"), SubResource("Resource_sqacj"), SubResource("Resource_5nif7"), SubResource("Resource_sylxj"), SubResource("Resource_gt3gf"), SubResource("Resource_arg3b"), SubResource("Resource_odud6"), SubResource("Resource_cye58"), SubResource("Resource_lqnsv"), SubResource("Resource_irlfs"), SubResource("Resource_o1o0n"), SubResource("Resource_hjtjq")])
+single_batch_override = SubResource("Resource_1gx85")
 metadata/_custom_type_script = "uid://b4v13fav3dnb7"

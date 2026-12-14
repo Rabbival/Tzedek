@@ -14,11 +14,11 @@ func _init(type: Type) -> void:
 func energy_on_death() -> float:
 	match _type:
 		Type.TEST:
-			return 20.0
+			return 30.0
 		Type.FIRST:
-			return 10.0
+			return 15.0
 		Type.ADVANCED:
-			return 40.0
+			return 50.0
 		_: 
 			push_error("unimpl enemy type energy_on_death")
 			return 0.0
@@ -26,11 +26,11 @@ func energy_on_death() -> float:
 func health_on_death() -> int:
 	match _type:
 		Type.TEST:
-			return 3
+			return 4
 		Type.FIRST:
-			return 1
+			return 2
 		Type.ADVANCED:
-			return 6
+			return 10
 		_: 
 			push_error("unimpl enemy type health_on_death")
 			return 0

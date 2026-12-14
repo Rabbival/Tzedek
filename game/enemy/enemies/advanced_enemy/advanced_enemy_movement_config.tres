@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("2_sdw0a")
 rotation_maker_config = ExtResource("1_xy1o2")
-movement_speed = 600.0
-velocity_damp_factor = 0.9
+movement_speed = 1000.0
+velocity_damp_factor = 0.8
 metadata/_custom_type_script = "uid://b5iasu74ypuy8"
