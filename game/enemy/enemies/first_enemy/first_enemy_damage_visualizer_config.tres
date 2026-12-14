@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyDamageVisualizerConfig" format=3 uid="uid://h0anrspljg6v"]
 
-[ext_resource type="Resource" uid="uid://bshfp1alnyfbb" path="res://game/enemies/first_enemy/first_enemy_hurt_sign_manager_config.tres" id="1_keka4"]
-[ext_resource type="Script" uid="uid://1261pp0knbut" path="res://game/enemies/damage/damage_visualizer/enemy_damage_visualizer_config.gd" id="2_8hedy"]
+[ext_resource type="Resource" uid="uid://bshfp1alnyfbb" path="res://game/enemy/enemies/first_enemy/first_enemy_hurt_sign_manager_config.tres" id="1_keka4"]
+[ext_resource type="Script" uid="uid://1261pp0knbut" path="res://game/enemy/damage/damage_visualizer/enemy_damage_visualizer_config.gd" id="2_8hedy"]
 
 [resource]
 script = ExtResource("2_8hedy")

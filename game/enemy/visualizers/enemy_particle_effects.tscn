@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bf6ptt634bu73"]
 
-[ext_resource type="Script" uid="uid://xunnd6n47y3r" path="res://game/enemies/visualizers/enemy_particle_effects.gd" id="1_c3mr2"]
+[ext_resource type="Script" uid="uid://xunnd6n47y3r" path="res://game/enemy/visualizers/enemy_particle_effects.gd" id="1_c3mr2"]
 
 [sub_resource type="Gradient" id="Gradient_dt8g2"]
 interpolation_mode = 2

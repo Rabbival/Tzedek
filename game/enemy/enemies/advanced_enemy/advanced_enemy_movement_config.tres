@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyMovementConfig" format=3 uid="uid://cru3q7r0su6jb"]
+
+[ext_resource type="Resource" uid="uid://c4tcrbmrixup7" path="res://game/enemy/enemies/advanced_enemy/advanced_enemy_rotation_config.tres" id="1_xy1o2"]
+[ext_resource type="Script" uid="uid://b5iasu74ypuy8" path="res://game/enemy/movement/enemy_movement_config.gd" id="2_sdw0a"]
+
+[resource]
+script = ExtResource("2_sdw0a")
+rotation_maker_config = ExtResource("1_xy1o2")
+movement_speed = 300.0
+velocity_damp_factor = 0.938
+metadata/_custom_type_script = "uid://b5iasu74ypuy8"

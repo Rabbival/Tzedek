@@ -1,15 +1,17 @@
 [gd_scene format=3 uid="uid://dg4da83mufswh"]
 
 [ext_resource type="Script" uid="uid://dhk0qdajoj1fo" path="res://globals/scene_by_key/scene_by_key.gd" id="1_t1r20"]
-[ext_resource type="PackedScene" uid="uid://dg8pk8ly3n2q3" path="res://game/enemies/test_enemy/test_enemy.tscn" id="2_6smbv"]
-[ext_resource type="PackedScene" uid="uid://c44p8sxuq4o1r" path="res://game/enemies/shooting/bullets/test_bullet.tscn" id="3_3lhw3"]
-[ext_resource type="PackedScene" uid="uid://b2uxyrktcxwec" path="res://game/enemies/first_enemy/first_enemy.tscn" id="3_xq03c"]
+[ext_resource type="PackedScene" uid="uid://dg8pk8ly3n2q3" path="res://game/enemy/enemies/test_enemy/test_enemy.tscn" id="2_6smbv"]
+[ext_resource type="PackedScene" uid="uid://c44p8sxuq4o1r" path="res://game/enemy/shooting/bullets/test_bullet.tscn" id="3_3lhw3"]
+[ext_resource type="PackedScene" uid="uid://b2uxyrktcxwec" path="res://game/enemy/enemies/first_enemy/first_enemy.tscn" id="3_xq03c"]
+[ext_resource type="PackedScene" uid="uid://cyr084faii4tm" path="res://game/enemy/enemies/advanced_enemy/advanced_enemy.tscn" id="4_mjbmd"]
 
 [node name="SceneByKey" type="Node" unique_id=2120521625]
 script = ExtResource("1_t1r20")
 enemy_by_type = Dictionary[int, PackedScene]({
 0: ExtResource("2_6smbv"),
-1: ExtResource("3_xq03c")
+1: ExtResource("3_xq03c"),
+2: ExtResource("4_mjbmd")
 })
 bullet_by_type = Dictionary[int, PackedScene]({
 0: ExtResource("3_3lhw3")

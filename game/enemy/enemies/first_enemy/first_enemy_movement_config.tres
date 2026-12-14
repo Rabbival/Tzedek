@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyMovementConfig" format=3 uid="uid://cuso52xfsqxn"]
 
-[ext_resource type="Resource" uid="uid://cal1sl5nk43ps" path="res://game/enemies/first_enemy/first_enemy_rotation_config.tres" id="1_h0fym"]
-[ext_resource type="Script" uid="uid://b5iasu74ypuy8" path="res://game/enemies/movement/enemy_movement_config.gd" id="2_3tbd5"]
+[ext_resource type="Resource" uid="uid://cal1sl5nk43ps" path="res://game/enemy/enemies/first_enemy/first_enemy_rotation_config.tres" id="1_h0fym"]
+[ext_resource type="Script" uid="uid://b5iasu74ypuy8" path="res://game/enemy/movement/enemy_movement_config.gd" id="2_3tbd5"]
 
 [resource]
 script = ExtResource("2_3tbd5")

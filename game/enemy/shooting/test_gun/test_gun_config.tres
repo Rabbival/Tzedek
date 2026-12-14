@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="GunConfig" format=3 uid="uid://da8k761n2gd8w"]
 
-[ext_resource type="Script" uid="uid://d0t8aw6p80wyt" path="res://game/enemies/shooting/gun_config.gd" id="1_r8fmw"]
+[ext_resource type="Script" uid="uid://d0t8aw6p80wyt" path="res://game/enemy/shooting/gun_config.gd" id="1_r8fmw"]
 [ext_resource type="Script" uid="uid://bmsqg7cx43jrv" path="res://common_logic/new_types/float_range.gd" id="2_rsycj"]
 
 [sub_resource type="Resource" id="Resource_egj00"]

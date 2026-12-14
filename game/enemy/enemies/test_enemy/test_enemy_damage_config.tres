@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyDamageManagerConfig" format=3 uid="uid://brgg4acwoxx2m"]
+
+[ext_resource type="Resource" uid="uid://qltlljlrqw74" path="res://game/enemy/enemies/test_enemy/test_enemy_damage_taker.tres" id="1_fno1q"]
+[ext_resource type="Script" uid="uid://y0pb3y3qyw7o" path="res://game/enemy/damage/enemy_damage_manager_config.gd" id="1_jk633"]
+[ext_resource type="Resource" uid="uid://de3dhd8cqd3wr" path="res://game/enemy/enemies/test_enemy/test_enemy_damage_visualizer_config.tres" id="2_kq8xg"]
+
+[resource]
+script = ExtResource("1_jk633")
+damage_taker_config = ExtResource("1_fno1q")
+damage_visualizer_config = ExtResource("2_kq8xg")
+metadata/_custom_type_script = "uid://y0pb3y3qyw7o"

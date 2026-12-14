@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cj3v8dkommug2"]
 
-[ext_resource type="Script" uid="uid://b1mi575ino2tl" path="res://game/enemies/shooting/gun.gd" id="2_1r4lk"]
+[ext_resource type="Script" uid="uid://b1mi575ino2tl" path="res://game/enemy/shooting/gun.gd" id="2_1r4lk"]
 [ext_resource type="AudioStream" uid="uid://ooe7bvfabcyc" path="res://assets/sounds/sfx/guns/tzedek_test_bullet_shot_1.ogg" id="2_sqvrr"]
 [ext_resource type="AudioStream" uid="uid://dj4j4p6hsknc" path="res://assets/sounds/sfx/guns/tzedek_test_bullet_shot_2.ogg" id="3_qt0q3"]
 [ext_resource type="AudioStream" uid="uid://dk0qgaldmvutg" path="res://assets/sounds/sfx/guns/tzedek_test_bullet_shot_3.ogg" id="4_tlc1c"]

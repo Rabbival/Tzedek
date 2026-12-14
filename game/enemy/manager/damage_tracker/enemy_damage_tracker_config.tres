@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyDamageTrackerConfig" format=3 uid="uid://cmlbx7b82x7cl"]
 
-[ext_resource type="Script" uid="uid://d4i8mq11sd0d7" path="res://game/enemies/manager/damage_tracker/enemy_damage_tracker_config.gd" id="1_qjnno"]
+[ext_resource type="Script" uid="uid://d4i8mq11sd0d7" path="res://game/enemy/manager/damage_tracker/enemy_damage_tracker_config.gd" id="1_qjnno"]
 [ext_resource type="Script" uid="uid://bmsqg7cx43jrv" path="res://common_logic/new_types/float_range.gd" id="1_sfhy0"]
 [ext_resource type="Script" uid="uid://bcwsaiqc3lrjt" path="res://game/camera/screen_shake_config.gd" id="2_ha3wv"]
 
