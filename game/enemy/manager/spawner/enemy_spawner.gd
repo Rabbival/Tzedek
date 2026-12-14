@@ -1,5 +1,7 @@
 class_name EnemySpawner
 
+const ACCOUNTING_FOR_SAMPING_POWER: int = 8
+
 signal enemy_waves_done
 signal background_progress_requested
 
@@ -110,9 +112,13 @@ func _activate_an_enemy(type: EnemyType.Type) -> void:
 		
 func _randomize_position_and_speed(enemy: Enemy) -> void:
 	enemy.position = _randomize_new_enemy_position()
+	var accounting_for_damping := pow(
+		enemy.movement_config.velocity_damp_factor, 
+		ACCOUNTING_FOR_SAMPING_POWER
+	)
 	var speed_size := (
 		_config.intial_speed_range.random(_rng) / 
-		enemy.movement_config.velocity_damp_factor
+		accounting_for_damping
 	)
 	enemy.velocity = speed_size * (
 		(_her_ship.position - enemy.position).normalized()
