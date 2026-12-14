@@ -21,10 +21,6 @@ func _advance() -> void:
 	var next_point: BackgroundCameraPathVertex = _path_vertexes.get(_next_point_index)
 	if next_point:
 		_next_point_index += 1
-		
-#		DEBUG
-		print("going to ", next_point.name)
-		
 		_go_to_point(next_point)
 
 func _go_to_point(next_point: BackgroundCameraPathVertex) -> void:
