@@ -17,7 +17,7 @@ func _ready() -> void:
 	_damage_tracker = EnemyDamageTracker.new(
 		damage_tracker_config
 	)
-	GlobalSignals.an_enemy_died.connect(_on_enemy_death)
+	GlobalSignals.an_enemy_finished_dying.connect(_on_enemy_done_dying)
 	Game.active_level_set.connect(_on_level_set)
 	_spawner.enemy_waves_done.connect(_on_enemy_waves_done)
 	_spawner.background_progress_requested.connect(_on_background_progress_request)
@@ -38,7 +38,7 @@ func add_new_enemy(enemy: Enemy) -> void:
 func _on_enemy_waves_done() -> void:
 	_enemy_waves_done = true
 	
-func _on_enemy_death(_enemy: Enemy) -> void:
+func _on_enemy_done_dying(_enemy: Enemy) -> void:
 	if _enemy_waves_done and _spawner.all_enemies_are_dead() and _level:
 		_level.declare_complete()
 		

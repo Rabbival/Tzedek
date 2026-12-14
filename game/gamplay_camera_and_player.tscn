@@ -26,9 +26,9 @@ metadata/_custom_type_script = "uid://cuffvge5ad4aa"
 
 [sub_resource type="Environment" id="Environment_chw4o"]
 adjustment_enabled = true
-adjustment_brightness = 1.2
-adjustment_contrast = 1.1
-adjustment_saturation = 1.1
+adjustment_brightness = 1.3
+adjustment_contrast = 1.2
+adjustment_saturation = 1.2
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_g55rb"]
 viewport_path = NodePath("BackgroundCamera/BackgroundCameraViewport")
@@ -78,20 +78,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 40)
 script = ExtResource("2_chw4o")
 
 [node name="BackgroundCamera" type="Node3D" parent="." unique_id=1850446663]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 141)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 759.0831)
 
 [node name="BackgroundCameraViewport" type="SubViewport" parent="BackgroundCamera" unique_id=427484115]
 canvas_cull_mask = 4293918721
 size = Vector2i(1280, 800)
 
 [node name="Camera" type="Camera3D" parent="BackgroundCamera/BackgroundCameraViewport" unique_id=1855202415]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 141)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 816.41925)
 cull_mask = 8
 environment = SubResource("Environment_chw4o")
+far = 10000.0
 script = ExtResource("8_rtfos")
 
 [node name="BackgroundRenderTarget" type="Sprite3D" parent="BackgroundCamera" unique_id=1848834072]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -654.09875)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1778.9381)
 pixel_size = 0.5
 double_sided = false
 render_priority = -1

@@ -10,7 +10,7 @@ signal background_camera_advance_requested
 
 @export var enemy_particles: EnemyParticleEffects = null
 @export var bullet_manager: BulletManager = null
-@export var background_camera_path: Array[Node3D] = []
+@export var background_camera_path: Array[BackgroundCameraPathVertex] = []
 
 var _player: Player = null
 var _her_ship: HerShip = null

@@ -14,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://mjkaxt187wwb" path="res://game/enemies/manager/spawner/test_level_enemy_spawner_config.tres" id="10_5c5qw"]
 [ext_resource type="Resource" uid="uid://cmlbx7b82x7cl" path="res://game/enemies/manager/damage_tracker/enemy_damage_tracker_config.tres" id="11_5c5qw"]
 [ext_resource type="Script" uid="uid://c4vyvev0cbtu1" path="res://game/bullet_manager.gd" id="14_mgnlv"]
+[ext_resource type="Script" uid="uid://c5376qqgi05ub" path="res://game/background_camera_path_vertex.gd" id="15_vbfoy"]
 
 [sub_resource type="Environment" id="Environment_g55rb"]
 glow_enabled = true
@@ -35,7 +36,7 @@ albedo_color = Color(0.2710274, 0.11313879, 0, 0.2901961)
 script = ExtResource("1_hjv22")
 enemy_particles = NodePath("enemies/EnemyParticleEffects")
 bullet_manager = NodePath("bullet_manager")
-background_camera_path = [NodePath("BackgroundCameraPath/1"), NodePath("BackgroundCameraPath/2")]
+background_camera_path = [NodePath("BackgroundCameraPath/1"), NodePath("BackgroundCameraPath/2"), NodePath("BackgroundCameraPath/3")]
 
 [node name="GameCamerasAndPlayer" parent="." unique_id=1822991048 instance=ExtResource("2_8vjk3")]
 
@@ -99,8 +100,20 @@ script = ExtResource("14_mgnlv")
 
 [node name="BackgroundCameraPath" type="Node3D" parent="." unique_id=1522254955]
 
-[node name="1" type="Node3D" parent="BackgroundCameraPath" unique_id=1006492970]
+[node name="1" type="Camera3D" parent="BackgroundCameraPath" unique_id=1092695371]
 transform = Transform3D(1, 0, 0, 0, 0.9741657, -0.22583462, 0, 0.22583462, 0.9741657, 0, -191.41357, 623.374)
+cull_mask = 8
+script = ExtResource("15_vbfoy")
+duration_to_transition_here = 4.0
 
-[node name="2" type="Node3D" parent="BackgroundCameraPath" unique_id=798045233]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.50638556, 0.8623072, 0, -0.86230695, 0.50638556, -60.692688, 351.09518, 115.24926)
+[node name="2" type="Camera3D" parent="BackgroundCameraPath" unique_id=862337858]
+transform = Transform3D(1, 0, 0, 0, 0.8186508, 0.57429165, 0, -0.57429165, 0.8186508, -60.692688, 259.30472, 199.3905)
+cull_mask = 8
+script = ExtResource("15_vbfoy")
+duration_to_transition_here = 6.0
+
+[node name="3" type="Camera3D" parent="BackgroundCameraPath" unique_id=133391580]
+transform = Transform3D(0.6976733, 0.08332892, 0.71155345, 0, 0.9932126, -0.116313584, -0.71641606, 0.081148885, 0.6929379, 391.46063, -135.90436, 76.15314)
+cull_mask = 8
+script = ExtResource("15_vbfoy")
+duration_to_transition_here = 12.0
