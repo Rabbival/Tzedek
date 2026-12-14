@@ -68,13 +68,16 @@ func _add_enemy_to_inactives_on_death(enemy: Enemy) -> void:
 	_inactive_enemies_by_type[enemy_type].array.push_front(enemy)
 
 func _pop_next_batch() -> void:
+	if _batch_spawn_delayer:
+		_batch_spawn_delayer.queue_free()
+	
 	_next_batch = _config.batches.pop_front()
 	if _config.batches.is_empty():
 		enemy_waves_done.emit()
 		
 	if _next_batch:	
 		_spawn_enemy_batch(_next_batch)
-		
+
 		_batch_spawn_delayer = Timer.new()
 		_batch_spawn_delayer.wait_time = _next_batch.delay_until_next_one
 		_batch_spawn_delayer.timeout.connect(_pop_next_batch)

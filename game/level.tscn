@@ -25,18 +25,98 @@ adjustment_brightness = 0.9
 adjustment_contrast = 1.1
 
 [sub_resource type="SphereMesh" id="SphereMesh_ogdhh"]
-radius = 400.0
-height = 800.0
+radius = 800.0
+height = 1600.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a2xg8"]
-transparency = 1
-albedo_color = Color(0.2710274, 0.11313879, 0, 0.2901961)
+albedo_color = Color(0.18654221, 0.04235068, 0.0053967386, 1)
+
+[sub_resource type="Gradient" id="Gradient_vbfoy"]
+offsets = PackedFloat32Array(0.15329053, 0.59711075, 1)
+colors = PackedColorArray(0.066755, 0.066755, 0.066755, 1, 0, 0, 0, 1, 0.5392672, 0.5643097, 4.5627952e-05, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vbfoy"]
+noise_type = 3
+frequency = 0.042
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_i0emn"]
+noise = SubResource("FastNoiseLite_vbfoy")
+color_ramp = SubResource("Gradient_vbfoy")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_50vgw"]
+albedo_color = Color(0.11304883, 0.11304883, 0.11304883, 1)
+albedo_texture = SubResource("NoiseTexture2D_i0emn")
+
+[sub_resource type="SphereMesh" id="SphereMesh_0w1ik"]
+material = SubResource("StandardMaterial3D_50vgw")
+radius = 200.0
+height = 400.0
+
+[sub_resource type="Gradient" id="Gradient_i0emn"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_50vgw"]
+noise_type = 5
+frequency = 0.1328
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0w1ik"]
+noise = SubResource("FastNoiseLite_50vgw")
+color_ramp = SubResource("Gradient_i0emn")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s5juq"]
+albedo_color = Color(0.13319641, 0.13319641, 0.13319638, 1)
+albedo_texture = SubResource("NoiseTexture2D_0w1ik")
+
+[sub_resource type="SphereMesh" id="SphereMesh_vuud0"]
+material = SubResource("StandardMaterial3D_s5juq")
+radius = 200.0
+height = 400.0
+
+[sub_resource type="Gradient" id="Gradient_50vgw"]
+offsets = PackedFloat32Array(0, 0.5963082, 1)
+colors = PackedColorArray(0.6133905, 0.6133902, 0.61339027, 1, 0.75788325, 0.5601085, 0, 1, 0.6357991, 0.63579965, 0.63579947, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_s5juq"]
+noise_type = 0
+frequency = 0.001
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vuud0"]
+noise = SubResource("FastNoiseLite_s5juq")
+color_ramp = SubResource("Gradient_50vgw")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vjwl2"]
+albedo_color = Color(0.27935672, 0.27935672, 0.27935672, 1)
+albedo_texture = SubResource("NoiseTexture2D_vuud0")
+
+[sub_resource type="SphereMesh" id="SphereMesh_x5me8"]
+material = SubResource("StandardMaterial3D_vjwl2")
+radius = 200.0
+height = 400.0
+
+[sub_resource type="Gradient" id="Gradient_vjwl2"]
+offsets = PackedFloat32Array(0.40850723, 0.70385236, 0.7552167, 1)
+colors = PackedColorArray(0.98999614, 0.8396138, 0, 1, 0.4536994, 0.29980063, 0, 1, 0.46761787, 0.3176401, 0.025477676, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0w1ik"]
+noise_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_50vgw"]
+noise = SubResource("FastNoiseLite_0w1ik")
+color_ramp = SubResource("Gradient_vjwl2")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i0emn"]
+albedo_color = Color(0.20511752, 0.2051174, 0.20511752, 1)
+albedo_texture = SubResource("NoiseTexture2D_50vgw")
+
+[sub_resource type="SphereMesh" id="SphereMesh_g55rb"]
+material = SubResource("StandardMaterial3D_i0emn")
+radius = 200.0
+height = 400.0
 
 [node name="Level" type="Node3D" unique_id=776406801 node_paths=PackedStringArray("enemy_particles", "bullet_manager", "background_camera_path")]
 script = ExtResource("1_hjv22")
 enemy_particles = NodePath("enemies/EnemyParticleEffects")
 bullet_manager = NodePath("bullet_manager")
-background_camera_path = [NodePath("BackgroundCameraPath/1"), NodePath("BackgroundCameraPath/2"), NodePath("BackgroundCameraPath/3")]
+background_camera_path = [NodePath("BackgroundCameraPath/1"), NodePath("BackgroundCameraPath/2"), NodePath("BackgroundCameraPath/3"), NodePath("BackgroundCameraPath/4"), NodePath("BackgroundCameraPath/5"), NodePath("BackgroundCameraPath/6"), NodePath("BackgroundCameraPath/7"), NodePath("BackgroundCameraPath/8"), NodePath("BackgroundCameraPath/9"), NodePath("BackgroundCameraPath/10"), NodePath("BackgroundCameraPath/11"), NodePath("BackgroundCameraPath/12")]
 
 [node name="GameCamerasAndPlayer" parent="." unique_id=1822991048 instance=ExtResource("2_8vjk3")]
 
@@ -52,23 +132,45 @@ environment = SubResource("Environment_g55rb")
 script = ExtResource("3_nspj4")
 player_focus_preset = ExtResource("4_5c5qw")
 
-[node name="Moon" type="MeshInstance3D" parent="Environment" unique_id=1872379458]
-transform = Transform3D(16.501871, 7.189456, 0, -7.189456, 16.501871, 0, 0, 0, 18, 0, -66.4238, -239.51123)
-layers = 8
-mesh = ExtResource("9_ogdhh")
-script = ExtResource("5_ogdhh")
-rotation_speed = 0.01
-
 [node name="AreaLight3D" type="SpotLight3D" parent="Environment" unique_id=654125453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.38818, 75.618744, -382.68982)
 light_energy = 10.0
 spot_range = 200.0
 
-[node name="Jupiter" type="MeshInstance3D" parent="Environment" unique_id=32321494]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -698.45856, 205.81833, -1668.8903)
+[node name="SkyObjects" type="Node3D" parent="Environment" unique_id=1987959972]
+
+[node name="Moon" type="MeshInstance3D" parent="Environment/SkyObjects" unique_id=1872379458]
+transform = Transform3D(12.834788, 5.591799, 0, -5.591799, 12.834788, 0, 0, 0, 14, 0, -66.4238, -239.51123)
+layers = 8
+mesh = ExtResource("9_ogdhh")
+script = ExtResource("5_ogdhh")
+rotation_speed = 0.01
+
+[node name="Jupiter" type="MeshInstance3D" parent="Environment/SkyObjects" unique_id=32321494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1683.2301, 441.26984, -3518.1296)
 layers = 8
 mesh = SubResource("SphereMesh_ogdhh")
 surface_material_override/0 = SubResource("StandardMaterial3D_a2xg8")
+
+[node name="Callisto" type="MeshInstance3D" parent="Environment/SkyObjects" unique_id=1519893499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 152.9574, -142.64581, -1567.3853)
+layers = 8
+mesh = SubResource("SphereMesh_0w1ik")
+
+[node name="Ganymede" type="MeshInstance3D" parent="Environment/SkyObjects" unique_id=2085677870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1577.6973, 232.87357, -1865.5667)
+layers = 8
+mesh = SubResource("SphereMesh_vuud0")
+
+[node name="Europa" type="MeshInstance3D" parent="Environment/SkyObjects" unique_id=852995273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2694.8032, -152.0982, -2897.6003)
+layers = 8
+mesh = SubResource("SphereMesh_x5me8")
+
+[node name="Io" type="MeshInstance3D" parent="Environment/SkyObjects" unique_id=1485510234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2919.9426, 545.6632, -4086.029)
+layers = 8
+mesh = SubResource("SphereMesh_g55rb")
 
 [node name="HerShip" parent="." unique_id=779324656 instance=ExtResource("7_mgnlv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.181286, 0)
@@ -116,4 +218,58 @@ duration_to_transition_here = 6.0
 transform = Transform3D(0.6976733, 0.08332892, 0.71155345, 0, 0.9932126, -0.116313584, -0.71641606, 0.081148885, 0.6929379, 391.46063, -135.90436, 76.15314)
 cull_mask = 8
 script = ExtResource("15_vbfoy")
-duration_to_transition_here = 12.0
+duration_to_transition_here = 8.0
+
+[node name="4" type="Camera3D" parent="BackgroundCameraPath" unique_id=1281745545]
+transform = Transform3D(0.6976733, 0.08332892, 0.71155345, 0, 0.9932126, -0.116313584, -0.71641606, 0.081148885, 0.6929379, 1076.3323, -135.90436, -890.57306)
+cull_mask = 8
+script = ExtResource("15_vbfoy")
+duration_to_transition_here = 10.0
+
+[node name="5" type="Camera3D" parent="BackgroundCameraPath" unique_id=982625695]
+transform = Transform3D(0.86197543, -0.48266, -0.1550411, 0.49898198, 0.75376475, 0.42761633, -0.08952878, -0.44595745, 0.89056534, -77.723816, 107.281006, -972.20776)
+cull_mask = 8
+script = ExtResource("15_vbfoy")
+duration_to_transition_here = 10.0
+
+[node name="6" type="Camera3D" parent="BackgroundCameraPath" unique_id=1775117168]
+transform = Transform3D(0.4805154, -0.65128183, 0.5873134, 0.49898195, 0.7537648, 0.4276163, -0.72119486, 0.08758255, 0.6871734, -1213.7345, 396.86914, -1422.4872)
+cull_mask = 8
+script = ExtResource("15_vbfoy")
+duration_to_transition_here = 8.0
+
+[node name="7" type="Camera3D" parent="BackgroundCameraPath" unique_id=767618274]
+transform = Transform3D(0.8541467, -0.51115483, -0.095677555, 0.49898198, 0.7537648, 0.42761627, -0.14645974, -0.41298842, 0.89888275, -1847.0477, 396.86914, -1369.2098)
+cull_mask = 8
+script = ExtResource("15_vbfoy")
+duration_to_transition_here = 10.0
+
+[node name="8" type="Camera3D" parent="BackgroundCameraPath" unique_id=1811675328]
+transform = Transform3D(-0.59143263, 0.43862793, -0.67661875, -0.36067355, -0.8943907, -0.26453695, -0.72119486, 0.08758271, 0.68717337, -3218.51, -317.21924, -2664.1936)
+cull_mask = 8
+script = ExtResource("15_vbfoy")
+duration_to_transition_here = 4.0
+
+[node name="9" type="Camera3D" parent="BackgroundCameraPath" unique_id=461630737]
+transform = Transform3D(-0.0742608, 0.31026435, -0.94774544, -0.36067352, -0.89439064, -0.26453692, -0.92973113, 0.32218197, 0.17832235, -3490.9119, 298.04822, -4063.1536)
+cull_mask = 8
+script = ExtResource("15_vbfoy")
+duration_to_transition_here = 10.0
+
+[node name="10" type="Camera3D" parent="BackgroundCameraPath" unique_id=1160125312]
+transform = Transform3D(-0.0742608, 0.31026438, -0.94774544, -0.36067352, -0.89439076, -0.26453698, -0.92973113, 0.32218194, 0.17832232, -2793.1504, 298.04822, -3538.1138)
+cull_mask = 8
+script = ExtResource("15_vbfoy")
+duration_to_transition_here = 10.0
+
+[node name="11" type="Camera3D" parent="BackgroundCameraPath" unique_id=39062973]
+transform = Transform3D(-0.20282999, 0.35205314, -0.91373885, -0.36067352, -0.89439076, -0.26453695, -0.91037047, 0.27590534, 0.30838546, -2383.6113, 233.36035, -2909.8208)
+cull_mask = 8
+script = ExtResource("15_vbfoy")
+duration_to_transition_here = 10.0
+
+[node name="12" type="Camera3D" parent="BackgroundCameraPath" unique_id=1396594069]
+transform = Transform3D(-0.9225515, 0.30039167, 0.24220571, -0.18923175, -0.89921665, 0.39446273, 0.3362887, 0.3180792, 0.88641727, -1497.3071, 946.82886, -2805.1204)
+cull_mask = 8
+script = ExtResource("15_vbfoy")
+duration_to_transition_here = 10.0
