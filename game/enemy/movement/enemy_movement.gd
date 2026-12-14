@@ -15,6 +15,7 @@ var _movement_target_accumulated_velocity: HeapedVector3 = null
 
 func _init(
 	enemy: Enemy,
+	main_mesh: MeshInstance3D,
 	config: EnemyMovementConfig,
 	shooting_manager: EnemyShootingManager,
 	state_manager: EnemyStateManager,
@@ -27,7 +28,7 @@ func _init(
 	
 	_rotation_tween_maker = RotationTweenMaker.new(
 		_enemy,
-		_enemy.mesh,
+		main_mesh,
 		_config.rotation_maker_config
 	)
 	

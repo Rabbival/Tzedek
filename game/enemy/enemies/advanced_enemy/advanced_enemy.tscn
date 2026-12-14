@@ -242,7 +242,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_mj1cw")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g55rb"]
-radius = 80.0
+radius = 200.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mj1cw"]
 albedo_color = Color(0.8666667, 0.10980392, 0, 1)
@@ -263,7 +263,7 @@ stream_0/stream = ExtResource("14_xemk3")
 stream_1/stream = ExtResource("15_2nh1j")
 stream_2/stream = ExtResource("16_0onej")
 
-[node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "mesh", "target_tracker", "radar_indicator", "sounds", "guns")]
+[node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "main_mesh", "target_tracker", "radar_indicator", "sounds", "guns", "meshes_for_hurt_signs")]
 collision_layer = 4
 collision_mask = 4
 motion_mode = 1
@@ -272,11 +272,12 @@ damage_config = ExtResource("2_y7wps")
 shooting_config = ExtResource("3_xkedd")
 movement_config = ExtResource("4_s06xl")
 trigger_collider = NodePath("TriggerCollider")
-mesh = NodePath("MeshParent")
+main_mesh = NodePath("MeshParent")
 target_tracker = NodePath("TargetTracker")
 radar_indicator = NodePath("RadarIndicator")
 sounds = NodePath("Sounds")
 guns = [NodePath("MeshParent/Hand/Gun1"), NodePath("MeshParent/Hand/Gun2"), NodePath("MeshParent/Hand/Gun3"), NodePath("MeshParent/Hand2/Gun1"), NodePath("MeshParent/Hand2/Gun2"), NodePath("MeshParent/Hand2/Gun3")]
+meshes_for_hurt_signs = [NodePath("MeshParent/Hand"), NodePath("MeshParent/Hand2")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556272548]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)

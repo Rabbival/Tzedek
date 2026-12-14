@@ -90,7 +90,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_kxgv3"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_1yvhn"]
 resource_local_to_scene = true
 resource_name = "TestEnemy_Cube_001"
 _surfaces = [{
@@ -163,7 +163,7 @@ stream_0/stream = ExtResource("14_qg01q")
 stream_1/stream = ExtResource("15_r5qq7")
 stream_2/stream = ExtResource("16_2ju82")
 
-[node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "mesh", "target_tracker", "radar_indicator", "sounds", "guns")]
+[node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "main_mesh", "target_tracker", "radar_indicator", "sounds", "guns")]
 collision_layer = 4
 collision_mask = 4
 motion_mode = 1
@@ -172,7 +172,7 @@ damage_config = ExtResource("2_o3am5")
 shooting_config = ExtResource("3_30ucn")
 movement_config = ExtResource("4_rl1ir")
 trigger_collider = NodePath("TriggerCollider")
-mesh = NodePath("Mesh")
+main_mesh = NodePath("Mesh")
 target_tracker = NodePath("TargetTracker")
 radar_indicator = NodePath("RadarIndicator")
 sounds = NodePath("Sounds")
@@ -200,7 +200,7 @@ mesh = SubResource("ArrayMesh_gt1rv")
 [node name="Gun1" parent="Mesh" unique_id=1394652966 instance=ExtResource("7_tch6j")]
 transform = Transform3D(-0.74050015, 1.8370553e-08, -0.67205644, -0.67205644, -8.5282714e-08, 0.74050015, -4.371139e-08, 1, 7.5497915e-08, 1.0210578, 0.926, 4.0476746e-08)
 layers = 1
-mesh = SubResource("ArrayMesh_kxgv3")
+mesh = SubResource("ArrayMesh_1yvhn")
 shot_direction_when_unrotated = Vector3(-1, 0, 0)
 
 [node name="TargetTracker" type="Area3D" parent="." unique_id=45236537]

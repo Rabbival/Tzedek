@@ -110,7 +110,10 @@ func _activate_an_enemy(type: EnemyType.Type) -> void:
 		
 func _randomize_position_and_speed(enemy: Enemy) -> void:
 	enemy.position = _randomize_new_enemy_position()
-	var speed_size := _config.intial_speed_range.random(_rng)
+	var speed_size := (
+		_config.intial_speed_range.random(_rng) / 
+		enemy.movement_config.velocity_damp_factor
+	)
 	enemy.velocity = speed_size * (
 		(_her_ship.position - enemy.position).normalized()
 	)

@@ -10,11 +10,12 @@ const ENEMY_SPAWN_DURATION: float = 2.0
 
 @export_group("nodes")
 @export var trigger_collider: TriggerCollider = null
-@export var mesh: MeshInstance3D = null
+@export var	main_mesh: MeshInstance3D = null
 @export var target_tracker: TargetTracker = null
 @export var radar_indicator: RadarIndicator = null
 @export var sounds: EnemySounds = null
 @export var guns: Array[Gun] = []
+@export var meshes_for_hurt_signs: Array[MeshInstance3D] = []
 
 var _damage_manager: EnemyDamageManager = null
 var _state_manager: EnemyStateManager = null
@@ -26,6 +27,9 @@ var _signals: EnemySignals = null
 var _active: bool = true # to trigger the initial turning-false
 	
 func configure(type: EnemyType.Type) -> void:
+	if meshes_for_hurt_signs.is_empty():
+		meshes_for_hurt_signs = [main_mesh]
+		
 	_signals = EnemySignals.new()
 	_signals.tracked_target_changed = target_tracker.tracked_target_changed
 	
@@ -64,7 +68,7 @@ func reset() -> void:
 	_damage_manager = EnemyDamageManager.new(
 		self,
 		damage_config,
-		mesh
+		meshes_for_hurt_signs
 	)
 	_signals.took_damage = _damage_manager._damage_taker.took_damage
 	_signals.killed = _damage_manager._damage_taker.killed
@@ -79,6 +83,7 @@ func reset() -> void:
 	)
 	_movement = EnemyMovement.new(
 		self,
+		main_mesh,
 		movement_config,
 		_shooting_manager,
 		_state_manager,
