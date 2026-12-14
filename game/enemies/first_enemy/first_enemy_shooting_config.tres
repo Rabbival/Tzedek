@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EnemyShootingConfig" format=3 uid="uid://clsid5ssi0ovx"]
+
+[ext_resource type="Resource" uid="uid://da8k761n2gd8w" path="res://game/enemies/shooting/test_gun/test_gun_config.tres" id="1_7hrnb"]
+[ext_resource type="Script" uid="uid://6kw8q7j27so4" path="res://game/enemies/shooting/enemy_shooting_config.gd" id="2_wbg4s"]
+
+[resource]
+script = ExtResource("2_wbg4s")
+gun_config = ExtResource("1_7hrnb")
+metadata/_custom_type_script = "uid://6kw8q7j27so4"

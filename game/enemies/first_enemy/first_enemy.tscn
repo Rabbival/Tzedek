@@ -1,0 +1,237 @@
+[gd_scene format=4 uid="uid://b2uxyrktcxwec"]
+
+[ext_resource type="Script" uid="uid://btlibjrjkd2fd" path="res://game/enemies/enemy.gd" id="1_n6fis"]
+[ext_resource type="Resource" uid="uid://b7djvgfl4busv" path="res://game/enemies/first_enemy/first_enemy_damage_config.tres" id="2_o3am5"]
+[ext_resource type="Resource" uid="uid://clsid5ssi0ovx" path="res://game/enemies/first_enemy/first_enemy_shooting_config.tres" id="3_30ucn"]
+[ext_resource type="Resource" uid="uid://cuso52xfsqxn" path="res://game/enemies/first_enemy/first_enemy_movement_config.tres" id="4_rl1ir"]
+[ext_resource type="Script" uid="uid://b0esdypwetc1n" path="res://physics/trigger_collider.gd" id="5_fdotb"]
+[ext_resource type="Shader" uid="uid://ba3a8v2sbi36v" path="res://assets/shaders/cracks_material.gdshader" id="6_kxgv3"]
+[ext_resource type="PackedScene" uid="uid://cj3v8dkommug2" path="res://game/enemies/shooting/test_gun/test_gun.tscn" id="7_tch6j"]
+[ext_resource type="Script" uid="uid://cxjodmqan44ih" path="res://target_tracking/target_tracker.gd" id="8_y3y35"]
+[ext_resource type="Script" uid="uid://cf4qwhh4wnwr2" path="res://game/ui/radar_indicator.gd" id="9_e38b6"]
+[ext_resource type="Script" uid="uid://da7smjlea33cf" path="res://game/enemies/sounds/enemy_sounds.gd" id="10_fe1r0"]
+[ext_resource type="AudioStream" uid="uid://cr0mf7ji6nspo" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_aware_1.ogg" id="11_gfkwp"]
+[ext_resource type="AudioStream" uid="uid://coabwqnb03a8y" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_aware_2.ogg" id="12_hdckm"]
+[ext_resource type="AudioStream" uid="uid://cgfidab65of5k" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_aware_3.ogg" id="13_xmisi"]
+[ext_resource type="AudioStream" uid="uid://ddpcqy3l5xsc6" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_hurt_1.ogg" id="14_qg01q"]
+[ext_resource type="AudioStream" uid="uid://bpv25ac1b1j57" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_hurt_2.ogg" id="15_r5qq7"]
+[ext_resource type="AudioStream" uid="uid://gl00kjmkloo7" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_hurt_3.ogg" id="16_2ju82"]
+[ext_resource type="AudioStream" uid="uid://5n4j8k8n2jir" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_killed.ogg" id="17_kd8qw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fhvbv"]
+size = Vector3(3, 3, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g55rb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ibmj5"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("6_kxgv3")
+shader_parameter/crack_color = Color(0.12156863, 0.05490196, 0.19215687, 1)
+shader_parameter/flash_color = Color(0.3254902, 0.15294118, 0.5254902, 1)
+shader_parameter/crack_intensity = 0.0
+shader_parameter/scale = 2.0000000475
+shader_parameter/distortion = 1.0
+shader_parameter/flash_speed = 4.00000018674012
+shader_parameter/flash_duration = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wmnbn"]
+resource_local_to_scene = true
+next_pass = SubResource("ShaderMaterial_ibmj5")
+albedo_color = Color(0.19607843, 0.08627451, 0.38039216, 1)
+emission_enabled = true
+emission = Color(0.19607843, 0.08627451, 0.38039216, 1)
+emission_energy_multiplier = 0.2
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_od1c1"]
+_surfaces = [{
+"aabb": AABB(-1, -1, -1, 2, 2, 2),
+"format": 34359742465,
+"index_count": 162,
+"index_data": PackedByteArray("AAABAAIAAwACAAEABAADAAEAAAAEAAEABAAFAAMABQAGAAMABAAHAAUABQAHAAYABAAIAAcABwAIAAYAAAAIAAQACQACAAMACAAJAAYAAAACAAoACwAJAAgADAAJAAsAAgAJAAwADQALAAgADAALAA0ADQAIAA4ADgAPAA0ADAANAA8ACAAQAA4ADgAQAA8AEAAMAA8ACAAAABAAEAARAAwAEAAAABEAAAASABEAEgAMABEAEgATAAwAFAATABIAFQAMABMAFAAVABMAEgAWABQAFQAUABYAAAAWABIAFwAMABUAFQAWABcAFwACAAwAAgAXABgAFwAWABgAAgAYABkAFgAaABgAAgAZAAoAGwAaABYAHAAZABoAHAAaABsAHQAKABkAHQAZABwAAAAKAB0AGwAdABwAHQAWAAAAFgAdABsA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 30,
+"vertex_data": PackedByteArray("AAAAAAAAgL8AAIA/AACAvwAAgD8AAIA/AAAAAAAAgD8AAIA/AACAvwAAgD+g61i9AACAvwAAgL8AAIA/AACAvwAAgL8boBo/0E5EvwAAgD+g61i90E5EvwAAgL8boBo/Ry/rvgAAgL/Yss0+4nFZvgAAgD+g61i9AACAPwAAgD8AAIA/4nFZvgAAgD9Y0Z6+AAAAAAAAgD8AAIC/AACAvwAAgD9Y0Z6+AACAvwAAgL/Yss0+AACAvwAAgD8AAIC/AACAvwAAgL8AAIC/AAAAAAAAgL8AAIC/AACAPwAAgL8AAIC/AACAPwAAgD8AAIC/AACAPwAAgL/Yss0+AACAPwAAgD9Y0Z6+Ry/rPgAAgL/Yss0+4nFZPgAAgD9Y0Z6+4nFZPgAAgD+g61i9AACAPwAAgD+g61i90E5EPwAAgD+g61i90E5EPwAAgL8boBo/AACAPwAAgL8boBo/AACAPwAAgL8AAIA/")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_gt1rv"]
+resource_local_to_scene = true
+resource_name = "TestEnemy_Cube"
+_surfaces = [{
+"aabb": AABB(-1, -1, -1, 2, 2, 2),
+"attribute_data": PackedByteArray("AADAPgAAAD4AACA/AAAAAAAAID8AAAA+AADAPgAAAAAAACA/AAAAAAAAwD4AAAAAAADAPgAAgD8AACA/KU5ePwAAID8AAIA/AADAPgNUcz8AAMA+LttsPwAAID8AAEA/AAAgP+oSVj8AAMA+AABAPwAAwD4AAEA/AAAgPwAAID8AACA/AABAPwAAwD4AACA/AADAPgAAQD8AACA/AABAPwAAwD4AAAAAAADAPgNUcz8AAMA+A1RzPwAAwD4u22w/AADAPgAAAD4AAMA+AABAPwAAAAAAAIA/AADAPgAAID8AAMA+AABAPwAAwD4u22w/AAAAAAAAgD8AAMA+AAAAAAAAwD4DVHM/AADAPgNUcz8AAMA+A1RzPwAAID8pTl4/AAAgPylOXj8AAMA+A1RzPwAAwD4DVHM/AADAPi7bbD8AACA/KU5ePwAAID/qElY/AADAPi7bbD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAwD4u22w/AADAPi7bbD8AAAAAAACAPwAAID8pTl4/AAAgPylOXj8AACA/AAAAPgAAID8AAIA/AAAAAAAAgD8AACA/KU5ePwAAID8AAIA/AAAAAAAAgD8AAAAAAACAPwAAID8AACA/AAAAAAAAgD8AACA/6hJWPwAAID8AAEA/AAAgP+oSVj8AACA/AABAPwAAwD4AAIA/AAAgPylOXj8AAMA+A1RzPwAAID8AAIA/AADAPi7bbD8AACA/AABAPwAAwD4AAEA/AAAgP+oSVj8AAMA+A1RzPwAAID8pTl4/AADAPgNUcz8AACA/KU5ePwAAwD4DVHM/AAAgPylOXj8AAMA+LttsPwAAID/qElY/AADAPi7bbD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAMA+LttsPwAAAAAAAIA/AADAPi7bbD8AACA/KU5ePwAAAAAAAIA/"),
+"format": 34359742487,
+"index_count": 162,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAAACAAQAAAAEAAUABgAHAAgABgAJAAcACgALAAwACgANAAsADgAPABAADgARAA8AEgAPABEAEgATAA8AFAAVABYAFAAXABUAGAAXABQAFwAZABoAFwAYABkAGQAYABsAGAAcABsAGAAdABwAHAAdAB4AHwAdABgAHQAfACAAIAAfACEAIgAjACQAIgAlACMAJgAnACgAKQAqACsAKQAsACoALQAuAC8AMAAxADIAMwA0ADUANgA0ADMANAA3ADgANAA5ADcANAA6ADkANAA2ADsAOgA0ADsAOwA2ADwAOgA7AD0APQA7AD4AOwA8AD8AOwA/AEAAQQBCAEMAQQBEAEIARQBGAEcARQBIAEYASQBKAEsASQBMAEoATQBOAE8AUABRAFIAUABTAFEAVABVAFYAVwBYAFkA"),
+"material": SubResource("StandardMaterial3D_wmnbn"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 90,
+"vertex_data": PackedByteArray("AAAAAAAAgL8AAIA/AACAvwAAgD8AAIA/AAAAAAAAgD8AAIA/AACAvwAAgL8AAIA/AACAPwAAgD8AAIA/AACAPwAAgL8AAIA/AACAvwAAgL8AAIA/AACAvwAAgD+g61i9AACAvwAAgD8AAIA/AACAvwAAgL8boBo/AACAvwAAgL/Yss0+AACAvwAAgD8AAIC/AACAvwAAgD9Y0Z6+AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AAAAAAAAgD8AAIC/AACAvwAAgD8AAIC/AAAAAAAAgL8AAIC/AACAPwAAgL8AAIC/AACAPwAAgD8AAIC/AACAvwAAgL8AAIA/0E5EvwAAgL8boBo/AACAvwAAgL8boBo/Ry/rvgAAgL/Yss0+AAAAAAAAgL8AAIA/AACAvwAAgL8AAIC/AACAvwAAgL/Yss0+AAAAAAAAgL8AAIC/AACAPwAAgL8AAIC/Ry/rPgAAgL/Yss0+AACAPwAAgL/Yss0+AACAPwAAgL8AAIA/0E5EPwAAgL8boBo/AACAPwAAgL8boBo/AACAvwAAgL8boBo/0E5EvwAAgD+g61i9AACAvwAAgD+g61i90E5EvwAAgL8boBo/0E5EvwAAgL8boBo/Ry/rvgAAgL/Yss0+0E5EvwAAgD+g61i9AACAvwAAgD9Y0Z6+Ry/rvgAAgL/Yss0+AACAvwAAgL/Yss0+4nFZvgAAgD9Y0Z6+4nFZvgAAgD9Y0Z6+4nFZvgAAgD+g61i9Ry/rvgAAgL/Yss0+Ry/rvgAAgL/Yss0+4nFZvgAAgD+g61i90E5EvwAAgD+g61i9AACAvwAAgD+g61i9AAAAAAAAgD8AAIA/AACAvwAAgD8AAIA/4nFZvgAAgD+g61i9AACAPwAAgD+g61i9AACAPwAAgD8AAIA/4nFZPgAAgD+g61i94nFZPgAAgD9Y0Z6+AAAAAAAAgD8AAIC/4nFZvgAAgD9Y0Z6+AACAPwAAgD9Y0Z6+AACAPwAAgD8AAIC/AACAvwAAgD9Y0Z6+AACAvwAAgD8AAIC/AACAPwAAgL8AAIA/AACAPwAAgD+g61i9AACAPwAAgL8boBo/AACAPwAAgD8AAIA/AACAPwAAgL/Yss0+AACAPwAAgD8AAIC/AACAPwAAgL8AAIC/AACAPwAAgD9Y0Z6+AACAPwAAgL8boBo/0E5EPwAAgD+g61i90E5EPwAAgL8boBo/AACAPwAAgD+g61i90E5EPwAAgL8boBo/0E5EPwAAgD+g61i9Ry/rPgAAgL/Yss0+AACAPwAAgD9Y0Z6+Ry/rPgAAgL/Yss0+4nFZPgAAgD9Y0Z6+AACAPwAAgL/Yss0+4nFZPgAAgD9Y0Z6+Ry/rPgAAgL/Yss0+4nFZPgAAgD+g61i9Ry/rPgAAgL/Yss0+0E5EPwAAgD+g61i94nFZPgAAgD+g61i9/3//f/9/AAD/f/9//3////9//3//fwAA/3//f/9/////f/9//38AAP9//3//fwAAAAD/f/9///8AAP9//3///wAA/3//f///AAD/f/9///8AAP9//3///wAA/3//f/7/AAD/f/9//v8AAP9//3//////////f/////////9/AAD//////3//////////fwAA//////9/AAD//////38AAP9/AAD///+//38AAP///7//fwAA////v/9/AAAWyP8//38AAP///7//fwAAFsj/P/9/AAAWyP8//38AAP///7//fwAA6Df/v/9/AADoN/+//38AAOg3/7//fwAA////v/9/AAD///+//38AAP///79Y4AAA////v1jgAAD///+/WOAAAP///79Y4AAA////vysVYipcVa7qKxViKlxVruorFWIqXFWu6v9/mqEahVBt/3+aoRqFUG3/f5qh5aYkn/9/mqEahVBtEg4Sjv///78SDhKO////vxIOEo7///+/SegAAHODQo1J6AAAc4NCjUnoAABzg0KN/3///wAAXMr/f///AABW+v9///////+//3//////HAX/f/////+iNf9///////+//3//////ojX/f//////25P9//////4/H/3///6Ig/z//f///XN//v/9///////+//3///6Ig/z//f///////v////3//fwAA////f/9/AAD///9//38AAP///3//fwAA////f/9/AAD///9//38AAP///3//fwAA////f/9/AABY4AAA////v1jgAAD///+/WOAAAP///79Y4AAA////v9PqYiqiqlAV0+piKqKqUBXT6mIqoqpQFf9/mqEZWdpg/3+aoRlZ2mD/f5qh5Hqukv9/mqEZWdpg7PESjv///7/s8RKO////v+zxEo7///+/SegAAIt8vHJJ6AAAi3y8cknoAACLfLxy")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_od1c1")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3agy0"]
+albedo_color = Color(0.50980395, 0.23529412, 0.57254905, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_mj1cw"]
+_surfaces = [{
+"aabb": AABB(-0.37008476, -0.26973987, -0.565723, 0.7401695, 0.53947973, 1.131446),
+"format": 34896613377,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAwAEAAIABQADAAEAAAAFAAEABgAEAAMABQAGAAMABwACAAQABwAAAAIABgAHAAQACAAFAAAACQAHAAYACgAGAAUACgAJAAYACAAKAAUACQALAAcACwAAAAcACgALAAkACwAIAAAACgAIAAsA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAD/f///AAAAAP//jioAAAAA//9w1QAA////v0ZVAAD///+/uKoAAAAA/38AAAAA////f/8/AAD///9//78AAAAAAABw1QAA////P0ZVAAAAAAAAjioAAP///z+4qgAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_kxgv3"]
+resource_local_to_scene = true
+resource_name = "TestEnemy_Cube_001"
+_surfaces = [{
+"aabb": AABB(-0.37008476, -0.26973987, -0.565723, 0.7401695, 0.53947973, 1.131446),
+"attribute_data": PackedByteArray("/3////+f/7//n////3//v/9f////X/+//3//v/+f/3//n/+//3//f/9//3//n/8//5//f/9//z//X/9//1//P/9//z//nwAA/5//P/9/AAD/H/9//1//P/9f/3//H/8//5//f//f/z//3/9//5//P/9f/z//fwAA/3//P/9fAAD/X/+//3//f/9//7//X/9/"),
+"format": 34896613399,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAADAAAABAAFAAMABgAHAAgABgAJAAcACgALAAwACgANAAsADgANAAoADgAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEA"),
+"material": SubResource("StandardMaterial3D_3agy0"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("AAD/f///z9AAAP//jioeywAA//9w1dfkAAD/fwAAz9AAAAAAcNUeywAAAACOKtfkAAD/fwAAOPf///+/RlU49wAA//+OKjj3////f/8/OPf///9//z/P0P///7+4qh7L////v0ZV1+T///9//7/P0P///z9GVR7L////P7iq1+T///9//7/wwAAA//9w1fDA////v7iq8MAAAP9////wwAAAAACOKhDA////P7iqWMD///8/RlXRwQAAAABw1QrA////v0ZV8foAAP//cNX09wAA//+OKsPz////v7iqG/7///8/uKr1xwAA/3////XH////f/+/9ccAAAAAcNX1xwAAAACOKizm////f/8/LOYAAP9/AAAs5v///z9GVSzmcs9F2DbG49yC5T3Ncs9F2DbG49yC5T3NXrZhsV62YbFetmGxXrZhsYwwuSfIORsjfBrBMowwuSfIORsjfBrBMibaDQ0m2g0NJtoNDSbaDQ0+D1NsiglobGADI5mXGddpJj2sBQE/jQJWwBYCXowquU4MUtxODFLcTgxS3E4MUtyeR+xBnkfsQZ5H7EGeR+xB")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_mj1cw")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g55rb"]
+radius = 80.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mj1cw"]
+albedo_color = Color(0.8666667, 0.10980392, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g55rb"]
+material = SubResource("StandardMaterial3D_mj1cw")
+size = Vector2(10, 10)
+
+[sub_resource type="Gradient" id="Gradient_mj1cw"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.059808612, 0.098086126, 0.7033493)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.4627451, 1, 1, 1, 0.3529412, 1, 1, 1, 0.07058824)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5ghna"]
+gradient = SubResource("Gradient_mj1cw")
+
+[sub_resource type="Curve" id="Curve_aq8kb"]
+_data = [Vector2(0, 0.875), 0.0, 0.8372581, 0, 0, Vector2(0.6353591, 0.4237805), -1.9701853, -1.9701853, 0, 0, Vector2(1, 0.1258741), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_m3lsa"]
+curve = SubResource("Curve_aq8kb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d2rij"]
+gravity = Vector3(0, 0, 0)
+scale_min = 2.0
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_m3lsa")
+color = Color(0.12156863, 0.05490196, 0.19215687, 1)
+color_ramp = SubResource("GradientTexture1D_5ghna")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_63s42"]
+transparency = 1
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(0.12156863, 0.05490196, 0.19215687, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_doi5e"]
+material = SubResource("StandardMaterial3D_63s42")
+orientation = 2
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_22cju"]
+streams_count = 3
+stream_0/stream = ExtResource("11_gfkwp")
+stream_1/stream = ExtResource("12_hdckm")
+stream_2/stream = ExtResource("13_xmisi")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wrff0"]
+streams_count = 3
+stream_0/stream = ExtResource("14_qg01q")
+stream_1/stream = ExtResource("15_r5qq7")
+stream_2/stream = ExtResource("16_2ju82")
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "mesh", "target_tracker", "radar_indicator", "sounds", "guns")]
+collision_layer = 4
+collision_mask = 4
+motion_mode = 1
+script = ExtResource("1_n6fis")
+damage_config = ExtResource("2_o3am5")
+shooting_config = ExtResource("3_30ucn")
+movement_config = ExtResource("4_rl1ir")
+trigger_collider = NodePath("TriggerCollider")
+mesh = NodePath("Mesh")
+target_tracker = NodePath("TargetTracker")
+radar_indicator = NodePath("RadarIndicator")
+sounds = NodePath("Sounds")
+guns = [NodePath("Mesh/Gun1")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556272548]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+visible = false
+shape = SubResource("BoxShape3D_fhvbv")
+
+[node name="TriggerCollider" type="Area3D" parent="." unique_id=233833589]
+visible = false
+collision_layer = 2
+script = ExtResource("5_fdotb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerCollider" unique_id=1346159001]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
+shape = SubResource("BoxShape3D_g55rb")
+debug_color = Color(0.8682193, 0.35353187, 0, 0.41960785)
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1097265486]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+mesh = SubResource("ArrayMesh_gt1rv")
+
+[node name="Gun1" parent="Mesh" unique_id=1394652966 instance=ExtResource("7_tch6j")]
+transform = Transform3D(-0.74050015, 1.8370553e-08, -0.67205644, -0.67205644, -8.5282714e-08, 0.74050015, -4.371139e-08, 1, 7.5497915e-08, 1.0210578, 0.926, 4.0476746e-08)
+layers = 1
+mesh = SubResource("ArrayMesh_kxgv3")
+shot_direction_when_unrotated = Vector3(-1, 0, 0)
+
+[node name="TargetTracker" type="Area3D" parent="." unique_id=45236537]
+visible = false
+collision_layer = 16
+collision_mask = 8
+script = ExtResource("8_y3y35")
+metadata/_custom_type_script = "uid://cxjodmqan44ih"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TargetTracker" unique_id=1774227450]
+shape = SubResource("SphereShape3D_g55rb")
+debug_color = Color(0.86337405, 0.00062377454, 0.8686024, 0.41960785)
+
+[node name="RadarIndicator" type="MeshInstance3D" parent="." unique_id=110610852]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+visible = false
+layers = 2
+mesh = SubResource("PlaneMesh_g55rb")
+script = ExtResource("9_e38b6")
+
+[node name="DashTrailEffect" type="GPUParticles3D" parent="." unique_id=211761171]
+amount = 30
+lifetime = 0.2
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_d2rij")
+draw_pass_1 = SubResource("PlaneMesh_doi5e")
+
+[node name="Sounds" type="Node3D" parent="." unique_id=1968141572]
+script = ExtResource("10_fe1r0")
+sound_by_id = Dictionary[int, AudioStream]({
+0: SubResource("AudioStreamRandomizer_22cju"),
+1: SubResource("AudioStreamRandomizer_wrff0"),
+2: ExtResource("17_kd8qw")
+})

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DamageTakerConfig" format=3 uid="uid://cxmcxngavpsp"]
+
+[ext_resource type="Script" uid="uid://cjhghhhx2krpq" path="res://game/health/damage_taker_config.gd" id="1_spacm"]
+
+[resource]
+script = ExtResource("1_spacm")
+max_health = 10
+damage_layers = Array[int]([2])
+metadata/_custom_type_script = "uid://cjhghhhx2krpq"
