@@ -25,8 +25,8 @@ adjustment_brightness = 0.9
 adjustment_contrast = 1.1
 
 [sub_resource type="SphereMesh" id="SphereMesh_ogdhh"]
-radius = 200.0
-height = 400.0
+radius = 400.0
+height = 800.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a2xg8"]
 transparency = 1
@@ -65,7 +65,7 @@ light_energy = 10.0
 spot_range = 200.0
 
 [node name="Jupiter" type="MeshInstance3D" parent="Environment" unique_id=32321494]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -316.0647, 205.81833, -834.49817)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -698.45856, 205.81833, -1668.8903)
 layers = 8
 mesh = SubResource("SphereMesh_ogdhh")
 surface_material_override/0 = SubResource("StandardMaterial3D_a2xg8")

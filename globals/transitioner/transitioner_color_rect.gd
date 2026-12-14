@@ -21,7 +21,6 @@ func _perform_transition(target: float, duration: float) -> Tween:
 		_ongoing_transition.kill()
 		
 	_ongoing_transition = create_tween()
-	_ongoing_transition.set_ignore_time_scale(true)
 	_ongoing_transition.tween_method(
 		_set_progress, 
 		_shader.get_shader_parameter(PROGRESS_NAME),
