@@ -1,7 +1,8 @@
 class_name BulletType
 
 enum Type{
-	TEST = 0
+	TEST = 0,
+	SECOND = 1
 }
 
 var _type: Type = Type.TEST

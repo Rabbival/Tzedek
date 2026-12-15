@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://d1notkasfd7vs"]
+
+[ext_resource type="Script" uid="uid://cthhahjwm7wxp" path="res://game/enemy/shooting/bullets/bullet.gd" id="1_ewb05"]
+[ext_resource type="Script" uid="uid://virpbi5obo17" path="res://game/health/damage_causer_config.gd" id="2_ewb05"]
+[ext_resource type="ArrayMesh" uid="uid://dwutjhj2obw7q" path="res://assets/meshes/second_bullet.res" id="3_ewb05"]
+
+[sub_resource type="Resource" id="Resource_ewb05"]
+script = ExtResource("2_ewb05")
+damage = 10
+causes_damage_to = Array[int]([1])
+metadata/_custom_type_script = "uid://virpbi5obo17"
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_g55rb"]
+points = PackedVector3Array(0, 2.4, 0, -0.6, -0.4, 0, -0.6, 0.5, 0, 0.6, 0.5, 0, 0.6, -0.4, 0, 0, -0.8, 0)
+
+[node name="TestEnemyBullet" type="Area3D" unique_id=396991328 node_paths=PackedStringArray("mesh")]
+collision_layer = 6
+script = ExtResource("1_ewb05")
+mesh = NodePath("Mesh")
+speed = 1.8
+damage_causer_config = SubResource("Resource_ewb05")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=537677639]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("3_ewb05")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1096199814]
+shape = SubResource("ConvexPolygonShape3D_g55rb")
+debug_color = Color(0.9951796, 0, 0.20163357, 1)

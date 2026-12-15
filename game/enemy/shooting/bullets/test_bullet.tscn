@@ -2,7 +2,13 @@
 
 [ext_resource type="Script" uid="uid://cthhahjwm7wxp" path="res://game/enemy/shooting/bullets/bullet.gd" id="1_17uua"]
 [ext_resource type="ArrayMesh" uid="uid://dtpuk3x3qlttb" path="res://assets/meshes/test_bullet.res" id="2_ommbe"]
-[ext_resource type="Resource" uid="uid://cn5onbbxwunbs" path="res://game/enemy/shooting/bullets/test_bullet_damage_causer_config.tres" id="2_shyf6"]
+[ext_resource type="Script" uid="uid://virpbi5obo17" path="res://game/health/damage_causer_config.gd" id="2_qyety"]
+
+[sub_resource type="Resource" id="Resource_8hvkj"]
+script = ExtResource("2_qyety")
+damage = 5
+causes_damage_to = Array[int]([1])
+metadata/_custom_type_script = "uid://virpbi5obo17"
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_g55rb"]
 points = PackedVector3Array(0, 1.6, 0, -1, -1.2, 0, -0.7, 0.3, 0, 0.7, 0.3, 0, 1, -1.2, 0)
@@ -12,7 +18,7 @@ collision_layer = 6
 script = ExtResource("1_17uua")
 mesh = NodePath("Mesh")
 speed = 1.0
-damage_causer_config = ExtResource("2_shyf6")
+damage_causer_config = SubResource("Resource_8hvkj")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=537677639]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
