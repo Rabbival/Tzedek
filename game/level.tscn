@@ -13,6 +13,7 @@
 [ext_resource type="ArrayMesh" uid="uid://lbui6w80ujfe" path="res://assets/meshes/moon.res" id="9_ogdhh"]
 [ext_resource type="Resource" uid="uid://mjkaxt187wwb" path="res://game/enemy/manager/spawner/test_level_enemy_spawner_config.tres" id="10_5c5qw"]
 [ext_resource type="Resource" uid="uid://cmlbx7b82x7cl" path="res://game/enemy/manager/damage_tracker/enemy_damage_tracker_config.tres" id="11_5c5qw"]
+[ext_resource type="AudioStream" uid="uid://dcpj36fkl2hbs" path="res://assets/sounds/sfx/enemies/tick_before_next_wave.ogg" id="12_i0emn"]
 [ext_resource type="Script" uid="uid://c4vyvev0cbtu1" path="res://game/bullet_manager.gd" id="14_mgnlv"]
 [ext_resource type="Script" uid="uid://c5376qqgi05ub" path="res://game/background_camera_path_vertex.gd" id="15_vbfoy"]
 
@@ -184,6 +185,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.181286, 0)
 script = ExtResource("9_a4abk")
 enemy_spawer_config = ExtResource("10_5c5qw")
 damage_tracker_config = ExtResource("11_5c5qw")
+enemy_wave_tick_sound = ExtResource("12_i0emn")
 
 [node name="GameplayUI" parent="." unique_id=1628496286 node_paths=PackedStringArray("bars") instance=ExtResource("7_3gsf4")]
 bars = {

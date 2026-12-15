@@ -3,6 +3,7 @@ class_name EnemyManager
 
 @export var enemy_spawer_config: EnemySpawnerConfig = null
 @export var damage_tracker_config: EnemyDamageTrackerConfig = null
+@export var enemy_wave_tick_sound: AudioStream = null
 
 var _spawner: EnemySpawner = null
 var _damage_tracker: EnemyDamageTracker = null
@@ -21,6 +22,7 @@ func _ready() -> void:
 	Game.active_level_set.connect(_on_level_set)
 	_spawner.enemy_waves_done.connect(_on_enemy_waves_done)
 	_spawner.background_progress_requested.connect(_on_background_progress_request)
+	_spawner.ticked_seconds_until_next_wave.connect(_on_enemy_spawner_tick)
 	
 func _on_level_set(level: Level) -> void:
 	_level = level
@@ -45,6 +47,13 @@ func _on_enemy_done_dying(_enemy: Enemy) -> void:
 func _on_background_progress_request() -> void:
 	if _level:
 		_level.request_background_camera_advancement()
+		
+func _on_enemy_spawner_tick(seconds_until_next_wave: int) -> void:
+	var player := _level.get_player()
+	if !player: 
+		return
+	if seconds_until_next_wave <= 3 and seconds_until_next_wave >= 1:
+		AudioManager.spawn_follower_stream_player(enemy_wave_tick_sound, player)
 
 func spawner_signal() -> Signal:
 	var sig := Signal()

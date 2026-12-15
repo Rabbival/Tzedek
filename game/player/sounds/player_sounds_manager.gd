@@ -37,7 +37,7 @@ func configure(
 	signals.cant_blast.connect(_on_cant_blast)
 	
 	_fading_out_charge = false
-		
+	
 func _on_dash_charge_toggle(charging: bool) -> void:
 	if charging:
 		_fading_out_charge = false
