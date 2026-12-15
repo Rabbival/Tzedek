@@ -9,6 +9,7 @@ signal level_complete
 signal background_camera_advance_requested
 
 @export var enemy_particles: EnemyParticleEffects = null
+@export var enemy_manager: EnemyManager = null
 @export var bullet_manager: BulletManager = null
 @export var background_camera_path: Array[BackgroundCameraPathVertex] = []
 

@@ -1,9 +1,11 @@
 class_name EnemySpawner
 
 const ACCOUNTING_FOR_SAMPING_POWER: int = 9
+const TIMER_LOOP_DURATION: float = 1.0
 
 signal enemy_waves_done
 signal background_progress_requested
+signal ticked_seconds_until_next_wave(seconds_left: int)
 
 var _enemy_manager: EnemyManager = null
 var _config: EnemySpawnerConfig = null
@@ -12,7 +14,7 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 var _available_angle_indexes: Array[int] = []
 var _next_batch: EnemySpawnBatch = null
-var _batch_spawn_delayer: Timer = null
+var _batch_spawn_delayer: CounterLoopsTimer = null
 var _inactive_enemies_by_type: Dictionary[EnemyType.Type, EnemyArray] = {}
 var _enemy_activation_queue: Array[EnemyType] = []
 	
@@ -34,12 +36,15 @@ func _on_level_set(level: Level) -> void:
 	if level:
 		_her_ship = level.get_her_ship()
 		
-		var initial_spawn_delayer := Timer.new()
+		var initial_spawn_delayer := CounterLoopsTimer.new(
+			TIMER_LOOP_DURATION, 
+			int(floorf(Game.fade_in_duration_on_game_start))
+		)
 		_enemy_manager.add_child(initial_spawn_delayer)
-		initial_spawn_delayer.wait_time = Game.fade_in_duration_on_game_start
-		initial_spawn_delayer.one_shot = true
 		initial_spawn_delayer.start()
-		initial_spawn_delayer.timeout.connect(func():
+		initial_spawn_delayer.loop_finished.connect(_on_countdown_second_passed)
+		initial_spawn_delayer.finished.connect(func():
+			_on_countdown_second_passed(0)
 			initial_spawn_delayer.queue_free()
 			_pop_next_batch()
 		)
@@ -74,11 +79,17 @@ func _pop_next_batch() -> void:
 	if _next_batch:	
 		_spawn_enemy_batch(_next_batch)
 
-		_batch_spawn_delayer = Timer.new()
-		_batch_spawn_delayer.wait_time = _next_batch.delay_until_next_one
-		_batch_spawn_delayer.timeout.connect(_pop_next_batch)
+		_batch_spawn_delayer = CounterLoopsTimer.new(
+			TIMER_LOOP_DURATION, 
+			int(floorf(_next_batch.delay_until_next_one))
+		)
 		_enemy_manager.add_child(_batch_spawn_delayer)
 		_batch_spawn_delayer.start()
+		_batch_spawn_delayer.loop_finished.connect(_on_countdown_second_passed)
+		_batch_spawn_delayer.finished.connect(func():
+			_on_countdown_second_passed(0)
+			_pop_next_batch()
+		)
 		
 
 func _spawn_enemy_batch(batch: EnemySpawnBatch) -> void:
@@ -151,3 +162,9 @@ func all_enemies_are_dead() -> bool:
 			if enemy.get_active():
 				return false
 	return true
+
+func _on_countdown_second_passed(seconds_left: int) -> void:
+	if _config.batches.is_empty():
+		return
+	ticked_seconds_until_next_wave.emit(seconds_left)
+	

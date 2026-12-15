@@ -112,9 +112,10 @@ material = SubResource("StandardMaterial3D_i0emn")
 radius = 200.0
 height = 400.0
 
-[node name="Level" type="Node3D" unique_id=776406801 node_paths=PackedStringArray("enemy_particles", "bullet_manager", "background_camera_path")]
+[node name="Level" type="Node3D" unique_id=776406801 node_paths=PackedStringArray("enemy_particles", "enemy_manager", "bullet_manager", "background_camera_path")]
 script = ExtResource("1_hjv22")
 enemy_particles = NodePath("enemies/EnemyParticleEffects")
+enemy_manager = NodePath("enemies/EnemyManager")
 bullet_manager = NodePath("bullet_manager")
 background_camera_path = [NodePath("BackgroundCameraPath/1"), NodePath("BackgroundCameraPath/2"), NodePath("BackgroundCameraPath/3"), NodePath("BackgroundCameraPath/4"), NodePath("BackgroundCameraPath/5"), NodePath("BackgroundCameraPath/6"), NodePath("BackgroundCameraPath/7"), NodePath("BackgroundCameraPath/8"), NodePath("BackgroundCameraPath/9"), NodePath("BackgroundCameraPath/10"), NodePath("BackgroundCameraPath/11"), NodePath("BackgroundCameraPath/12")]
 

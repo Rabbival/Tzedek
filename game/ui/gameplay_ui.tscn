@@ -8,6 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://bf6o4nehxvv1g" path="res://assets/sprites/ui/icons/player_icon.png" id="6_sdw3p"]
 [ext_resource type="Script" uid="uid://si36pq0numml" path="res://game/ui/radar_camera.gd" id="8_xr88a"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_g55rb"]
+font_size = 128
+font_color = Color(1, 0.4988736, 0.9911565, 0.67)
+
 [sub_resource type="Gradient" id="Gradient_4bqwn"]
 interpolation_mode = 2
 offsets = PackedFloat32Array(0.64598167, 1)
@@ -33,13 +37,14 @@ fill_to = Vector2(1, 0.5)
 [sub_resource type="ViewportTexture" id="ViewportTexture_y5laj"]
 viewport_path = NodePath("RadarViewport")
 
-[node name="GameplayUi" type="CanvasLayer" unique_id=1628496286 node_paths=PackedStringArray("bars")]
+[node name="GameplayUi" type="CanvasLayer" unique_id=1628496286 node_paths=PackedStringArray("bars", "countdown_label")]
 script = ExtResource("1_y5laj")
 bars = {
 0: NodePath("AllScreenBox/HealthBarsContainer/HerHealthBarParent/HerHealthContainer/HerHealthBar"),
 1: NodePath("AllScreenBox/HealthBarsContainer/PlayerHealthBarParent/PlayerHealthContainer/PlayerHealthBar")
 }
 health_bars_hurt_flash_color = Color(0.8666667, 0.10980392, 0, 1)
+countdown_label = NodePath("AllScreenBox/Middle/MarginContainer/CountdownLabel")
 
 [node name="AllScreenBox" type="HBoxContainer" parent="." unique_id=2001936470]
 modulate = Color(1, 1, 1, 0.739)
@@ -115,10 +120,19 @@ texture_over = ExtResource("2_mn4ca")
 texture_progress = ExtResource("3_3hkg0")
 tint_progress = Color(0, 0.7748048, 0.53611076, 1)
 
-[node name="Offseter" type="Control" parent="AllScreenBox" unique_id=841213476]
+[node name="Middle" type="VBoxContainer" parent="AllScreenBox" unique_id=2113716508]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 20.0
+
+[node name="MarginContainer" type="MarginContainer" parent="AllScreenBox/Middle" unique_id=1444740527]
+layout_mode = 2
+
+[node name="CountdownLabel" type="Label" parent="AllScreenBox/Middle/MarginContainer" unique_id=1232845608]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_g55rb")
+horizontal_alignment = 1
+vertical_alignment = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="AllScreenBox" unique_id=202418458]
 modulate = Color(1, 1, 1, 0.81100005)

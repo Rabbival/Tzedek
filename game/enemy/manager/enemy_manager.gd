@@ -45,7 +45,11 @@ func _on_enemy_done_dying(_enemy: Enemy) -> void:
 func _on_background_progress_request() -> void:
 	if _level:
 		_level.request_background_camera_advancement()
-	
-	
+
+func spawner_signal() -> Signal:
+	var sig := Signal()
+	if _spawner:
+		sig = _spawner.ticked_seconds_until_next_wave
+	return sig
 	
 	
