@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://dmcj7hbkjik0r"]
+
+[ext_resource type="Script" uid="uid://btlibjrjkd2fd" path="res://game/enemy/enemy.gd" id="1_1tgu6"]
+[ext_resource type="Resource" uid="uid://cuftif7bdxmvn" path="res://game/enemy/enemies/triangle_enemy/triangle_enemy_damage_config.tres" id="2_0i1jy"]
+[ext_resource type="Resource" uid="uid://lktilbbl41x8" path="res://game/enemy/enemies/triangle_enemy/triangle_enemy_shooting_config.tres" id="3_f6me8"]
+[ext_resource type="Resource" uid="uid://c4hkgkcc7divx" path="res://game/enemy/enemies/triangle_enemy/triangle_enemy_movement_config.tres" id="4_ib1ib"]
+[ext_resource type="Script" uid="uid://b0esdypwetc1n" path="res://physics/trigger_collider.gd" id="5_3q07d"]
+[ext_resource type="ArrayMesh" uid="uid://ccen6jjo6irm6" path="res://assets/meshes/triangle_enemy.res" id="6_8i8dr"]
+[ext_resource type="PackedScene" uid="uid://b7tt32rgqjmfn" path="res://game/enemy/shooting/second_gun/second_gun.tscn" id="7_ifj0s"]
+[ext_resource type="Script" uid="uid://cxjodmqan44ih" path="res://target_tracking/target_tracker.gd" id="8_v0mss"]
+[ext_resource type="Script" uid="uid://cf4qwhh4wnwr2" path="res://game/ui/radar_indicator.gd" id="9_x4kh5"]
+[ext_resource type="Script" uid="uid://da7smjlea33cf" path="res://game/enemy/sounds/enemy_sounds.gd" id="10_uqg7m"]
+[ext_resource type="AudioStream" uid="uid://cr0mf7ji6nspo" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_aware_1.ogg" id="11_s3w24"]
+[ext_resource type="AudioStream" uid="uid://coabwqnb03a8y" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_aware_2.ogg" id="12_oqq8n"]
+[ext_resource type="AudioStream" uid="uid://cgfidab65of5k" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_aware_3.ogg" id="13_bt818"]
+[ext_resource type="AudioStream" uid="uid://ddpcqy3l5xsc6" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_hurt_1.ogg" id="14_kws5r"]
+[ext_resource type="AudioStream" uid="uid://bpv25ac1b1j57" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_hurt_2.ogg" id="15_2iwl2"]
+[ext_resource type="AudioStream" uid="uid://gl00kjmkloo7" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_hurt_3.ogg" id="16_vjxkv"]
+[ext_resource type="AudioStream" uid="uid://5n4j8k8n2jir" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_killed.ogg" id="17_oqqks"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fhvbv"]
+size = Vector3(7, 3, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g55rb"]
+size = Vector3(14, 6, 6)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g55rb"]
+radius = 100.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mj1cw"]
+albedo_color = Color(0.8666667, 0.10980392, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g55rb"]
+material = SubResource("StandardMaterial3D_mj1cw")
+size = Vector2(10, 10)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_22cju"]
+streams_count = 3
+stream_0/stream = ExtResource("11_s3w24")
+stream_1/stream = ExtResource("12_oqq8n")
+stream_2/stream = ExtResource("13_bt818")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wrff0"]
+streams_count = 3
+stream_0/stream = ExtResource("14_kws5r")
+stream_1/stream = ExtResource("15_2iwl2")
+stream_2/stream = ExtResource("16_vjxkv")
+
+[sub_resource type="Gradient" id="Gradient_mj1cw"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.059808612, 0.098086126, 0.7033493)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.4627451, 1, 1, 1, 0.3529412, 1, 1, 1, 0.07058824)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5ghna"]
+gradient = SubResource("Gradient_mj1cw")
+
+[sub_resource type="Curve" id="Curve_aq8kb"]
+_data = [Vector2(0, 0.875), 0.0, 0.8372581, 0, 0, Vector2(0.6353591, 0.4237805), -1.9701853, -1.9701853, 0, 0, Vector2(1, 0.1258741), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_m3lsa"]
+curve = SubResource("Curve_aq8kb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d2rij"]
+gravity = Vector3(0, 0, 0)
+scale_min = 2.0
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_m3lsa")
+color = Color(0.12156863, 0.05490196, 0.19215687, 1)
+color_ramp = SubResource("GradientTexture1D_5ghna")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_63s42"]
+transparency = 1
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(0.60784316, 0.37254903, 0.73333335, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_doi5e"]
+material = SubResource("StandardMaterial3D_63s42")
+orientation = 2
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "main_mesh", "target_tracker", "radar_indicator", "sounds", "guns")]
+collision_layer = 4
+collision_mask = 4
+motion_mode = 1
+script = ExtResource("1_1tgu6")
+damage_config = ExtResource("2_0i1jy")
+shooting_config = ExtResource("3_f6me8")
+movement_config = ExtResource("4_ib1ib")
+trigger_collider = NodePath("TriggerCollider")
+main_mesh = NodePath("Mesh")
+target_tracker = NodePath("TargetTracker")
+radar_indicator = NodePath("RadarIndicator")
+sounds = NodePath("Sounds")
+guns = [NodePath("Mesh/Gun1"), NodePath("Mesh/Gun2"), NodePath("Mesh/Gun3")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556272548]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+visible = false
+shape = SubResource("BoxShape3D_fhvbv")
+
+[node name="TriggerCollider" type="Area3D" parent="." unique_id=233833589]
+visible = false
+collision_layer = 2
+script = ExtResource("5_3q07d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerCollider" unique_id=1346159001]
+shape = SubResource("BoxShape3D_g55rb")
+debug_color = Color(0.86822885, 0.35419908, 0, 1)
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1666384093]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+mesh = ExtResource("6_8i8dr")
+
+[node name="Gun1" parent="Mesh" unique_id=1394652966 instance=ExtResource("7_ifj0s")]
+transform = Transform3D(4.3711395e-08, -1, 1.509958e-07, -1, -4.371139e-08, 4.371139e-08, -4.371138e-08, -1.509958e-07, -1, 0.03155521, 0.7805566, 0.021377152)
+
+[node name="Gun2" parent="Mesh" unique_id=2104210881 instance=ExtResource("7_ifj0s")]
+transform = Transform3D(-2.925578e-08, -1, 1.3673624e-08, 0.6871839, -3.003776e-08, -0.72648346, 0.72648346, -1.1857546e-08, 0.6871839, 0.031555135, -0.91629463, -0.7959409)
+
+[node name="Gun3" parent="Mesh" unique_id=646821860 instance=ExtResource("7_ifj0s")]
+transform = Transform3D(-4.730419e-08, -1, 2.9834695e-09, 0.6388528, -2.792514e-08, 0.769329, -0.769329, 3.829848e-08, 0.6388528, 0.031555135, -0.8999999, 0.82886827)
+
+[node name="TargetTracker" type="Area3D" parent="." unique_id=45236537]
+visible = false
+collision_layer = 16
+collision_mask = 8
+script = ExtResource("8_v0mss")
+metadata/_custom_type_script = "uid://cxjodmqan44ih"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TargetTracker" unique_id=1774227450]
+shape = SubResource("SphereShape3D_g55rb")
+debug_color = Color(0.86337405, 0.00062377454, 0.8686024, 0.41960785)
+
+[node name="RadarIndicator" type="MeshInstance3D" parent="." unique_id=110610852]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+visible = false
+layers = 2
+mesh = SubResource("PlaneMesh_g55rb")
+script = ExtResource("9_x4kh5")
+
+[node name="Sounds" type="Node3D" parent="." unique_id=1968141572]
+script = ExtResource("10_uqg7m")
+sound_by_id = Dictionary[int, AudioStream]({
+0: SubResource("AudioStreamRandomizer_22cju"),
+1: SubResource("AudioStreamRandomizer_wrff0"),
+2: ExtResource("17_oqqks")
+})
+
+[node name="DashTrailEffect" type="GPUParticles3D" parent="." unique_id=211761171]
+amount = 30
+lifetime = 0.2
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_d2rij")
+draw_pass_1 = SubResource("PlaneMesh_doi5e")

@@ -5,8 +5,8 @@
 
 [sub_resource type="Resource" id="Resource_egj00"]
 script = ExtResource("2_rsycj")
-range_min = 36.0
-range_max = 72.0
+range_min = 34.0
+range_max = 68.0
 metadata/_custom_type_script = "uid://bmsqg7cx43jrv"
 
 [resource]

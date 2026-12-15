@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b7tt32rgqjmfn"]
+
+[ext_resource type="Script" uid="uid://b1mi575ino2tl" path="res://game/enemy/shooting/gun.gd" id="1_eymbi"]
+[ext_resource type="ArrayMesh" uid="uid://bd5bpwhcbhshd" path="res://assets/meshes/triangle_enemy_gun.res" id="1_xkt7n"]
+[ext_resource type="AudioStream" uid="uid://ooe7bvfabcyc" path="res://assets/sounds/sfx/guns/tzedek_test_bullet_shot_1.ogg" id="2_5dblv"]
+[ext_resource type="AudioStream" uid="uid://dj4j4p6hsknc" path="res://assets/sounds/sfx/guns/tzedek_test_bullet_shot_2.ogg" id="3_utjwb"]
+[ext_resource type="AudioStream" uid="uid://dk0qgaldmvutg" path="res://assets/sounds/sfx/guns/tzedek_test_bullet_shot_3.ogg" id="4_sgb2i"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_82kdl"]
+streams_count = 3
+stream_0/stream = ExtResource("2_5dblv")
+stream_1/stream = ExtResource("3_utjwb")
+stream_2/stream = ExtResource("4_sgb2i")
+
+[node name="Gun" type="MeshInstance3D" unique_id=1394652966]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+layers = 33
+mesh = ExtResource("1_xkt7n")
+script = ExtResource("1_eymbi")
+shot_direction_when_unrotated = Vector3(-1, 0, 0)
+ready_color = Color(0.71288, 0.46867752, 0.82960236, 1)
+shot_sounds = SubResource("AudioStreamRandomizer_82kdl")

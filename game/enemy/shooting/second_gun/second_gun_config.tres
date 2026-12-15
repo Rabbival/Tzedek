@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GunConfig" format=3 uid="uid://djo14ngvbwk1i"]
+
+[ext_resource type="Script" uid="uid://d0t8aw6p80wyt" path="res://game/enemy/shooting/gun_config.gd" id="1_15qc6"]
+[ext_resource type="Script" uid="uid://bmsqg7cx43jrv" path="res://common_logic/new_types/float_range.gd" id="1_x6v5g"]
+
+[sub_resource type="Resource" id="Resource_x6v5g"]
+script = ExtResource("1_x6v5g")
+range_min = 42.0
+range_max = 64.0
+metadata/_custom_type_script = "uid://bmsqg7cx43jrv"
+
+[resource]
+script = ExtResource("1_15qc6")
+bullet_type = 1
+preferred_distance = SubResource("Resource_x6v5g")
+shot_charge_duration = 3.2
+metadata/_custom_type_script = "uid://d0t8aw6p80wyt"

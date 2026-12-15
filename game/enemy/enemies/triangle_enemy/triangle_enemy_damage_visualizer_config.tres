@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemyDamageVisualizerConfig" format=3 uid="uid://cyngfb3vx50xe"]
+
+[ext_resource type="Resource" uid="uid://edblkel6qlt2" path="res://game/enemy/enemies/triangle_enemy/triangle_enemy_hurt_sign_manager_config.tres" id="1_6txp8"]
+[ext_resource type="Script" uid="uid://1261pp0knbut" path="res://game/enemy/damage/damage_visualizer/enemy_damage_visualizer_config.gd" id="2_wbr05"]
+
+[resource]
+script = ExtResource("2_wbr05")
+hurt_sign_manager_config = ExtResource("1_6txp8")
+flash_color_on_hurt = Color(0.99850804, 0.9973201, 0.9991049, 1)
+metadata/_custom_type_script = "uid://1261pp0knbut"
