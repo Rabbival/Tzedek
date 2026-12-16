@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://cyr084faii4tm" path="res://game/enemy/enemies/advanced_enemy/advanced_enemy.tscn" id="4_mjbmd"]
 [ext_resource type="PackedScene" uid="uid://dmcj7hbkjik0r" path="res://game/enemy/enemies/triangle_enemy/triangle_enemy.tscn" id="5_15jsy"]
 [ext_resource type="PackedScene" uid="uid://d1notkasfd7vs" path="res://game/enemy/shooting/bullets/second_bullet.tscn" id="6_rp61g"]
+[ext_resource type="PackedScene" uid="uid://bcmswju7pnfps" path="res://game/levels/tutorial.tscn" id="8_ie0oj"]
+[ext_resource type="PackedScene" uid="uid://c4ttj32w31uhf" path="res://game/levels/main_level.tscn" id="9_0gh2w"]
 
 [node name="SceneByKey" type="Node" unique_id=2120521625]
 script = ExtResource("1_t1r20")
@@ -19,4 +21,8 @@ enemy_by_type = Dictionary[int, PackedScene]({
 bullet_by_type = Dictionary[int, PackedScene]({
 0: ExtResource("3_3lhw3"),
 1: ExtResource("6_rp61g")
+})
+level_by_id = Dictionary[int, PackedScene]({
+0: ExtResource("8_ie0oj"),
+1: ExtResource("9_0gh2w")
 })

@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://bcmswju7pnfps"]
+
+[ext_resource type="Script" uid="uid://f1ythki50b7o" path="res://game/levels/level.gd" id="1_eysix"]
+[ext_resource type="PackedScene" uid="uid://diw812o5i3phe" path="res://game/gamplay_camera_and_player.tscn" id="2_jtosf"]
+[ext_resource type="Script" uid="uid://b4dpwb863tc3b" path="res://game/environment/gameplay_enviroment.gd" id="3_cjygd"]
+[ext_resource type="Resource" uid="uid://dpwbqr6gnnv2j" path="res://game/environment/player_focus_gameplay_env.tres" id="4_qi2wg"]
+[ext_resource type="PackedScene" uid="uid://d2pwrkkt6c5l" path="res://game/her/her_ship.tscn" id="7_g8btu"]
+[ext_resource type="PackedScene" uid="uid://bf6ptt634bu73" path="res://game/enemy/visualizers/enemy_particle_effects.tscn" id="8_cct75"]
+[ext_resource type="Script" uid="uid://daclynsppwf0n" path="res://game/enemy/manager/enemy_manager.gd" id="9_fiowc"]
+[ext_resource type="Resource" uid="uid://mjkaxt187wwb" path="res://game/enemy/manager/spawner/test_level_enemy_spawner_config.tres" id="10_tui4j"]
+[ext_resource type="Resource" uid="uid://cmlbx7b82x7cl" path="res://game/enemy/manager/damage_tracker/enemy_damage_tracker_config.tres" id="11_455jj"]
+[ext_resource type="AudioStream" uid="uid://dcpj36fkl2hbs" path="res://assets/sounds/sfx/enemies/tick_before_next_wave.ogg" id="12_bbvc1"]
+[ext_resource type="Script" uid="uid://cocq7ishgd4a" path="res://game/levels/tutorial_text.gd" id="12_eysix"]
+[ext_resource type="PackedScene" uid="uid://b7c1vhkwoq3dm" path="res://game/ui/gameplay_ui.tscn" id="13_451x7"]
+[ext_resource type="Script" uid="uid://cxj2lg2637wgy" path="res://game/player_energy.gd" id="14_5u5hw"]
+[ext_resource type="Script" uid="uid://md8to5te5km2" path="res://game/levels/tutorial_manager.gd" id="15_82gve"]
+[ext_resource type="Script" uid="uid://c4vyvev0cbtu1" path="res://game/bullet_manager.gd" id="15_gda0i"]
+[ext_resource type="Script" uid="uid://c5376qqgi05ub" path="res://game/background_camera_path_vertex.gd" id="16_xdayg"]
+
+[sub_resource type="Environment" id="Environment_g55rb"]
+glow_enabled = true
+glow_normalized = true
+glow_bloom = 0.1
+adjustment_enabled = true
+adjustment_brightness = 0.9
+adjustment_contrast = 1.1
+
+[sub_resource type="FontFile" id="FontFile_fhvbv"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/64/0/ascent = 0.0
+cache/0/64/0/descent = 0.0
+cache/0/64/0/underline_position = 0.0
+cache/0/64/0/underline_thickness = 0.0
+cache/0/64/0/scale = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_g55rb"]
+font = SubResource("FontFile_fhvbv")
+font_size = 64
+font_color = Color(0.29128972, 1, 1, 1)
+
+[node name="Level" type="Node3D" unique_id=776406801 node_paths=PackedStringArray("enemy_particles", "enemy_manager", "bullet_manager", "background_camera_path")]
+script = ExtResource("1_eysix")
+enemy_particles = NodePath("enemies/EnemyParticleEffects")
+enemy_manager = NodePath("enemies/EnemyManager")
+bullet_manager = NodePath("bullet_manager")
+background_camera_path = [NodePath("BackgroundCameraPath/1"), null, null, null, null, null, null, null, null, null, null, null]
+
+[node name="GameCamerasAndPlayer" parent="." unique_id=1822991048 instance=ExtResource("2_jtosf")]
+
+[node name="Environment" type="Node3D" parent="." unique_id=2132884949]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=93737750]
+layers = 11
+light_angular_distance = 90.0
+sky_mode = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=935399213]
+environment = SubResource("Environment_g55rb")
+script = ExtResource("3_cjygd")
+player_focus_preset = ExtResource("4_qi2wg")
+
+[node name="AreaLight3D" type="SpotLight3D" parent="Environment" unique_id=654125453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.38818, 75.618744, -382.68982)
+light_energy = 10.0
+spot_range = 200.0
+
+[node name="HerShip" parent="." unique_id=779324656 instance=ExtResource("7_g8btu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.181286, 0)
+
+[node name="enemies" type="Node3D" parent="." unique_id=2135306569]
+
+[node name="EnemyParticleEffects" parent="enemies" unique_id=338441815 instance=ExtResource("8_cct75")]
+
+[node name="EnemyManager" type="Node3D" parent="enemies" unique_id=611984858]
+script = ExtResource("9_fiowc")
+enemy_spawer_config = ExtResource("10_tui4j")
+damage_tracker_config = ExtResource("11_455jj")
+enemy_wave_tick_sound = ExtResource("12_bbvc1")
+
+[node name="GameplayUI" parent="." unique_id=1628496286 node_paths=PackedStringArray("bars") instance=ExtResource("13_451x7")]
+bars = {
+0: NodePath("AllScreenBox/HealthBarsContainer/HerHealthBarParent/HerHealthContainer/HerHealthBar"),
+1: NodePath("AllScreenBox/HealthBarsContainer/PlayerHealthBarParent/PlayerHealthContainer/PlayerHealthBar"),
+2: null
+}
+health_bars_healed_flash_color = Color(0, 0.95886177, 0.57278275, 1)
+full_slide_duration = 10.0
+
+[node name="TutorialText" type="Label" parent="GameplayUI" unique_id=1592490328 node_paths=PackedStringArray("tutorial_manager")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+label_settings = SubResource("LabelSettings_g55rb")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("12_eysix")
+tutorial_manager = NodePath("../../TutorialManager")
+text_by_phase = Dictionary[int, String]({
+0: "Hold and release right click",
+1: "Press left click to blast",
+2: "Kill"
+})
+
+[node name="player_energy_amanger" type="Node" parent="." unique_id=692739198]
+script = ExtResource("14_5u5hw")
+max_energy = 120.0
+
+[node name="bullet_manager" type="Node3D" parent="." unique_id=949254336]
+script = ExtResource("15_gda0i")
+
+[node name="BackgroundCameraPath" type="Node3D" parent="." unique_id=1522254955]
+
+[node name="1" type="Camera3D" parent="BackgroundCameraPath" unique_id=1092695371]
+transform = Transform3D(1, 0, 0, 0, 0.9741657, -0.22583462, 0, 0.22583462, 0.9741657, 0, -191.41357, 623.374)
+cull_mask = 8
+script = ExtResource("16_xdayg")
+duration_to_transition_here = 4.0
+
+[node name="TutorialManager" type="Node3D" parent="." unique_id=2031194102]
+script = ExtResource("15_82gve")

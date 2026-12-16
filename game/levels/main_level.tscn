@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c4ttj32w31uhf"]
 
-[ext_resource type="Script" uid="uid://f1ythki50b7o" path="res://game/level.gd" id="1_hjv22"]
+[ext_resource type="Script" uid="uid://f1ythki50b7o" path="res://game/levels/level.gd" id="1_hjv22"]
 [ext_resource type="PackedScene" uid="uid://diw812o5i3phe" path="res://game/gamplay_camera_and_player.tscn" id="2_8vjk3"]
 [ext_resource type="Script" uid="uid://b4dpwb863tc3b" path="res://game/environment/gameplay_enviroment.gd" id="3_nspj4"]
 [ext_resource type="Resource" uid="uid://dpwbqr6gnnv2j" path="res://game/environment/player_focus_gameplay_env.tres" id="4_5c5qw"]
@@ -11,8 +11,10 @@
 [ext_resource type="PackedScene" uid="uid://bf6ptt634bu73" path="res://game/enemy/visualizers/enemy_particle_effects.tscn" id="9_1565f"]
 [ext_resource type="Script" uid="uid://daclynsppwf0n" path="res://game/enemy/manager/enemy_manager.gd" id="9_a4abk"]
 [ext_resource type="ArrayMesh" uid="uid://lbui6w80ujfe" path="res://assets/meshes/moon.res" id="9_ogdhh"]
-[ext_resource type="Resource" uid="uid://mjkaxt187wwb" path="res://game/enemy/manager/spawner/test_level_enemy_spawner_config.tres" id="10_5c5qw"]
+[ext_resource type="Script" uid="uid://hyfmehwuujqw" path="res://game/enemy/manager/spawner/enemy_spawn_batch.gd" id="10_5wcwg"]
 [ext_resource type="Resource" uid="uid://cmlbx7b82x7cl" path="res://game/enemy/manager/damage_tracker/enemy_damage_tracker_config.tres" id="11_5c5qw"]
+[ext_resource type="Script" uid="uid://bmsqg7cx43jrv" path="res://common_logic/new_types/float_range.gd" id="11_yq4s1"]
+[ext_resource type="Script" uid="uid://b4v13fav3dnb7" path="res://game/enemy/manager/spawner/enemy_spawner_config.gd" id="12_3yugp"]
 [ext_resource type="AudioStream" uid="uid://dcpj36fkl2hbs" path="res://assets/sounds/sfx/enemies/tick_before_next_wave.ogg" id="12_i0emn"]
 [ext_resource type="Script" uid="uid://c4vyvev0cbtu1" path="res://game/bullet_manager.gd" id="14_mgnlv"]
 [ext_resource type="Script" uid="uid://c5376qqgi05ub" path="res://game/background_camera_path_vertex.gd" id="15_vbfoy"]
@@ -113,6 +115,205 @@ material = SubResource("StandardMaterial3D_i0emn")
 radius = 200.0
 height = 400.0
 
+[sub_resource type="Resource" id="Resource_rug12"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+1: 3
+})
+delay_until_next_one = 8.0
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_81frq"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+0: 1,
+1: 3
+})
+delay_until_next_one = 8.0
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_nul1f"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+0: 3,
+1: 5
+})
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_s01u1"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+0: 8
+})
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_lhq0e"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+0: 6,
+1: 12
+})
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_agkck"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+2: 1
+})
+delay_until_next_one = 14.0
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_lsfki"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+0: 8
+})
+delay_until_next_one = 6.0
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_uifvl"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+2: 1
+})
+delay_until_next_one = 6.0
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_6gbt5"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+0: 12,
+1: 14
+})
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_mac0g"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+0: 10,
+2: 2
+})
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_s2r7k"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+0: 2,
+2: 4
+})
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_kvh0c"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+0: 8,
+1: 4,
+2: 4
+})
+delay_until_next_one = 16.0
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_niqft"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+0: 4,
+2: 8
+})
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_n1tn7"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+0: 32
+})
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_t55vu"]
+script = ExtResource("10_5wcwg")
+delay_until_next_one = 6.0
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_1278r"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+3: 1
+})
+delay_until_next_one = 8.0
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_fblet"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+0: 6,
+3: 2
+})
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_uj5n2"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+0: 0,
+1: 6,
+3: 3
+})
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_64wqd"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+2: 2,
+3: 2
+})
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_ga44r"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+0: 6,
+2: 3,
+3: 3
+})
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_t7qgx"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+3: 8
+})
+progress_camera_on_spawn = true
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_01p2j"]
+script = ExtResource("11_yq4s1")
+range_min = 1400.0
+range_max = 1450.0
+metadata/_custom_type_script = "uid://bmsqg7cx43jrv"
+
+[sub_resource type="Resource" id="Resource_a5jsy"]
+script = ExtResource("10_5wcwg")
+enemies = Dictionary[int, int]({
+1: 2
+})
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
+[sub_resource type="Resource" id="Resource_aktw6"]
+resource_local_to_scene = true
+script = ExtResource("12_3yugp")
+intial_speed_range = SubResource("Resource_01p2j")
+batches = Array[ExtResource("10_5wcwg")]([SubResource("Resource_rug12"), SubResource("Resource_81frq"), SubResource("Resource_nul1f"), SubResource("Resource_s01u1"), SubResource("Resource_lhq0e"), SubResource("Resource_agkck"), SubResource("Resource_lsfki"), SubResource("Resource_uifvl"), SubResource("Resource_6gbt5"), SubResource("Resource_mac0g"), SubResource("Resource_s2r7k"), SubResource("Resource_kvh0c"), SubResource("Resource_niqft"), SubResource("Resource_n1tn7"), SubResource("Resource_t55vu"), SubResource("Resource_1278r"), SubResource("Resource_fblet"), SubResource("Resource_uj5n2"), SubResource("Resource_64wqd"), SubResource("Resource_ga44r"), SubResource("Resource_t7qgx")])
+single_batch_override = SubResource("Resource_a5jsy")
+metadata/_custom_type_script = "uid://b4v13fav3dnb7"
+
 [node name="Level" type="Node3D" unique_id=776406801 node_paths=PackedStringArray("enemy_particles", "enemy_manager", "bullet_manager", "background_camera_path")]
 script = ExtResource("1_hjv22")
 enemy_particles = NodePath("enemies/EnemyParticleEffects")
@@ -183,7 +384,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.181286, 0)
 
 [node name="EnemyManager" type="Node3D" parent="enemies" unique_id=611984858]
 script = ExtResource("9_a4abk")
-enemy_spawer_config = ExtResource("10_5c5qw")
+enemy_spawer_config = SubResource("Resource_aktw6")
 damage_tracker_config = ExtResource("11_5c5qw")
 enemy_wave_tick_sound = ExtResource("12_i0emn")
 

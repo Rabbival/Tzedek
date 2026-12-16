@@ -8,6 +8,7 @@ signal game_about_to_restart
 signal game_pause_toggled(paused: bool)
 signal controller_connected_toggled(connected: bool)
 
+@export var first_level: LevelId.Id = LevelId.Id.TUTORIAL
 @export var fade_in_duration_on_game_start: float = 0.8
 @export var fade_out_duration_on_manual_reset: float = 0.4
 
@@ -22,6 +23,15 @@ var _controller_connected: bool = false
 func _ready() -> void:
 	GlobalSignals.game_reset_request.connect(_reset_game)
 	Transitioner.ready.connect(_fade_into_game)
+	_load_first_level()
+	
+func _load_first_level() -> void:
+	var first_level_scene = SceneByKey.level_by_id.get(first_level)
+	if first_level_scene is Level:
+#		DEBUG
+		print("settin")
+		
+		set_level(first_level_scene)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("RESTART"):

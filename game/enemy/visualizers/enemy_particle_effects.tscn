@@ -166,6 +166,7 @@ vertex_color_use_as_albedo = true
 material = SubResource("StandardMaterial3D_em813")
 
 [node name="EnemyParticleEffects" type="Node3D" unique_id=338441815 node_paths=PackedStringArray("debris", "ring", "death_energy")]
+visible = false
 script = ExtResource("1_c3mr2")
 ship_health_enemy_death_particle_color = Color(0, 0.7748048, 0.53611076, 0.22500001)
 player_energy_enemy_death_particle_color = Color(1.92523e-07, 0.74506015, 0.79881656, 0.22352941)
