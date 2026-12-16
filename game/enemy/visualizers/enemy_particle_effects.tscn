@@ -101,6 +101,7 @@ turbulence_influence_max = 1.0
 transparency = 1
 vertex_color_use_as_albedo = true
 emission = Color(0.82809025, 0, 0.24889144, 1)
+billboard_keep_scale = true
 
 [sub_resource type="TorusMesh" id="TorusMesh_dgyhu"]
 material = SubResource("StandardMaterial3D_vudmh")

@@ -18,11 +18,8 @@
 [ext_resource type="AudioStream" uid="uid://gl00kjmkloo7" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_hurt_3.ogg" id="16_vjxkv"]
 [ext_resource type="AudioStream" uid="uid://5n4j8k8n2jir" path="res://assets/sounds/sfx/enemies/test_enemy/tzedek_test_enemy_killed.ogg" id="17_oqqks"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_fhvbv"]
-size = Vector3(7, 3, 3)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_g55rb"]
-size = Vector3(14, 6, 6)
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ifj0s"]
+points = PackedVector3Array(0, 1.8, -1.5, 1.9, -1.5, -1.5, -1.9, -1.5, -1.5, 0, 1.8, 1.5, 1.9, -1.5, 1.5, -1.9, -1.5, 1.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_g55rb"]
 
@@ -101,22 +98,24 @@ meshes_for_hurt_signs = [NodePath("ParentMesh/Mesh")]
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556272548]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 visible = false
-shape = SubResource("BoxShape3D_fhvbv")
+shape = SubResource("ConvexPolygonShape3D_ifj0s")
+debug_color = Color(1, 0.79676837, 0.74053985, 1)
 
 [node name="TriggerCollider" type="Area3D" parent="." unique_id=233833589]
 visible = false
 collision_layer = 2
 script = ExtResource("5_3q07d")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerCollider" unique_id=1346159001]
-shape = SubResource("BoxShape3D_g55rb")
-debug_color = Color(0.86822885, 0.35419908, 0, 1)
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="TriggerCollider" unique_id=1247622179]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_ifj0s")
+debug_color = Color(1, 0.79676837, 0.74053985, 1)
 
 [node name="ParentMesh" type="MeshInstance3D" parent="." unique_id=1124891136]
 mesh = SubResource("BoxMesh_g55rb")
 
 [node name="Mesh" type="MeshInstance3D" parent="ParentMesh" unique_id=1666384093]
-transform = Transform3D(-8.742277e-08, 0, -1.9999999, 0, 2, 0, 1.9999999, 0, -8.742277e-08, 0, 0, 0)
+transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, 0, 0, 0)
 mesh = ExtResource("6_8i8dr")
 
 [node name="Gun1" parent="ParentMesh/Mesh" unique_id=1394652966 instance=ExtResource("7_ifj0s")]
