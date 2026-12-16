@@ -25,22 +25,20 @@ func _ready() -> void:
 	_set_scene_tree(get_tree())
 	
 	GlobalSignals.game_reset_request.connect(_reset_game)
-	Transitioner.ready.connect(_load_next_level)
+	Transitioner.ready.connect(_fade_out_and_load_next_level)
 	
-func _load_next_level() -> void:
+func _fade_out_and_load_next_level() -> void:
 	if _next_level_index >= levels_order.size():
 		return
 		
 	if _next_level_index > 0:
 		var transition = Transitioner.perform_transition(true, fade_out_duration_on_manual_reset)
-		transition.tween_callback(_on_fade_out_done)
+		transition.tween_callback(_load_next_level)
 	else:
-		_on_fade_out_done()
+		_load_next_level()
 		
-	
-func _on_fade_out_done() -> void:
+func _load_next_level() -> void:
 	var level_id = levels_order.get(_next_level_index)
-	_next_level_index += 1
 	var level_scene: PackedScene = SceneByKey.level_by_id.get(level_id)
 	var level_instance = level_scene.instantiate()
 	if level_instance is Level:
@@ -72,7 +70,7 @@ func _update_controller_connection() -> void:
 func _reset_game()-> void:
 	_fade_into_game()
 	game_about_to_restart.emit()
-	get_tree().reload_current_scene()
+	_load_next_level()
 	
 func _fade_into_game() -> void:
 	Transitioner.perform_transition(false, fade_in_duration_on_game_start)
@@ -104,7 +102,10 @@ func _set_level(level: Level) -> void:
 	_active_level = level
 	self.add_child(_active_level)
 	active_level_set.emit(level)
-	_active_level.level_complete.connect(_load_next_level)
+	_active_level.level_complete.connect(func():
+		_next_level_index += 1
+		_fade_out_and_load_next_level()
+	)
 	
 func get_level() -> Level:
 	if !_active_level:

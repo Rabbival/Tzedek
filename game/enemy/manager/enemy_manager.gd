@@ -13,7 +13,7 @@ var _level: Level = null
 func _ready() -> void:
 	_spawner = EnemySpawner.new(
 		self,
-		enemy_spawer_config
+		enemy_spawer_config.duplicate_deep()
 	)
 	_damage_tracker = EnemyDamageTracker.new(
 		damage_tracker_config
