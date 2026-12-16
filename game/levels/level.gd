@@ -20,11 +20,9 @@ var _player_energy: PlayerEnergyManager = null
 
 func _ready() -> void:
 	Game.set_scene_tree(get_tree())
-	Game.set_level(self)
 
 func _exit_tree() -> void:
 	Game.set_scene_tree(null)
-	Game.set_level(null)
 	
 func get_player_energy() -> PlayerEnergyManager:
 	return _player_energy

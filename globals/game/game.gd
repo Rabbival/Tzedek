@@ -26,12 +26,10 @@ func _ready() -> void:
 	_load_first_level()
 	
 func _load_first_level() -> void:
-	var first_level_scene = SceneByKey.level_by_id.get(first_level)
-	if first_level_scene is Level:
-#		DEBUG
-		print("settin")
-		
-		set_level(first_level_scene)
+	var first_level_scene: PackedScene = SceneByKey.level_by_id.get(first_level)
+	var first_level_instance = first_level_scene.instantiate()
+	if first_level_instance is Level:
+		set_level(first_level_instance)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("RESTART"):
@@ -85,7 +83,10 @@ func get_scene_tree() -> SceneTree:
 	return _active_scene_tree
 
 func set_level(level: Level) -> void:
+	if _active_level:
+		_active_level.queue_free()
 	_active_level = level
+	self.add_child(level)
 	active_level_set.emit(level)
 	
 func get_level() -> Level:
