@@ -299,19 +299,11 @@ range_min = 1400.0
 range_max = 1450.0
 metadata/_custom_type_script = "uid://bmsqg7cx43jrv"
 
-[sub_resource type="Resource" id="Resource_a5jsy"]
-script = ExtResource("10_5wcwg")
-enemies = Dictionary[int, int]({
-1: 2
-})
-metadata/_custom_type_script = "uid://hyfmehwuujqw"
-
 [sub_resource type="Resource" id="Resource_aktw6"]
 resource_local_to_scene = true
 script = ExtResource("12_3yugp")
 intial_speed_range = SubResource("Resource_01p2j")
 batches = Array[ExtResource("10_5wcwg")]([SubResource("Resource_rug12"), SubResource("Resource_81frq"), SubResource("Resource_nul1f"), SubResource("Resource_s01u1"), SubResource("Resource_lhq0e"), SubResource("Resource_agkck"), SubResource("Resource_lsfki"), SubResource("Resource_uifvl"), SubResource("Resource_6gbt5"), SubResource("Resource_mac0g"), SubResource("Resource_s2r7k"), SubResource("Resource_kvh0c"), SubResource("Resource_niqft"), SubResource("Resource_n1tn7"), SubResource("Resource_t55vu"), SubResource("Resource_1278r"), SubResource("Resource_fblet"), SubResource("Resource_uj5n2"), SubResource("Resource_64wqd"), SubResource("Resource_ga44r"), SubResource("Resource_t7qgx")])
-single_batch_override = SubResource("Resource_a5jsy")
 metadata/_custom_type_script = "uid://b4v13fav3dnb7"
 
 [node name="Level" type="Node3D" unique_id=776406801 node_paths=PackedStringArray("enemy_particles", "enemy_manager", "bullet_manager", "background_camera_path")]

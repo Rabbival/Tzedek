@@ -21,6 +21,7 @@ var _ongoing_shake: PhantomCameraNoise3D = null
 func _ready() -> void:
 	Game.set_camera(self)
 	default_size = size
+	current = true
 	
 	phantom.noise = null
 	

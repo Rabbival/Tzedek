@@ -22,6 +22,8 @@ var _first_process_ran: bool = false
 var _controller_connected: bool = false
 
 func _ready() -> void:
+	_set_scene_tree(get_tree())
+	
 	GlobalSignals.game_reset_request.connect(_reset_game)
 	Transitioner.ready.connect(_fade_into_game)
 	_load_next_level()
@@ -79,7 +81,7 @@ func get_camera() -> Camera3D:
 func get_camera_without_error_on_null() -> Camera3D:
 	return _camera
 	
-func set_scene_tree(scene_tree: SceneTree) -> void:
+func _set_scene_tree(scene_tree: SceneTree) -> void:
 	_active_scene_tree = scene_tree
 	game_scene_tree_set.emit(scene_tree)
 

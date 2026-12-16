@@ -17,12 +17,6 @@ var _player: Player = null
 var _her_ship: HerShip = null
 var _environment: GameplayEnviorment = null
 var _player_energy: PlayerEnergyManager = null
-
-func _ready() -> void:
-	Game.set_scene_tree(get_tree())
-
-func _exit_tree() -> void:
-	Game.set_scene_tree(null)
 	
 func get_player_energy() -> PlayerEnergyManager:
 	return _player_energy
