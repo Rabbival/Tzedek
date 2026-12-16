@@ -177,7 +177,7 @@ metadata/_custom_type_script = "uid://hyfmehwuujqw"
 [sub_resource type="Resource" id="Resource_knrv7"]
 script = ExtResource("1_fcbcb")
 enemies = Dictionary[int, int]({
-3: 4
+3: 8
 })
 progress_camera_on_spawn = true
 metadata/_custom_type_script = "uid://hyfmehwuujqw"
