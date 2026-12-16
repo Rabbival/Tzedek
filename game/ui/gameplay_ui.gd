@@ -12,10 +12,13 @@ enum BarType{
 @export var health_bars_healed_flash_color: Color = Color.TRANSPARENT
 @export var full_slide_duration: float = 8.0
 @export var countdown_label: Label = null
+@export var victory_label: Label = null
 
 var _bar_tweeners: Dictionary[BarType, ProgressBarTweener] = {}
 
 func _ready() -> void:
+	victory_label.visible = false
+	
 	for bar: TextureProgressBar in bars.values():
 		if bar:
 			bar.value = 0.0
@@ -26,11 +29,14 @@ func _ready() -> void:
 	
 func _on_level_set(level: Level) -> void:
 	if level:
+		victory_label.visible = false
+		
 		_configure_player_health_bar(level.get_player())
 		_configure_her(level.get_her_ship())
 		#level.player_energy_set.connect(_configure_player_energy_bar)
 		
 		level.enemy_manager.spawner_signal().connect(_on_enemy_spawner_tick)
+		level.level_complete.connect(_on_level_complete)
 
 func _configure_player_health_bar(player: Player) -> void:
 	var player_health_bar := bars[BarType.PLAYER_HEALTH]
@@ -135,3 +141,7 @@ func _on_enemy_spawner_tick(seconds_left: int) -> void:
 			countdown_label.text = ". . ."
 		_: 
 			countdown_label.text = ""
+
+func _on_level_complete() -> void:
+	victory_label.visible = true
+	

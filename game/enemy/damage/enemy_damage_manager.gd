@@ -63,7 +63,7 @@ func _on_enemy_death_completed() -> void:
 		visualizer._disconnect_effects_with_velocity(
 			_enemy.velocity
 		)
-	_enemy.set_active.call_deferred(false)
+	_enemy.set_active(false)
 	GlobalSignals.an_enemy_finished_dying.emit(_enemy)
 
 func _visualize_ship_health_collection(visualizer: EnemyDamageVisualizer) -> void:

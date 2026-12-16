@@ -9,8 +9,8 @@
 [ext_resource type="Script" uid="uid://si36pq0numml" path="res://game/ui/radar_camera.gd" id="8_xr88a"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_g55rb"]
-font_size = 128
-font_color = Color(1, 0.4988736, 0.9911565, 0.67)
+font_size = 72
+font_color = Color(0, 0.8215499, 0.86822885, 1)
 
 [sub_resource type="Gradient" id="Gradient_4bqwn"]
 interpolation_mode = 2
@@ -37,7 +37,7 @@ fill_to = Vector2(1, 0.5)
 [sub_resource type="ViewportTexture" id="ViewportTexture_y5laj"]
 viewport_path = NodePath("RadarViewport")
 
-[node name="GameplayUi" type="CanvasLayer" unique_id=1628496286 node_paths=PackedStringArray("bars", "countdown_label")]
+[node name="GameplayUi" type="CanvasLayer" unique_id=1628496286 node_paths=PackedStringArray("bars", "countdown_label", "victory_label")]
 script = ExtResource("1_y5laj")
 bars = {
 0: NodePath("AllScreenBox/HealthBarsContainer/HerHealthBarParent/HerHealthContainer/HerHealthBar"),
@@ -45,6 +45,7 @@ bars = {
 }
 health_bars_hurt_flash_color = Color(0.8666667, 0.10980392, 0, 1)
 countdown_label = NodePath("AllScreenBox/Middle/MarginContainer/CountdownLabel")
+victory_label = NodePath("AllScreenBox/Middle/MarginContainer2/VictoryLabel")
 
 [node name="AllScreenBox" type="HBoxContainer" parent="." unique_id=2001936470]
 modulate = Color(1, 1, 1, 0.739)
@@ -130,6 +131,16 @@ layout_mode = 2
 
 [node name="CountdownLabel" type="Label" parent="AllScreenBox/Middle/MarginContainer" unique_id=1232845608]
 layout_mode = 2
+label_settings = SubResource("LabelSettings_g55rb")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="AllScreenBox/Middle" unique_id=189679337]
+layout_mode = 2
+
+[node name="VictoryLabel" type="Label" parent="AllScreenBox/Middle/MarginContainer2" unique_id=1212305702]
+layout_mode = 2
+text = "Waves Cleared!"
 label_settings = SubResource("LabelSettings_g55rb")
 horizontal_alignment = 1
 vertical_alignment = 2

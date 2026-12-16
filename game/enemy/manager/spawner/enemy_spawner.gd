@@ -156,10 +156,9 @@ func _reset_choice_angles() -> void:
 		_available_angle_indexes.push_back(index)
 
 func all_enemies_are_dead() -> bool:
-	for enemy_type in _inactive_enemies_by_type:
-		var enemies_of_type := _inactive_enemies_by_type[enemy_type]
-		for enemy in enemies_of_type.array:
-			if enemy.get_active():
+	for child in _enemy_manager.get_children():
+		if child is Enemy:
+			if child.get_active():
 				return false
 	return true
 

@@ -191,7 +191,7 @@ metadata/_custom_type_script = "uid://bmsqg7cx43jrv"
 [sub_resource type="Resource" id="Resource_brlhj"]
 script = ExtResource("1_fcbcb")
 enemies = Dictionary[int, int]({
-3: 2
+1: 2
 })
 metadata/_custom_type_script = "uid://hyfmehwuujqw"
 
