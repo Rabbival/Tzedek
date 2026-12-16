@@ -24,6 +24,8 @@ size = Vector3(7, 3, 3)
 [sub_resource type="BoxShape3D" id="BoxShape3D_g55rb"]
 size = Vector3(14, 6, 6)
 
+[sub_resource type="BoxMesh" id="BoxMesh_g55rb"]
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_g55rb"]
 radius = 100.0
 
@@ -80,7 +82,7 @@ material = SubResource("StandardMaterial3D_63s42")
 size = Vector2(0.8, 0.8)
 orientation = 2
 
-[node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "main_mesh", "target_tracker", "radar_indicator", "sounds", "guns")]
+[node name="Enemy" type="CharacterBody3D" unique_id=1573389109 node_paths=PackedStringArray("trigger_collider", "main_mesh", "target_tracker", "radar_indicator", "sounds", "guns", "meshes_for_hurt_signs")]
 collision_layer = 4
 collision_mask = 4
 motion_mode = 1
@@ -89,11 +91,12 @@ damage_config = ExtResource("2_0i1jy")
 shooting_config = ExtResource("3_f6me8")
 movement_config = ExtResource("4_ib1ib")
 trigger_collider = NodePath("TriggerCollider")
-main_mesh = NodePath("Mesh")
+main_mesh = NodePath("ParentMesh")
 target_tracker = NodePath("TargetTracker")
 radar_indicator = NodePath("RadarIndicator")
 sounds = NodePath("Sounds")
-guns = [NodePath("Mesh/Gun1"), NodePath("Mesh/Gun2"), NodePath("Mesh/Gun3")]
+guns = [NodePath("ParentMesh/Mesh/Gun1"), NodePath("ParentMesh/Mesh/Gun2"), NodePath("ParentMesh/Mesh/Gun3")]
+meshes_for_hurt_signs = [NodePath("ParentMesh/Mesh")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1556272548]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
@@ -109,17 +112,20 @@ script = ExtResource("5_3q07d")
 shape = SubResource("BoxShape3D_g55rb")
 debug_color = Color(0.86822885, 0.35419908, 0, 1)
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1666384093]
-transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, 0, 0, 0)
+[node name="ParentMesh" type="MeshInstance3D" parent="." unique_id=1124891136]
+mesh = SubResource("BoxMesh_g55rb")
+
+[node name="Mesh" type="MeshInstance3D" parent="ParentMesh" unique_id=1666384093]
+transform = Transform3D(-8.742277e-08, 0, -1.9999999, 0, 2, 0, 1.9999999, 0, -8.742277e-08, 0, 0, 0)
 mesh = ExtResource("6_8i8dr")
 
-[node name="Gun1" parent="Mesh" unique_id=1394652966 instance=ExtResource("7_ifj0s")]
+[node name="Gun1" parent="ParentMesh/Mesh" unique_id=1394652966 instance=ExtResource("7_ifj0s")]
 transform = Transform3D(4.3711395e-08, -1, 1.509958e-07, -1, -4.371139e-08, 4.371139e-08, -4.371138e-08, -1.509958e-07, -1, 0.03155521, 0.7805566, 0.021377152)
 
-[node name="Gun2" parent="Mesh" unique_id=2104210881 instance=ExtResource("7_ifj0s")]
+[node name="Gun2" parent="ParentMesh/Mesh" unique_id=2104210881 instance=ExtResource("7_ifj0s")]
 transform = Transform3D(-2.925578e-08, -1, 1.3673624e-08, 0.6871839, -3.003776e-08, -0.72648346, 0.72648346, -1.1857546e-08, 0.6871839, 0.031555135, -0.91629463, -0.7959409)
 
-[node name="Gun3" parent="Mesh" unique_id=646821860 instance=ExtResource("7_ifj0s")]
+[node name="Gun3" parent="ParentMesh/Mesh" unique_id=646821860 instance=ExtResource("7_ifj0s")]
 transform = Transform3D(-4.730419e-08, -1, 2.9834695e-09, 0.6388528, -2.792514e-08, 0.769329, -0.769329, 3.829848e-08, 0.6388528, 0.031555135, -0.8999999, 0.82886827)
 
 [node name="TargetTracker" type="Area3D" parent="." unique_id=45236537]
