@@ -52,8 +52,13 @@ func _on_level_set(level: Level) -> void:
 		_initialize_inactive_enemies_store()
 		
 func _initialize_inactive_enemies_store() -> void:
-	for enemy_type in EnemyType.Type.values():
-		_inactive_enemies_by_type[enemy_type] = EnemyArray.new([])
+	var max_count_by_type = {}
+	max_count_by_type.assign(_config.max_of_enemy_for_all_batches())
+	for type in max_count_by_type:
+		var inactive_array: Array[Enemy] = []
+		for _index in range(max_count_by_type[type]):
+			inactive_array.push_front(_spawn_inactive_enemy(type))
+		_inactive_enemies_by_type[type] = EnemyArray.new(inactive_array)
 
 func _spawn_inactive_enemy(type: EnemyType.Type) -> Enemy:
 	var enemy_scene: PackedScene = SceneByKey.enemy_by_type.get(type)

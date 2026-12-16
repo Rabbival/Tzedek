@@ -20,11 +20,15 @@ func _init(
 	spawn_distace_from_circle = provided_spawn_distace_from_circle
 	batches = provided_batches
 
-func max_enemy_count() -> Dictionary[EnemyType.Type, int]:
-	var count := {}
+func max_of_enemy_for_all_batches() -> Dictionary[EnemyType.Type, int]:
+	var maxes := {}
 	for type in EnemyType.Type.values():
-		count[type] = 0
+		maxes[type] = 0
 	for batch in batches:
 		for enemy_type in batch.enemies:
-			count[enemy_type] += batch.enemies[enemy_type]
-	return count
+			var enemy_count_for_batch = batch.enemies[enemy_type]
+			if !enemy_count_for_batch:
+				continue
+			if enemy_count_for_batch > maxes[enemy_type]:
+				maxes[enemy_type] = enemy_count_for_batch
+	return maxes
