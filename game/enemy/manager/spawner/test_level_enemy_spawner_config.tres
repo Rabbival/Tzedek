@@ -188,9 +188,17 @@ range_min = 1400.0
 range_max = 1450.0
 metadata/_custom_type_script = "uid://bmsqg7cx43jrv"
 
+[sub_resource type="Resource" id="Resource_brlhj"]
+script = ExtResource("1_fcbcb")
+enemies = Dictionary[int, int]({
+3: 2
+})
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
+
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_5x74b")
 intial_speed_range = SubResource("Resource_a2xg8")
 batches = Array[ExtResource("1_fcbcb")]([SubResource("Resource_xtg00"), SubResource("Resource_wpxoi"), SubResource("Resource_lk11v"), SubResource("Resource_sqacj"), SubResource("Resource_5nif7"), SubResource("Resource_sylxj"), SubResource("Resource_gt3gf"), SubResource("Resource_arg3b"), SubResource("Resource_odud6"), SubResource("Resource_cye58"), SubResource("Resource_lqnsv"), SubResource("Resource_irlfs"), SubResource("Resource_o1o0n"), SubResource("Resource_hjtjq"), SubResource("Resource_r8ofq"), SubResource("Resource_vh4d3"), SubResource("Resource_mflhp"), SubResource("Resource_b1f8t"), SubResource("Resource_jku57"), SubResource("Resource_2a6p3"), SubResource("Resource_knrv7")])
+single_batch_override = SubResource("Resource_brlhj")
 metadata/_custom_type_script = "uid://b4v13fav3dnb7"

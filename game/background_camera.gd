@@ -20,16 +20,8 @@ func _on_level_set(level: Level) -> void:
 func _advance() -> void:
 	var next_point: BackgroundCameraPathVertex = _path_vertexes.get(_next_point_index)
 	if next_point:
-#		DEBUG
-		print("transitioning to: ", next_point.name)
-		
 		_next_point_index += 1
 		_go_to_point(next_point)
-		
-		
-#	DEBUG
-	else:
-		print("there is no further point to transition to")
 
 func _go_to_point(next_point: BackgroundCameraPathVertex) -> void:
 	var target_position := next_point.position

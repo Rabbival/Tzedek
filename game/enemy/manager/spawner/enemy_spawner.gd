@@ -166,5 +166,8 @@ func all_enemies_are_dead() -> bool:
 func _on_countdown_second_passed(seconds_left: int) -> void:
 	if _config.batches.is_empty():
 		return
+	if _config.batches.get(0).enemies.is_empty():
+		return
+		
 	ticked_seconds_until_next_wave.emit(seconds_left)
 	

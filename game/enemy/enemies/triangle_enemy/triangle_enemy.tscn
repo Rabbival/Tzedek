@@ -1,11 +1,11 @@
-[gd_scene format=3 uid="uid://dmcj7hbkjik0r"]
+[gd_scene format=4 uid="uid://dmcj7hbkjik0r"]
 
 [ext_resource type="Script" uid="uid://btlibjrjkd2fd" path="res://game/enemy/enemy.gd" id="1_1tgu6"]
 [ext_resource type="Resource" uid="uid://cuftif7bdxmvn" path="res://game/enemy/enemies/triangle_enemy/triangle_enemy_damage_config.tres" id="2_0i1jy"]
 [ext_resource type="Resource" uid="uid://lktilbbl41x8" path="res://game/enemy/enemies/triangle_enemy/triangle_enemy_shooting_config.tres" id="3_f6me8"]
 [ext_resource type="Resource" uid="uid://c4hkgkcc7divx" path="res://game/enemy/enemies/triangle_enemy/triangle_enemy_movement_config.tres" id="4_ib1ib"]
 [ext_resource type="Script" uid="uid://b0esdypwetc1n" path="res://physics/trigger_collider.gd" id="5_3q07d"]
-[ext_resource type="ArrayMesh" uid="uid://ccen6jjo6irm6" path="res://assets/meshes/triangle_enemy.res" id="6_8i8dr"]
+[ext_resource type="Shader" uid="uid://ba3a8v2sbi36v" path="res://assets/shaders/cracks_material.gdshader" id="6_ifj0s"]
 [ext_resource type="PackedScene" uid="uid://b7tt32rgqjmfn" path="res://game/enemy/shooting/second_gun/second_gun.tscn" id="7_ifj0s"]
 [ext_resource type="Script" uid="uid://cxjodmqan44ih" path="res://target_tracking/target_tracker.gd" id="8_v0mss"]
 [ext_resource type="Script" uid="uid://cf4qwhh4wnwr2" path="res://game/ui/radar_indicator.gd" id="9_x4kh5"]
@@ -22,6 +22,54 @@
 points = PackedVector3Array(0, 1.8, -1.5, 1.9, -1.5, -1.5, -1.9, -1.5, -1.5, 0, 1.8, 1.5, 1.9, -1.5, 1.5, -1.9, -1.5, 1.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_g55rb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ifj0s"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("6_ifj0s")
+shader_parameter/crack_color = Color(0.12156863, 0.05490196, 0.19215687, 1)
+shader_parameter/flash_color = Color(0.3254902, 0.15294118, 0.5254902, 1)
+shader_parameter/crack_intensity = 0.0
+shader_parameter/scale = 2.0000000475
+shader_parameter/distortion = 1.0
+shader_parameter/flash_speed = 4.00000018674012
+shader_parameter/flash_duration = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5j3hs"]
+next_pass = SubResource("ShaderMaterial_ifj0s")
+albedo_color = Color(0.19607843, 0.08627451, 0.38039216, 1)
+emission_enabled = true
+emission = Color(0.50980395, 0.23529412, 0.57254905, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_65ibp"]
+_surfaces = [{
+"aabb": AABB(-0.9501593, -0.89496315, -1.0071104, 1.9003186, 1.7899263, 2.0142207),
+"format": 34896613377,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAAACAAQAAwAFAAEAAAAFAAMABQACAAEAAAAEAAUABQAEAAIA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("AAAAAAAAAAD/////wIIAAAAA///AggAA//8AAAAAAAAAAAAA//8AAP//AAD//wAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_nxq18"]
+resource_name = "TriangleEnemy_Cube_002"
+_surfaces = [{
+"aabb": AABB(-0.9501593, -0.89496315, -1.0071104, 1.9003186, 1.7899263, 2.0142207),
+"attribute_data": PackedByteArray("/x//f/+f/z//nwAA/1//f/8f/3//nwAA/18AAP9f/3//X/8//5//P/9f/z//nwAA/5//P/9fAAD/H/9//1//P/9f/3//H/8/"),
+"format": 34896613399,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABwAIAAkACgALAAwACgANAAsADgAPABAADgARAA8A"),
+"material": SubResource("StandardMaterial3D_5j3hs"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 18,
+"vertex_data": PackedByteArray("AAAAAAAAGhX/////wIIRFQAA///AgpUU//8AAAAAQBUAAAAAAAD8HQAA///AgvwdAAAAAP///B3//wAAAACqyv//AAD//6rK/////8CCqsr//wAA//+GwgAA///AgobC/////8CChsIAAAAA//+GwgAAAAAAAP+///8AAP///7///wAAAAD/vwAAAAD///+/Ue8pjaztdY7U4JmY////f8zimM7M4pjOzOKYzqk6qyKpOqsiqTqrIkPquxVD6rsVQ+q7FUPquxUAAP9/AAD/fwAA/38AAP9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_65ibp")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g55rb"]
 radius = 100.0
@@ -116,7 +164,7 @@ mesh = SubResource("BoxMesh_g55rb")
 
 [node name="Mesh" type="MeshInstance3D" parent="ParentMesh" unique_id=1666384093]
 transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, 0, 0, 0)
-mesh = ExtResource("6_8i8dr")
+mesh = SubResource("ArrayMesh_nxq18")
 
 [node name="Gun1" parent="ParentMesh/Mesh" unique_id=1394652966 instance=ExtResource("7_ifj0s")]
 transform = Transform3D(4.3711395e-08, -1, 1.509958e-07, -1, -4.371139e-08, 4.371139e-08, -4.371138e-08, -1.509958e-07, -1, 0.03155521, 0.7805566, 0.021377152)
