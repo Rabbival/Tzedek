@@ -61,4 +61,5 @@ func spawner_signal() -> Signal:
 		sig = _spawner.ticked_seconds_until_next_wave
 	return sig
 	
-	
+func spawn_batch(batch: EnemySpawnBatch) -> void:
+	_spawner.spawn_enemy_batch(batch)

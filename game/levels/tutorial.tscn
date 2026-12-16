@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://md8to5te5km2" path="res://game/levels/tutorial_manager.gd" id="15_82gve"]
 [ext_resource type="Script" uid="uid://c4vyvev0cbtu1" path="res://game/bullet_manager.gd" id="15_gda0i"]
 [ext_resource type="Script" uid="uid://c5376qqgi05ub" path="res://game/background_camera_path_vertex.gd" id="16_xdayg"]
+[ext_resource type="Script" uid="uid://hyfmehwuujqw" path="res://game/enemy/manager/spawner/enemy_spawn_batch.gd" id="17_jtosf"]
 
 [sub_resource type="Environment" id="Environment_g55rb"]
 glow_enabled = true
@@ -53,6 +54,13 @@ cache/0/64/0/scale = 1.0
 font = SubResource("FontFile_fhvbv")
 font_size = 64
 font_color = Color(0.29128972, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_eysix"]
+script = ExtResource("17_jtosf")
+enemies = Dictionary[int, int]({
+1: 1
+})
+metadata/_custom_type_script = "uid://hyfmehwuujqw"
 
 [node name="Level" type="Node3D" unique_id=776406801 node_paths=PackedStringArray("enemy_particles", "enemy_manager", "bullet_manager", "background_camera_path")]
 script = ExtResource("1_eysix")
@@ -138,3 +146,4 @@ duration_to_transition_here = 4.0
 
 [node name="TutorialManager" type="Node3D" parent="." unique_id=2031194102]
 script = ExtResource("15_82gve")
+fight_batch = SubResource("Resource_eysix")

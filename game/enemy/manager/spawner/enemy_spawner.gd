@@ -77,7 +77,7 @@ func _pop_next_batch() -> void:
 		enemy_waves_done.emit()
 		
 	if _next_batch:	
-		_spawn_enemy_batch(_next_batch)
+		spawn_enemy_batch(_next_batch)
 
 		_batch_spawn_delayer = CounterLoopsTimer.new(
 			TIMER_LOOP_DURATION, 
@@ -92,7 +92,7 @@ func _pop_next_batch() -> void:
 		)
 		
 
-func _spawn_enemy_batch(batch: EnemySpawnBatch) -> void:
+func spawn_enemy_batch(batch: EnemySpawnBatch) -> void:
 	_reset_choice_angles()
 	if batch.progress_camera_on_spawn:
 		background_progress_requested.emit()

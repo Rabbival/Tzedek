@@ -8,13 +8,14 @@ signal game_about_to_restart
 signal game_pause_toggled(paused: bool)
 signal controller_connected_toggled(connected: bool)
 
-@export var first_level: LevelId.Id = LevelId.Id.TUTORIAL
+@export var levels_order: Array[LevelId.Id] = []
 @export var fade_in_duration_on_game_start: float = 0.8
 @export var fade_out_duration_on_manual_reset: float = 0.4
 
 var _camera: GameplayCamera = null
 var _active_scene_tree: SceneTree = null
 var _active_level: Level = null
+var _next_level_index: int = 0
 
 var _paused: bool = false
 var _first_process_ran: bool = false
@@ -23,13 +24,18 @@ var _controller_connected: bool = false
 func _ready() -> void:
 	GlobalSignals.game_reset_request.connect(_reset_game)
 	Transitioner.ready.connect(_fade_into_game)
-	_load_first_level()
+	_load_next_level()
 	
-func _load_first_level() -> void:
-	var first_level_scene: PackedScene = SceneByKey.level_by_id.get(first_level)
-	var first_level_instance = first_level_scene.instantiate()
-	if first_level_instance is Level:
-		set_level(first_level_instance)
+func _load_next_level() -> void:
+	if _next_level_index >= levels_order.size():
+		return
+		
+	var level_id = levels_order.get(_next_level_index)
+	_next_level_index += 1
+	var level_scene: PackedScene = SceneByKey.level_by_id.get(level_id)
+	var level_instance = level_scene.instantiate()
+	if level_instance is Level:
+		_set_level(level_instance)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("RESTART"):
@@ -82,12 +88,13 @@ func get_scene_tree() -> SceneTree:
 		push_error("Game active_scene_tree is uninitialized")
 	return _active_scene_tree
 
-func set_level(level: Level) -> void:
+func _set_level(level: Level) -> void:
 	if _active_level:
 		_active_level.queue_free()
 	_active_level = level
-	self.add_child(level)
+	self.add_child(_active_level)
 	active_level_set.emit(level)
+	_active_level.level_complete.connect(_load_next_level)
 	
 func get_level() -> Level:
 	if !_active_level:
