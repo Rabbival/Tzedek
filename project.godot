@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Tzedek"
-run/main_scene="uid://6j82rnnjovdp"
+run/main_scene="uid://bn8v2mqvv3xt8"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 
