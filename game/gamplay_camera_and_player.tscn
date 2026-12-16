@@ -86,7 +86,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 759.0831)
 
 [node name="BackgroundCameraViewport" type="SubViewport" parent="BackgroundCamera" unique_id=427484115]
 canvas_cull_mask = 4293918721
-size = Vector2i(1280, 800)
+size = Vector2i(2560, 1600)
 
 [node name="Camera" type="Camera3D" parent="BackgroundCamera/BackgroundCameraViewport" unique_id=1855202415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 1766.8186)
