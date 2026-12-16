@@ -31,19 +31,21 @@ func _load_next_level() -> void:
 	if _next_level_index >= levels_order.size():
 		return
 		
-	var transition = Transitioner.perform_transition(true, fade_out_duration_on_manual_reset)
-	transition.tween_callback(
-		func():
-			var level_id = levels_order.get(_next_level_index)
-			_next_level_index += 1
-			var level_scene: PackedScene = SceneByKey.level_by_id.get(level_id)
-			var level_instance = level_scene.instantiate()
-			if level_instance is Level:
-				_set_level(level_instance)
-				Transitioner.perform_transition(true, fade_in_duration_on_game_start)
-	)
+	if _next_level_index > 0:
+		var transition = Transitioner.perform_transition(true, fade_out_duration_on_manual_reset)
+		transition.tween_callback(_on_fade_out_done)
+	else:
+		_on_fade_out_done()
 		
 	
+func _on_fade_out_done() -> void:
+	var level_id = levels_order.get(_next_level_index)
+	_next_level_index += 1
+	var level_scene: PackedScene = SceneByKey.level_by_id.get(level_id)
+	var level_instance = level_scene.instantiate()
+	if level_instance is Level:
+		_set_level(level_instance)
+		Transitioner.perform_transition(false, fade_in_duration_on_game_start)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("RESTART"):

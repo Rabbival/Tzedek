@@ -28,7 +28,7 @@ func _deactivate() -> void:
 	
 	Game.game_camera_set.disconnect(_on_game_camera_set)
 	
-	Game.game_about_to_restart.disconnect(_on_game_about_to_restart)
+	Game.game_about_to_restart.disconnect(_root_to_game)
 	Game.game_pause_toggled.disconnect(_on_game_pause_toggle)
 	get_viewport().size_changed.disconnect(_on_viewport_size_change)
 	
@@ -36,7 +36,16 @@ func _activate() -> void:
 	_active = true
 	Game.game_camera_set.connect(_on_game_camera_set)
 	
-	Game.game_about_to_restart.connect(_on_game_about_to_restart)
+	var level: Level = Game.get_level()
+	if level:
+		level.level_complete.connect(_root_to_game)
+	else:
+		Game.active_level_set.connect(
+			func(l: Level):
+				l.level_complete.connect(_root_to_game)
+		)
+		
+	Game.game_about_to_restart.connect(_root_to_game)
 	Game.game_pause_toggled.connect(_on_game_pause_toggle)
 	get_viewport().size_changed.connect(_on_viewport_size_change)
 	
@@ -53,14 +62,14 @@ func _on_game_camera_set(camera: GameplayCamera) -> void:
 			_camera_default_zoom = camera.size
 			camera.camera_zoom_changed.connect(_on_zoom_change)
 	else:
-		self.reparent(get_tree().root)
+		self.reparent(Game)
 	
 func _on_zoom_change(_zoom: float) -> void:
 	_on_viewport_size_change()
 	_clamp_and_update_mouse_position(Vec3.truncate(position))
 	
-func _on_game_about_to_restart() -> void:
-	self.reparent(get_tree().root)
+func _root_to_game() -> void:
+	self.reparent(Game)
 	
 func _on_viewport_size_change() -> void:
 	var zoom_ratio := 1.0
