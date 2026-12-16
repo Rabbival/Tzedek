@@ -32,6 +32,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_2r3gf"]
+resource_local_to_scene = true
 resource_name = "Bullets_Cube_001"
 _surfaces = [{
 "aabb": AABB(-0.6275504, -0.49197862, -0.7771052, 1.255101, 0.9897896, 3.255889),

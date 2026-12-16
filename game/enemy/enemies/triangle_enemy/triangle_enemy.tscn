@@ -36,6 +36,7 @@ shader_parameter/flash_speed = 4.00000018674012
 shader_parameter/flash_duration = 1.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5j3hs"]
+resource_local_to_scene = true
 next_pass = SubResource("ShaderMaterial_ifj0s")
 albedo_color = Color(0.19607843, 0.08627451, 0.38039216, 1)
 emission_enabled = true
@@ -55,6 +56,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_nxq18"]
+resource_local_to_scene = true
 resource_name = "TriangleEnemy_Cube_002"
 _surfaces = [{
 "aabb": AABB(-0.9501593, -0.89496315, -1.0071104, 1.9003186, 1.7899263, 2.0142207),
